@@ -1,0 +1,221 @@
+{
+ "commit": "199b694",
+ "rules": [
+  {
+   "file": "src/css/tokens.css",
+   "rule": "html[data-theme='light'] .pass { --metal-ink: #2b1903; --metal-hi: rgba(255,244,205,.9); --metal-lo: rgba(70,40,0,.4); --metal-pill: #2a1a07; --shine: rgba(255,246,214,.7); --shine-peak: rgba(255,250,228,.95); --trim-1: #fff2c2; --trim-2: #e0b04a; --trim-3: #8a5a12; --trim-4: #f4d27a; --m-core: linear-gradient(125deg, #a87418, #6b4508); --m-streak: rgba(255,248,220,.6); --m-drop: rgba(80,48,0,.55); --m-edge: inset 0 1.5px 0 rgba(255,248,215,1), inset 0 -1.5px 0 rgba(74,43,2,.7), inset 1px 0 0 rgba(255,236,170,.7), inset -1px 0 0 rgba(74,43,2,.45), inset 0 0 0 1px rgba(120,78,10,.5), inset 0 0 0 4px rgba(255,232,160,.14); --m-bg: radial-gradient(52% 50% at 82% 4%, rgba(255,252,232,1), rgba(255,240,190,.55) 30%, rgba(255,230,160,0) 64%), radial-gradient(60% 45% at 8% 108%, rgba(255,226,140,.65), rgba(255,226,140,0) 70%), var(--grain), linear-gradient(176deg, rgba(0,0,0,0) 53%, rgba(92,52,0,.75) 58%, rgba(150,96,18,.5) 61.5%, rgba(0,0,0,0) 71%), linear-gradient(164deg, #fff4c8 0%, #f8dc86 14%, #e9bd52 30%, #c99128 46%, #a36d14 58%, #e2b34a 70%, #fbe39a 84%, #b98420 100%); }"
+  },
+  {
+   "file": "src/css/tokens.css",
+   "rule": "html[data-theme='dark'] .pass { --metal-ink: #eef0f3; --metal-hi: rgba(0,0,0,.6); --metal-lo: rgba(255,255,255,.06); --metal-pill: #e9ebee; --shine: rgba(255,255,255,.28); --shine-peak: rgba(255,248,230,.55); --trim-1: #f2d68e; --trim-2: #9a7a3c; --trim-3: #2c2820; --trim-4: #c9a75c; --m-core: linear-gradient(125deg, #2a2620, #0c0b0a); --m-streak: rgba(232,236,242,.55); --m-streak-2: rgba(240,210,140,.22); --m-drop: rgba(0,0,0,.7); --m-edge: inset 0 1.5px 0 rgba(246,220,150,.95), inset 0 -1px 0 rgba(160,128,60,.55), inset 1px 0 0 rgba(246,220,150,.45), inset -1px 0 0 rgba(160,128,60,.35), inset 0 0 0 1px rgba(196,160,82,.55), inset 0 0 0 5px rgba(0,0,0,.25), inset 0 0 0 6px rgba(214,180,100,.22); --m-bg: linear-gradient(158deg, rgba(255,255,255,0) 30%, rgba(236,240,246,.0) 33%, rgba(236,240,246,.42) 36.5%, rgba(255,255,255,.0) 39.5%), linear-gradient(158deg, rgba(255,255,255,0) 41%, rgba(226,196,128,.22) 42.5%, rgba(255,255,255,0) 44%), radial-gradient(60% 70% at 100% 0%, rgba(214,182,110,.22), rgba(214,182,110,0) 62%), radial-gradient(70% 60% at 0% 100%, rgba(150,160,175,.18), rgba(150,160,175,0) 65%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(150deg, #2b2e34 0%, #121317 26%, #1f2126 48%, #070708 70%, #1b1c20 100%); }"
+  },
+  {
+   "file": "src/css/tokens.css",
+   "rule": "html[data-theme='light'] .pass { --metal-ink: #1f1001; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass { display: block; width: 100%; height: 214px; padding: 0; border: 0; background: none; perspective: 1400px; cursor: pointer; border-radius: var(--radius-xl); text-align: start; --metal-1: var(--pass-1); --metal-2: var(--pass-2); --metal-3: var(--pass-3); --metal-4: var(--pass-4); --metal-5: var(--pass-5); --metal-6: var(--pass-6); --metal-7: var(--pass-7); --metal-ink: var(--pass-ink); --metal-hi: var(--pass-hi); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform var(--dur-flip) var(--ease-out); transform: rotateX(calc(var(--ty-s, 0) * -7deg)) rotateY(calc(var(--tx-s, 0) * 9deg)); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass[aria-pressed=\"true\"] .pass-inner { transform: rotateX(calc(var(--ty-s, 0) * -7deg)) rotateY(calc(180deg + var(--tx-s, 0) * 9deg)); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass.is-tilting .pass-inner { transition-duration: 120ms; transition-timing-function: linear; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass:active .pass-inner { scale: .985; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-inner::before, .pass-inner::after { content: \"\"; position: absolute; inset: 1px; border-radius: var(--radius-xl); pointer-events: none; background: linear-gradient(125deg, var(--metal-5), var(--metal-7)); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-inner::before { transform: translateZ(1.5px); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-inner::after { transform: translateZ(-1.5px); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass.is-flipping .pass-inner { animation: pass-lift var(--dur-flip) var(--ease-out); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass .face::before { content: \"\"; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 80% at var(--gx-s, 70%) var(--gy-s, 20%), var(--shine), transparent 60%); opacity: var(--glare-s, 0); transition: opacity var(--dur-base) var(--ease-out); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-name { position: absolute; right: 20px; top: 28px; z-index: 4; display: grid; justify-items: end; translate: calc(var(--tx-s, 0) * 3px) calc(var(--ty-s, 0) * 2px); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-latin { max-width: 11ch; font: 500 1.5rem/1.15 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; text-align: end; color: var(--metal-ink); text-shadow: 0 1px 0 var(--metal-hi), 0 -1px 0 var(--metal-lo); overflow-wrap: anywhere; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-dates { margin-top: var(--space-2); font: 500 var(--text-caption)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--metal-ink); }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass { height: 230px; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass { height: 240px; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass { --tx-s: 0 !important; --ty-s: 0 !important; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".home .pass { order: 2; }"
+  },
+  {
+   "file": "src/css/main.css",
+   "rule": ".pass-latin { font-size: 1.15rem; }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass .face.metal { background: var(--m-bg); box-shadow: var(--m-edge), calc(var(--tx-s, 0) * -10px) calc(16px + var(--ty-s, 0) * -6px) 34px -14px var(--m-drop, var(--c-000000-45)), 0 2px 6px var(--shadow); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass-inner::before { background: var(--m-core); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass-inner::after { background: var(--m-core); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass .metal::after { background: linear-gradient(105deg, transparent 44%, var(--m-streak, var(--c-ffffff-55)) 49.6%, transparent 52%), linear-gradient(105deg, transparent 54%, var(--m-streak-2, var(--c-ffffff-18)) 56%, transparent 59%); mix-blend-mode: var(--m-streak-blend, screen); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass-latin { color: var(--metal-ink); text-shadow: 0 1px 0 var(--metal-hi), 0 -1px 0 var(--metal-lo); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass-latin { color: transparent; text-shadow: none; background: linear-gradient(180deg, var(--c-ffffff) 0%, var(--c-dfe3e8) 45%, var(--c-b9c0c8) 55%, var(--c-f0d896) 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 0 var(--c-000000-8)); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass-dates { color: var(--c-e3c780); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass .chip-btn.on-metal { background: linear-gradient(170deg, var(--c-ffffff) 0%, var(--c-e4e8ec) 45%, var(--c-b9c1ca) 100%); color: var(--c-121417); box-shadow: inset 0 1px 0 var(--c-ffffff), inset 0 -1px 0 var(--c-000000-25), 0 4px 10px -4px var(--c-000000-6); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass .back { color: var(--c-eef0f3); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass .back .kpi { border-top-color: var(--c-d6b464-45); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"] .pass .back .kpi-value { color: var(--c-f1d995); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"][data-theme] .pass .face.metal { filter: brightness(1.08); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass .back { color: var(--metal-ink); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme][data-theme] .pass .back .kpi { border-top-color: var(--metal-lo); }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme] .pass .metal::after { transform: none; }"
+  },
+  {
+   "file": "src/css/design.css",
+   "rule": "html[data-theme=\"dark\"][data-theme] .pass .front.metal.face { background: radial-gradient(48% 44% at 76% 24%, var(--c-060608-82), var(--c-060608-0) 72%), var(--m-bg); }"
+  }
+ ],
+ "tokens": {
+  "light": {
+   "--metal-1": "#D9D2C6",
+   "--metal-2": "#F8DD8E",
+   "--metal-3": "#CBBFA8",
+   "--metal-4": "#E8BB55",
+   "--metal-5": "#B9A684",
+   "--metal-6": "#F2CF77",
+   "--metal-7": "#C7B79A",
+   "--metal-ink": "#241703",
+   "--metal-hi": "rgba(255, 255, 255, .8)",
+   "--pass-1": "#A39E95",
+   "--pass-2": "#B6B3AD",
+   "--pass-3": "#988F7E",
+   "--pass-4": "#B3AD9F",
+   "--pass-5": "#8B7D63",
+   "--pass-6": "#ABA290",
+   "--pass-7": "#958974",
+   "--pass-ink": "#1A140C",
+   "--pass-hi": "rgba(255, 255, 255, .55)",
+   "--metal-lo": "rgba(0, 0, 0, .18)",
+   "--metal-pill": "#0F2B34",
+   "--m-setup-1": "#1B1A17",
+   "--m-setup-2": "#26231D",
+   "--m-setup-3": "#121110",
+   "--m-setup-4": "#201E1A",
+   "--m-setup-5": "#0D0C0B",
+   "--gold-metal": "linear-gradient(172deg, #FFF7D6 0%, #F8DD8E 26%, #E8BB55 52%, #F2CF77 74%, #FFF1C4 100%)",
+   "--gold-metal-x": "linear-gradient(90deg, #E2AF46 0%, #F7D987 45%, #D9A23A 100%)",
+   "--gold-ink": "#241703",
+   "--gold-line": "#C49A45",
+   "--gold-edge": "inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(130, 88, 12, .35), 0 0 0 1px rgba(150, 106, 24, .55)",
+   "--gold-glow": "0 6px 16px -8px rgba(150, 100, 15, .55)"
+  },
+  "dark": {
+   "--metal-1": "#B3AA98",
+   "--metal-2": "#F2D27A",
+   "--metal-3": "#A99C80",
+   "--metal-4": "#D7A847",
+   "--metal-5": "#998A6C",
+   "--metal-6": "#F0CF78",
+   "--metal-7": "#A29479",
+   "--metal-ink": "#151005",
+   "--metal-hi": "rgba(255, 255, 255, .6)",
+   "--pass-1": "#868072",
+   "--pass-2": "#A19A8C",
+   "--pass-3": "#7F7560",
+   "--pass-4": "#988F7D",
+   "--pass-5": "#736851",
+   "--pass-6": "#8D836D",
+   "--pass-7": "#7A6F5B",
+   "--pass-ink": "#120E08",
+   "--pass-hi": "rgba(255, 255, 255, .3)",
+   "--metal-lo": "rgba(0, 0, 0, .2)",
+   "--metal-pill": "#0F2B34",
+   "--m-setup-1": "#18171A",
+   "--m-setup-2": "#222125",
+   "--m-setup-3": "#0F0F11",
+   "--m-setup-4": "#1C1B1E",
+   "--m-setup-5": "#0A0A0B",
+   "--gold-metal": "linear-gradient(172deg, #FFF2C2 0%, #F2D27A 28%, #D7A847 54%, #F0CF78 76%, #FFEAB0 100%)",
+   "--gold-metal-x": "linear-gradient(90deg, #C9952F 0%, #F3D480 45%, #D3A13C 100%)",
+   "--gold-ink": "#151005",
+   "--gold-line": "#B8923F",
+   "--gold-edge": "inset 0 1px 0 rgba(255, 250, 230, .9), inset 0 -1px 0 rgba(90, 60, 5, .5), 0 0 0 1px rgba(214, 170, 80, .55)",
+   "--gold-glow": "0 6px 18px -8px rgba(224, 185, 92, .55)"
+  }
+ }
+}
