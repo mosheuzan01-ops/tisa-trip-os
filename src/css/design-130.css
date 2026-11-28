@@ -1,0 +1,50 @@
+/* =====================================================================
+   LATISA 1.3.0: design refresh (owner decisions, 2026-11-28). Loaded last, after design.css.
+   Platinum and gold stay the brand. One second colour per theme, defined in tokens.css:
+     light  --accent-2 (sea teal) is a fill only, with --on-accent-2 (dark ink) on it; text, icons, lines: --accent-2-ink
+     dark   --accent-2 (orange) for secondary highlights, with --on-accent-2 (dark ink) on it; never white on either fill
+   Dark: a component shows gold or orange, never both.
+   Home: platinum mist (light) / gold texture (dark). Route: Flight Board, Hebrew column heads. Budget: gold ring, Swiss Quiet.
+   Lists: travel journal (no new font). Tools: one icon language.
+   The platinum pass is out of reach: nothing here names it or its parts (tests/design-130.test.js D13-4).
+   The repeated [data-theme] matches the specificity of the design.css rules each line replaces.
+   No colour is written here: every colour comes from tokens.css.
+   ===================================================================== */
+
+/* ---------- backgrounds: the owner's four images, local and precached, under a veil from tokens.css ---------- */
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-light-mist.webp") center 72% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-dark-gold.webp") 62% 30% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 58% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 44% / cover no-repeat, var(--bg); }
+
+/* ---------- home: the second colour as a quiet line, light only (the dark today card is gold) ---------- */
+html[data-theme][data-theme] #panel-home .eyebrow { color: var(--muted-on-image); }
+html[data-theme="light"][data-theme] .today-stop-link { text-decoration-color: var(--accent-2-ink); }
+
+/* ---------- route: Flight Board; the column heads are Hebrew and read right to left ---------- */
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head { direction: rtl; letter-spacing: .02em; font-family: var(--font-sans); font-weight: 600; color: var(--pg-ink); }
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head::before { content: "מס׳ · יעד · תאריכים · סטטוס"; }
+html[data-theme][data-theme][data-theme][data-theme]:lang(en) #panel-itinerary .stops-head { direction: ltr; letter-spacing: .05em; font-family: var(--font-mono); }
+html[data-theme][data-theme][data-theme][data-theme]:lang(en) #panel-itinerary .stops-head::before { content: "NO. · DESTINATION · DATES · STATUS"; }
+/* dark: the row that is now is orange from edge to plate; its gold details turn neutral so the two never meet */
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-itinerary :is(.stop.is-today, .itin-now) { --pg-head: var(--pg-now-head); --pg-flex-bg: var(--pg-now-flex); --pg-muted: var(--pg-now-muted); --pg-plate: var(--pg-now-plate); --pg-plate-ink: var(--pg-now-plate-ink); }
+/* light: the primary action on the route is the second colour, dark ink on the fill */
+html[data-theme="light"][data-theme][data-theme][data-theme] #panel-itinerary .btn-primary { background: var(--accent-2); color: var(--on-accent-2); box-shadow: none; }
+
+/* ---------- budget: Swiss Quiet. Flat surfaces, hairlines, one gold ring, the action in ink ---------- */
+html[data-theme][data-theme] #panel-money .surface:not(.tabbar) { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+html[data-theme][data-theme] #panel-money .card .card { box-shadow: none; }
+html[data-theme][data-theme] #panel-money .btn-primary { background: var(--ink); color: var(--bg); box-shadow: none; }
+html[data-theme][data-theme] #panel-money .btn-primary:active { box-shadow: none; }
+html[data-theme][data-theme] #panel-money .money-hero { text-align: start; }
+html[data-theme][data-theme] #panel-money .money-split { border-top: 1px solid var(--line); }
+html[data-theme][data-theme] #panel-money .money-split > div { border-bottom: 1px solid var(--line); }
+
+/* ---------- lists: travel journal. Light teal watercolours and tick, dark orange only (tokens.css) ---------- */
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--accent-2); color: var(--on-accent-2); }
+html[data-theme="light"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--accent-2); color: var(--on-accent-2); }
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .itin-head { --sprig-img: none; }
+
+/* ---------- tools: one language. Every icon chip is the same second colour; the glow follows it ---------- */
+html[data-theme="dark"][data-theme][data-theme] #panel-tools .tools-tab-tile { box-shadow: inset 0 1px 0 var(--accent-2-soft), 0 0 22px -12px var(--accent-2-line); }
+html[data-theme][data-theme] #panel-tools .tools-tab-tile .icon { box-shadow: none; }

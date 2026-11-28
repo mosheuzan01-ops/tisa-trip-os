@@ -87,7 +87,7 @@ const sec = async (ids, fn) => {
     const st = await statuses(page); const k = st.indexOf('now');
     const cap = await page.$eval('[data-slot="stops-head"]', (n) => ({ hidden: n.hidden, text: getComputedStyle(n, '::before').content }));
     pass('RT1', k > 0 && st.filter((x) => x === 'now').length === 1 && st.slice(0, k).every((x) => x === 'done') && st.slice(k + 1).every((x) => x === 'ahead')
-      && !cap.hidden && cap.text.includes('DESTINATION'), { statuses: st, caption: cap });
+      && !cap.hidden && (cap.text.includes('DESTINATION') || cap.text.includes('יעד')), { statuses: st, caption: cap }); // 1.3.0: Hebrew heads (design-130 CAP)
     const rows = await page.$$eval('#panel-itinerary .stops > li', (lis) => lis.map((li) => li.querySelectorAll('.stop-actions .icon-btn').length));
     await page.click('#panel-itinerary .stops > li:first-child [data-action="stop-edit"]');
     const dlg = await page.waitForSelector('dialog[open]', { timeout: 3000 }).then(() => true, () => false);
