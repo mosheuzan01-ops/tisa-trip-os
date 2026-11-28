@@ -1011,8 +1011,9 @@ body::before {
 .photo-thumb:hover, .cal-photo:hover, .sum-thumb:hover { transform: perspective(var(--depth)) translateZ(18px); }
 .photo-thumb img, .cal-photo img, .sum-thumb img { transition: transform var(--dur-base) var(--ease-out); }
 .photo-thumb:hover img, .cal-photo:hover img, .sum-thumb:hover img { transform: scale(1.03); }
+/* 1.3.1: .setup added (it is .dmetal, not .surface): with the 1ms reduced-motion transition it kept its old place for a frame when the first render moved it down (R21). */
 @media (prefers-reduced-motion: reduce) {
-  .card.surface, .stop, .cal-day, .tile, .photo-group, .bag, .transfer, .photo-thumb, .cal-photo, .sum-thumb { transition: none; }
+  .card.surface, .setup, .stop, .cal-day, .tile, .photo-group, .bag, .transfer, .photo-thumb, .cal-photo, .sum-thumb { transition: none; }
   .tile:hover, .tile:active, .photo-thumb:hover, .cal-photo:hover, .sum-thumb:hover, .photo-thumb:hover img, .cal-photo:hover img, .sum-thumb:hover img { transform: none; }
 }
 

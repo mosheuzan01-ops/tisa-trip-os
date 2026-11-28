@@ -40,6 +40,15 @@ test('Q3 the headline font is a small woff2 subset (Hebrew, Latin, digits, curre
   assert.ok(!existsSync(join(ROOT, 'assets/fonts/FreeSerifBold.ttf')), 'the 2MB TTF is no longer an app asset');
   assert.match(readText('assets/fonts/LICENSE-FreeFont.txt'), /FreeSerifBold-subset\.woff2/);
   assert.match(readText('CREDITS.md'), /FreeSerifBold-subset\.woff2/);
+  // Preloaded like Heebo: without it, the small file can arrive just after the home is shown and swap the font there
+  // (stage13-release R21, CLS 0.355 on home in 3 of 6 runs).
+  assert.match(readText('index.html'), /<link rel="preload" href="\.\/assets\/fonts\/FreeSerifBold-subset\.woff2" as="font" type="font\/woff2" crossorigin>/);
+});
+
+test('Q5 reduced motion: the setup card never transitions its place when the home appears (stage13-release R21, CLS 0.355)', () => {
+  // The reduced-motion rule gives every property a 1ms transition. If the styles were computed once during start-up (a font
+  // that loads quickly does that), "setup" kept its old place for a frame when the first render moved it down.
+  assert.match(readText('src/css/main.css'), /@media \(prefers-reduced-motion: reduce\) \{\n  \.card\.surface, \.setup, /);
 });
 
 test('Q4 version 1.3.1 everywhere it appears', () => {

@@ -255,20 +255,21 @@ const pngSize = (buf) => (buf.readUInt32BE(0) === 0x89504e47 ? [buf.readUInt32BE
 
     // ---------- R21: layout shift on every screen, with saved data ----------
     {
-      const bad = {};
+      const bad = {}; const shifts = {};
       for (const s of SCREENS) {
         const ctx = await context(browser, rich);
         const page = await ctx.newPage();
         watch(page);
-        await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+        // 1.3.1: also keep what moved, so a failure says which element shifted and when
+        await page.addInitScript(() => { window.__cls = 0; window.__shifts = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push(`${Math.round(e.startTime)}ms ${e.value.toFixed(3)} ${e.sources.map((x) => (x.node?.className || x.node?.nodeName || '?') + (x.node?.dataset?.slot ? `[${x.node.dataset.slot}]` : '') + ` ${Math.round(x.previousRect.y)},${Math.round(x.previousRect.height)}->${Math.round(x.currentRect.y)},${Math.round(x.currentRect.height)}`).join(' | ')} fonts:${[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family).join('+')}`); } }).observe({ type: 'layout-shift', buffered: true }); });
         await go(page, s);
         await ready(page);
         await page.waitForTimeout(800); // let late shifts happen before reading them (a measurement, not a UI wait)
         const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
-        if (cls >= 0.1) bad[s] = cls;
+        if (cls >= 0.1) { bad[s] = cls; shifts[s] = await page.evaluate(() => window.__shifts); }
         await ctx.close();
       }
-      pass('R21 every screen opened directly with saved data: layout shift (CLS) under 0.1', Object.keys(bad).length === 0, { bad, screens: SCREENS.length });
+      pass('R21 every screen opened directly with saved data: layout shift (CLS) under 0.1', Object.keys(bad).length === 0, { bad, shifts, screens: SCREENS.length });
     }
 
     // ---------- R17, R18: version and privacy in settings ----------
