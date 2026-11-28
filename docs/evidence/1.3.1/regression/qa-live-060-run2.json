@@ -1,0 +1,1677 @@
+{
+  "screens": {
+    "home 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 56
+    },
+    "itinerary 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 1,
+      "checkedTexts": 45
+    },
+    "calendar 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 127
+    },
+    "checklist 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 54
+    },
+    "itinerary 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 45
+    },
+    "calendar 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 127
+    },
+    "checklist 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 56
+    },
+    "itinerary 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 1,
+      "checkedTexts": 45
+    },
+    "calendar 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 127
+    },
+    "checklist 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 390 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 43,
+      "checkedTexts": 56
+    },
+    "itinerary 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 45
+    },
+    "calendar 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 127
+    },
+    "checklist 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 390 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 56
+    },
+    "itinerary 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 1,
+      "checkedTexts": 45
+    },
+    "calendar 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 127
+    },
+    "checklist 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 768 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 54
+    },
+    "itinerary 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 45
+    },
+    "calendar 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 127
+    },
+    "checklist 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 768 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 41,
+      "checkedTexts": 56
+    },
+    "itinerary 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 1,
+      "checkedTexts": 45
+    },
+    "calendar 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 127
+    },
+    "checklist 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    },
+    "home 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 43,
+      "checkedTexts": 56
+    },
+    "itinerary 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 3,
+      "checkedTexts": 45
+    },
+    "calendar 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 201,
+      "checkedTexts": 210
+    },
+    "transfers 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 34,
+      "checkedTexts": 49
+    },
+    "money 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 127
+    },
+    "checklist 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 29,
+      "checkedTexts": 48
+    },
+    "luggage 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 14,
+      "checkedTexts": 23
+    },
+    "assistant 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 23,
+      "checkedTexts": 31
+    },
+    "settings 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 60,
+      "checkedTexts": 75
+    },
+    "info 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 14,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 365,
+      "checkedTexts": 471
+    }
+  },
+  "dialogs": {
+    "note 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-12"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-12"
+      ]
+    },
+    "note-delete 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-11"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-11"
+      ]
+    },
+    "checkin 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 13,
+      "checkedTexts": 13,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-add",
+        ""
+      ],
+      "openerKey": [
+        "checkin-add",
+        ""
+      ]
+    },
+    "checkin-delete 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-delete",
+        "ci2"
+      ],
+      "openerKey": [
+        "checkin-delete",
+        "ci2"
+      ]
+    },
+    "bag 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-add",
+        ""
+      ],
+      "openerKey": [
+        "bag-add",
+        ""
+      ]
+    },
+    "luggage-item 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "luggage-item-add",
+        "b1"
+      ],
+      "openerKey": [
+        "luggage-item-add",
+        "b1"
+      ]
+    },
+    "luggage-delete 360 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-delete",
+        "b1"
+      ],
+      "openerKey": [
+        "bag-delete",
+        "b1"
+      ]
+    },
+    "note 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-12"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-12"
+      ]
+    },
+    "note-delete 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-11"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-11"
+      ]
+    },
+    "checkin 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 13,
+      "checkedTexts": 13,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-add",
+        ""
+      ],
+      "openerKey": [
+        "checkin-add",
+        ""
+      ]
+    },
+    "checkin-delete 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-delete",
+        "ci2"
+      ],
+      "openerKey": [
+        "checkin-delete",
+        "ci2"
+      ]
+    },
+    "bag 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-add",
+        ""
+      ],
+      "openerKey": [
+        "bag-add",
+        ""
+      ]
+    },
+    "luggage-item 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "luggage-item-add",
+        "b1"
+      ],
+      "openerKey": [
+        "luggage-item-add",
+        "b1"
+      ]
+    },
+    "luggage-delete 360 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-delete",
+        "b1"
+      ],
+      "openerKey": [
+        "bag-delete",
+        "b1"
+      ]
+    },
+    "note 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-12"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-12"
+      ]
+    },
+    "note-delete 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-11"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-11"
+      ]
+    },
+    "checkin 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 13,
+      "checkedTexts": 13,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-add",
+        ""
+      ],
+      "openerKey": [
+        "checkin-add",
+        ""
+      ]
+    },
+    "checkin-delete 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-delete",
+        "ci2"
+      ],
+      "openerKey": [
+        "checkin-delete",
+        "ci2"
+      ]
+    },
+    "bag 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-add",
+        ""
+      ],
+      "openerKey": [
+        "bag-add",
+        ""
+      ]
+    },
+    "luggage-item 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "luggage-item-add",
+        "b1"
+      ],
+      "openerKey": [
+        "luggage-item-add",
+        "b1"
+      ]
+    },
+    "luggage-delete 1280 light": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-delete",
+        "b1"
+      ],
+      "openerKey": [
+        "bag-delete",
+        "b1"
+      ]
+    },
+    "note 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-12"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-12"
+      ]
+    },
+    "note-delete 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "note-edit",
+        "2026-12-11"
+      ],
+      "openerKey": [
+        "note-edit",
+        "2026-12-11"
+      ]
+    },
+    "checkin 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 13,
+      "checkedTexts": 13,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-add",
+        ""
+      ],
+      "openerKey": [
+        "checkin-add",
+        ""
+      ]
+    },
+    "checkin-delete 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "checkin-delete",
+        "ci2"
+      ],
+      "openerKey": [
+        "checkin-delete",
+        "ci2"
+      ]
+    },
+    "bag 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-add",
+        ""
+      ],
+      "openerKey": [
+        "bag-add",
+        ""
+      ]
+    },
+    "luggage-item 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 6,
+      "checkedTexts": 6,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "luggage-item-add",
+        "b1"
+      ],
+      "openerKey": [
+        "luggage-item-add",
+        "b1"
+      ]
+    },
+    "luggage-delete 1280 dark": {
+      "dir": "rtl",
+      "hscroll": false,
+      "smallTargets": [],
+      "unnamed": [],
+      "ltrWrong": [],
+      "minText": 16,
+      "bodyText": 16,
+      "lowContrast": [],
+      "contrastEstimated": 4,
+      "checkedTexts": 4,
+      "keepsFocus": true,
+      "ringAlways": true,
+      "escCloses": true,
+      "focusReturns": true,
+      "focus": [
+        "bag-delete",
+        "b1"
+      ],
+      "openerKey": [
+        "bag-delete",
+        "b1"
+      ]
+    }
+  },
+  "keyboard": {
+    "calendar": {
+      "tabbed": 40,
+      "withoutVisibleFocus": [],
+      "unique": 6
+    },
+    "transfers": {
+      "tabbed": 40,
+      "withoutVisibleFocus": [],
+      "unique": 15
+    },
+    "luggage": {
+      "tabbed": 40,
+      "withoutVisibleFocus": [],
+      "unique": 12
+    }
+  },
+  "errors": [],
+  "external": [],
+  "summary": {
+    "hscroll": [],
+    "notRtl": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "ltrWrong": [],
+    "minTextUnder14": [],
+    "bodyTextUnder16": [],
+    "lowContrast": [],
+    "contrastEstimated": 6356,
+    "checkedTexts": 9248,
+    "dialogsLoseFocus": [],
+    "dialogsNoRing": [],
+    "dialogsFocusNotReturned": [],
+    "keyboardNoRing": [],
+    "errors": [],
+    "external": [],
+    "screensChecked": 80,
+    "dialogsChecked": 28
+  }
+}

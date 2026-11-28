@@ -58,7 +58,7 @@ test('DF6: route markup: the country line has its own slot, filled with the coun
   const panel = html.slice(html.indexOf('id="panel-itinerary"'), html.indexOf('data-slot="stops"'));
   assert.match(panel, /class="itin-country" data-slot="itin-country"/);
   assert.match(readText('src/js/app.js'), /\[data-slot="itin-country"\]/);
-  assert.match(panel, /class="stops-head ltr" data-slot="stops-head" aria-hidden="true" hidden><\/p>/);
+  assert.match(panel, /class="stops-head" data-slot="stops-head" aria-hidden="true" hidden><\/p>/);
   assert.match(readText('src/css/design.css'), /\.stops-head::before\s*\{[^}]*content:\s*"NO\. · DESTINATION · DATES · STATUS"/);
 });
 

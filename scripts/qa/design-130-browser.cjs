@@ -6,6 +6,8 @@
 // BG        home shows the mist (light) / gold (dark) image, the route the sea (light) / storm (dark); the image loads
 // CON-IMG   text that sits straight on a background image, measured on the real pixels behind it (text hidden):
 //           4.5:1 (3:1 for large text) at its worst pixel; home and route, light and dark, 390 and 1440
+//           KNOWN (owner, 2026-11-28, 1.3.1): the home hero title sits on the image with its halo only, by the owner's choice;
+//           it is still measured and reported under knownHero, but does not fail the check (docs/RULES.md, rule 7)
 // FILL      the second colour as a fill (NOW tag) carries dark ink, 4.5:1 or more; light teal is never text
 // MIX       dark theme: no component shows gold and orange together (the pass excluded)
 // NAME      the budget tab and screen say "תקציב"; the route is still #/money and the panel #panel-money
@@ -90,7 +92,7 @@ async function textOnImage(page, panel) {
       el.setAttribute('data-qa-con', clipText ? 'clip' : 'text');
       const colors = clipText ? (cs.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []) : [cs.color];
       const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700;
-      out.push({ n, text: el.textContent.trim().slice(0, 24), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: Math.max(0, cb.y), width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: Math.min(cb.h, innerHeight - Math.max(0, cb.y)) } });
+      out.push({ n, text: el.textContent.trim().slice(0, 24), known: !!el.closest('#panel-home .hero'), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: Math.max(0, cb.y), width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: Math.min(cb.h, innerHeight - Math.max(0, cb.y)) } });
       n += 1;
     }
     return out;
@@ -167,14 +169,15 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
         if (t.box.width < 1 || t.box.height < 1 || !t.colors.length) continue;
         const shot = await page.screenshot({ clip: t.box });
         const worst = await worstContrast(page, shot, t.colors);
-        rows.push({ text: t.text, worst: Number(worst.toFixed(2)), need: t.large ? 3 : 4.5 });
+        rows.push({ text: t.text, worst: Number(worst.toFixed(2)), need: t.large ? 3 : 4.5, ...(t.known ? { known: true } : {}) });
       }
       con[id] = rows;
       await ctx.close();
     }
     pass('BG', Object.values(bg).every((v) => v.usesImage && v.loaded), bg);
-    const conFails = Object.entries(con).flatMap(([id, rows]) => rows.filter((r) => r.worst < r.need).map((r) => `${id} "${r.text}" ${r.worst} < ${r.need}`));
-    pass('CON-IMG', conFails.length === 0 && Object.values(con).every((r) => r.length > 0), { fails: conFails, measured: con });
+    const conFails = Object.entries(con).flatMap(([id, rows]) => rows.filter((r) => !r.known && r.worst < r.need).map((r) => `${id} "${r.text}" ${r.worst} < ${r.need}`));
+    const knownHero = Object.entries(con).flatMap(([id, rows]) => rows.filter((r) => r.known).map((r) => `${id} "${r.text}" ${r.worst}`));
+    pass('CON-IMG', conFails.length === 0 && Object.values(con).every((r) => r.some((x) => !x.known)), { fails: conFails, knownHero, measured: con });
 
     // ---------- FILL / MIX / NAME / CAP / SCROLL / DATA ----------
     const fill = {}; const mix = {}; const cap = {}; const scroll = {}; const data = {}; let name = null;

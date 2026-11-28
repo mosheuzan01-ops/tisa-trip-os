@@ -2,7 +2,7 @@
 // Data lives in localStorage and is never touched here. Stage 14: requests to Supabase (another origin) are never
 // handled or cached here, so no answer or token from the server is ever stored by the worker. A new VERSION means a new cache; the new worker
 // waits until the user taps "Update" in the app (message SKIP_WAITING), then old caches are deleted.
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const CACHE = `tisa-${VERSION}`;
 const PRECACHE = [
   './',
@@ -20,6 +20,7 @@ const PRECACHE = [
   './src/js/app.js',
   './src/js/itinerary-view.js',
   './src/js/money-view.js',
+  './src/js/fit-figures.js',
   './src/js/checklist-view.js',
   './src/js/search-view.js',
   './src/js/transfers-view.js',
@@ -92,7 +93,7 @@ const PRECACHE = [
   './assets/brand/latisa-logo-light.png',
   './assets/fonts/Heebo-VF.ttf',
   './assets/fonts/IBMPlexMono-Medium.ttf',
-  './assets/fonts/FreeSerifBold.ttf',
+  './assets/fonts/FreeSerifBold-subset.woff2',
   './icons/apple-touch-icon-180.png',
   './icons/favicon-32.png',
   './icons/icon-192.png',

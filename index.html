@@ -21,6 +21,7 @@
   <meta name="apple-mobile-web-app-title" content="LATISA">
   <script src="./src/js/theme-boot.js"></script>
   <link rel="preload" href="./assets/fonts/Heebo-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/FreeSerifBold-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/css/fonts.css">
   <link rel="stylesheet" href="./src/css/tokens.css">
   <link rel="stylesheet" href="./src/css/main.css">
@@ -56,7 +57,7 @@
         <div class="home-grid">
           <div class="col">
             <div class="hero">
-              <p class="eyebrow" data-i18n="home.eyebrow">הטיול הבא שלכם</p>
+              <p class="eyebrow" data-i18n="home.eyebrow">הטיול שלכם:</p>
               <h1 class="display" data-slot="country"></h1>
             </div>
 
@@ -323,7 +324,7 @@
         <section class="card surface route-note" data-slot="route-note" role="status" hidden></section>
 
         <!-- 1.2.0: the departures-board caption; its text is drawn by design-130.css (Hebrew since 1.3.0), shown when there are stops -->
-        <p class="stops-head ltr" data-slot="stops-head" aria-hidden="true" hidden></p>
+        <p class="stops-head" data-slot="stops-head" aria-hidden="true" hidden></p>
         <ol class="stops" data-slot="stops" aria-label="תחנות" data-i18n-label="itin.listLabel"></ol>
 
         <div class="itin-actions" data-slot="itin-actions" hidden>
