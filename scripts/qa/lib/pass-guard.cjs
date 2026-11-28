@@ -4,7 +4,9 @@
 //   card    the card in place, cropped to its own box (round corners and a 2px edge masked, they blend with the page)
 //   shadow  the card alone on a flat grey page (everything else hidden), with 56px around it: its shadow and corners
 //   styles  computed style of every element of the card and its ::before/::after (a curated list in full + a digest
-//           of every property), so a change that happens to give the same pixels is still caught
+//           of every property), so a change that happens to give the same pixels is still caught. Custom properties
+//           are left out of the digest: a new token elsewhere is inherited but paints nothing; every value the card
+//           paints with is already in the resolved properties, and its own tokens are compared one by one below
 //   tokens  the card's tokens as the card resolves them (--m-*, --metal-*, --pass-*, --gold-*)
 const crypto = require('node:crypto');
 const { sampleState } = require('./sample-trip.cjs');
@@ -58,7 +60,7 @@ async function capture(page) {
       for (const pseudo of [null, '::before', '::after']) {
         const cs = getComputedStyle(el, pseudo);
         if (pseudo && (cs.content === 'none' || cs.content === 'normal')) continue;
-        const all = []; for (let k = 0; k < cs.length; k += 1) all.push(`${cs[k]}:${cs.getPropertyValue(cs[k])}`);
+        const all = []; for (let k = 0; k < cs.length; k += 1) if (!cs[k].startsWith('--')) all.push(`${cs[k]}:${cs.getPropertyValue(cs[k])}`);
         const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(all.sort().join(';'))))).map((b) => b.toString(16).padStart(2, '0')).join('');
         const picked = {}; for (const p of props) picked[p] = cs.getPropertyValue(p);
         out.push({ key: `${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')}${pseudo ?? ''}`, digest, picked });
