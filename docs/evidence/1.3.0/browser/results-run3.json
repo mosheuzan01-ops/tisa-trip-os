@@ -1,0 +1,472 @@
+{
+ "PASS-PX": {
+  "result": "PASS",
+  "states": {
+   "light-390-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "light-390-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "light-1440-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "light-1440-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "dark-390-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "dark-390-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "dark-1440-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "dark-1440-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   }
+  }
+ },
+ "PASS-STY": {
+  "result": "PASS",
+  "styles": {
+   "light-390-front": [],
+   "light-390-back": [],
+   "light-1440-front": [],
+   "light-1440-back": [],
+   "dark-390-front": [],
+   "dark-390-back": [],
+   "dark-1440-front": [],
+   "dark-1440-back": []
+  },
+  "tokens": {
+   "light-390-front": [],
+   "light-390-back": [],
+   "light-1440-front": [],
+   "light-1440-back": [],
+   "dark-390-front": [],
+   "dark-390-back": [],
+   "dark-1440-front": [],
+   "dark-1440-back": []
+  }
+ },
+ "BG": {
+  "result": "PASS",
+  "home-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "measured": {
+   "home-light-390": [
+    {
+     "text": "הטיול הבא שלכם",
+     "worst": 5.35,
+     "need": 4.5
+    },
+    {
+     "text": "תאילנד",
+     "worst": 3.27,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.28,
+     "need": 4.5
+    }
+   ],
+   "itinerary-light-390": [
+    {
+     "text": "תאילנד",
+     "worst": 10.84,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 7.95,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 5.82,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.81,
+     "need": 4.5
+    }
+   ],
+   "home-light-1440": [
+    {
+     "text": "הטיול הבא שלכם",
+     "worst": 5.35,
+     "need": 4.5
+    },
+    {
+     "text": "תאילנד",
+     "worst": 3.41,
+     "need": 3
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 14.36,
+     "need": 3
+    },
+    {
+     "text": "מסמכים: בגרסה עתידית",
+     "worst": 5.5,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 7.51,
+     "need": 4.5
+    }
+   ],
+   "itinerary-light-1440": [
+    {
+     "text": "תאילנד",
+     "worst": 10.98,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 6.08,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 5.86,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.96,
+     "need": 4.5
+    }
+   ],
+   "home-dark-390": [
+    {
+     "text": "הטיול הבא שלכם",
+     "worst": 5.76,
+     "need": 4.5
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.15,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.73,
+     "need": 4.5
+    }
+   ],
+   "itinerary-dark-390": [
+    {
+     "text": "תאילנד",
+     "worst": 15.24,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 8.1,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 10.01,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.24,
+     "need": 4.5
+    }
+   ],
+   "home-dark-1440": [
+    {
+     "text": "הטיול הבא שלכם",
+     "worst": 9.3,
+     "need": 4.5
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.3,
+     "need": 3
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 15.86,
+     "need": 3
+    },
+    {
+     "text": "מסמכים: בגרסה עתידית",
+     "worst": 5.67,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.82,
+     "need": 4.5
+    }
+   ],
+   "itinerary-dark-1440": [
+    {
+     "text": "תאילנד",
+     "worst": 15.68,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 8.23,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 10,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.05,
+     "need": 4.5
+    }
+   ]
+  }
+ },
+ "FILL": {
+  "result": "PASS",
+  "fill": {
+   "light-360": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "light-390": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "light-1440": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "dark-360": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   },
+   "dark-390": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   },
+   "dark-1440": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   }
+  }
+ },
+ "MIX": {
+  "result": "PASS",
+  "mix": {}
+ },
+ "NAME": {
+  "result": "PASS",
+  "h1": "תקציב",
+  "tab": "תקציב",
+  "hash": "#/money",
+  "panel": true
+ },
+ "CAP": {
+  "result": "PASS",
+  "light-360": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "light-390": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "light-1440": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-360": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-390": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-1440": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  }
+ },
+ "SCROLL": {
+  "result": "PASS"
+ },
+ "DATA": {
+  "result": "PASS",
+  "light-360": true,
+  "light-390": true,
+  "light-1440": true,
+  "dark-360": true,
+  "dark-390": true,
+  "dark-1440": true
+ },
+ "OFFLINE": {
+  "result": "PASS",
+  "cached": {
+   "home-light-mist": true,
+   "home-dark-gold": true,
+   "route-light-sea": true,
+   "route-dark-storm": true
+  },
+  "offHome": true,
+  "offRoute": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}
