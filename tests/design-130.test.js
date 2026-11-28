@@ -154,3 +154,66 @@ test('D13-11: every one of the five screens has its background image (owner deci
   }
 });
 
+
+// ---------- round 3 (owner, 2026-11-28 19:32 and 20:02): the budget total as a display card, no cards on the budget
+// screen, the title without a plate, a slightly stronger ring, and the four approved frontend-design items ----------
+const tokensOf = (name) => {
+  const t = readText('src/css/tokens.css');
+  const block = (theme) => [...strip(t).matchAll(new RegExp(`html\\[data-theme=['"]${theme}['"]\\][^{]*\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join(';');
+  const pick = (body) => { const m = body.match(new RegExp(`${name}\\s*:\\s*([^;]+)`)); return m ? m[1].trim() : undefined; };
+  return { light: pick(block('light')), dark: pick(block('dark')) };
+};
+
+test('D13-12: the budget total is shown as a card with a round pencil; the form opens from it; label "תקציב לחופשה"', () => {
+  const html = readText('index.html');
+  const card = html.slice(html.indexOf('money-total-card'), html.indexOf('</section>', html.indexOf('money-total-card')));
+  assert.match(card, /data-slot="total-show"/, 'a display block');
+  assert.match(card, /data-slot="total-amount"/, 'the amount slot');
+  assert.match(card, /data-i18n="total\.card"/, 'the label');
+  assert.match(card, /<button[^>]*data-action="total-edit"[^>]*data-i18n-label="total\.edit"/, 'the pencil button has an accessible name');
+  assert.match(card, /data-form="total"/, 'the edit form stays, with the same handlers');
+  const he = readJson('locales/he.json'); const en = readJson('locales/en.json');
+  assert.equal(he['total.card'], 'תקציב לחופשה');
+  assert.ok(he['total.edit'] && en['total.card'] && en['total.edit']);
+  const js = readText('src/js/money-view.js');
+  assert.match(js, /total-edit/, 'money-view wires the pencil');
+  assert.match(js, /total-show/, 'money-view fills the display');
+});
+
+test('D13-13: the total card colours: dark black with a thin gold line, light platinum with dark teal; amount readable', () => {
+  const edge = tokensOf('--bt-edge'); const ink = tokensOf('--bt-ink'); const base = tokensOf('--bt-base'); const label = tokensOf('--bt-label');
+  assert.equal(edge.light, '#1A6F65');
+  assert.ok(edge.dark && /^#C9A24A$/i.test(edge.dark), `dark edge gold: ${edge.dark}`);
+  for (const th of ['light', 'dark']) {
+    assert.ok(contrastRatio(ink[th], base[th]) >= 4.5, `${th} amount on card ${contrastRatio(ink[th], base[th])}`);
+    assert.ok(contrastRatio(label[th], base[th]) >= 4.5, `${th} label on card ${contrastRatio(label[th], base[th])}`);
+  }
+  assert.match(strip(css()), /\.total-edit\s*\{[^}]*border-radius:\s*50%/, 'the pencil is round');
+});
+
+test('D13-14: the budget screen has no card plates and its title has no plate; the ring track is a stronger token', () => {
+  const c = strip(css());
+  assert.match(c, /#panel-money[^{]*\.surface:not\(\.tabbar\):not\(\.money-total-card\)[^{]*\{[^}]*background:\s*none/, 'cards on the budget screen are bare');
+  const glass = rulesOf(c).filter(({ body }) => /var\(--glass-plate\)/.test(body)).map(({ sel }) => sel).join(' | ');
+  assert.doesNotMatch(glass, /#panel-money/, 'no glass behind the budget title');
+  assert.match(c, /#panel-money[^{]*\.ring-track\s*\{[^}]*stroke:\s*var\(--ring-track\)/);
+  const ring = tokensOf('--ring-track');
+  assert.ok(ring.light && ring.dark, 'ring track in both themes');
+});
+
+test('D13-15: glass only behind screen titles (not the brand, the route heads or the home tools head)', () => {
+  const glass = rulesOf(strip(css())).filter(({ body }) => /background:\s*var\(--glass-plate\)/.test(body)).map(({ sel }) => sel).join(' | ');
+  for (const part of ['.topbar .brand', '.stops-head', '#panel-home .tools-head']) assert.ok(!glass.includes(part), `${part} has no glass`);
+});
+
+test('D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades', () => {
+  const c = strip(css());
+  const darkBtn = rulesOf(c).filter(({ sel }) => /\[data-theme="dark"\][^{]*#panel-money \.btn-primary$/.test(sel));
+  assert.ok(darkBtn.some(({ body }) => /background:\s*var\(--surface-2\)/.test(body)), 'dark budget button on --surface-2');
+  assert.match(c, /:is\(\.today \.card-head h2, #panel-itinerary \.itin-now-label\)\s*\{[^}]*letter-spacing:\s*0/);
+  const t = strip(readText('src/css/tokens.css'));
+  const last = [...t.matchAll(/html\[data-theme='light'\][^{]*#panel-checklist\s*\{([^}]*)\}/g)].pop()[1];
+  const base = [1, 2, 3, 4].map((i) => last.match(new RegExp(`--wc-${i}:[^;]*linear-gradient\\((#[0-9A-F]{6})`, 'i'))[1].toUpperCase());
+  assert.equal(new Set(base).size, 4, `four shades: ${base}`);
+  assert.deepEqual(base, ['#B9E6DF', '#EADBBE', '#C3DDEB', '#D6D9CC']);
+});
