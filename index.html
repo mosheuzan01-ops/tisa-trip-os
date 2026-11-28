@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./src/css/tokens.css">
   <link rel="stylesheet" href="./src/css/main.css">
   <link rel="stylesheet" href="./src/css/design.css">
+  <link rel="stylesheet" href="./src/css/design-130.css">
   <script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
@@ -321,7 +322,7 @@
 
         <section class="card surface route-note" data-slot="route-note" role="status" hidden></section>
 
-        <!-- 1.2.0: the departures-board caption; its text is drawn by design.css, shown when there are stops -->
+        <!-- 1.2.0: the departures-board caption; its text is drawn by design-130.css (Hebrew since 1.3.0), shown when there are stops -->
         <p class="stops-head ltr" data-slot="stops-head" aria-hidden="true" hidden></p>
         <ol class="stops" data-slot="stops" aria-label="תחנות" data-i18n-label="itin.listLabel"></ol>
 
@@ -388,7 +389,7 @@
       <!-- MONEY (features 2-4, Stage 4): budget, expenses, planning rates. Amounts are whole agorot. -->
       <section class="panel money" id="panel-money" role="tabpanel" aria-labelledby="tab-budget" hidden>
         <div class="itin-head">
-          <h1 class="display" data-i18n="money.title">כסף</h1>
+          <h1 class="display" data-i18n="money.title">תקציב</h1>
         </div>
 
         <!-- 9.0b: one-time offer for a user who already has data. Nothing changes without a yes. -->
@@ -838,7 +839,7 @@
         </section>
         <section class="card surface sum-budget" aria-labelledby="sum-budget-title">
           <h2 class="tool-title" id="sum-budget-title" data-i18n="sum.budget.title">תקציב מול בפועל</h2>
-          <p class="muted" data-i18n="sum.budget.lead">אותם סכומים כמו במסך הכסף, בשקלים.</p>
+          <p class="muted" data-i18n="sum.budget.lead">אותם סכומים כמו במסך התקציב, בשקלים.</p>
           <p class="muted" data-slot="sum-budget-empty" hidden></p>
           <table class="sum-table" data-slot="sum-table">
             <caption class="sr-only" data-i18n="sum.budget.title">תקציב מול בפועל</caption>
@@ -855,7 +856,7 @@
           </table>
           <p class="muted sum-em" data-slot="sum-emergency"></p>
           <button class="btn btn-ghost" type="button" data-go="money">
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-wallet"/></svg><span data-i18n="sum.toMoney">למסך הכסף</span>
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-wallet"/></svg><span data-i18n="sum.toMoney">למסך התקציב</span>
           </button>
         </section>
       </section>
@@ -1199,7 +1200,7 @@
           <span class="total-input"><input class="ltr" type="text" name="amount" inputmode="numeric" autocomplete="off" aria-describedby="budget-fx budget-error" data-i18n-placeholder="total.placeholder" placeholder="לדוגמה 15,000"><span class="total-cur" aria-hidden="true">₪</span></span>
         </label>
         <p class="total-fx" id="budget-fx" data-slot="budget-fx"></p>
-        <p class="sheet-hint" data-i18n="budget.hint">הסכום לכל הטיול. חלוקה לקטגוריות והוצאות נמצאות במסך הכסף.</p>
+        <p class="sheet-hint" data-i18n="budget.hint">הסכום לכל הטיול. חלוקה לקטגוריות והוצאות נמצאות במסך התקציב.</p>
         <p class="form-error" id="budget-error" role="alert" data-slot="budget-error"></p>
         <div class="sheet-actions">
           <button class="btn metal-btn" type="submit" data-i18n="form.save">שמירה</button>
@@ -1829,7 +1830,7 @@
       <div class="sheet-form">
         <h2 id="dlg-transfer-delete-title" data-i18n="transfer.delete.title">מחיקה</h2>
         <p class="sheet-hint" id="dlg-transfer-delete-text" data-slot="transfer-delete-text"></p>
-        <label class="split-check" data-slot="transfer-delete-expense"><input type="checkbox" name="withExpense" checked><span data-i18n="transfer.delete.withExpense">למחוק גם את ההוצאה המקושרת במסך הכסף</span></label>
+        <label class="split-check" data-slot="transfer-delete-expense"><input type="checkbox" name="withExpense" checked><span data-i18n="transfer.delete.withExpense">למחוק גם את ההוצאה המקושרת במסך התקציב</span></label>
         <div class="sheet-actions">
           <button class="btn metal-btn btn-danger-solid" type="button" data-action="transfer-delete-confirm" data-i18n="stop.delete.confirm">למחוק</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
