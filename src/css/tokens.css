@@ -385,3 +385,6 @@ html[data-theme='dark'][data-theme][data-theme] #panel-money { --muted: #D6D8DC;
 /* dark: without cards the gold glow sits right behind the budget numbers, so this screen's veil is deeper (still the image) */
 html[data-theme='dark'] { --veil-money: linear-gradient(180deg, rgba(7, 7, 8, .76) 0%, rgba(7, 7, 8, .62) 24%, rgba(7, 7, 8, .6) 50%, rgba(7, 7, 8, .66) 100%); }
 html[data-theme='light'] { --veil-money: var(--veil-route); }
+/* 1.3.1 (owner, 2026-11-28): the soft shade behind the home hero text (no plate) */
+html[data-theme='light'] #panel-home { --hero-shade: rgba(250, 248, 242, .8); }
+html[data-theme='dark'] #panel-home { --hero-shade: rgba(0, 0, 0, .94); }

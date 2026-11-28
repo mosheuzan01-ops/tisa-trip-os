@@ -56,3 +56,19 @@ test('Q4 version 1.3.1 everywhere it appears', () => {
   assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.3.1');
   assert.match(readText('sw.js'), /VERSION = '1\.3\.1'/);
 });
+
+// Owner, 2026-11-28 (00:29 IL): the home hero has no card. "הטיול שלכם:" and the country under it sit straight on the
+// background, readable by the same halo as the budget title. Logic and data unchanged.
+test('Q6 home hero: "הטיול שלכם:" and the country straight on the background, no plate', () => {
+  assert.equal(JSON.parse(readText('locales/he.json'))['home.eyebrow'], 'הטיול שלכם:');
+  assert.equal(JSON.parse(readText('locales/en.json'))['home.eyebrow'], 'Your trip:');
+  assert.match(readText('index.html'), /<p class="eyebrow" data-i18n="home.eyebrow">הטיול שלכם:<\/p>\s*<h1 class="display" data-slot="country"><\/h1>/);
+  const css = readText('src/css/design-130.css');
+  assert.doesNotMatch(css, /:is\(#panel-home \.hero, /, 'the home hero is not in the glass list');
+  assert.match(css, /#panel-home \.hero :is\(\.eyebrow, \.display\) \{ filter: var\(--halo-title\); \}/);
+  // readable without a plate: a soft blurred shade sized to the text, colors from tokens.css (CON-IMG in design-130-browser)
+  assert.match(css, /#panel-home \.hero \{[^}]*width: fit-content/);
+  assert.match(css, /#panel-home \.hero::before \{[^}]*background: var\(--hero-shade\);[^}]*filter: blur\(/);
+  const tokens = readText('src/css/tokens.css');
+  for (const t of ['light', 'dark']) assert.match(tokens, new RegExp(`html\\[data-theme='${t}'\\] #panel-home \\{ --hero-shade: `), t);
+});
