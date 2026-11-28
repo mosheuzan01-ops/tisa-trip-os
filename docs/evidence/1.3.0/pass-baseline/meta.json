@@ -1,0 +1,32 @@
+{
+ "commit": "199b694810fb740171930aabcfec298b56284977",
+ "chromium": "158.0.8127.36",
+ "states": [
+  "light-390-front",
+  "light-390-back",
+  "light-1440-front",
+  "light-1440-back",
+  "dark-390-front",
+  "dark-390-back",
+  "dark-1440-front",
+  "dark-1440-back"
+ ],
+ "files": {
+  "light-390-front-card.png": "c5e01d3200a2cd6acb181ef77b472b94e2c86548672e465d2331623491110301",
+  "light-390-front-shadow.png": "27f5f06411b34e4a8d1b069074224870e476967222453d34b02cb70e954c7236",
+  "light-390-back-card.png": "c11b45ead0812860a59f0193f0de57f23af0b70229029ad1c2f46290f1439273",
+  "light-390-back-shadow.png": "5c64d5cd1517b21ee27011a09bac18c0a640907236f0e054178d9ac5386ade91",
+  "light-1440-front-card.png": "22afb3f68f516a421e9a434e1b22e9c51711d2818b5f32b5d64dbe84af6300cb",
+  "light-1440-front-shadow.png": "c7cdb334538c373f8481426da1c4fe86e7972da411d36dbd09a896aacdd96129",
+  "light-1440-back-card.png": "95ce2fdd7808d42336a55a5bd941b3b2930e8c99579a9983c6c69fc3d6c6ccf4",
+  "light-1440-back-shadow.png": "41077caf31d3befbcfd258bdfd28765d22ce70dd95f597a2ee8b2e56e0ddd65e",
+  "dark-390-front-card.png": "f4da895c0a7d73585f54b1d58acf6c557e4f4f69a081edfca5e5282f4fbf2385",
+  "dark-390-front-shadow.png": "eea59bd7d87fe80a28556fd12bfd0061184416a9dab932d706e6291e4515c699",
+  "dark-390-back-card.png": "33fa2941a1847ec68906d06b0b166cbbaf1ab6a953dab48b4e757c3d01ad21c0",
+  "dark-390-back-shadow.png": "2afd7c88bcaebdcedc7e81724f27763c14a3c9622ad565d82a9d33676c1861dd",
+  "dark-1440-front-card.png": "7e56dfa9a45c5cca3ef30add069a33473dc347cf5c09a56d969b88e35ce482e6",
+  "dark-1440-front-shadow.png": "e36e446aeb954049eb17f76ee570f81f4ac5cbb4f15ae9a99a0888d469d913b6",
+  "dark-1440-back-card.png": "8b10a70d9e2d4864f8208820216281bee80f60a238158a57f26238b6d1f608fd",
+  "dark-1440-back-shadow.png": "89e8c62278e0090ff16cce6dbb55b520b08d6c819eee706865177cd86173395f"
+ }
+}
