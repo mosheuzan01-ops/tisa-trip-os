@@ -139,9 +139,11 @@
   --accent-2-soft: rgba(43, 179, 163, .18);
   --accent-2-line: rgba(26, 111, 101, .42);
   /* 1.3.0: the veils over the owner's background images (light: keep the ink readable over mist and sea) */
-  --veil-home: linear-gradient(180deg, rgba(246, 241, 230, .62) 0%, rgba(246, 241, 230, .30) 38%, rgba(246, 241, 230, .18) 70%, rgba(246, 241, 230, .46) 100%);
+  --veil-home: linear-gradient(180deg, rgba(246, 241, 230, .34) 0%, rgba(246, 241, 230, .06) 40%, rgba(246, 241, 230, 0) 70%, rgba(246, 241, 230, .2) 100%);
+  --glass-plate: rgba(250, 248, 242, .76);
+  --glass-edge: rgba(255, 255, 255, .7);
   --muted-on-image: #625340;
-  --veil-route: linear-gradient(180deg, rgba(244, 248, 247, .86) 0%, rgba(244, 248, 247, .58) 30%, rgba(244, 248, 247, .40) 64%, rgba(244, 248, 247, .62) 100%);
+  --veil-route: linear-gradient(180deg, rgba(244, 248, 247, .36) 0%, rgba(244, 248, 247, .08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, .22) 100%);
 }
 
 /* ---------- Dark ---------- */
@@ -244,9 +246,11 @@
   --accent-2-soft: rgba(232, 131, 58, .16);
   --accent-2-line: rgba(232, 131, 58, .5);
   /* 1.3.0: the veils over the owner's background images (dark: tame the bright rays top right, keep the cream ink readable) */
-  --veil-home: radial-gradient(70% 46% at 82% 8%, rgba(7, 7, 8, .62), rgba(7, 7, 8, 0) 70%), linear-gradient(180deg, rgba(7, 7, 8, .80) 0%, rgba(7, 7, 8, .70) 30%, rgba(7, 7, 8, .66) 52%, rgba(7, 7, 8, .52) 74%, rgba(7, 7, 8, .74) 100%);
+  --veil-home: linear-gradient(180deg, rgba(7, 7, 8, .42) 0%, rgba(7, 7, 8, .14) 40%, rgba(7, 7, 8, .06) 70%, rgba(7, 7, 8, .36) 100%);
+  --glass-plate: rgba(8, 8, 10, .72);
+  --glass-edge: rgba(255, 255, 255, .1);
   --muted-on-image: #CDCFD4;
-  --veil-route: linear-gradient(180deg, rgba(7, 7, 8, .80) 0%, rgba(7, 7, 8, .58) 34%, rgba(7, 7, 8, .52) 66%, rgba(7, 7, 8, .76) 100%);
+  --veil-route: linear-gradient(180deg, rgba(7, 7, 8, .44) 0%, rgba(7, 7, 8, .18) 34%, rgba(7, 7, 8, .1) 66%, rgba(7, 7, 8, .4) 100%);
 }
 
 /* ---------- 1.2.0 final design: colours of single components (design.css) ----------
@@ -360,8 +364,8 @@ html[data-theme='dark'][data-theme][data-theme][data-theme] #panel-checklist { -
   --pg-title: linear-gradient(180deg, #FFE3CC 0%, #F2A66E 50%, #E8833A 100%);
   --wc-1: radial-gradient(120% 90% at 20% 10%, #F29A5C, transparent 60%), radial-gradient(90% 80% at 85% 70%, #D9672A, transparent 60%), linear-gradient(#E8833A, #E8833A);
   --wc-2: radial-gradient(120% 90% at 20% 10%, #F0A878, transparent 60%), radial-gradient(90% 80% at 85% 70%, #C96A3A, transparent 60%), linear-gradient(#DE8A56, #DE8A56);
-  --wc-3: radial-gradient(120% 90% at 20% 10%, #E39466, transparent 60%), radial-gradient(90% 80% at 85% 70%, #B5582A, transparent 60%), linear-gradient(#CC7444, #CC7444);
-  --wc-4: radial-gradient(120% 90% at 20% 10%, #EDB08A, transparent 60%), radial-gradient(90% 80% at 85% 70%, #C27A4E, transparent 60%), linear-gradient(#D8946A, #D8946A); }
+  --wc-3: radial-gradient(120% 90% at 20% 10%, #ECA87E, transparent 60%), radial-gradient(90% 80% at 85% 70%, #C97446, transparent 60%), linear-gradient(#DA8A5C, #DA8A5C);
+  --wc-4: radial-gradient(120% 90% at 20% 10%, #F2C3A0, transparent 60%), radial-gradient(90% 80% at 85% 70%, #D4915F, transparent 60%), linear-gradient(#E3A57C, #E3A57C); }
 html[data-theme='light'][data-theme][data-theme] #panel-tools { --chev: #1A6F65; --t1: #D3EFEB; --t1i: #1A6F65; --t2: #D3EFEB; --t2i: #1A6F65; --t3: #D3EFEB; --t3i: #1A6F65; --t4: #D3EFEB; --t4i: #1A6F65; --t5: #D3EFEB; --t5i: #1A6F65; }
 html[data-theme='dark'][data-theme][data-theme] #panel-tools { --chev: #E8833A; --row-line: rgba(232, 131, 58, .35);
   --t1: linear-gradient(160deg, #F09A58, #E07630); --t1i: #151005; --t2: linear-gradient(160deg, #F09A58, #E07630); --t2i: #151005; --t3: linear-gradient(160deg, #F09A58, #E07630); --t3i: #151005;

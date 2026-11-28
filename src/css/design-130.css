@@ -17,6 +17,14 @@ html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-home:not(
 html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 58% / cover no-repeat, var(--bg); }
 html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 44% / cover no-repeat, var(--bg); }
 
+/* budget and tools: mist / gold; lists: sea / storm (owner decision 2026-11-28: a background on all five screens) */
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-money:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-light-mist.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-money:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-dark-gold.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-checklist:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 70% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-checklist:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 70% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-tools:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-light-mist.webp") center 60% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-tools:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-dark-gold.webp") center 60% / cover no-repeat, var(--bg); }
+
 /* ---------- home: the second colour as a quiet line, light only (the dark today card is gold) ---------- */
 html[data-theme][data-theme] #panel-home .eyebrow { color: var(--muted-on-image); }
 html[data-theme="light"][data-theme] .today-stop-link { text-decoration-color: var(--accent-2-ink); }
@@ -48,3 +56,11 @@ html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .it
 /* ---------- tools: one language. Every icon chip is the same second colour; the glow follows it ---------- */
 html[data-theme="dark"][data-theme][data-theme] #panel-tools .tools-tab-tile { box-shadow: inset 0 1px 0 var(--accent-2-soft), 0 0 22px -12px var(--accent-2-line); }
 html[data-theme][data-theme] #panel-tools .tools-tab-tile .icon { box-shadow: none; }
+
+/* ---------- text over the images sits on glass, so the images stay bright instead of being darkened ---------- */
+html[data-theme][data-theme] #panel-home .tools-head { padding: 8px 14px; border-radius: 14px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme][data-theme] :is(#panel-home .hero, #panel-itinerary .itin-head, #panel-money > .itin-head, #panel-checklist > .itin-head, #panel-tools > .itin-head) { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 10px 18px 12px; border-radius: 18px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); }
+html[data-theme][data-theme][data-theme][data-theme] :is(#panel-itinerary .itin-head, #panel-checklist > .itin-head, #panel-tools > .itin-head) { margin-inline: auto; }
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 6px auto 0; padding: 4px 14px; border-radius: 999px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme][data-theme] .topbar .brand { padding: 4px 12px 4px 6px; border-radius: 999px; background: var(--glass-plate); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme][data-theme] #panel-tools .tools-tab-tile { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
