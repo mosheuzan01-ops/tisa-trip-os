@@ -1,0 +1,95 @@
+/* =====================================================================
+   LATISA 1.3.0: design refresh (owner decisions, 2026-11-28). Loaded last, after design.css.
+   Platinum and gold stay the brand. One second colour per theme, defined in tokens.css:
+     light  --accent-2 (sea teal) is a fill only, with --on-accent-2 (dark ink) on it; text, icons, lines: --accent-2-ink
+     dark   --accent-2 (orange) for secondary highlights, with --on-accent-2 (dark ink) on it; never white on either fill
+   Dark: a component shows gold or orange, never both.
+   Home: platinum mist (light) / gold texture (dark). Route: Flight Board, Hebrew column heads. Budget: gold ring, Swiss Quiet.
+   Lists: travel journal (no new font). Tools: one icon language.
+   The platinum pass is out of reach: nothing here names it or its parts (tests/design-130.test.js D13-4).
+   The repeated [data-theme] matches the specificity of the design.css rules each line replaces.
+   No colour is written here: every colour comes from tokens.css.
+   ===================================================================== */
+
+/* ---------- backgrounds: the owner's four images, local and precached, under a veil from tokens.css ---------- */
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-light-mist.webp") center 72% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-dark-gold.webp") 62% 30% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 58% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 44% / cover no-repeat, var(--bg); }
+
+/* budget and tools: mist / gold; lists: sea / storm (owner decision 2026-11-28: a background on all five screens) */
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-money:not([hidden])) body::before { background: var(--veil-money), url("../../assets/bg/home-light-mist.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-money:not([hidden])) body::before { background: var(--veil-money), url("../../assets/bg/home-dark-gold.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-checklist:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 70% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-checklist:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 70% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-tools:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-light-mist.webp") center 60% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-tools:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-dark-gold.webp") center 60% / cover no-repeat, var(--bg); }
+
+/* ---------- home: the second colour as a quiet line, light only (the dark today card is gold) ---------- */
+html[data-theme][data-theme] #panel-home .eyebrow { color: var(--muted-on-image); }
+html[data-theme="light"][data-theme] .today-stop-link { text-decoration-color: var(--accent-2-ink); }
+
+/* ---------- route: Flight Board; the column heads are Hebrew and read right to left ---------- */
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head { direction: rtl; letter-spacing: .02em; font-family: var(--font-sans); font-weight: 600; color: var(--pg-ink); }
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head::before { content: "מס׳ · יעד · תאריכים · סטטוס"; }
+html[data-theme][data-theme][data-theme][data-theme]:lang(en) #panel-itinerary .stops-head { direction: ltr; letter-spacing: .05em; font-family: var(--font-mono); }
+html[data-theme][data-theme][data-theme][data-theme]:lang(en) #panel-itinerary .stops-head::before { content: "NO. · DESTINATION · DATES · STATUS"; }
+/* dark: the row that is now is orange from edge to plate; its gold details turn neutral so the two never meet */
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-itinerary :is(.stop.is-today, .itin-now) { --pg-head: var(--pg-now-head); --pg-flex-bg: var(--pg-now-flex); --pg-muted: var(--pg-now-muted); --pg-plate: var(--pg-now-plate); --pg-plate-ink: var(--pg-now-plate-ink); }
+/* light: the primary action on the route is the second colour, dark ink on the fill */
+html[data-theme="light"][data-theme][data-theme][data-theme] #panel-itinerary .btn-primary { background: var(--accent-2); color: var(--on-accent-2); box-shadow: none; }
+
+/* ---------- budget: Swiss Quiet. Flat surfaces, hairlines, one gold ring, the action in ink ---------- */
+html[data-theme][data-theme] #panel-money .surface:not(.tabbar) { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+html[data-theme][data-theme] #panel-money .card .card { box-shadow: none; }
+html[data-theme][data-theme] #panel-money .btn-primary { background: var(--ink); color: var(--bg); box-shadow: none; }
+/* dark: the action is quiet, a dark surface with a thin line (owner, 2026-11-28) */
+html[data-theme="dark"][data-theme] #panel-money .btn-primary { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+html[data-theme][data-theme] #panel-money .btn-primary:active { box-shadow: none; }
+html[data-theme][data-theme] #panel-money .money-hero { text-align: start; }
+html[data-theme][data-theme] #panel-money .money-split { border-top: 1px solid var(--line); }
+html[data-theme][data-theme] #panel-money .money-split > div { border-bottom: 1px solid var(--line); }
+
+/* ---------- lists: travel journal. Light teal watercolours and tick, dark orange only (tokens.css) ---------- */
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--accent-2); color: var(--on-accent-2); }
+html[data-theme="light"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--accent-2); color: var(--on-accent-2); }
+html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .itin-head { --sprig-img: none; }
+
+/* ---------- tools: one language. Every icon chip is the same second colour; the glow follows it ---------- */
+html[data-theme="dark"][data-theme][data-theme] #panel-tools .tools-tab-tile { box-shadow: inset 0 1px 0 var(--accent-2-soft), 0 0 22px -12px var(--accent-2-line); }
+html[data-theme][data-theme] #panel-tools .tools-tab-tile .icon { box-shadow: none; }
+
+/* ---------- text over the images sits on glass, so the images stay bright instead of being darkened ---------- */
+/* glass only behind the screen titles (owner, 2026-11-28); the brand, the route heads and the home tools head sit on the image with a halo */
+html[data-theme][data-theme] :is(.topbar .brand-word, #panel-itinerary .stops-head, #panel-home .tools-head) { text-shadow: var(--halo); }
+/* dark: the gold image is bright behind the brand and the home tools head, so these two keep a small dark plate (4.5:1 measured) */
+html[data-theme="dark"][data-theme] .topbar .brand { padding: 4px 12px 4px 6px; border-radius: 999px; background: var(--glass-plate); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme="dark"][data-theme] #panel-home .tools-head { padding: 8px 14px; border-radius: 14px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme][data-theme] :is(#panel-home .hero, #panel-itinerary .itin-head, #panel-checklist > .itin-head, #panel-tools > .itin-head) { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 10px 18px 12px; border-radius: 18px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); }
+html[data-theme][data-theme][data-theme][data-theme] :is(#panel-itinerary .itin-head, #panel-checklist > .itin-head, #panel-tools > .itin-head) { margin-inline: auto; }
+html[data-theme][data-theme][data-theme][data-theme] #panel-itinerary .stops-head { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 6px auto 0; padding: 4px 14px; }
+html[data-theme][data-theme] #panel-tools .tools-tab-tile { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ---------- labels: no wide tracking (owner, 2026-11-28) ---------- */
+html[data-theme][data-theme][data-theme][data-theme] :is(.today .card-head h2, #panel-itinerary .itin-now-label) { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; font-size: .9375rem; font-weight: 700; }
+
+/* ---------- budget total: a display card with a round pencil; the same form opens from it (owner, 2026-11-28) ----------
+   Light: platinum-silver, dark teal line, black-teal amount. Dark: a black card, thin gold line, gold amount. */
+html[data-theme][data-theme][data-theme] #panel-money .money-total-card { padding: 0; background: none; box-shadow: none; border: 0; }
+html[data-theme][data-theme][data-theme] #panel-money .money-total-card:has(.total-show[hidden]) { padding: var(--space-3); background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 22px; }
+html[data-theme][data-theme] .total-show { position: relative; display: grid; justify-items: center; gap: 4px; padding: 22px 64px 20px; border-radius: 22px; background: var(--bt-card); box-shadow: inset 0 0 0 1.5px var(--bt-edge), var(--bt-drop); text-align: center; }
+html[data-theme][data-theme] .total-show[hidden] { display: none; }
+html[data-theme][data-theme] .total-show-label { margin: 0; font: 600 1rem/1.3 var(--font-sans); color: var(--bt-label); }
+html[data-theme][data-theme] .total-show-amount { margin: 0; font: 700 3rem/1.05 var(--font-figure); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; background: var(--bt-amount); -webkit-background-clip: text; background-clip: text; color: var(--bt-ink); -webkit-text-fill-color: transparent; }
+html[data-theme][data-theme] .total-show-fx { margin: 0; font-size: .875rem; color: var(--bt-label); }
+html[data-theme][data-theme] .total-edit { position: absolute; inset-inline-start: 14px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1.5px solid var(--bt-pen); background: var(--bt-pen-bg); color: var(--bt-pen); cursor: pointer; }
+html[data-theme][data-theme] .total-edit .icon { width: 20px; height: 20px; }
+html[data-theme][data-theme] .total-edit:focus-visible { outline: 2px solid var(--bt-edge); outline-offset: 3px; }
+
+/* ---------- budget (owner, 2026-11-28 20:08): no cards and no title plate in both themes, the text on the image with a halo;
+   the ring track is stronger in light only (dark keeps its ring) ---------- */
+html[data-theme][data-theme][data-theme][data-theme] #panel-money .surface:not(.tabbar):not(.money-total-card), html[data-theme][data-theme][data-theme][data-theme] #panel-money :is(.card .card, .filter-bar) { background: none; box-shadow: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-theme][data-theme][data-theme] #panel-money :is(.money-hero, .money-details, .money-expenses, .money-split-card, .money-tools, .settings-card) { text-shadow: var(--halo); }
+html[data-theme="light"][data-theme][data-theme] #panel-money > .itin-head .display { background: none; color: var(--bt-ink); -webkit-text-fill-color: var(--bt-ink); filter: var(--halo-title); }
+html[data-theme="dark"][data-theme][data-theme] #panel-money > .itin-head .display { filter: var(--halo-title); }
+html[data-theme="light"][data-theme][data-theme] #panel-money .money-ring .ring-track { stroke: var(--ring-track); }

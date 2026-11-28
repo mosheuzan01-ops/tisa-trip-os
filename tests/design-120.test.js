@@ -46,7 +46,8 @@ test('DF5: the design ships as real CSS: design.css after main.css, precached; n
   for (const file of ['index.html', 'sw.js', ...listFiles('src', ['.js', '.css'])]) {
     const text = readText(file);
     assert.doesNotMatch(text, /proto\/|data-dir=|data-metal=|data-screens|data-final|latisa-proto/, `${file} has a prototype leftover`);
-    if (file.endsWith('.css')) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
+    // 1.3.0: the owner's four backgrounds are allowed in design-130.css only (checked there: tests/design-130.test.js D13-6)
+    if (file.endsWith('.css') && file !== join('src', 'css', 'design-130.css')) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
     assert.doesNotMatch(text, /photos\/photo-/, `${file} references a prototype photograph`);
     assert.doesNotMatch(text, /\b(v5|fx)-[a-z]/, `${file} has a prototype class name`);
   }
@@ -101,10 +102,11 @@ test('DF10: Liquid Gold (light) and Obsidian Luxury (dark) are the theme tokens;
   assert.match(readText('src/css/design.css'), /\.money-ring circle\s*\{[^}]*stroke-width:\s*12\.9375/);
 });
 
-test('DF11: version 1.2.0 in package.json, config and the service worker', () => {
-  assert.equal(readJson('package.json').version, '1.2.0');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.2.0');
-  assert.match(readText('sw.js'), /const VERSION = '1\.2\.0';/);
+test('DF11: one version in package.json, config and the service worker (1.2.0 or later; 1.3.0: design-130 D13-9)', () => {
+  const v = readJson('package.json').version;
+  assert.ok(v.localeCompare('1.2.0', undefined, { numeric: true }) >= 0, v);
+  assert.equal(readJson('config/app.config.json').appVersion, v);
+  assert.match(readText('sw.js'), new RegExp(`const VERSION = '${v.replace(/\./g, '\\.')}';`));
 });
 
 test('DF12: no text in design.css is smaller than the smallest text token (14px), pseudo-element text included', () => {

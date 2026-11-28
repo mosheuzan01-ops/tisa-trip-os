@@ -84,6 +84,9 @@ function dailyText(ctx, m) {
 const filters = { date: '', category: '', destinationId: '' };
 let query = ''; // 0.5.1 text search (screen only, not saved)
 
+// 1.3.0: true while the total card is open for editing (view state only, never stored).
+let totalEditing = false;
+
 export function renderMoney(ctx) {
   const panel = $('#panel-money');
   if (!panel || !ctx.pack) return;
@@ -131,6 +134,12 @@ export function renderMoney(ctx) {
   const totalInput = $('[data-form="total"] [name="total"]');
   if (totalInput && document.activeElement !== totalInput) totalInput.value = s.hasBudget ? wholeShekels(s.totalMinor) : '';
   $('[data-slot="total-fx"]').textContent = s.hasBudget ? fxText(ctx, s.totalMinor, m.rates) : '';
+  // 1.3.0: a saved total is shown as a card; the round pencil opens the same form (no budget yet: the form at once).
+  const editing = totalEditing || !s.hasBudget;
+  $('[data-slot="total-show"]').hidden = editing;
+  $('[data-form="total"]').hidden = !editing;
+  $('[data-slot="total-amount"]').textContent = s.hasBudget ? fm(s.totalMinor) : '';
+  $('[data-slot="total-show-fx"]').textContent = s.hasBudget ? fxText(ctx, s.totalMinor, m.rates) : '';
   $('[data-slot="money-emheld-row"]').hidden = !(s.anchored && s.emergencyHeldMinor > 0);
   $('[data-slot="money-emheld"]').textContent = fm(s.emergencyHeldMinor);
   $('[data-slot="money-estimate"]').hidden = !m.trip.budget?.estimate;
@@ -459,6 +468,13 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   const tForm = $('[data-form="total"]');
   const tInput = tForm.total;
   const tError = tForm.querySelector('.form-error');
+  $('[data-action="total-edit"]').addEventListener('click', () => {
+    totalEditing = true;
+    $('[data-slot="total-show"]').hidden = true;
+    tForm.hidden = false;
+    tInput.focus();
+    tInput.select();
+  });
   tInput.addEventListener('input', () => {
     const v = parseWholeShekels(tInput.value);
     $('[data-slot="total-fx"]').textContent = Number.isNaN(v) ? '' : fxText(ctx, v, moneyState(ctx).rates);
@@ -470,7 +486,10 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     tError.textContent = Number.isNaN(v) ? t('total.err') : '';
     if (Number.isNaN(v)) { tInput.focus(); return; }
     tInput.blur();
+    totalEditing = false;
     commit((st) => { const trip = st.trips[st.activeTripId]; trip.budget = setTotal(trip.budget, v); }, 'total.saved');
+    const pen = $('[data-action="total-edit"]');
+    if (pen && !pen.closest('[hidden]')) pen.focus();
   });
   $('[data-action="suggest-apply"]').addEventListener('click', () => {
     commit((st) => {

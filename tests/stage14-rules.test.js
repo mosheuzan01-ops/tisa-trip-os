@@ -172,10 +172,13 @@ test('PRIV-14: the privacy text says what 1.1.0 does with an account', () => {
   }
 });
 
-test('VER-14: version 1.2.0 in package.json, config and the service worker (the final design)', () => {
-  assert.equal(readJson('package.json').version, '1.2.0');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.2.0');
-  assert.match(readText('sw.js'), /const VERSION = '1\.2\.0';/);
+// 1.3.0: the exact version is pinned by tests/design-130.test.js (D13-9); here, 1.2.0 or later, the same in all three places
+test('VER-14: version 1.2.0 or later in package.json, config and the service worker (the final design)', () => {
+  const v = readJson('config/app.config.json').appVersion;
+  const [a, b] = v.split('.').map(Number);
+  assert.ok(a > 1 || (a === 1 && b >= 2), v);
+  assert.equal(readJson('package.json').version, v);
+  assert.match(readText('sw.js'), new RegExp(`const VERSION = '${v.replace(/\./g, '\\.')}';`));
 });
 
 test('MIG-3: 0003 adds delete_trip only: owner and approved checked in the function, search_path pinned, no anon, no table delete', () => {

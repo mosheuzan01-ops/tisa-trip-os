@@ -39,6 +39,11 @@ const money = (page) => page.evaluate(() => {
     detailsOpen: n('money-details')?.open ?? null,
   };
 });
+// 1.3.0: a saved total is a display card; its round pencil opens the same form.
+async function openTotal(page) {
+  const pen = page.locator('#panel-money [data-action="total-edit"]');
+  if (await pen.isVisible()) await pen.click();
+}
 async function context(browser, state, viewport = { width: 390, height: 844 }, theme = 'light') {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', timezoneId: 'Asia/Bangkok', serviceWorkers: 'block', colorScheme: theme });
   if (state) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tisa:v1', x); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(state));
@@ -144,6 +149,7 @@ async function context(browser, state, viewport = { width: 390, height: 844 }, t
 
     // ---------- T8: whole shekels only ----------
     await go(page, 'money');
+    await openTotal(page);
     await page.fill('#panel-money [data-form="total"] [name="total"]', '15000.5');
     await page.click('#panel-money [data-form="total"] [type="submit"]');
     const err = await page.locator('#panel-money [data-form="total"] .form-error').textContent();
@@ -158,11 +164,13 @@ async function context(browser, state, viewport = { width: 390, height: 844 }, t
     await ready(l.page);
     const lm = await money(l.page);
     const field = await l.page.inputValue('#panel-money [data-form="total"] [name="total"]');
+    const shown = await l.page.locator('#panel-money [data-slot="total-amount"]').textContent();
+    const shownVisible = await l.page.locator('#panel-money [data-slot="total-show"]').isVisible();
     await go(l.page, 'home');
     const stored = await l.page.evaluate(() => localStorage.getItem('tisa:v1'));
     pass('T9 existing data: free 15,000 and total 20,000 as in 1.0.0, emergency apart, the field shows 20,000; nothing written (no anchor)',
-      num(lm.free) === 15000 && num(lm.total) === 20000 && lm.emheld === null && /20,?000/.test(field) && !/"anchor"/.test(stored) && JSON.parse(stored).trips[legacy.activeTripId].budget.categoriesMinor.emergency === 250000,
-      { lm, field });
+      num(lm.free) === 15000 && num(lm.total) === 20000 && lm.emheld === null && /20,?000/.test(field) && shownVisible && /20,?000/.test(shown) && !/"anchor"/.test(stored) && JSON.parse(stored).trips[legacy.activeTripId].budget.categoriesMinor.emergency === 250000,
+      { lm, field, shown, shownVisible });
     await l.ctx.close();
 
     // ---------- T10: screenshots and layout at 390 and 1440, light and dark ----------
