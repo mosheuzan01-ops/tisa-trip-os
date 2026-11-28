@@ -40,11 +40,11 @@ test('R3: the budget ring stroke is 15% thicker than the prototype (9 -> 10.35),
 });
 
 test('R4: FreeSerif Bold is bundled locally with its GPL + font exception notice, and precached', () => {
-  const file = 'assets/fonts/FreeSerifBold.ttf';
+  const file = 'docs/brand-source/fonts/FreeSerifBold.ttf'; // 1.3.1: the unmodified GPL source; the app loads its woff2 subset (qa-fix-131 Q3)
   assert.ok(existsSync(join(ROOT, file)) && statSync(join(ROOT, file)).size > 1e6);
   assert.match(readText('assets/fonts/LICENSE-FreeFont.txt'), /font exception/i);
-  assert.match(readText('src/css/fonts.css'), /url\("\.\.\/\.\.\/assets\/fonts\/FreeSerifBold\.ttf"\)/);
-  assert.match(readText('sw.js'), /'\.\/assets\/fonts\/FreeSerifBold\.ttf'/);
+  assert.match(readText('src/css/fonts.css'), /url\("\.\.\/\.\.\/assets\/fonts\/FreeSerifBold-subset\.woff2"\)/);
+  assert.match(readText('sw.js'), /'\.\/assets\/fonts\/FreeSerifBold-subset\.woff2'/);
   assert.match(readText('src/css/tokens.css'), /--font-figure:\s*"FreeSerif"/);
   assert.match(readText('src/css/main.css'), /\.money-big[^{]*\{[^}]*var\(--font-figure\)/);
 });

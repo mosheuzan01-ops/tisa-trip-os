@@ -84,6 +84,13 @@ html[data-theme][data-theme] .total-show-amount { margin: 0; font: 700 3rem/1.05
 html[data-theme][data-theme] .total-show-fx { margin: 0; font-size: .875rem; color: var(--bt-label); }
 html[data-theme][data-theme] .total-edit { position: absolute; inset-inline-start: 14px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1.5px solid var(--bt-pen); background: var(--bt-pen-bg); color: var(--bt-pen); cursor: pointer; }
 html[data-theme][data-theme] .total-edit .icon { width: 20px; height: 20px; }
+/* 1.3.1 (QA 2026-11-28): a long total never pushes the budget screen sideways on a phone. The card may be narrower than
+   its amount; fitTotalAmount() in money-view.js then shrinks only that amount until it fits. Where it fits, nothing changes. */
+html[data-theme][data-theme][data-theme] #panel-money .money-total-card, html[data-theme][data-theme] .total-show { min-width: 0; }
+html[data-theme][data-theme] .total-show { grid-template-columns: minmax(0, 1fr); }
+html[data-theme][data-theme] .total-show-amount { max-width: 100%; white-space: nowrap; }
+/* The fitted size is set at once: no transition on these two figures (the reduced-motion rule would otherwise animate it). */
+[data-slot="total-amount"], [data-slot="money-free"] { transition-property: none; }
 html[data-theme][data-theme] .total-edit:focus-visible { outline: 2px solid var(--bt-edge); outline-offset: 3px; }
 
 /* ---------- budget (owner, 2026-11-28 20:08): no cards and no title plate in both themes, the text on the image with a halo;

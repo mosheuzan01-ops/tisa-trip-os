@@ -19,8 +19,11 @@ import { setupSearch } from './search-view.js';
 import { sortStops, cleanStops, formatDate } from './core/itinerary.js';
 import { makeId } from './core/ids.js';
 import { tipButton } from './tip.js';
+import { fitFigures } from './fit-figures.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
+// 1.3.1 (QA 2026-11-28): the big budget figures that shrink only when a long amount does not fit (fit-figures.js).
+const FIT_SLOTS = { 'total-amount': 'box', 'money-free': 'screen' };
 const ICONS = './assets/icons.svg#';
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -140,6 +143,7 @@ export function renderMoney(ctx) {
   $('[data-form="total"]').hidden = !editing;
   $('[data-slot="total-amount"]').textContent = s.hasBudget ? fm(s.totalMinor) : '';
   $('[data-slot="total-show-fx"]').textContent = s.hasBudget ? fxText(ctx, s.totalMinor, m.rates) : '';
+  fitFigures(FIT_SLOTS);
   $('[data-slot="money-emheld-row"]').hidden = !(s.anchored && s.emergencyHeldMinor > 0);
   $('[data-slot="money-emheld"]').textContent = fm(s.emergencyHeldMinor);
   $('[data-slot="money-estimate"]').hidden = !m.trip.budget?.estimate;
@@ -465,6 +469,11 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   const option = (value, label) => Object.assign(document.createElement('option'), { value, textContent: label });
 
   // ---------- 1.0.1: one total (whole shekels) and the suggested split, saved only on "approve" ----------
+  // 1.3.1: refit the total when its card appears or changes width (screen shown, rotated, pencil form closed).
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => fitFigures(FIT_SLOTS)); ro.observe($('[data-slot="total-show"]')); ro.observe($('[data-slot="money-free"]')); }
+  // The figures use the headline font; it can arrive after the first render and make them wider.
+  document.fonts?.addEventListener?.('loadingdone', () => fitFigures(FIT_SLOTS));
+  document.fonts?.ready.then(() => fitFigures(FIT_SLOTS));
   const tForm = $('[data-form="total"]');
   const tInput = tForm.total;
   const tError = tForm.querySelector('.form-error');

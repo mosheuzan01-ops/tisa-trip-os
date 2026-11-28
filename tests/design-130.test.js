@@ -129,10 +129,12 @@ test('D13-8: design-130.css loads last, is precached, and has no text under 14px
   assert.deepEqual(small, []);
 });
 
-test('D13-9: version 1.3.0 in package.json, config and the service worker', () => {
-  assert.equal(readJson('package.json').version, '1.3.0');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.3.0');
-  assert.match(readText('sw.js'), /const VERSION = '1\.3\.0';/);
+// 1.3.1: the exact version is pinned by tests/qa-fix-131.test.js (Q4); here, 1.3.0 or later, the same in all three places
+test('D13-9: version 1.3.0 or later in package.json, config and the service worker', () => {
+  const v = readJson('package.json').version;
+  assert.match(v, /^1\.(3\.\d+|[4-9]\d*\.\d+)$|^[2-9]\d*\.\d+\.\d+$/);
+  assert.equal(readJson('config/app.config.json').appVersion, v);
+  assert.match(readText('sw.js'), new RegExp(`const VERSION = '${v.replaceAll('.', '\\.')}';`));
 });
 
 test('D13-10: storage keys and the data layer are untouched by the redesign', () => {
