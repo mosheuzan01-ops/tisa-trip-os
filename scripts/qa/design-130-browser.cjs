@@ -31,7 +31,9 @@ const TABS = ['home', 'itinerary', 'money', 'checklist', 'tools'];
 const TIME = '2030-12-26T05:00:00Z';
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
-const IMG = { home: { light: 'home-light-mist.webp', dark: 'home-dark-gold.webp' }, itinerary: { light: 'route-light-sea.webp', dark: 'route-dark-storm.webp' } };
+// owner decision 2026-11-28: a background on all five screens (mist/gold: home, budget, tools; sea/storm: route, lists)
+const MIST = { light: 'home-light-mist.webp', dark: 'home-dark-gold.webp' }; const SEA = { light: 'route-light-sea.webp', dark: 'route-dark-storm.webp' };
+const IMG = { home: MIST, itinerary: SEA, money: MIST, checklist: SEA, tools: MIST };
 
 async function open(browser, base, { theme, w, h = 900, tab = 'home', sw = false }) {
   const seed = await sampleState();
@@ -53,11 +55,12 @@ async function goTab(page, tab) {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 
-// text that has nothing painted behind it up to the page: it sits on the body::before image layer
+// text with no opaque surface behind it up to the page: the image shows through (bare, or under glass or a veil).
+// It is measured on the real pixels behind it (its own letters made transparent, its glass kept).
 async function textOnImage(page, panel) {
   return page.evaluate((panel) => {
-    const painted = (el) => { const cs = getComputedStyle(el); const bg = cs.backgroundColor; const a = bg.startsWith('rgba') ? Number(bg.match(/[\d.]+/g)[3]) : (bg === 'transparent' ? 0 : 1);
-      return a > 0.01 || cs.backgroundImage !== 'none' || (cs.backdropFilter && cs.backdropFilter !== 'none'); };
+    const painted = (el) => { const bg = getComputedStyle(el).backgroundColor; const a = bg.startsWith('rgba') ? Number(bg.match(/[\d.]+/g)[3]) : (bg === 'transparent' ? 0 : 1);
+      return a >= 0.95; };
     const roots = [document.querySelector(`#panel-${panel}`), document.querySelector('.topbar, header')].filter(Boolean);
     const out = []; let n = 0;
     for (const root of roots) for (const el of root.querySelectorAll('*')) {
@@ -66,13 +69,24 @@ async function textOnImage(page, panel) {
       if (!own) continue;
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+      // the glyphs sit in the content box (inside padding and border, away from round corners); text under the tab bar is covered
+      const px = (v) => parseFloat(v) || 0;
+      const cb = { x: r.x + px(cs.paddingLeft) + px(cs.borderLeftWidth), y: r.y + px(cs.paddingTop) + px(cs.borderTopWidth) };
+      cb.w = r.width - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+      cb.h = r.height - px(cs.paddingTop) - px(cs.paddingBottom) - px(cs.borderTopWidth) - px(cs.borderBottomWidth);
+      // tighter still: the box of the element's own letters (its text nodes), clipped to the content box
+      const rg = document.createRange(); let gx1 = Infinity; let gy1 = Infinity; let gx2 = -Infinity; let gy2 = -Infinity;
+      for (const c of el.childNodes) if (c.nodeType === 3 && c.textContent.trim()) { rg.selectNodeContents(c); for (const q of rg.getClientRects()) { gx1 = Math.min(gx1, q.left); gy1 = Math.min(gy1, q.top); gx2 = Math.max(gx2, q.right); gy2 = Math.max(gy2, q.bottom); } }
+      if (gx2 > gx1) { const x1 = Math.max(cb.x, gx1); const y1 = Math.max(cb.y, gy1); cb.w = Math.min(cb.x + cb.w, gx2) - x1; cb.h = Math.min(cb.y + cb.h, gy2) - y1; cb.x = x1; cb.y = y1; }
+      const hit = document.elementFromPoint(cb.x + cb.w / 2, cb.y + cb.h / 2);
+      if (!hit || !(el.contains(hit) || hit.contains(el))) continue;
       let p = el; let onImage = true; while (p && p !== document.body) { if (painted(p) && !(p === el && cs.backgroundClip === 'text')) { onImage = false; break; } p = p.parentElement; }
       if (!onImage) continue;
-      el.setAttribute('data-qa-con', String(n));
       const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+      el.setAttribute('data-qa-con', clipText ? 'clip' : 'text');
       const colors = clipText ? (cs.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []) : [cs.color];
       const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700;
-      out.push({ n, text: el.textContent.trim().slice(0, 24), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, innerWidth - Math.max(0, r.x)), height: Math.min(r.height, innerHeight - Math.max(0, r.y)) } });
+      out.push({ n, text: el.textContent.trim().slice(0, 24), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: Math.max(0, cb.y), width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: Math.min(cb.h, innerHeight - Math.max(0, cb.y)) } });
       n += 1;
     }
     return out;
@@ -133,7 +147,7 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
 
     // ---------- BG / CON-IMG ----------
     const bg = {}; const con = {};
-    for (const theme of ['light', 'dark']) for (const [w, h] of [[390, 844], [1440, 900]]) for (const tab of ['home', 'itinerary']) {
+    for (const theme of ['light', 'dark']) for (const [w, h] of [[390, 844], [1440, 900]]) for (const tab of TABS) {
       const { ctx, page } = await open(browser, base, { theme, w, h, tab });
       const id = `${tab}-${theme}-${w}`;
       const layer = await page.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage);
@@ -142,7 +156,7 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
       bg[id] = { usesImage: layer.includes(file), loaded };
       await page.screenshot({ path: path.join(OUT, `bg-${id}.png`) });
       const texts = await textOnImage(page, tab);
-      await page.addStyleTag({ content: '[data-qa-con]{visibility:hidden !important}' });
+      await page.addStyleTag({ content: '[data-qa-con]{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;text-decoration-color:transparent !important}[data-qa-con] *:not([data-qa-con]){visibility:hidden !important}[data-qa-con]{visibility:visible !important}[data-qa-con="clip"]{background:none !important}' });
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const rows = [];
       for (const t of texts) {

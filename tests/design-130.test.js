@@ -141,3 +141,16 @@ test('D13-10: storage keys and the data layer are untouched by the redesign', ()
   assert.ok(css().length > 0, `${CSS} exists`);
   for (const text of [css(), readText('src/css/tokens.css')]) assert.doesNotMatch(text, /localStorage|tisa:v1/);
 });
+
+test('D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)', () => {
+  const c = strip(css());
+  const want = { home: 'home-light-mist', itinerary: 'route-light-sea', money: 'home-light-mist', checklist: 'route-light-sea', tools: 'home-light-mist' };
+  const dark = { home: 'home-dark-gold', itinerary: 'route-dark-storm', money: 'home-dark-gold', checklist: 'route-dark-storm', tools: 'home-dark-gold' };
+  for (const [panel, img] of Object.entries(want)) {
+    for (const [theme, file] of [['light', img], ['dark', dark[panel]]]) {
+      const re = new RegExp(`\\[data-theme="${theme}"\\][^{]*#panel-${panel}:not\\(\\[hidden\\]\\)\\) body::before\\s*\\{[^}]*${file}\\.webp`);
+      assert.match(c, re, `${panel} ${theme}: ${file}`);
+    }
+  }
+});
+
