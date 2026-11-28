@@ -66,9 +66,11 @@ test('Q6 home hero: "הטיול שלכם:" and the country straight on the backg
   const css = readText('src/css/design-130.css');
   assert.doesNotMatch(css, /:is\(#panel-home \.hero, /, 'the home hero is not in the glass list');
   assert.match(css, /#panel-home \.hero :is\(\.eyebrow, \.display\) \{ filter: var\(--halo-title\); \}/);
-  // readable without a plate: a soft blurred shade sized to the text, colors from tokens.css (CON-IMG in design-130-browser)
-  assert.match(css, /#panel-home \.hero \{[^}]*width: fit-content/);
-  assert.match(css, /#panel-home \.hero::before \{[^}]*background: var\(--hero-shade\);[^}]*filter: blur\(/);
-  const tokens = readText('src/css/tokens.css');
-  for (const t of ['light', 'dark']) assert.match(tokens, new RegExp(`html\\[data-theme='${t}'\\] #panel-home \\{ --hero-shade: `), t);
+  // no shade either (owner, 2026-11-28: the middle picture, halo only): nothing is drawn behind the hero
+  assert.doesNotMatch(css, /#panel-home \.hero::before/);
+  assert.doesNotMatch(readText('src/css/tokens.css'), /--hero-shade/);
+  // the contrast guard reports the hero as KNOWN instead of failing on it
+  const guard = readText('scripts/qa/design-130-browser.cjs');
+  assert.match(guard, /known: !!el\.closest\('#panel-home \.hero'\)/);
+  assert.match(guard, /!r\.known && r\.worst < r\.need/);
 });

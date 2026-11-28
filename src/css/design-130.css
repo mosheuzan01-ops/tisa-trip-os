@@ -102,6 +102,3 @@ html[data-theme][data-theme][data-theme] #panel-money :is(.money-hero, .money-de
 html[data-theme="light"][data-theme][data-theme] #panel-money > .itin-head .display { background: none; color: var(--bt-ink); -webkit-text-fill-color: var(--bt-ink); filter: var(--halo-title); }
 html[data-theme="dark"][data-theme][data-theme] #panel-money > .itin-head .display { filter: var(--halo-title); }
 html[data-theme="light"][data-theme][data-theme] #panel-money .money-ring .ring-track { stroke: var(--ring-track); }
-/* 1.3.1 (owner, 2026-11-28): a soft, edgeless shade sized to the home hero text (no frame, no plate); keeps CON-IMG >= 3 on the gold image */
-html[data-theme][data-theme] #panel-home .hero { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
-html[data-theme][data-theme] #panel-home .hero::before { content: ""; position: absolute; inset: -14px -10px; z-index: -1; pointer-events: none; border-radius: 40%; background: var(--hero-shade); filter: blur(12px); }
