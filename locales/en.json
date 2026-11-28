@@ -1232,6 +1232,8 @@
   "sbag.toLists": "To the lists",
   "sbag.qty": "×{n}",
   "sbag.toCheck": "To check",
+  "total.card": "Trip budget",
+  "total.edit": "Edit the budget",
   "total.label": "How much money do you have for the trip?",
   "total.placeholder": "e.g. 15,000",
   "total.save": "Save",

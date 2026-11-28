@@ -13,6 +13,10 @@
 // SCROLL    no sideways scroll: five tabs, light and dark, 360, 390 and 1440
 // OFFLINE   the service worker precaches the four backgrounds; offline, home and route open with their image
 // DATA      visiting the five tabs in both themes writes nothing: the saved data is byte for byte the same
+// TOTAL     the budget total is a card (amount, $ and baht), a round pencil (named, 44px) opens the same form;
+//           saving returns to the card with the new amount, and only the total changes in the saved data
+// BARE      the budget screen has no card plates and its title no plate, light and dark; the ring track is the
+//           stronger token in light, unchanged in dark (owner, 2026-11-28 20:08)
 // RUN       no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.3.0/browser), PORT (default 8250), RUN.
 const { chromium } = require('playwright');
@@ -233,6 +237,41 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
     pass('CAP', Object.values(cap).every((c) => c.text === '"מס׳ · יעד · תאריכים · סטטוס"' && c.dir === 'rtl' && c.whole && !c.hidden), cap);
     pass('SCROLL', Object.keys(scroll).length === 0, scroll);
     pass('DATA', Object.values(data).every(Boolean), data);
+
+    // ---------- TOTAL / BARE ----------
+    const total = {}; const bare = {};
+    for (const theme of ['light', 'dark']) {
+      const { ctx, page } = await open(browser, base, { theme, w: 390, h: 844, tab: 'money' });
+      const read = () => page.evaluate(() => { const st = JSON.parse(localStorage.getItem('tisa:v1')); const tr = st.trips[st.activeTripId]; return { totalMinor: tr.budget.totalMinor ?? null, cats: JSON.stringify(tr.budget.categoriesMinor), anchor: tr.budget.anchor ?? null }; });
+      const before = await read();
+      const view = await page.evaluate(() => {
+        const show = document.querySelector('[data-slot="total-show"]'); const form = document.querySelector('[data-form="total"]'); const pen = document.querySelector('[data-action="total-edit"]');
+        const r = pen.getBoundingClientRect(); const cs = getComputedStyle(pen);
+        return { showVisible: !!show.offsetParent, formHidden: form.offsetParent === null, amount: document.querySelector('[data-slot="total-amount"]').textContent, fx: document.querySelector('[data-slot="total-show-fx"]').textContent,
+          label: document.querySelector('.total-show-label').textContent.trim(), penName: pen.getAttribute('aria-label'), penW: r.width, penH: r.height, round: cs.borderRadius === '50%' || parseFloat(cs.borderRadius) >= r.width / 2 - 1 };
+      });
+      await page.click('[data-action="total-edit"]');
+      const opened = await page.evaluate(() => ({ formVisible: !!document.querySelector('[data-form="total"]').offsetParent, focused: document.activeElement?.name === 'total', showHidden: document.querySelector('[data-slot="total-show"]').hidden }));
+      await page.fill('[data-form="total"] [name="total"]', '21,000');
+      await page.click('[data-form="total"] [type="submit"]');
+      await page.waitForFunction(() => !document.querySelector('[data-slot="total-show"]').hidden, null, { timeout: 3000 }).catch(() => {});
+      const back = await page.evaluate(() => ({ showVisible: !!document.querySelector('[data-slot="total-show"]').offsetParent, amount: document.querySelector('[data-slot="total-amount"]').textContent, focusPen: document.activeElement?.dataset?.action === 'total-edit' }));
+      const after = await read();
+      total[theme] = { view, opened, back, before, after,
+        ok: view.showVisible && view.formHidden && /20,?000/.test(view.amount) && /\$/.test(view.fx) && view.label === 'תקציב לחופשה' && view.penName === 'עריכת התקציב' && view.penW >= 44 && view.penH >= 44 && view.round
+          && opened.formVisible && opened.focused && opened.showHidden && back.showVisible && /21,?000/.test(back.amount) && back.focusPen
+          && after.totalMinor === 2100000 && after.cats === before.cats };
+      bare[theme] = await page.evaluate(() => {
+        const bg = (sel) => { const el = document.querySelector(sel); const cs = getComputedStyle(el); return { color: cs.backgroundColor, image: cs.backgroundImage }; };
+        const clear = (b) => b.color === 'rgba(0, 0, 0, 0)' && b.image === 'none';
+        return { hero: clear(bg('#panel-money .money-hero')), rates: clear(bg('#panel-money .money-rates, #panel-money section.settings-card:last-of-type')), head: clear(bg('#panel-money > .itin-head')),
+          track: getComputedStyle(document.querySelector('#panel-money .ring-track')).stroke };
+      });
+      await ctx.close();
+    }
+    pass('TOTAL', total.light.ok && total.dark.ok, total);
+    pass('BARE', bare.light.hero && bare.light.rates && bare.light.head && bare.light.track === 'rgb(217, 199, 162)'
+      && bare.dark.hero && bare.dark.rates && bare.dark.head && bare.dark.track !== 'rgb(217, 199, 162)', bare);
 
     // ---------- OFFLINE ----------
     const { ctx, page } = await open(browser, base, { theme: 'light', w: 390, h: 844, sw: true });

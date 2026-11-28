@@ -239,7 +239,7 @@
     },
     {
      "text": "LATISA",
-     "worst": 9.11,
+     "worst": 7.95,
      "need": 4.5
     }
    ],
@@ -286,7 +286,7 @@
     },
     {
      "text": "21 בדצמ׳ – 24 בדצמ׳",
-     "worst": 10.92,
+     "worst": 10.91,
      "need": 4.5
     },
     {
@@ -311,19 +311,79 @@
     },
     {
      "text": "LATISA",
-     "worst": 9.03,
+     "worst": 7.75,
      "need": 4.5
     }
    ],
    "money-light-390": [
     {
      "text": "תקציב",
-     "worst": 4.62,
+     "worst": 9.49,
      "need": 3
     },
     {
+     "text": "תקציב לחופשה",
+     "worst": 5.83,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 10.16,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 5.83,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 11.24,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 6.76,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 10.88,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 4.95,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 7.05,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 6.95,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 8.03,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 6.51,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 7.7,
+     "need": 4.5
+    },
+    {
      "text": "LATISA",
-     "worst": 9.12,
+     "worst": 8.09,
      "need": 4.5
     }
    ],
@@ -345,47 +405,47 @@
     },
     {
      "text": "הכנות",
-     "worst": 9.81,
+     "worst": 9.95,
      "need": 3
     },
     {
      "text": "0 מתוך 25 (0%)",
-     "worst": 9.12,
+     "worst": 9.76,
      "need": 4.5
     },
     {
      "text": "תיק יד",
-     "worst": 9.87,
+     "worst": 9.84,
      "need": 3
     },
     {
      "text": "0 מתוך 20 (0%)",
-     "worst": 9.23,
+     "worst": 9.73,
      "need": 4.5
     },
     {
      "text": "מזוודה",
-     "worst": 9.7,
+     "worst": 9.55,
      "need": 3
     },
     {
      "text": "0 מתוך 12 (0%)",
-     "worst": 9.05,
+     "worst": 9.43,
      "need": 4.5
     },
     {
      "text": "אחרי הנחיתה",
-     "worst": 9.09,
+     "worst": 9.37,
      "need": 3
     },
     {
      "text": "0 מתוך 4 (0%)",
-     "worst": 8.33,
+     "worst": 9.3,
      "need": 4.5
     },
     {
      "text": "LATISA",
-     "worst": 9.03,
+     "worst": 7.75,
      "need": 4.5
     }
    ],
@@ -462,7 +522,7 @@
     },
     {
      "text": "LATISA",
-     "worst": 9.12,
+     "worst": 8.09,
      "need": 4.5
     }
    ],
@@ -504,17 +564,17 @@
     },
     {
      "text": "קיצורי דרך",
-     "worst": 16.43,
+     "worst": 13.7,
      "need": 3
     },
     {
      "text": "מסמכים: בגרסה עתידית",
-     "worst": 6.55,
+     "worst": 5.08,
      "need": 4.5
     },
     {
      "text": "LATISA",
-     "worst": 8.8,
+     "worst": 6.74,
      "need": 4.5
     }
    ],
@@ -601,19 +661,109 @@
     },
     {
      "text": "LATISA",
-     "worst": 9.1,
+     "worst": 8.09,
      "need": 4.5
     }
    ],
    "money-light-1440": [
     {
      "text": "תקציב",
-     "worst": 4.63,
+     "worst": 9.98,
      "need": 3
     },
     {
+     "text": "תקציב לחופשה",
+     "worst": 5.89,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 10.24,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 6.22,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 12.84,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 7.93,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 12.13,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 9.7,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 11.63,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 9.81,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 11.92,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 10.2,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 12.04,
+     "need": 4.5
+    },
+    {
+     "text": "התחייבות עתידית",
+     "worst": 10.71,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 12.49,
+     "need": 4.5
+    },
+    {
+     "text": "שמור לטיסה",
+     "worst": 11.06,
+     "need": 4.5
+    },
+    {
+     "text": "‏5,000 ‏₪",
+     "worst": 12.49,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 11.22,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 12.86,
+     "need": 4.5
+    },
+    {
      "text": "LATISA",
-     "worst": 9.22,
+     "worst": 8.27,
      "need": 4.5
     }
    ],
@@ -635,42 +785,42 @@
     },
     {
      "text": "הכנות",
-     "worst": 9.69,
+     "worst": 9.84,
      "need": 3
     },
     {
      "text": "0 מתוך 25 (0%)",
-     "worst": 9.17,
+     "worst": 9.83,
      "need": 4.5
     },
     {
      "text": "תיק יד",
-     "worst": 9.85,
+     "worst": 9.83,
      "need": 3
     },
     {
      "text": "0 מתוך 20 (0%)",
-     "worst": 9.23,
+     "worst": 9.74,
      "need": 4.5
     },
     {
      "text": "מזוודה",
-     "worst": 9.67,
+     "worst": 9.51,
      "need": 3
     },
     {
      "text": "0 מתוך 12 (0%)",
-     "worst": 9.07,
+     "worst": 9.43,
      "need": 4.5
     },
     {
      "text": "אחרי הנחיתה",
-     "worst": 9.09,
+     "worst": 9.37,
      "need": 3
     },
     {
      "text": "0 מתוך 4 (0%)",
-     "worst": 8.33,
+     "worst": 9.3,
      "need": 4.5
     },
     {
@@ -680,7 +830,7 @@
     },
     {
      "text": "LATISA",
-     "worst": 8.92,
+     "worst": 7.23,
      "need": 4.5
     }
    ],
@@ -757,7 +907,7 @@
     },
     {
      "text": "LATISA",
-     "worst": 9.04,
+     "worst": 7.47,
      "need": 4.5
     }
    ],
@@ -821,7 +971,7 @@
     },
     {
      "text": "בנגקוק",
-     "worst": 11.44,
+     "worst": 11.28,
      "need": 3
     },
     {
@@ -836,17 +986,17 @@
     },
     {
      "text": "עבר",
-     "worst": 9.5,
+     "worst": 9.49,
      "need": 4.5
     },
     {
      "text": "קו טאו",
-     "worst": 12.9,
+     "worst": 13.24,
      "need": 3
     },
     {
      "text": "24 בדצמ׳ – 28 בדצמ׳",
-     "worst": 12.71,
+     "worst": 12.9,
      "need": 4.5
     },
     {
@@ -863,12 +1013,72 @@
    "money-dark-390": [
     {
      "text": "תקציב",
-     "worst": 5.78,
+     "worst": 3.03,
      "need": 3
     },
     {
+     "text": "תקציב לחופשה",
+     "worst": 11.13,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 7.32,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 11.3,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 12.19,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 8.12,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 13.03,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 11.02,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 11.99,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 13.01,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.04,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 5.84,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 7.26,
+     "need": 4.5
+    },
+    {
      "text": "LATISA",
-     "worst": 9.99,
+     "worst": 11.71,
      "need": 4.5
     }
    ],
@@ -900,7 +1110,7 @@
     },
     {
      "text": "תיק יד",
-     "worst": 6.15,
+     "worst": 6.13,
      "need": 3
     },
     {
@@ -925,7 +1135,7 @@
     },
     {
      "text": "0 מתוך 4 (0%)",
-     "worst": 7.15,
+     "worst": 7.17,
      "need": 4.5
     },
     {
@@ -1131,7 +1341,7 @@
     },
     {
      "text": "24 בדצמ׳ – 28 בדצמ׳",
-     "worst": 13.64,
+     "worst": 13.6,
      "need": 4.5
     },
     {
@@ -1146,7 +1356,7 @@
     },
     {
      "text": "03",
-     "worst": 9.86,
+     "worst": 10.04,
      "need": 4.5
     },
     {
@@ -1168,12 +1378,102 @@
    "money-dark-1440": [
     {
      "text": "תקציב",
-     "worst": 6.44,
+     "worst": 4.47,
      "need": 3
     },
     {
+     "text": "תקציב לחופשה",
+     "worst": 11.3,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 7.38,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 11.46,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 13.42,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 4.19,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 8.43,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 10.09,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 14.67,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 12.55,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.25,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 13.03,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.4,
+     "need": 4.5
+    },
+    {
+     "text": "התחייבות עתידית",
+     "worst": 11.27,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.23,
+     "need": 4.5
+    },
+    {
+     "text": "שמור לטיסה",
+     "worst": 12.65,
+     "need": 4.5
+    },
+    {
+     "text": "‏5,000 ‏₪",
+     "worst": 14.83,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 5.21,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 15.61,
+     "need": 4.5
+    },
+    {
      "text": "LATISA",
-     "worst": 11.98,
+     "worst": 12.45,
      "need": 4.5
     }
    ],
@@ -1419,6 +1719,92 @@
   "dark-360": true,
   "dark-390": true,
   "dark-1440": true
+ },
+ "TOTAL": {
+  "result": "PASS",
+  "light": {
+   "view": {
+    "showVisible": true,
+    "formHidden": true,
+    "amount": "‏20,000 ‏₪",
+    "fx": "בערך ‏5,405 ‏$ או ‏200,000 ‏฿",
+    "label": "תקציב לחופשה",
+    "penName": "עריכת התקציב",
+    "penW": 44,
+    "penH": 44,
+    "round": true
+   },
+   "opened": {
+    "formVisible": true,
+    "focused": true,
+    "showHidden": true
+   },
+   "back": {
+    "showVisible": true,
+    "amount": "‏21,000 ‏₪",
+    "focusPen": true
+   },
+   "before": {
+    "totalMinor": null,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": null
+   },
+   "after": {
+    "totalMinor": 2100000,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": "total"
+   },
+   "ok": true
+  },
+  "dark": {
+   "view": {
+    "showVisible": true,
+    "formHidden": true,
+    "amount": "‏20,000 ‏₪",
+    "fx": "בערך ‏5,405 ‏$ או ‏200,000 ‏฿",
+    "label": "תקציב לחופשה",
+    "penName": "עריכת התקציב",
+    "penW": 44,
+    "penH": 44,
+    "round": true
+   },
+   "opened": {
+    "formVisible": true,
+    "focused": true,
+    "showHidden": true
+   },
+   "back": {
+    "showVisible": true,
+    "amount": "‏21,000 ‏₪",
+    "focusPen": true
+   },
+   "before": {
+    "totalMinor": null,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": null
+   },
+   "after": {
+    "totalMinor": 2100000,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": "total"
+   },
+   "ok": true
+  }
+ },
+ "BARE": {
+  "result": "PASS",
+  "light": {
+   "hero": true,
+   "rates": true,
+   "head": true,
+   "track": "rgb(217, 199, 162)"
+  },
+  "dark": {
+   "hero": true,
+   "rates": true,
+   "head": true,
+   "track": "rgb(43, 42, 40)"
+  }
  },
  "OFFLINE": {
   "result": "PASS",

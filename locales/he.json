@@ -1232,6 +1232,8 @@
   "sbag.toLists": "לרשימות",
   "sbag.qty": "×{n}",
   "sbag.toCheck": "לבדוק",
+  "total.card": "תקציב לחופשה",
+  "total.edit": "עריכת התקציב",
   "total.label": "כמה כסף יש לך לחופשה?",
   "total.placeholder": "לדוגמה 15,000",
   "total.save": "שמירה",

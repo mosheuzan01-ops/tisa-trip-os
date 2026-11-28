@@ -191,19 +191,25 @@ test('D13-13: the total card colours: dark black with a thin gold line, light pl
   assert.match(strip(css()), /\.total-edit\s*\{[^}]*border-radius:\s*50%/, 'the pencil is round');
 });
 
-test('D13-14: the budget screen has no card plates and its title has no plate; the ring track is a stronger token', () => {
+test('D13-14: the budget screen has no card plates and its title no plate (both themes); the ring is stronger in light only', () => {
   const c = strip(css());
-  assert.match(c, /#panel-money[^{]*\.surface:not\(\.tabbar\):not\(\.money-total-card\)[^{]*\{[^}]*background:\s*none/, 'cards on the budget screen are bare');
+  const bare = rulesOf(c).filter(({ sel, body }) => /#panel-money[^,]*\.surface:not\(\.tabbar\):not\(\.money-total-card\)/.test(sel) && /background:\s*none/.test(body));
+  assert.ok(bare.length > 0 && bare.every(({ sel }) => !/data-theme="(light|dark)"/.test(sel)), 'cards on the budget screen are bare in both themes');
   const glass = rulesOf(c).filter(({ body }) => /var\(--glass-plate\)/.test(body)).map(({ sel }) => sel).join(' | ');
-  assert.doesNotMatch(glass, /#panel-money/, 'no glass behind the budget title');
-  assert.match(c, /#panel-money[^{]*\.ring-track\s*\{[^}]*stroke:\s*var\(--ring-track\)/);
-  const ring = tokensOf('--ring-track');
-  assert.ok(ring.light && ring.dark, 'ring track in both themes');
+  assert.doesNotMatch(glass, /#panel-money/, 'no plate behind the budget title');
+  assert.match(c, /\[data-theme="light"\][^{]*#panel-money[^{]*\.ring-track\s*\{[^}]*stroke:\s*var\(--ring-track\)/);
+  assert.ok(tokensOf('--ring-track').light, 'light ring track token');
+  assert.equal(tokensOf('--ring-track').dark, undefined, 'dark ring unchanged');
 });
 
-test('D13-15: glass only behind screen titles (not the brand, the route heads or the home tools head)', () => {
-  const glass = rulesOf(strip(css())).filter(({ body }) => /background:\s*var\(--glass-plate\)/.test(body)).map(({ sel }) => sel).join(' | ');
-  for (const part of ['.topbar .brand', '.stops-head', '#panel-home .tools-head']) assert.ok(!glass.includes(part), `${part} has no glass`);
+test('D13-15: glass only behind screen titles; the brand and the home tools head keep a plate in dark only (bright gold image)', () => {
+  const rules = rulesOf(strip(css())).filter(({ body }) => /background:\s*var\(--glass-plate\)/.test(body));
+  const glass = rules.map(({ sel }) => sel).join(' | ');
+  assert.ok(!glass.includes('.stops-head'), 'the route heads have no glass');
+  for (const part of ['.topbar .brand', '#panel-home .tools-head']) {
+    const with_ = rules.filter(({ sel }) => sel.includes(part));
+    assert.ok(with_.every(({ sel }) => /\[data-theme="dark"\]/.test(sel)), `${part}: glass in dark only`);
+  }
 });
 
 test('D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades', () => {

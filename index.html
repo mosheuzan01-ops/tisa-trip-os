@@ -404,6 +404,12 @@
 
         <!-- 1.0.1 (owner decision, docs/BUDGET_AND_START.md): one total is the budget. Whole shekels; dollars and baht shown small. -->
         <section class="card surface money-total-card" aria-labelledby="total-label">
+          <div class="total-show" data-slot="total-show" hidden>
+            <p class="total-show-label" data-i18n="total.card">תקציב לחופשה</p>
+            <p class="total-show-amount ltr" data-slot="total-amount"></p>
+            <p class="total-show-fx" data-slot="total-show-fx"></p>
+            <button class="total-edit" type="button" data-action="total-edit" data-i18n-label="total.edit" aria-label="עריכת התקציב"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-edit"/></svg></button>
+          </div>
           <form class="total-form" data-form="total" novalidate>
             <label class="field"><span id="total-label" data-i18n="total.label">כמה כסף יש לך לחופשה?</span>
               <span class="total-input"><input class="ltr" type="text" name="total" inputmode="numeric" autocomplete="off" aria-describedby="total-fx total-error" data-i18n-placeholder="total.placeholder" placeholder="לדוגמה 15,000"><span class="total-cur" aria-hidden="true">₪</span></span>
