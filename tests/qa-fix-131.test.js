@@ -16,7 +16,8 @@ test('Q1 budget figures: a total wider than its card is shrunk to fit, never pus
   assert.match(readText('src/js/fit-figures.js'), /export function fitFigures\(slots\)/);
   const js = readText('src/js/money-view.js');
   assert.match(js, /const FIT_SLOTS = \{ 'total-amount': 'box', 'money-free': 'screen' \}/);
-  assert.match(js, /new ResizeObserver\(\(\) => fitFigures\(FIT_SLOTS\)\)/);
+  assert.match(js, /new ResizeObserver\(refit\)/);
+  assert.match(js, /const refit = \(\) => \{ if \(moneyRendered\) requestAnimationFrame\(\(\) => fitFigures\(FIT_SLOTS\)\); \};/);
   assert.match(readText('sw.js'), /'\.\/src\/js\/fit-figures\.js'/);
 });
 
