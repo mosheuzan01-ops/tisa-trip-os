@@ -51,10 +51,12 @@ test('Q5 reduced motion: the setup card never transitions its place when the hom
   assert.match(readText('src/css/main.css'), /@media \(prefers-reduced-motion: reduce\) \{\n  \.card\.surface, \.setup, /);
 });
 
-test('Q4 version 1.3.1 everywhere it appears', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.1');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.3.1');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.1'/);
+// 1.3.2: the exact version is pinned by tests/qa-132.test.js; here, the same version in all three places
+test('Q4 version 1.3.1 or later, the same everywhere it appears', () => {
+  const v = JSON.parse(readText('package.json')).version;
+  assert.match(v, /^1\.3\.([1-9]|\d{2,})$|^1\.([4-9]|\d{2,})\.\d+$|^([2-9]|\d{2,})\.\d+\.\d+$/);
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, v);
+  assert.ok(readText('sw.js').includes(`VERSION = '${v}'`));
 });
 
 // Owner, 2026-11-28 (00:29 IL): the home hero has no card. "הטיול שלכם:" and the country under it sit straight on the
