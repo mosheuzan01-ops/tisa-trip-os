@@ -40,6 +40,7 @@
 | מרקם זהב (בית, כהה) | `assets/bg/home-dark-gold.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `5af42e84f31d52d53b662f31bbef00a3202cb54d1ccad25add0ad9012d061d72` |
 | חוף וים (מסלול, בהיר) | `assets/bg/route-light-sea.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `0349b8c88c5111d675a59fca3730532475c1aaeae36416e3b4fe59a3e87109f2` |
 | שקיעה וסערה (מסלול, כהה) | `assets/bg/route-dark-storm.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `1c28757153bfddde610cfe38ac97d3df1d79d99ed0598f150ef1275ff27d82a4` |
+| חוף בערפל (בית, בהיר, מ-1.3.2) | `assets/bg/home-light-beach.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `d0b0fc1cc72919632004d35534d943249d5d695a7cce75a7d68b4594c0aa7603` |
 
 - **הקבצים כמו שהתקבלו:** בלי דחיסה מחדש ובלי עריכה, כדי לשמור את המטא-דאטה (IPTC/XMP מסמן `trainedAlgorithmicMedia`, כלומר נוצר בבינה מלאכותית). `tests/design-130.test.js` (D13-6) נכשלת אם בייט אחד משתנה.
 - **מקומי:** נטענים מהאתר עצמו ונשמרים במטמון האופליין (`sw.js`). אין טעינה מרשת חיצונית.

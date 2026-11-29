@@ -24,6 +24,8 @@ const BG = {
   'assets/bg/home-dark-gold.webp': '5af42e84f31d52d53b662f31bbef00a3202cb54d1ccad25add0ad9012d061d72',
   'assets/bg/route-light-sea.webp': '0349b8c88c5111d675a59fca3730532475c1aaeae36416e3b4fe59a3e87109f2',
   'assets/bg/route-dark-storm.webp': '1c28757153bfddde610cfe38ac97d3df1d79d99ed0598f150ef1275ff27d82a4',
+  // 1.3.2 (owner, 2026-11-29): the light home background, the owner's own image, byte for byte
+  'assets/bg/home-light-beach.webp': 'd0b0fc1cc72919632004d35534d943249d5d695a7cce75a7d68b4594c0aa7603',
 };
 
 test('D13-1: the second colour is a token in both themes, with the owner values', () => {
@@ -146,7 +148,7 @@ test('D13-10: storage keys and the data layer are untouched by the redesign', ()
 
 test('D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)', () => {
   const c = strip(css());
-  const want = { home: 'home-light-mist', itinerary: 'route-light-sea', money: 'home-light-mist', checklist: 'route-light-sea', tools: 'home-light-mist' };
+  const want = { home: 'home-light-beach', itinerary: 'route-light-sea', money: 'home-light-mist', checklist: 'route-light-sea', tools: 'home-light-mist' };
   const dark = { home: 'home-dark-gold', itinerary: 'route-dark-storm', money: 'home-dark-gold', checklist: 'route-dark-storm', tools: 'home-dark-gold' };
   for (const [panel, img] of Object.entries(want)) {
     for (const [theme, file] of [['light', img], ['dark', dark[panel]]]) {
@@ -210,8 +212,13 @@ test('D13-15: glass only behind screen titles; the brand and the home tools head
   assert.ok(!glass.includes('.stops-head'), 'the route heads have no glass');
   for (const part of ['.topbar .brand', '#panel-home .tools-head']) {
     const with_ = rules.filter(({ sel }) => sel.includes(part));
-    assert.ok(with_.every(({ sel }) => /\[data-theme="dark"\]/.test(sel)), `${part}: glass in dark only`);
+    // 1.3.2 (owner, 2026-11-29): the brand also keeps the plate on the light home, over the palm leaves of the beach image
+    const ok = ({ sel }) => /\[data-theme="dark"\]/.test(sel) || (part === '.topbar .brand' && /\[data-theme="light"\][^{]*:has\(#panel-home:not\(\[hidden\]\)\)/.test(sel));
+    assert.ok(with_.every(ok), `${part}: glass in dark only (the brand also on the light home)`);
   }
+  // 1.3.2 (owner, 2026-11-29): the route, lists and tools titles have no plate
+  const titles = rulesOf(strip(css())).filter(({ sel }) => sel.includes('#panel-tools > .itin-head') && !/\.(display|muted)/.test(sel));
+  assert.ok(titles.some(({ body }) => /background:\s*none/.test(body) && /backdrop-filter:\s*none/.test(body)), 'the three screen titles lose their plate');
 });
 
 test('D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades', () => {
