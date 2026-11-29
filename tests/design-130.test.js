@@ -24,6 +24,8 @@ const BG = {
   'assets/bg/home-dark-gold.webp': '5af42e84f31d52d53b662f31bbef00a3202cb54d1ccad25add0ad9012d061d72',
   'assets/bg/route-light-sea.webp': '0349b8c88c5111d675a59fca3730532475c1aaeae36416e3b4fe59a3e87109f2',
   'assets/bg/route-dark-storm.webp': '1c28757153bfddde610cfe38ac97d3df1d79d99ed0598f150ef1275ff27d82a4',
+  // 1.3.2 (owner, 2026-11-29): the light home background, the owner's own image, byte for byte
+  'assets/bg/home-light-beach.webp': 'd0b0fc1cc72919632004d35534d943249d5d695a7cce75a7d68b4594c0aa7603',
 };
 
 test('D13-1: the second colour is a token in both themes, with the owner values', () => {
@@ -146,7 +148,7 @@ test('D13-10: storage keys and the data layer are untouched by the redesign', ()
 
 test('D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)', () => {
   const c = strip(css());
-  const want = { home: 'home-light-mist', itinerary: 'route-light-sea', money: 'home-light-mist', checklist: 'route-light-sea', tools: 'home-light-mist' };
+  const want = { home: 'home-light-beach', itinerary: 'route-light-sea', money: 'home-light-mist', checklist: 'route-light-sea', tools: 'home-light-mist' };
   const dark = { home: 'home-dark-gold', itinerary: 'route-dark-storm', money: 'home-dark-gold', checklist: 'route-dark-storm', tools: 'home-dark-gold' };
   for (const [panel, img] of Object.entries(want)) {
     for (const [theme, file] of [['light', img], ['dark', dark[panel]]]) {

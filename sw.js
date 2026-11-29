@@ -13,6 +13,7 @@ const PRECACHE = [
   './src/css/design.css',
   './src/css/design-130.css',
   './assets/bg/home-light-mist.webp',
+  './assets/bg/home-light-beach.webp',
   './assets/bg/home-dark-gold.webp',
   './assets/bg/route-light-sea.webp',
   './assets/bg/route-dark-storm.webp',

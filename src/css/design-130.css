@@ -12,7 +12,8 @@
    ===================================================================== */
 
 /* ---------- backgrounds: the owner's four images, local and precached, under a veil from tokens.css ---------- */
-html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-light-mist.webp") center 72% / cover no-repeat, var(--bg); }
+/* 1.3.2 (owner, 2026-11-29): light home = the beach image, full, centred, cover (trees on the right, the cliff left of centre) */
+html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-light-beach.webp") center / cover no-repeat, var(--bg); }
 html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-home:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-dark-gold.webp") 62% 30% / cover no-repeat, var(--bg); }
 html[data-theme="light"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center 58% / cover no-repeat, var(--bg); }
 html[data-theme="dark"][data-theme][data-theme][data-theme]:has(#panel-itinerary:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center 44% / cover no-repeat, var(--bg); }
@@ -64,6 +65,8 @@ html[data-theme][data-theme] #panel-tools .tools-tab-tile .icon { box-shadow: no
 html[data-theme][data-theme] :is(.topbar .brand-word, #panel-itinerary .stops-head, #panel-home .tools-head) { text-shadow: var(--halo); }
 /* dark: the gold image is bright behind the brand and the home tools head, so these two keep a small dark plate (4.5:1 measured) */
 html[data-theme="dark"][data-theme] .topbar .brand { padding: 4px 12px 4px 6px; border-radius: 999px; background: var(--glass-plate); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* 1.3.2: on the light beach image the palm leaves sit behind the brand, so on the light home the brand keeps the same small plate (4.5:1) */
+html[data-theme="light"][data-theme]:has(#panel-home:not([hidden])) .topbar .brand { padding: 4px 12px 4px 6px; border-radius: 999px; background: var(--glass-plate); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 html[data-theme="dark"][data-theme] #panel-home .tools-head { padding: 8px 14px; border-radius: 14px; background: var(--glass-plate); box-shadow: inset 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 /* 1.3.2 (owner, 2026-11-29): the route, lists and tools titles lose their glass plate and sit on the background with the halo,
    like the budget title. Only the plate goes: the cards, lists and content below keep their frames. */

@@ -38,8 +38,8 @@ const TIME = '2030-12-26T05:00:00Z';
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
 // owner decision 2026-11-28: a background on all five screens (mist/gold: home, budget, tools; sea/storm: route, lists)
-const MIST = { light: 'home-light-mist.webp', dark: 'home-dark-gold.webp' }; const SEA = { light: 'route-light-sea.webp', dark: 'route-dark-storm.webp' };
-const IMG = { home: MIST, itinerary: SEA, money: MIST, checklist: SEA, tools: MIST };
+const MIST = { light: 'home-light-mist.webp', dark: 'home-dark-gold.webp' }; const BEACH = { light: 'home-light-beach.webp', dark: 'home-dark-gold.webp' }; const SEA = { light: 'route-light-sea.webp', dark: 'route-dark-storm.webp' };
+const IMG = { home: BEACH, itinerary: SEA, money: MIST, checklist: SEA, tools: MIST };
 
 async function open(browser, base, { theme, w, h = 900, tab = 'home', sw = false }) {
   const seed = await sampleState();
