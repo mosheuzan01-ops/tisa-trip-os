@@ -8,6 +8,7 @@
 //           4.5:1 (3:1 for large text) at its worst pixel; home and route, light and dark, 390 and 1440
 //           KNOWN (owner, 2026-11-28, 1.3.1): the home hero title sits on the image with its halo only, by the owner's choice;
 //           it is still measured and reported under knownHero, but does not fail the check (docs/RULES.md, rule 7)
+//           KNOWN (owner, 2026-11-29, 1.3.2): the tools title in dark, gold on the gold image with its halo only, the same way
 // FILL      the second colour as a fill (NOW tag) carries dark ink, 4.5:1 or more; light teal is never text
 // MIX       dark theme: no component shows gold and orange together (the pass excluded)
 // NAME      the budget tab and screen say "תקציב"; the route is still #/money and the panel #panel-money
@@ -92,7 +93,7 @@ async function textOnImage(page, panel) {
       el.setAttribute('data-qa-con', clipText ? 'clip' : 'text');
       const colors = clipText ? (cs.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []) : [cs.color];
       const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700;
-      out.push({ n, text: el.textContent.trim().slice(0, 24), known: !!el.closest('#panel-home .hero'), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: Math.max(0, cb.y), width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: Math.min(cb.h, innerHeight - Math.max(0, cb.y)) } });
+      out.push({ n, text: el.textContent.trim().slice(0, 24), known: !!el.closest('#panel-home .hero') || (document.documentElement.dataset.theme === 'dark' && !!el.closest('#panel-tools > .itin-head')), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: Math.max(0, cb.y), width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: Math.min(cb.h, innerHeight - Math.max(0, cb.y)) } });
       n += 1;
     }
     return out;

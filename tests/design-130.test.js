@@ -212,8 +212,13 @@ test('D13-15: glass only behind screen titles; the brand and the home tools head
   assert.ok(!glass.includes('.stops-head'), 'the route heads have no glass');
   for (const part of ['.topbar .brand', '#panel-home .tools-head']) {
     const with_ = rules.filter(({ sel }) => sel.includes(part));
-    assert.ok(with_.every(({ sel }) => /\[data-theme="dark"\]/.test(sel)), `${part}: glass in dark only`);
+    // 1.3.2 (owner, 2026-11-29): the brand also keeps the plate on the light home, over the palm leaves of the beach image
+    const ok = ({ sel }) => /\[data-theme="dark"\]/.test(sel) || (part === '.topbar .brand' && /\[data-theme="light"\][^{]*:has\(#panel-home:not\(\[hidden\]\)\)/.test(sel));
+    assert.ok(with_.every(ok), `${part}: glass in dark only (the brand also on the light home)`);
   }
+  // 1.3.2 (owner, 2026-11-29): the route, lists and tools titles have no plate
+  const titles = rulesOf(strip(css())).filter(({ sel }) => sel.includes('#panel-tools > .itin-head') && !/\.(display|muted)/.test(sel));
+  assert.ok(titles.some(({ body }) => /background:\s*none/.test(body) && /backdrop-filter:\s*none/.test(body)), 'the three screen titles lose their plate');
 });
 
 test('D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades', () => {
