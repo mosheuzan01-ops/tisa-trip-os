@@ -1,0 +1,289 @@
+{
+ "F135-1 fonts load": {
+  "result": "PASS",
+  "loaded": {
+   "home-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "itinerary-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "money-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "checklist-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "tools-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "info-light-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "home-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "itinerary-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "money-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "checklist-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "tools-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "info-light-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "home-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "itinerary-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "money-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "checklist-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "tools-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "info-dark-390": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "home-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "itinerary-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "money-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "checklist-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "tools-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ],
+   "info-dark-1440": [
+    "FreeSerif",
+    "Heebo",
+    "Plex Mono"
+   ]
+  }
+ },
+ "F135-2 woff2 only": {
+  "result": "PASS",
+  "requests": [
+   "assets/fonts/Heebo-VF.woff2",
+   "assets/fonts/FreeSerifBold-subset.woff2",
+   "assets/fonts/IBMPlexMono-Medium.woff2"
+  ]
+ },
+ "F135-3 same pixels before and after": {
+  "result": "PASS",
+  "screens": {
+   "home-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 815880,
+    "maxDelta": 0
+   },
+   "itinerary-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 834210,
+    "maxDelta": 0
+   },
+   "money-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 826020,
+    "maxDelta": 0
+   },
+   "checklist-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 3034200,
+    "maxDelta": 0
+   },
+   "tools-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 360360,
+    "maxDelta": 0
+   },
+   "info-light-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 7114380,
+    "maxDelta": 0
+   },
+   "home-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2082240,
+    "maxDelta": 0
+   },
+   "itinerary-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2995200,
+    "maxDelta": 0
+   },
+   "money-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2784960,
+    "maxDelta": 0
+   },
+   "checklist-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 6962400,
+    "maxDelta": 0
+   },
+   "tools-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 1296000,
+    "maxDelta": 0
+   },
+   "info-light-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 20684160,
+    "maxDelta": 0
+   },
+   "home-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 822120,
+    "maxDelta": 0
+   },
+   "itinerary-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 834210,
+    "maxDelta": 0
+   },
+   "money-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 826020,
+    "maxDelta": 0
+   },
+   "checklist-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 3034200,
+    "maxDelta": 0
+   },
+   "tools-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 360360,
+    "maxDelta": 0
+   },
+   "info-dark-390": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 7114380,
+    "maxDelta": 0
+   },
+   "home-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2082240,
+    "maxDelta": 0
+   },
+   "itinerary-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2995200,
+    "maxDelta": 0
+   },
+   "money-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 2784960,
+    "maxDelta": 0
+   },
+   "checklist-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 6962400,
+    "maxDelta": 0
+   },
+   "tools-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 1296000,
+    "maxDelta": 0
+   },
+   "info-dark-1440": {
+    "sameSize": true,
+    "diff": 0,
+    "checked": 20684160,
+    "maxDelta": 0
+   }
+  }
+ },
+ "F135-4 no errors, nothing leaves the machine": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

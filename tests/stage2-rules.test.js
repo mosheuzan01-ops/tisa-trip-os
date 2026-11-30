@@ -88,7 +88,7 @@ test('B9: the service worker precaches every file the app needs', () => {
   const list = JSON.parse(/const PRECACHE = (\[[\s\S]*?\]);/.exec(sw)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
   const needed = [
     './', './index.html', './manifest.webmanifest',
-    ...['src', 'locales', 'config', 'data', 'assets', 'icons'].flatMap((dir) => listFiles(dir, ['.js', '.css', '.json', '.svg', '.ttf', '.png']).map((f) => `./${f}`)),
+    ...['src', 'locales', 'config', 'data', 'assets', 'icons'].flatMap((dir) => listFiles(dir, ['.js', '.css', '.json', '.svg', '.ttf', '.woff2', '.png']).map((f) => `./${f}`)),
   ].filter((f) => !f.endsWith('brand.js') && !f.endsWith('brand.css'));
   for (const f of needed) assert.ok(list.includes(f), `sw.js does not precache ${f}`);
   for (const f of list) if (f !== './') assert.ok(existsSync(join(ROOT, f)), `sw.js lists a missing file ${f}`);
