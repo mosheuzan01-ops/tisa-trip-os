@@ -26,10 +26,11 @@ const NEW_BG = {
   'assets/bg/tools-dark-lagoon.webp': '131eeed158f91320a743e8e35987ea34ffda5b0e652edd27e0847da5f2619311',
 };
 
-test('Q133-1 version 1.3.3 everywhere it appears', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.3');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.3.3');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.3'/);
+// 1.3.4: the exact version is pinned by tests/info-134.test.js (Q134-1); here, the same version in all three places
+test('Q133-1 one version everywhere it appears', () => {
+  const v = JSON.parse(readText('package.json')).version;
+  assert.equal(readJson('config/app.config.json').appVersion, v);
+  assert.ok(readText('sw.js').includes(`VERSION = '${v}'`));
 });
 
 test('Q133-2 the two new backgrounds are the owner images, credited and precached; the originals are kept', () => {

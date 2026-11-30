@@ -1,0 +1,15 @@
+PASS NT1 no account: an empty name is refused; "New trip" adds a second trip on this device only, shown in the choice; the old trip is unchanged
+PASS NT2 no account: the trip choice switches back to the old trip, and a reload keeps both trips and the old trip as it was
+PASS HOME four shortcuts kept, titled "קיצורי דרך"; no admin notice without an account
+PASS NAV1 five tabs (home, itinerary, budget, lists, tools): each shows its screen and is lit; arrow keys reach all five
+PASS NAV2 #/tools: "כלים", "מבט על כל הטיול", the five global tools; each opens its own screen with the tools tab lit; the itinerary no longer lists them
+PASS LAY 360, 390 and 1440: five tabs, no sideways scroll, no label cut, each tab at least 44px tall and wide
+PASS AD1 a regular user: no pending notice, no admin_* call, admin-view.js never loaded
+PASS AD2 the admin: the home notice and the "Admin" button show 2 pending; a reload uses the cache (no second admin_list_users)
+PASS AD3 a pending user: an explanation to approve first, and no "add to a trip"
+PASS AD4 "add to a trip": only the admin's own trip is offered (not another user's), after a confirm, through share_trip; then not offered again
+PASS AD5 block: the confirm says the account and data stay; blocked users are in a closed "חסומים (N)" group that opens; unblock brings the user back
+PASS AD6 no pending users left: the notice and the badge are hidden
+PASS SH1 the share dialog: an account alone does not add anyone to a trip
+PASS ERRORS no page error
+14/14 pass

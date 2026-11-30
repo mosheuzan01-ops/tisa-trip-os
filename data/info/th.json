@@ -1,6 +1,6 @@
 {
  "id": "th",
- "checkedAt": "2026-11-22",
+ "checkedAt": "2026-11-30",
  "sources": {
   "thgov-phones": {
    "title": {
@@ -8,7 +8,8 @@
     "en": "Thai government (thailand.go.th): important phone numbers"
    },
    "url": "https://www.thailand.go.th/issue-focus-detail/009_152",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30",
+   "type": "government"
   },
   "thgov-emergency": {
    "title": {
@@ -16,7 +17,8 @@
     "en": "Thai government (thailand.go.th): emergency numbers"
    },
    "url": "https://www.thailand.go.th/guide-book-detail/009-017",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30",
+   "type": "government"
   },
   "uk-fcdo": {
    "title": {
@@ -24,7 +26,8 @@
     "en": "UK government (GOV.UK): getting help in Thailand"
    },
    "url": "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30",
+   "type": "government"
   },
   "au-smartraveller": {
    "title": {
@@ -32,7 +35,8 @@
     "en": "Australian government (Smartraveller): Thailand"
    },
    "url": "https://www.smartraveller.gov.au/destinations/asia/thailand",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-30",
+   "type": "government"
   },
   "chabad-bkk": {
    "title": {
@@ -40,7 +44,8 @@
     "en": "Chabad Thailand: Chabad House Bangkok"
    },
    "url": "https://chabadthailand.co.il/houses/bangkok/",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "bh-dir-bangkok": {
    "title": {
@@ -48,7 +53,8 @@
     "en": "Bangkok Hospital: hospital directory, Bangkok"
    },
    "url": "https://www.bangkokhospital.com/en/directory?area=bangkok",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "bh-dir-south": {
    "title": {
@@ -56,7 +62,8 @@
     "en": "Bangkok Hospital: hospital directory, south"
    },
    "url": "https://www.bangkokhospital.com/en/directory?area=south",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "bh-samui-er": {
    "title": {
@@ -64,7 +71,8 @@
     "en": "Bangkok Hospital Samui: trauma and emergency department"
    },
    "url": "https://www.bangkokhospital.com/en/samui/center-clinic/trauma/trauma-and-emergency-departmen-bsh/overview",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "bh-phangan": {
    "title": {
@@ -72,7 +80,8 @@
     "en": "Bangkok Hospital Samui: Phangan International Hospital"
    },
    "url": "https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "krabi-nakharin": {
    "title": {
@@ -80,7 +89,8 @@
     "en": "Krabi Nakharin International Hospital official site"
    },
    "url": "https://www.krabinakharin.co.th/",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
   },
   "nakornping": {
    "title": {
@@ -88,7 +98,201 @@
     "en": "Nakornping Hospital official site"
    },
    "url": "https://www.nkp-hospital.go.th/th/",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-11-22",
+   "type": "organization"
+  },
+  "uk-fcdo-safety": {
+   "title": {
+    "he": "ממשלת בריטניה (GOV.UK): בטיחות וחוקים בתאילנד",
+    "en": "UK government (GOV.UK): safety and security in Thailand"
+   },
+   "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+   "checkedAt": "2026-11-30",
+   "type": "government"
+  },
+  "tat-visitor": {
+   "title": {
+    "he": "רשות התיירות של תאילנד (TAT Newsroom): מידע למבקרים",
+    "en": "Tourism Authority of Thailand (TAT Newsroom): visitor information"
+   },
+   "url": "https://www.tatnews.org/visitor-information/",
+   "checkedAt": "2026-11-30",
+   "type": "tourism-authority"
+  },
+  "tat-phrases": {
+   "title": {
+    "he": "רשות התיירות של תאילנד (TAT Newsroom): 10 ביטויים בתאית",
+    "en": "Tourism Authority of Thailand (TAT Newsroom): 10 essential Thai phrases"
+   },
+   "url": "https://www.tatnews.org/2024/10/10-essential-thai-phrases-every-tourist-should-know/",
+   "checkedAt": "2026-11-30",
+   "type": "tourism-authority"
+  },
+  "thgov-temples": {
+   "title": {
+    "he": "ממשלת תאילנד (thailand.go.th): מדריך לביקור במקדשים",
+    "en": "Thai government (thailand.go.th): Thai Temple Travel Guide"
+   },
+   "url": "https://thailand.go.th/public/visit-thailand-detail/009_138",
+   "checkedAt": "2026-11-30",
+   "type": "government"
+  },
+  "thgov-customs": {
+   "title": {
+    "he": "ממשלת תאילנד (thailand.go.th): מה כדאי לדעת לפני טיול בתאילנד",
+    "en": "Thai government (thailand.go.th): things you should know before traveling to Thailand"
+   },
+   "url": "https://thailand.go.th/issue-focus-detail/009_026",
+   "checkedAt": "2026-11-30",
+   "type": "government",
+   "citesNote": {
+    "he": "בתחתית הדף כתוב \"Source: Holiday Inn Pattaya\", כלומר האתר הממשלתי מצטט מקור לא ממשלתי.",
+    "en": "The page footer reads \"Source: Holiday Inn Pattaya\": the government site cites a non-government source."
+   }
+  },
+  "wkt-sawatdi": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): สวัสดี",
+    "en": "Wiktionary (community-edited dictionary): สวัสดี"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-khop-khun": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ขอบคุณ",
+    "en": "Wiktionary (community-edited dictionary): ขอบคุณ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%AD%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%93",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-mai-pen-rai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ไม่เป็นไร",
+    "en": "Wiktionary (community-edited dictionary): ไม่เป็นไร"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%A3",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-chai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ใช่",
+    "en": "Wiktionary (community-edited dictionary): ใช่"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%83%E0%B8%8A%E0%B9%88",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-thao-rai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): เท่าไร",
+    "en": "Wiktionary (community-edited dictionary): เท่าไร"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%84%E0%B8%A3",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-hong-nam": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ห้องน้ำ",
+    "en": "Wiktionary (community-edited dictionary): ห้องน้ำ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-thi-nai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ที่ไหน",
+    "en": "Wiktionary (community-edited dictionary): ที่ไหน"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%AB%E0%B8%99",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-chuai-duai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ช่วยด้วย",
+    "en": "Wiktionary (community-edited dictionary): ช่วยด้วย"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-a-roi": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): อร่อย",
+    "en": "Wiktionary (community-edited dictionary): อร่อย"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%A2",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-mak": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): มาก",
+    "en": "Wiktionary (community-edited dictionary): มาก"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%A1%E0%B8%B2%E0%B8%81",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-ao": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): เอา",
+    "en": "Wiktionary (community-edited dictionary): เอา"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%AD%E0%B8%B2",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-an-ni": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): อันนี้",
+    "en": "Wiktionary (community-edited dictionary): อันนี้"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-kho-thot": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ขอโทษ",
+    "en": "Wiktionary (community-edited dictionary): ขอโทษ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%AD%E0%B9%82%E0%B8%97%E0%B8%A9",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-khrap": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ครับ",
+    "en": "Wiktionary (community-edited dictionary): ครับ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-kha-falling": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ค่ะ",
+    "en": "Wiktionary (community-edited dictionary): ค่ะ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B9%88%E0%B8%B0",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
+  },
+  "wkt-kha-high": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): คะ",
+    "en": "Wiktionary (community-edited dictionary): คะ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%B0",
+   "checkedAt": "2026-11-30",
+   "type": "community-dictionary"
   }
  },
  "emergency": [
@@ -98,10 +302,14 @@
    "value": "1669",
    "status": "verified-official",
    "source": "thgov-phones",
-   "checkedAt": "2026-11-22",
+   "checkedAt": "2026-11-30",
    "label": {
     "he": "אמבולנס וחילוץ",
     "en": "Ambulance and rescue"
+   },
+   "use": {
+    "he": "פציעה, מחלה פתאומית או תאונה: אמבולנס וחילוץ (המכון הלאומי לרפואת חירום).",
+    "en": "Injury, sudden illness or an accident: ambulance and rescue (National Institute of Emergency Medicine)."
    }
   },
   {
@@ -110,11 +318,16 @@
    "value": "191",
    "status": "verified-official",
    "source": "thgov-phones",
-   "checkedAt": "2026-11-22",
+   "checkedAt": "2026-11-30",
    "label": {
     "he": "משטרה (כל מקרה דחוף)",
     "en": "Police (any urgent matter)"
-   }
+   },
+   "use": {
+    "he": "כל מקרה דחוף. לפי ממשלת בריטניה, 191 הוא גם מספר כללי לאמבולנס, לכיבוי אש ולמשטרה.",
+    "en": "Any urgent matter. The UK government also lists 191 as a general number for ambulance, fire and police."
+   },
+   "useSource": "uk-fcdo"
   },
   {
    "key": "fire",
@@ -122,14 +335,18 @@
    "value": "199",
    "status": "verified-official",
    "source": "uk-fcdo",
-   "checkedAt": "2026-11-22",
+   "checkedAt": "2026-11-30",
    "label": {
     "he": "כיבוי אש",
     "en": "Fire"
    },
    "note": {
-    "he": "גם ממשלת אוסטרליה מציינת 199. בדף של ממשלת תאילנד מופיע 1155 לשריפה, וזו כנראה טעות בדף.",
-    "en": "The Australian government also lists 199. The Thai government page lists 1155 for fire, likely an error on that page."
+    "he": "המספר מאומת מול ממשלת בריטניה. במקורות יש סתירה, והיא מתועדת במסמך המקורות של האפליקציה.",
+    "en": "Verified against the UK government. The sources disagree; the conflict is documented in the app's sources file."
+   },
+   "use": {
+    "he": "שריפה. אפשר לחייג גם 191, המספר הכללי.",
+    "en": "Fire. You can also dial 191, the general number."
    }
   },
   {
@@ -138,11 +355,16 @@
    "value": "1155",
    "status": "verified-official",
    "source": "thgov-phones",
-   "checkedAt": "2026-11-22",
+   "checkedAt": "2026-11-30",
    "label": {
     "he": "משטרת תיירים",
     "en": "Tourist Police"
-   }
+   },
+   "use": {
+    "he": "עזרה לתיירים מול המשטרה. לפי רשות התיירות (TAT), זמינה 24 שעות ביממה.",
+    "en": "Help for tourists from the police. According to TAT, available 24 hours a day."
+   },
+   "useSource": "tat-visitor"
   },
   {
    "key": "tourist-info",
@@ -150,14 +372,14 @@
    "value": "1672",
    "status": "verified-official",
    "source": "thgov-phones",
-   "checkedAt": "2026-11-22",
+   "checkedAt": "2026-11-30",
    "label": {
     "he": "מידע וסיוע לתיירים (TAT)",
     "en": "Tourist information and help (TAT)"
    },
-   "note": {
-    "he": "לעזרה ומידע, לא למקרה חירום.",
-    "en": "For help and information, not for emergencies."
+   "use": {
+    "he": "מרכז המידע לתיירים של רשות התיירות (TAT): מידע ועזרה. שעות הפעילות לא אומתו. במקרה חירום: 191, 1669 או 1155.",
+    "en": "TAT Tourism Information Center: information and help. Opening hours are not verified. In an emergency: 191, 1669 or 1155."
    }
   }
  ],
@@ -1012,19 +1234,587 @@
   ]
  },
  "phrases": {
-  "status": "hidden",
-  "items": [],
+  "status": "verified-official",
+  "items": [
+   {
+    "key": "sawatdi",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-sawatdi"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "สวัสดี",
+     "latin": "sa-wat-di",
+     "he": "סַה-וַאט-דִי"
+    },
+    "meaning": {
+     "he": "שלום",
+     "en": "Hello"
+    },
+    "when": {
+     "he": "ברכה בפגישה ובפרידה, וגם כשעונים לטלפון.",
+     "en": "A greeting when meeting or leaving, and when answering the phone."
+    }
+   },
+   {
+    "key": "khop-khun",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-khop-khun"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ขอบคุณ",
+     "latin": "khop-khun",
+     "he": "קוֹפּ-קוּן"
+    },
+    "meaning": {
+     "he": "תודה",
+     "en": "Thank you"
+    },
+    "when": {
+     "he": "כשמודים על עזרה, שירות או מתנה.",
+     "en": "When thanking for help, service or a gift."
+    }
+   },
+   {
+    "key": "mai-pen-rai",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-mai-pen-rai"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ไม่เป็นไร",
+     "latin": "mai-pen-rai",
+     "he": "מַאי-פֶּן-רַאי"
+    },
+    "meaning": {
+     "he": "לא נורא, אין בעיה",
+     "en": "Never mind, no problem"
+    },
+    "when": {
+     "he": "כדי להרגיע שהכול בסדר. בשפת דיבור גם סירוב מנומס (\"לא, תודה\").",
+     "en": "To reassure that all is fine. In casual speech also a polite refusal (\"no, thank you\")."
+    }
+   },
+   {
+    "key": "chai-mai-chai",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-chai"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ใช่ / ไม่ใช่",
+     "latin": "chai / mai-chai",
+     "he": "צַ'אי / מַאי-צַ'אי"
+    },
+    "meaning": {
+     "he": "כן, נכון / לא, לא נכון",
+     "en": "Yes, right / No, not right"
+    },
+    "when": {
+     "he": "כדי לאשר או להכחיש משהו.",
+     "en": "To confirm or deny something."
+    }
+   },
+   {
+    "key": "thao-rai",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-thao-rai"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "เท่าไร",
+     "latin": "thao-rai",
+     "he": "תָאוֹ-רַאי"
+    },
+    "meaning": {
+     "he": "כמה (זה עולה)?",
+     "en": "How much?"
+    },
+    "when": {
+     "he": "כששואלים מחיר, בקניות ובשווקים. בדיבור כותבים גם เท่าไหร่.",
+     "en": "When asking how much something is, in shops and markets. In speech also written เท่าไหร่."
+    }
+   },
+   {
+    "key": "hong-nam",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-hong-nam",
+     "wkt-thi-nai"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ห้องน้ำอยู่ที่ไหน",
+     "latin": "hong-nam yu thi-nai",
+     "he": "הוֹנְג-נַאם יוּ תִי-נַאי"
+    },
+    "meaning": {
+     "he": "איפה השירותים?",
+     "en": "Where is the bathroom?"
+    },
+    "when": {
+     "he": "כשמחפשים שירותים.",
+     "en": "When looking for a restroom."
+    }
+   },
+   {
+    "key": "chuai-duai",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-chuai-duai"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ช่วยด้วย",
+     "latin": "chuai-duai",
+     "he": "צ'וּאַי-דוּאַי"
+    },
+    "meaning": {
+     "he": "הצילו! עזרה!",
+     "en": "Help!"
+    },
+    "when": {
+     "he": "קריאה דחופה לעזרה. במקרה חירום לחייג גם 191 או 1669.",
+     "en": "An urgent call for help. In an emergency also dial 191 or 1669."
+    }
+   },
+   {
+    "key": "a-roi-mak",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-a-roi",
+     "wkt-mak"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "อร่อยมาก",
+     "latin": "a-roi mak",
+     "he": "אַ-רוֹי מָאק"
+    },
+    "meaning": {
+     "he": "טעים מאוד",
+     "en": "Very delicious"
+    },
+    "when": {
+     "he": "כדי להחמיא על האוכל.",
+     "en": "To compliment the food."
+    }
+   },
+   {
+    "key": "ao-an-ni",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-ao",
+     "wkt-an-ni"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "เอาอันนี้",
+     "latin": "ao an-ni",
+     "he": "אָאוֹ אַן-נִי"
+    },
+    "meaning": {
+     "he": "אני אקח את זה",
+     "en": "I'll take this one"
+    },
+    "when": {
+     "he": "בקנייה, או כשבוחרים משהו ומצביעים עליו.",
+     "en": "When buying, or choosing something you point at."
+    }
+   },
+   {
+    "key": "kho-thot",
+    "group": "phrase",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "langSources": [
+     "wkt-kho-thot"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ขอโทษ",
+     "latin": "kho-thot",
+     "he": "קוֹ-תוֹט"
+    },
+    "meaning": {
+     "he": "סליחה",
+     "en": "Sorry, excuse me"
+    },
+    "when": {
+     "he": "התנצלות, בקשת תשומת לב או \"סליחה, אפשר לעבור?\". כדאי להוסיף אחריה מילת נימוס.",
+     "en": "An apology, getting attention, or \"excuse me, may I pass?\". Add a polite particle after it."
+    }
+   },
+   {
+    "key": "khrap",
+    "group": "particle",
+    "status": "verified-official",
+    "source": "wkt-khrap",
+    "langSources": [
+     "wkt-khrap"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ครับ",
+     "latin": "khrap",
+     "he": "קְרַאפּ"
+    },
+    "meaning": {
+     "he": "מילת נימוס (גבר)",
+     "en": "Polite particle (men)"
+    },
+    "when": {
+     "he": "גבר מוסיף אותה בסוף משפט, שאלה או תשובה.",
+     "en": "A man adds it at the end of a statement, question or answer."
+    }
+   },
+   {
+    "key": "kha-falling",
+    "group": "particle",
+    "status": "verified-official",
+    "source": "wkt-kha-falling",
+    "langSources": [
+     "wkt-kha-falling"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "ค่ะ",
+     "latin": "kha",
+     "he": "קָה (בטון יורד)"
+    },
+    "meaning": {
+     "he": "מילת נימוס (אישה)",
+     "en": "Polite particle (women)"
+    },
+    "when": {
+     "he": "אישה מוסיפה אותה בסוף משפט, תשובה או בקשה.",
+     "en": "A woman adds it at the end of a statement, answer or request."
+    }
+   },
+   {
+    "key": "kha-high",
+    "group": "particle",
+    "status": "verified-official",
+    "source": "wkt-kha-high",
+    "langSources": [
+     "wkt-kha-high"
+    ],
+    "checkedAt": "2026-11-30",
+    "value": {
+     "th": "คะ",
+     "latin": "kha",
+     "he": "קָה (בטון גבוה)"
+    },
+    "meaning": {
+     "he": "מילת נימוס בשאלה (אישה)",
+     "en": "Polite particle in a question (women)"
+    },
+    "when": {
+     "he": "אישה מוסיפה אותה בסוף שאלה.",
+     "en": "A woman adds it at the end of a question."
+    }
+   }
+  ],
+  "lead": {
+   "he": "הכתיב התאי נבדק מול מילון. התעתיק הלטיני וההגייה בעברית מקורבים: לתאית יש טונים שאין בעברית.",
+   "en": "The Thai spelling was checked in a dictionary. The Latin and Hebrew sounds are approximate: Thai has tones that Hebrew lacks."
+  },
+  "particlesNote": {
+   "he": "מילות הנימוס תלויות בדובר ובהקשר: גבר אומר ครับ, ואישה אומרת ค่ะ במשפט ו-คะ בשאלה.",
+   "en": "Polite particles depend on the speaker and the context: a man says ครับ; a woman says ค่ะ in a statement and คะ in a question."
+  },
   "note": {
-   "he": "משפטים בתאית יוצגו רק ממקור אמין שמצוין לידם. עדיין לא נבדק מקור כזה.",
-   "en": "Thai phrases are shown only from a named, reliable source. None has been checked yet."
+   "he": "משפטים בתאית מוצגים רק ממקור שמצוין לידם.",
+   "en": "Thai phrases are shown only from a named source."
   }
  },
  "conduct": {
-  "status": "hidden",
-  "items": [],
+  "status": "verified-official",
+  "items": [
+   {
+    "key": "temple-dress",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לבוש מכבד: שרוולים ארוכים, מכנסיים ארוכים או חצאית עד הברך. לא גופייה, לא בטן חשופה ולא בגד צמוד או חושפני.",
+     "en": "Polite dress: long sleeves, trousers or a knee-length skirt. No sleeveless, crop or tight and revealing clothes."
+    }
+   },
+   {
+    "key": "temple-shoes",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "חולצים נעליים לפני הכניסה לאולם או למבנה, ומניחים אותן במדף שליד הדלת.",
+     "en": "Take off your shoes before entering the chapel or other buildings, and leave them on the rack by the door."
+    }
+   },
+   {
+    "key": "temple-quiet",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "שקט: הטלפון על שקט, לא מדברים בקול רם, שומרים על ניקיון וזורקים אשפה לפח.",
+     "en": "Quiet: phone on silent, no loud talking, keep the place clean and use the bins."
+    }
+   },
+   {
+    "key": "temple-photo",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "מצלמים רק במקומות שמותר בהם. לא מצלמים אנשים שמתפללים, עושים מדיטציה או משתתפים בטקס.",
+     "en": "Take photos only where allowed. Do not photograph people praying, meditating or in a ceremony."
+    }
+   },
+   {
+    "key": "temple-buddha",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא מצטלמים סלפי עם פסל בודהה. מצלמים את הפסל בשקט ובכבוד.",
+     "en": "No selfies with a Buddha image. Photograph it calmly and respectfully."
+    }
+   },
+   {
+    "key": "temple-climb",
+    "group": "temple",
+    "type": "site-rule",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא יושבים ולא מטפסים על מבנים היסטוריים בתחום המקדש.",
+     "en": "Do not sit on or climb historic structures in the temple."
+    }
+   },
+   {
+    "key": "temple-feet",
+    "group": "temple",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא יושבים כשכפות הרגליים מופנות לפסל בודהה או לנזירים. יושבים בישיבה מזרחית, או עם הברכיים כפופות והרגליים לאחור.",
+     "en": "Do not sit with your feet pointing at the Buddha or monks. Sit cross-legged, or with knees bent and feet pointing back."
+    }
+   },
+   {
+    "key": "temple-threshold",
+    "group": "temple",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא דורכים על המפתן המוגבה בפתח האולם.",
+     "en": "Do not step on the raised threshold of the chapel doorway."
+    }
+   },
+   {
+    "key": "temple-point",
+    "group": "temple",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-temples",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא מצביעים באצבע על אנשים או על חלקי המקדש. מראים בכף יד פתוחה.",
+     "en": "Do not point a finger at people or temple features. Gesture with the whole hand."
+    }
+   },
+   {
+    "key": "wai",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "וואי: כפות ידיים צמודות וקידה קלה. ברכה מסורתית, בעיקר כלפי מבוגרים או בעלי מעמד, וגם דרך להודות או להתנצל. המקור לא מציג אותה כחובה.",
+     "en": "Wai: palms together with a slight bow. A traditional greeting, mostly for older or higher-status people, and a way to thank or apologise. The source does not present it as required."
+    }
+   },
+   {
+    "key": "head",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא נוגעים בראש של אדם אחר: הראש נחשב לחלק הגבוה והחשוב בגוף.",
+     "en": "Do not touch another person's head: it is seen as the highest, most important part of the body."
+    }
+   },
+   {
+    "key": "feet",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא מצביעים ולא דוחפים דברים ברגל, ולא פוסעים מעל אנשים, אוכל או ספרים: כף הרגל נחשבת נמוכה.",
+     "en": "Do not point at or push things with your feet, or step over people, food or books: feet are seen as low."
+    }
+   },
+   {
+    "key": "home-shoes",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "חולצים נעליים בכניסה לבית.",
+     "en": "Take off your shoes when entering a home."
+    }
+   },
+   {
+    "key": "monks",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לא נוגעים בנזירים. לפי המסורת, נשים לא נוגעות בנזיר בשום צורה.",
+     "en": "Do not touch monks. By tradition, women do not touch a monk in any way."
+    }
+   },
+   {
+    "key": "anthem",
+    "group": "people",
+    "type": "custom",
+    "status": "verified-official",
+    "source": "thgov-customs",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "ההמנון מושמע כל יום ב-8:00 וב-18:00, בעיקר במשרדי ממשלה. כששומעים אותו, עומדים זקוף.",
+     "en": "The national anthem plays daily at 8:00 and 18:00, especially at public offices. When you hear it, stand still."
+    }
+   },
+   {
+    "key": "ask-how-much",
+    "group": "shopping",
+    "type": "advice",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "לשאול מחיר: เท่าไร (thao-rai). רשות התיירות ממליצה על הביטוי לקניות ולמיקוח בשווקים.",
+     "en": "To ask how much: เท่าไร (thao-rai). TAT suggests it for shopping and bargaining at markets."
+    }
+   },
+   {
+    "key": "bargain",
+    "group": "shopping",
+    "type": "advice",
+    "status": "verified-official",
+    "source": "tat-phrases",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "מיקוח מקובל בחלק מהשווקים. מתמקחים בנימוס, ורק במקומות שבהם זה נהוג. אין כאן רשימת מקומות מאומתת.",
+     "en": "Bargaining is accepted at some markets. Bargain politely, and only where it is customary. There is no verified list of places here."
+    }
+   },
+   {
+    "key": "royal-law",
+    "group": "law",
+    "type": "law",
+    "status": "verified-official",
+    "source": "uk-fcdo-safety",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "ביקורת על המלוכה אסורה בחוק בתאילנד. לפי ממשלת בריטניה, החוק מתפרש באופן רחב, העונש מאסר ארוך, ואנשים הואשמו גם על שיתוף כתבות ברשת.",
+     "en": "Criticising the monarchy is illegal in Thailand. The UK government says the law is interpreted broadly, carries a long prison sentence, and people have been charged for sharing articles online."
+    },
+    "note": {
+     "he": "מידע כללי ממקור ממשלתי זר. אינו ייעוץ משפטי.",
+     "en": "General information from a foreign government. Not legal advice."
+    }
+   },
+   {
+    "key": "royal-online",
+    "group": "law",
+    "type": "gov-warning",
+    "status": "verified-official",
+    "source": "au-smartraveller",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "ממשלת אוסטרליה ממליצה להיזהר בפרסום, בתגובה ובסימון \"אהבתי\" על תכנים שקשורים למלוכה, גם ברשתות החברתיות.",
+     "en": "The Australian government advises care when posting, commenting on or liking items about the monarchy, including on social media."
+    },
+    "note": {
+     "he": "אזהרה של ממשלה זרה. אינו ייעוץ משפטי.",
+     "en": "A foreign government warning. Not legal advice."
+    }
+   },
+   {
+    "key": "royal-banknote",
+    "group": "law",
+    "type": "gov-warning",
+    "status": "verified-official",
+    "source": "au-smartraveller",
+    "checkedAt": "2026-11-30",
+    "value": {
+     "he": "ממשלת אוסטרליה מזהירה שהעלבה או השחתה של דמות המלך, גם על שטר כסף, עלולה להוביל למאסר.",
+     "en": "The Australian government warns that insulting or defacing images of the monarchy, including on a banknote, can lead to imprisonment."
+    },
+    "note": {
+     "he": "לא נמצא מקור ראשוני מהחוק התאילנדי לפרט הזה, ולכן הוא מוצג כאזהרה ולא כחוק.",
+     "en": "No primary source in Thai law was found for this item, so it is shown as a warning, not as law."
+    }
+   }
+  ],
+  "lead": {
+   "he": "ליד כל כלל: חוק, כלל של המקום, מנהג, המלצה או אזהרה של ממשלה זרה. במקדשים הפרטים משתנים ממקום למקום, ולכן הולכים לפי השלטים וההוראות במקום.",
+   "en": "Each rule is labelled: law, site rule, custom, advice or foreign government warning. Temple details vary from place to place, so follow the signs and instructions there."
+  },
   "note": {
-   "he": "כללי התנהגות יוצגו רק ממקור אמין שמצוין לידם. עדיין לא נבדק מקור כזה.",
-   "en": "Conduct rules are shown only from a named, reliable source. None has been checked yet."
+   "he": "כללי התנהגות מוצגים רק ממקור שמצוין לידם.",
+   "en": "Conduct rules are shown only from a named source."
   }
  }
 }

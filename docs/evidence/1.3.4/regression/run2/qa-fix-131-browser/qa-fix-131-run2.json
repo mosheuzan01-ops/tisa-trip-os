@@ -1,0 +1,17 @@
+{
+  "F1 long totals on a phone: no sideways scroll, the amount stays inside the card and clear of the pencil, the free figure stays on screen": {
+    "result": "PASS",
+    "bad": [],
+    "checked": 18
+  },
+  "F2 where the amount fitted in 1.3.0, the approved card is unchanged (48px amount, 64px sides)": {
+    "result": "PASS",
+    "bad": [],
+    "checked": 18
+  },
+  "F3 no JS errors, no requests outside the app": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
+  }
+}

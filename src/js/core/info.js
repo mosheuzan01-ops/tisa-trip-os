@@ -8,6 +8,12 @@ export const NOTE_MAX = 1000;
 /** No travel insurance bought yet: these stay "not verified" until checked against the policy. */
 export const INSURANCE_FIELDS = ['insurance', 'preapproval', 'payment'];
 const KINDS = ['phone', 'address', 'text', 'url'];
+// 1.3.4: the Thai guide. Topics and labels for conduct rules; source kinds (a community dictionary is never "official").
+export const CONDUCT_GROUPS = ['temple', 'people', 'shopping', 'law'];
+export const CONDUCT_TYPES = ['law', 'site-rule', 'custom', 'advice', 'gov-warning'];
+export const SOURCE_TYPES = ['government', 'tourism-authority', 'organization', 'community-dictionary'];
+const PHRASE_GROUPS = ['phrase', 'particle'];
+const THAI_ONLY = /^[\u0E00-\u0E7F\s/]+$/;
 const PRIORITIES = ['high', 'normal', 'low'];
 const THAI = /[฀-๿]/;
 const PHONE = /^\+?\d[\d\s-]*$/;
@@ -56,6 +62,20 @@ export function validateInfo(data, today) {
   for (const [k, s] of Object.entries(sources)) {
     if (!isObj(s) || !isHttps(s.url)) errs.push(`sources.${k}.url`);
     if (!datedOk(s?.checkedAt, today)) errs.push(`sources.${k}.checkedAt`);
+    if (s?.type !== undefined && !SOURCE_TYPES.includes(s.type)) errs.push(`sources.${k}.type`);
+  }
+  for (const x of data.emergency ?? []) if (x.useSource !== undefined && !isObj(sources[x.useSource])) errs.push(`emergency.${x.key}.useSource`);
+  for (const x of data.phrases?.items ?? []) {
+    const v = x.value ?? {};
+    if (!PHRASE_GROUPS.includes(x.group ?? 'phrase')) errs.push(`phrases.${x.key}.group`);
+    if (!(typeof v.th === 'string' && THAI_ONLY.test(v.th))) errs.push(`phrases.${x.key}.th`);
+    if (!hasValue(v.latin) || !hasValue(v.he)) errs.push(`phrases.${x.key}.sound`);
+    if (!hasValue(x.meaning) || !hasValue(x.when)) errs.push(`phrases.${x.key}.meaning`);
+    if (!Array.isArray(x.langSources) || !x.langSources.length || x.langSources.some((k) => !isObj(sources[k]))) errs.push(`phrases.${x.key}.langSources`);
+  }
+  for (const x of data.conduct?.items ?? []) {
+    if (!CONDUCT_TYPES.includes(x.type)) errs.push(`conduct.${x.key}.type`);
+    if (!CONDUCT_GROUPS.includes(x.group)) errs.push(`conduct.${x.key}.group`);
   }
   if (!Array.isArray(data.emergency)) errs.push('emergency');
   if (!Array.isArray(data.contacts)) errs.push('contacts');
@@ -106,3 +126,23 @@ export function setNote(info, key, text) {
 }
 
 export const noteOf = (info, key) => cleanNotes(info?.notes)[key] ?? '';
+
+
+/** Shown Thai phrases (group "phrase") and polite particles (group "particle"), in file order. */
+const shownPart = (data, part) => (isShown(data?.[part]) ? (data[part].items ?? []).filter((x) => x.status === 'verified-official') : []);
+export const phraseItems = (data) => shownPart(data, 'phrases').filter((x) => (x.group ?? 'phrase') === 'phrase');
+export const particleItems = (data) => shownPart(data, 'phrases').filter((x) => x.group === 'particle');
+
+/** Conduct rules by topic, in CONDUCT_GROUPS order. */
+export function conductByGroup(data) {
+  const out = Object.fromEntries(CONDUCT_GROUPS.map((g) => [g, []]));
+  for (const x of shownPart(data, 'conduct')) if (out[x.group]) out[x.group].push(x);
+  return out;
+}
+
+/** Every source of an item (its own source, the source of its "when to use" line, its language checks), https only,
+ *  without repeats, as { key, title, url, checkedAt, type }. Opened only on tap (RULES.md rule 5). */
+export function sourceLinks(data, it) {
+  const keys = [it?.source, it?.useSource, ...(Array.isArray(it?.langSources) ? it.langSources : [])].filter(Boolean);
+  return [...new Set(keys)].map((k) => ({ key: k, ...data?.sources?.[k] })).filter((s) => isHttps(s.url));
+}
