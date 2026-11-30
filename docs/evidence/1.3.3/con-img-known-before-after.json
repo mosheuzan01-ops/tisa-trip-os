@@ -1,0 +1,31 @@
+{
+ "note": "worst pixel behind the text with its halo removed; KNOWN by owner choice (RULES.md rule 7)",
+ "before_1.3.2": [
+  "home-light-390 \"הטיול שלכם:\" 5.85",
+  "home-light-390 \"תאילנד\" 4.03",
+  "home-light-1440 \"הטיול שלכם:\" 6.01",
+  "home-light-1440 \"תאילנד\" 4.11",
+  "home-dark-390 \"הטיול שלכם:\" 1.35",
+  "home-dark-390 \"תאילנד\" 1.12",
+  "tools-dark-390 \"כלים\" 1.33",
+  "tools-dark-390 \"מבט על כל הטיול\" 1.87",
+  "home-dark-1440 \"הטיול שלכם:\" 4.98",
+  "home-dark-1440 \"תאילנד\" 1",
+  "tools-dark-1440 \"כלים\" 6.4",
+  "tools-dark-1440 \"מבט על כל הטיול\" 1.83"
+ ],
+ "after_1.3.3": [
+  "home-light-390 \"הטיול שלכם:\" 5.85",
+  "home-light-390 \"תאילנד\" 4.03",
+  "home-light-1440 \"הטיול שלכם:\" 6.01",
+  "home-light-1440 \"תאילנד\" 4.11",
+  "home-dark-390 \"הטיול שלכם:\" 1.33",
+  "home-dark-390 \"תאילנד\" 1",
+  "tools-dark-390 \"כלים\" 1.22",
+  "tools-dark-390 \"מבט על כל הטיול\" 2.03",
+  "home-dark-1440 \"הטיול שלכם:\" 1.93",
+  "home-dark-1440 \"תאילנד\" 1.17",
+  "tools-dark-1440 \"כלים\" 3.52",
+  "tools-dark-1440 \"מבט על כל הטיול\" 7.04"
+ ]
+}
