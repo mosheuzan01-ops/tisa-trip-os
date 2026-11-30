@@ -134,10 +134,6 @@
  },
  "F135-3 same pixels before and after": {
   "result": "PASS",
-  "noise": {
-   "pixels": 100,
-   "delta": 8
-  },
   "screens": {
    "home-light-390": {
     "sameSize": true,
@@ -249,9 +245,9 @@
    },
    "home-dark-1440": {
     "sameSize": true,
-    "diff": 6,
+    "diff": 0,
     "checked": 2082240,
-    "maxDelta": 5
+    "maxDelta": 0
    },
    "itinerary-dark-1440": {
     "sameSize": true,
