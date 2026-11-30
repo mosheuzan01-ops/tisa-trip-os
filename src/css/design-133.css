@@ -1,0 +1,29 @@
+/* =====================================================================
+   LATISA 1.3.3 (owner, 2026-11-30): "תקציב הטיול" on the back of the pass opens the budget screen.
+   The link is a real button next to the pass (a button cannot hold a button). It lies over the title, with the
+   title's text in the same face and size but transparent, so the title the eye reads stays the pass's own; only
+   the small arrow after it is drawn here. It exists only while the budget side is up: hidden (also from Tab and
+   screen readers) on the front, it appears half way through the flip. Navigation is the existing [data-go] loop.
+   The pass is out of reach: nothing here names it or its parts. No colour is written here (tokens.css).
+   ===================================================================== */
+.home-pass-slot { position: relative; display: grid; } /* a grid, like the column the pass sat in: its computed styles stay the same */
+@media (max-width: 1023.98px) { .home .home-pass-slot { order: 2; } } /* where the pass itself sat (main.css P1) */
+
+.budget-title-link {
+  position: absolute; z-index: 2;
+  inset-block-start: calc(var(--space-5) - 6px); inset-inline-start: calc(var(--space-5) - 8px);
+  display: inline-flex; align-items: center; gap: var(--space-1, 4px);
+  min-height: 44px; padding: 6px 8px; margin: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; color: transparent; cursor: pointer; text-align: start;
+  font-family: var(--font-figure); font-size: var(--text-h3); font-weight: 700; line-height: 1.2; letter-spacing: 0;
+  -webkit-tap-highlight-color: transparent;
+  visibility: hidden; opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.budget-title-link .icon { width: 20px; height: 20px; color: var(--budget-link-ink); stroke-width: 2.2; }
+.budget-title-link:dir(ltr) .icon { transform: scaleX(-1); }
+[aria-pressed="true"] + .budget-title-link {
+  visibility: visible; opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-out) calc(var(--dur-flip) / 2), visibility 0s linear calc(var(--dur-flip) / 2);
+}
+@media (prefers-reduced-motion: reduce) { .budget-title-link, [aria-pressed="true"] + .budget-title-link { transition: none; } }

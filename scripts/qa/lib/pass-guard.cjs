@@ -52,6 +52,9 @@ async function capture(page) {
   await settle(page);
   const box = await page.evaluate(() => { const r = document.querySelector('.pass').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, radius: parseFloat(getComputedStyle(document.querySelector('.pass .face')).borderTopLeftRadius) || 0 }; });
   const clip = { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) };
+  // 1.3.3: the link to the budget screen (design-133.css) lies over the back's title with its own small arrow. It is
+  // not part of the pass, so it is set aside for the pass's own pixels; scripts/qa/design-133-browser.cjs checks it.
+  await page.evaluate(() => { const a = document.querySelector('.budget-title-link'); if (a) a.style.visibility = 'hidden'; });
   const card = await page.screenshot({ clip });
   const styles = await page.evaluate(async (props) => {
     const out = [];
@@ -83,6 +86,7 @@ async function capture(page) {
   const shadowClip = { x: sx, y: sy, width: Math.min(vp.width, clip.x + clip.width + PAD) - sx, height: Math.min(vp.height, clip.y + clip.height + PAD) - sy };
   const shadow = await page.screenshot({ clip: shadowClip });
   await page.evaluate(() => document.querySelector('style[data-qa-isolate]')?.remove());
+  await page.evaluate(() => document.querySelector('.budget-title-link')?.style.removeProperty('visibility'));
   await settle(page);
   return { card, shadow, styles, tokens, box, clip };
 }

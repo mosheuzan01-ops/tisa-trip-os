@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./src/css/main.css">
   <link rel="stylesheet" href="./src/css/design.css">
   <link rel="stylesheet" href="./src/css/design-130.css">
+  <link rel="stylesheet" href="./src/css/design-133.css">
   <script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
@@ -73,67 +74,75 @@
               <span class="home-sos-text"><span class="home-sos-title" data-i18n="home.emergency">חירום</span><span class="home-sos-desc" data-i18n="home.emergency.desc">מספרים מאומתים, חיוג בלחיצה</span></span>
             </button>
 
-            <button class="pass" type="button" aria-pressed="false" data-i18n-label="pass.flipLabel" data-label-back="pass.flipLabelBack" aria-label="כרטיס הטיול. הקישו כדי לראות את התקציב">
-              <span class="pass-inner">
-                <!-- Front: platinum-gold trip pass with an aircraft window -->
-                <span class="face front metal">
-                  <span class="porthole" aria-hidden="true">
-                    <span class="porthole-reveal">
-                      <span class="porthole-pane">
-                        <svg class="scene" viewBox="70 38 112 168" preserveAspectRatio="xMidYMid slice" focusable="false">
-                          <defs>
-                            <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1"><stop class="st-sky1" offset="0"/><stop class="st-sky2" offset=".45"/><stop class="st-sky3" offset=".8"/><stop class="st-sky4" offset="1"/></linearGradient>
-                            <linearGradient id="g-sea" x1="0" x2="0" y1="0" y2="1"><stop class="st-sea1" offset="0"/><stop class="st-sea2" offset=".35"/><stop class="st-sea3" offset="1"/></linearGradient>
-                            <radialGradient id="g-sun"><stop class="st-sun-core" offset="0"/><stop class="st-sun-glow" offset=".35"/><stop class="st-sun-fade" offset="1"/></radialGradient>
-                            <linearGradient id="g-rock" x1="0" x2="1"><stop class="st-rock1" offset="0"/><stop class="st-rock2" offset=".75"/><stop class="st-rock3" offset="1"/></linearGradient>
-                            <linearGradient id="g-rim" x1="0" x2="0" y1="0" y2="1"><stop class="st-rim" offset="0"/><stop class="st-rim-fade" offset="1"/></linearGradient>
-                          </defs>
-                          <rect width="350" height="132" fill="url(#g-sky)"/>
-                          <circle cx="160" cy="130" r="70" fill="url(#g-sun)" opacity=".75"/>
-                          <circle class="f-sun" cx="160" cy="131" r="13"/>
-                          <path class="f-islands" d="M214 132c2-10 5-14 8-14s4 4 6 6c2-6 5-9 8-9 4 0 5 8 6 17zM262 132c1-6 3-9 5-9s3 3 4 9z"/>
-                          <rect y="131" width="350" height="75" fill="url(#g-sea)"/>
-                          <g class="f-glint">
-                            <rect x="146" y="135" width="28" height="1.6" rx=".8" opacity=".9"/><rect x="141" y="140" width="38" height="1.6" rx=".8" opacity=".75"/>
-                            <rect x="150" y="146" width="22" height="1.6" rx=".8" opacity=".7"/><rect x="136" y="152" width="46" height="1.6" rx=".8" opacity=".5"/>
-                            <rect x="148" y="159" width="28" height="1.6" rx=".8" opacity=".45"/><rect x="132" y="167" width="52" height="1.6" rx=".8" opacity=".3"/>
-                            <rect x="152" y="176" width="20" height="1.6" rx=".8" opacity=".3"/><rect x="128" y="186" width="58" height="1.6" rx=".8" opacity=".2"/>
-                          </g>
-                          <path d="M0 206V40c10-10 22-14 34-10 10 3 16 0 26 6 12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32-2 12-8 18-6 30 1 10 6 16 10 24z" fill="url(#g-rock)"/>
-                          <path d="M60 36c12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32" fill="none" stroke="url(#g-rim)" stroke-width="1.6" opacity=".85"/>
-                          <path class="s-foam" d="M96 192c8-2 14 1 22-1" fill="none" stroke-width="1.2" opacity=".35"/>
-                        </svg>
-                        <span class="porthole-shade"><span class="porthole-grip"></span></span>
-                        <span class="porthole-hole"></span>
+            <!-- 1.3.3 (owner decision): the pass and the link to the budget screen. The link sits next to the pass (a button
+                 cannot hold a button), over the title "תקציב הטיול", and shows only while the budget side is up (design-133.css). -->
+            <div class="home-pass-slot">
+              <button class="pass" type="button" aria-pressed="false" data-i18n-label="pass.flipLabel" data-label-back="pass.flipLabelBack" aria-label="כרטיס הטיול. הקישו כדי לראות את התקציב">
+                <span class="pass-inner">
+                  <!-- Front: platinum-gold trip pass with an aircraft window -->
+                  <span class="face front metal">
+                    <span class="porthole" aria-hidden="true">
+                      <span class="porthole-reveal">
+                        <span class="porthole-pane">
+                          <svg class="scene" viewBox="70 38 112 168" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <defs>
+                              <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1"><stop class="st-sky1" offset="0"/><stop class="st-sky2" offset=".45"/><stop class="st-sky3" offset=".8"/><stop class="st-sky4" offset="1"/></linearGradient>
+                              <linearGradient id="g-sea" x1="0" x2="0" y1="0" y2="1"><stop class="st-sea1" offset="0"/><stop class="st-sea2" offset=".35"/><stop class="st-sea3" offset="1"/></linearGradient>
+                              <radialGradient id="g-sun"><stop class="st-sun-core" offset="0"/><stop class="st-sun-glow" offset=".35"/><stop class="st-sun-fade" offset="1"/></radialGradient>
+                              <linearGradient id="g-rock" x1="0" x2="1"><stop class="st-rock1" offset="0"/><stop class="st-rock2" offset=".75"/><stop class="st-rock3" offset="1"/></linearGradient>
+                              <linearGradient id="g-rim" x1="0" x2="0" y1="0" y2="1"><stop class="st-rim" offset="0"/><stop class="st-rim-fade" offset="1"/></linearGradient>
+                            </defs>
+                            <rect width="350" height="132" fill="url(#g-sky)"/>
+                            <circle cx="160" cy="130" r="70" fill="url(#g-sun)" opacity=".75"/>
+                            <circle class="f-sun" cx="160" cy="131" r="13"/>
+                            <path class="f-islands" d="M214 132c2-10 5-14 8-14s4 4 6 6c2-6 5-9 8-9 4 0 5 8 6 17zM262 132c1-6 3-9 5-9s3 3 4 9z"/>
+                            <rect y="131" width="350" height="75" fill="url(#g-sea)"/>
+                            <g class="f-glint">
+                              <rect x="146" y="135" width="28" height="1.6" rx=".8" opacity=".9"/><rect x="141" y="140" width="38" height="1.6" rx=".8" opacity=".75"/>
+                              <rect x="150" y="146" width="22" height="1.6" rx=".8" opacity=".7"/><rect x="136" y="152" width="46" height="1.6" rx=".8" opacity=".5"/>
+                              <rect x="148" y="159" width="28" height="1.6" rx=".8" opacity=".45"/><rect x="132" y="167" width="52" height="1.6" rx=".8" opacity=".3"/>
+                              <rect x="152" y="176" width="20" height="1.6" rx=".8" opacity=".3"/><rect x="128" y="186" width="58" height="1.6" rx=".8" opacity=".2"/>
+                            </g>
+                            <path d="M0 206V40c10-10 22-14 34-10 10 3 16 0 26 6 12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32-2 12-8 18-6 30 1 10 6 16 10 24z" fill="url(#g-rock)"/>
+                            <path d="M60 36c12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32" fill="none" stroke="url(#g-rim)" stroke-width="1.6" opacity=".85"/>
+                            <path class="s-foam" d="M96 192c8-2 14 1 22-1" fill="none" stroke-width="1.2" opacity=".35"/>
+                          </svg>
+                          <span class="porthole-shade"><span class="porthole-grip"></span></span>
+                          <span class="porthole-hole"></span>
+                        </span>
                       </span>
                     </span>
+                    <span class="pass-name">
+                      <span class="pass-latin ltr" data-slot="country-latin"></span>
+                      <span class="pass-dates ltr" data-slot="pass-dates" hidden></span>
+                    </span>
+                    <span class="chip-btn on-metal">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
+                      <span data-i18n="pass.hint">הקישו לתקציב</span>
+                    </span>
                   </span>
-                  <span class="pass-name">
-                    <span class="pass-latin ltr" data-slot="country-latin"></span>
-                    <span class="pass-dates ltr" data-slot="pass-dates" hidden></span>
-                  </span>
-                  <span class="chip-btn on-metal">
-                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
-                    <span data-i18n="pass.hint">הקישו לתקציב</span>
-                  </span>
-                </span>
 
-                <!-- Back: budget (empty until the traveler sets it; nothing invented) -->
-                <span class="face back metal">
-                  <span class="back-title" data-i18n="budget.title">תקציב הטיול</span>
-                  <span class="back-empty" data-i18n="budget.empty" data-slot="budget-empty">עוד לא הוגדר</span>
-                  <span class="kpis">
-                    <span class="kpi"><span class="kpi-label" data-i18n="budget.total">תקציב</span><span class="kpi-value" data-slot="kpi-total">—</span></span>
-                    <span class="kpi"><span class="kpi-label" data-i18n="budget.spent">הוצא</span><span class="kpi-value" data-slot="kpi-spent">—</span></span>
-                    <span class="kpi"><span class="kpi-label" data-i18n="budget.left">נשאר</span><span class="kpi-value" data-slot="kpi-left">—</span></span>
-                  </span>
-                  <span class="chip-btn on-metal">
-                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
-                    <span data-i18n="budget.back">הקישו למיקום</span>
+                  <!-- Back: budget (empty until the traveler sets it; nothing invented) -->
+                  <span class="face back metal">
+                    <span class="back-title" data-i18n="budget.title">תקציב הטיול</span>
+                    <span class="back-empty" data-i18n="budget.empty" data-slot="budget-empty">עוד לא הוגדר</span>
+                    <span class="kpis">
+                      <span class="kpi"><span class="kpi-label" data-i18n="budget.total">תקציב</span><span class="kpi-value" data-slot="kpi-total">—</span></span>
+                      <span class="kpi"><span class="kpi-label" data-i18n="budget.spent">הוצא</span><span class="kpi-value" data-slot="kpi-spent">—</span></span>
+                      <span class="kpi"><span class="kpi-label" data-i18n="budget.left">נשאר</span><span class="kpi-value" data-slot="kpi-left">—</span></span>
+                    </span>
+                    <span class="chip-btn on-metal">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
+                      <span data-i18n="budget.back">הקישו למיקום</span>
+                    </span>
                   </span>
                 </span>
-              </span>
-            </button>
+              </button>
+              <button class="budget-title-link" type="button" data-go="money" data-i18n-label="budget.openScreen" aria-label="פתיחת מסך התקציב">
+                <span class="budget-title-copy" data-i18n="budget.title" aria-hidden="true">תקציב הטיול</span>
+                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-prev"/></svg>
+              </button>
+            </div>
 
             <section class="card today surface" aria-labelledby="today-title">
               <div class="card-head">
