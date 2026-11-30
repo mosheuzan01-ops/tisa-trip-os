@@ -5,10 +5,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readText } from './helpers.js';
 
-test('Q132-1 version 1.3.2 everywhere it appears', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.2');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.3.2');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.2'/);
+// 1.3.3: the exact version is pinned by tests/qa-133.test.js (Q133-1); here, the same version in all three places
+test('Q132-1 one version everywhere it appears', () => {
+  const v = JSON.parse(readText('package.json')).version;
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, v);
+  assert.ok(readText('sw.js').includes(`VERSION = '${v}'`));
 });
 
 test('Q132-2 the change touches the stylesheet only: no script reads the new image', () => {

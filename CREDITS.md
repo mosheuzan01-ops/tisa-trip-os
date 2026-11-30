@@ -41,6 +41,8 @@
 | חוף וים (מסלול, בהיר) | `assets/bg/route-light-sea.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `0349b8c88c5111d675a59fca3730532475c1aaeae36416e3b4fe59a3e87109f2` |
 | שקיעה וסערה (מסלול, כהה) | `assets/bg/route-dark-storm.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `1c28757153bfddde610cfe38ac97d3df1d79d99ed0598f150ef1275ff27d82a4` |
 | חוף בערפל (בית, בהיר, מ-1.3.2) | `assets/bg/home-light-beach.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `d0b0fc1cc72919632004d35534d943249d5d695a7cce75a7d68b4594c0aa7603` |
+| ים, סלעים ושקיעה (בית, כהה, מ-1.3.3) | `assets/bg/home-dark-sunset.webp` | נוצר על ידי בעל המוצר ב-Meta AI. נדחס מחדש (WebP איכות 88, ה-XMP נשמר) כי המקור 764KB, מעל תקרת 450KB. המקור בייט לבייט: `docs/brand-source/bg/home-dark-sunset.original.webp` (`04c3615a2d5345cc26874061309911c4938aa46824208dd44e2ce1fef2dfe27b`) | `0b449c4c40fd9d572c8c23a039e7d50872b46bcd30d770e3bd76ce54fe4dec50` |
+| לגונה בלילה (כלים, כהה, מ-1.3.3) | `assets/bg/tools-dark-lagoon.webp` | נוצר על ידי בעל המוצר ב-Meta AI. נדחס מחדש (WebP איכות 88, ה-XMP נשמר) כי המקור 473KB, מעל תקרת 450KB. המקור בייט לבייט: `docs/brand-source/bg/tools-dark-lagoon.original.webp` (`c1038208f3bca3657b1d6d16b286de00b0619cac04968727cf64e3f5824dd0a8`) | `131eeed158f91320a743e8e35987ea34ffda5b0e652edd27e0847da5f2619311` |
 
 - **הקבצים כמו שהתקבלו:** בלי דחיסה מחדש ובלי עריכה, כדי לשמור את המטא-דאטה (IPTC/XMP מסמן `trainedAlgorithmicMedia`, כלומר נוצר בבינה מלאכותית). `tests/design-130.test.js` (D13-6) נכשלת אם בייט אחד משתנה.
 - **מקומי:** נטענים מהאתר עצמו ונשמרים במטמון האופליין (`sw.js`). אין טעינה מרשת חיצונית.
