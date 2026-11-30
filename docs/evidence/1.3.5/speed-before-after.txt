@@ -1,0 +1,4 @@
+before(1.3.4) light 390: LCP median 4340ms, fonts done median 1571ms, first-load 1690KB (5 runs, 8Mbps/150ms/CPU x4)
+before(1.3.4) dark 390: LCP median 4344ms, fonts done median 1552ms, first-load 1782KB (5 runs, 8Mbps/150ms/CPU x4)
+after(1.3.5) light 390: LCP median 4220ms, fonts done median 1211ms, first-load 1539KB (5 runs, 8Mbps/150ms/CPU x4)
+after(1.3.5) dark 390: LCP median 4120ms, fonts done median 1232ms, first-load 1631KB (5 runs, 8Mbps/150ms/CPU x4)

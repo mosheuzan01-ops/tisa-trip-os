@@ -28,10 +28,11 @@ const PHRASES = {
 };
 const PARTICLES = { khrap: 'ครับ', 'kha-falling': 'ค่ะ', 'kha-high': 'คะ' };
 
-test('Q134-1 version 1.3.4 everywhere it appears', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.3.4');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.4'/);
+// 1.3.5: the exact version is pinned by tests/qa-135.test.js (Q135-V); here, the same version in all three places
+test('Q134-1 one version everywhere it appears', () => {
+  const v = JSON.parse(readText('package.json')).version;
+  assert.equal(readJson('config/app.config.json').appVersion, v);
+  assert.match(readText('sw.js'), new RegExp(`VERSION = '${v.replace(/\./g, '\\.')}'`));
 });
 
 test('Q134-2 the info file still passes every rule, and the guide parts are shown', () => {

@@ -4,10 +4,12 @@
 
 | נכס | קובץ בפרויקט | מקור | רישיון | קובץ הרישיון |
 |------|---------------|-------|---------|----------------|
-| Heebo (גופן משתנה, 100–900) | `assets/fonts/Heebo-VF.ttf` | github.com/google/fonts, תיקייה `ofl/heebo` (הפרויקט: github.com/OdedEzer/heebo) | SIL Open Font License 1.1 | `assets/fonts/OFL-Heebo.txt` |
-| IBM Plex Mono Medium | `assets/fonts/IBMPlexMono-Medium.ttf` | github.com/google/fonts, תיקייה `ofl/ibmplexmono` | SIL Open Font License 1.1 | `assets/fonts/OFL-IBMPlexMono.txt` |
+| Heebo (גופן משתנה, 100–900) | `assets/fonts/Heebo-VF.woff2` (מ-1.3.5; המקור `docs/brand-source/fonts/Heebo-VF.ttf`) | github.com/google/fonts, תיקייה `ofl/heebo` (הפרויקט: github.com/OdedEzer/heebo) | SIL Open Font License 1.1 | `assets/fonts/OFL-Heebo.txt` |
+| IBM Plex Mono Medium | `assets/fonts/IBMPlexMono-Medium.woff2` (מ-1.3.5; המקור `docs/brand-source/fonts/IBMPlexMono-Medium.ttf`) | github.com/google/fonts, תיקייה `ofl/ibmplexmono` | SIL Open Font License 1.1 | `assets/fonts/OFL-IBMPlexMono.txt` |
 | FreeSerif Bold (GNU FreeFont, 1.1.5) | `docs/brand-source/fonts/FreeSerifBold.ttf` (המקור; עד 1.3.0 ב-`assets/fonts/`) | חבילת דביאן `fonts-freefont-ttf` 20211204+svn4273-2, הקובץ כמו שהוא, בלי שינוי (המקור: savannah.gnu.org/projects/freefont). SHA-256 ברישיון | GPL-3+ עם חריגת הגופן (font exception): הטמעה במסמך או באתר לא הופכת אותם ל-GPL | `assets/fonts/LICENSE-FreeFont.txt` |
 | FreeSerif Bold, תת-קבוצה (1.3.1) | `assets/fonts/FreeSerifBold-subset.woff2` | נגזר מ-`FreeSerifBold.ttf` עם fontTools ‏(pyftsubset): לטינית, עברית, ספרות וסימני מטבע. 55KB במקום 2MB. הפקודה וה-SHA-256 ברישיון. האפליקציה טוענת רק אותו, וה-TTF נשאר במאגר כמקור ב-`docs/brand-source/fonts/` | GPL-3+ עם חריגת הגופן | `assets/fonts/LICENSE-FreeFont.txt` |
+
+**1.3.5:** ‏Heebo ו-Plex Mono נדחסו ל-WOFF2 עם fontTools (`TTFont.flavor = 'woff2'`), בלי תת-קבוצה: כל האותיות, הקווים והרוחבים זהים למקור (נבדק אות אחר אות, `docs/evidence/1.3.5/woff2-identity.txt`). WOFF2 משמיט רק את טבלת החתימה DSIG של Plex Mono, שהדפדפן לא משתמש בה. 258KB ירדו ל-104KB.
 
 רישיון OFL מתיר שימוש, הטמעה והפצה חינם, גם במוצר מסחרי, כל עוד קובץ הרישיון נשאר מצורף ולא מוכרים את הגופן עצמו בנפרד.
 
