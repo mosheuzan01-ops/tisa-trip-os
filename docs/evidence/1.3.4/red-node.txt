@@ -1,0 +1,25 @@
+not ok 1 - Q134-1 version 1.3.4 everywhere it appears
+  name: 'AssertionError'
+not ok 2 - Q134-2 the info file still passes every rule, and the guide parts are shown
+  name: 'AssertionError'
+not ok 3 - Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+  name: 'AssertionError'
+not ok 4 - Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+  name: 'AssertionError'
+not ok 5 - Q134-5 the three polite particles: who says them and when
+  name: 'AssertionError'
+not ok 6 - Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+  name: 'AssertionError'
+not ok 7 - Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+  name: 'AssertionError'
+not ok 8 - Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+  name: 'AssertionError'
+not ok 9 - Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+  name: 'AssertionError'
+not ok 10 - Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+  name: 'AssertionError'
+not ok 11 - Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+  name: 'AssertionError'
+ok 12 - Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+# pass 1
+# fail 11

@@ -1,0 +1,66 @@
+{
+ "BG": {
+  "result": "PASS",
+  "bad": []
+ },
+ "FRONT": {
+  "result": "PASS",
+  "bad": {}
+ },
+ "BACK": {
+  "result": "PASS",
+  "bad": {},
+  "sample": {
+   "visibility": "visible",
+   "opacity": "1",
+   "color": "rgba(0, 0, 0, 0)",
+   "height": 44,
+   "label": "פתיחת מסך התקציב",
+   "overTitle": true,
+   "copyOnTitle": true,
+   "arrowAfter": true
+  }
+ },
+ "GO": {
+  "result": "PASS",
+  "bad": {}
+ },
+ "OTHER": {
+  "result": "PASS",
+  "bad": {}
+ },
+ "HISTORY": {
+  "result": "PASS",
+  "bad": {}
+ },
+ "DATA": {
+  "result": "PASS",
+  "bad": {}
+ },
+ "KEY": {
+  "result": "PASS",
+  "focus": {
+   "link": true,
+   "ring": true
+  },
+  "hash": "#/money"
+ },
+ "NAME": {
+  "result": "PASS",
+  "he": 1
+ },
+ "OFFLINE": {
+  "result": "PASS",
+  "cached": {
+   "home-dark-sunset": true,
+   "tools-dark-lagoon": true
+  },
+  "offHome": true,
+  "offTools": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

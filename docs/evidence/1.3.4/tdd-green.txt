@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Q134-1 version 1.3.4 everywhere it appears
+ok 1 - Q134-1 version 1.3.4 everywhere it appears
+  ---
+  duration_ms: 1.178034
+  type: 'test'
+  ...
+# Subtest: Q134-2 the info file still passes every rule, and the guide parts are shown
+ok 2 - Q134-2 the info file still passes every rule, and the guide parts are shown
+  ---
+  duration_ms: 4.184159
+  type: 'test'
+  ...
+# Subtest: Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+ok 3 - Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+  ---
+  duration_ms: 0.677141
+  type: 'test'
+  ...
+# Subtest: Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+ok 4 - Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+  ---
+  duration_ms: 0.48367
+  type: 'test'
+  ...
+# Subtest: Q134-5 the three polite particles: who says them and when
+ok 5 - Q134-5 the three polite particles: who says them and when
+  ---
+  duration_ms: 0.194427
+  type: 'test'
+  ...
+# Subtest: Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+ok 6 - Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+  ---
+  duration_ms: 0.262005
+  type: 'test'
+  ...
+# Subtest: Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+ok 7 - Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+  ---
+  duration_ms: 0.151025
+  type: 'test'
+  ...
+# Subtest: Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+ok 8 - Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+  ---
+  duration_ms: 0.361029
+  type: 'test'
+  ...
+# Subtest: Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+ok 9 - Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+  ---
+  duration_ms: 5.355805
+  type: 'test'
+  ...
+# Subtest: Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+ok 10 - Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+  ---
+  duration_ms: 1.038249
+  type: 'test'
+  ...
+# Subtest: Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+ok 11 - Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+  ---
+  duration_ms: 0.505995
+  type: 'test'
+  ...
+# Subtest: Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+ok 12 - Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+  ---
+  duration_ms: 1.046574
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.755008

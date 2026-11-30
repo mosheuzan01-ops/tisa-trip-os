@@ -64,7 +64,7 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
     })));
     const want = ['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672'];
     pass('J2 emergency: exactly the five verified numbers, each with a tel: link, a copy button, its source and check date; 1155 (not 1151)',
-      rows.length === 5 && rows.every((r) => r.status === 'verified-official' && r.copy && /מקור:/.test(r.src) && /22\.11\.2026/.test(r.src) && /https:\/\//.test(r.src))
+      rows.length === 5 && rows.every((r) => r.status === 'verified-official' && r.copy && /מקור:/.test(r.src) && /30\.11\.2026/.test(r.src) && /https:\/\//.test(r.src))
       && JSON.stringify(rows.map((r) => r.href)) === JSON.stringify(want) && !(await a.page.locator('#panel-info').innerText()).includes('1151'), { rows }); // visible text only: random ids in the HTML can hold "1151" (Stage 12)
     const dialNote = await a.page.locator('#panel-info .info-dial-note').innerText();
     pass('J3 the screen explains that calling needs a phone signal and is not guaranteed in airplane mode', /קליטה/.test(dialNote) && /מצב טיסה/.test(dialNote), { dialNote });
@@ -75,7 +75,7 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
       const all = [...document.querySelectorAll('#panel-info .info-row')];
       return {
         total: all.length,
-        badgeless: all.filter((li) => !li.querySelector('.info-badge')).length,
+        badgeless: all.filter((li) => !li.classList.contains('info-rule') && !li.querySelector('.info-badge')).length, // 1.3.4: conduct rules carry a type badge instead (law, site rule, custom...), checked in info-134-browser K3
         unverifiedWithValue: all.filter((li) => li.dataset.status === 'unverified' && li.querySelector('.info-value')).length,
         unverifiedNoHow: all.filter((li) => li.dataset.status === 'unverified' && !li.querySelector('.info-how')?.textContent.trim()).length,
         verifiedNoSource: all.filter((li) => li.dataset.status === 'verified-official' && !/מקור:/.test(li.querySelector('.info-src')?.textContent ?? '')).length,

@@ -1,0 +1,190 @@
+// 1.3.4 (owner, 2026-11-30): the Thailand guide in "מידע וחירום" (#/info): 10 phrases, 3 polite particles, conduct by topic,
+// "when to use" for every emergency number, clickable source links (tap only), offline. Waits for UI state (rule 6). Run 3 times.
+// QA_OUT (default docs/evidence/1.3.4/browser), PORT (default 8164), SHOTS=0 skips screenshots.
+const { chromium } = require('playwright');
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.3.4/browser');
+fs.mkdirSync(OUT, { recursive: true });
+const SHOTS = process.env.SHOTS !== '0';
+const PORT = Number(process.env.PORT ?? 8164);
+const BASE = `http://127.0.0.1:${PORT}/`;
+const MOBILE = { width: 390, height: 844 };
+const DESKTOP = { width: 1280, height: 900 };
+const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/info/th.json'), 'utf8'));
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/app.config.json'), 'utf8')).appVersion;
+const results = {};
+const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
+const errors = [];
+const outside = [];
+
+function watch(page) {
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error' && !/Service Worker registration blocked/.test(m.text())) errors.push(`console: ${m.text()}`); });
+  page.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
+}
+const ready = async (page) => { await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0); await page.evaluate(() => document.fonts.ready); };
+const guideReady = (page) => page.waitForFunction(() => document.querySelectorAll('#panel-info [data-list="phrases"] .info-phrase').length > 0);
+const hScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+
+async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw = false } = {}) {
+  const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', timezoneId: 'Asia/Bangkok', ...(sw ? {} : { serviceWorkers: 'block' }), ...extra });
+  const page = await ctx.newPage();
+  watch(page);
+  await page.goto(`${BASE}#/${route}`);
+  await ready(page);
+  return { ctx, page };
+}
+
+(async () => {
+  const server = spawn(process.execPath, [path.join(ROOT, 'scripts/serve.js')], { cwd: ROOT, env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
+  await new Promise((r) => setTimeout(r, 700));
+  const browser = await chromium.launch();
+  try {
+    const a = await open(browser, { extra: { permissions: ['clipboard-read', 'clipboard-write'] } });
+    await guideReady(a.page);
+
+    // ---------- K1: 10 phrases and 3 particles, Thai script marked lang=th, Latin, Hebrew sound, meaning, when ----------
+    const cards = await a.page.evaluate(() => {
+      const read = (list) => [...document.querySelectorAll(`#panel-info [data-list="${list}"] .info-phrase`)].map((c) => {
+        const th = c.querySelector('.info-thai');
+        return { key: c.dataset.phraseKey, th: th?.textContent, lang: th?.lang, dir: th?.dir, latin: c.querySelector('.info-latin')?.textContent ?? '',
+          sound: c.querySelector('.info-sound')?.textContent ?? '', meaning: c.querySelector('.info-phrase-meaning')?.textContent ?? '',
+          use: c.querySelector('.info-use')?.textContent ?? '', lang2: c.querySelector('.info-lang')?.textContent ?? '' };
+      });
+      return { phrases: read('phrases'), particles: read('particles') };
+    });
+    const phraseData = DATA.phrases.items.filter((x) => (x.group ?? 'phrase') === 'phrase');
+    const full = (c) => c.lang === 'th' && c.dir === 'ltr' && c.latin && /[֐-׿]/.test(c.sound) && c.meaning && c.use && /בדיקה לשונית: Wiktionary/.test(c.lang2);
+    pass('K1 guide: exactly the 10 phrases and 3 polite particles; each with Thai (lang=th), Latin, Hebrew sound, meaning, when to use and "בדיקה לשונית: Wiktionary"',
+      cards.phrases.length === 10 && cards.particles.length === 3 && cards.phrases.every(full) && cards.particles.every(full)
+      && JSON.stringify(cards.phrases.map((c) => c.th)) === JSON.stringify(phraseData.map((x) => x.value.th)), cards);
+    if (SHOTS) {
+      await a.page.locator('#info-phrases-title').scrollIntoViewIfNeeded();
+      await a.page.screenshot({ path: `${OUT}/after-info-mobile-phrases.png` });
+    }
+
+    // ---------- K2: copy puts the Thai text on the clipboard ----------
+    await a.page.locator('[data-phrase-key="hong-nam"] [data-action="info-copy"]').click();
+    await a.page.waitForFunction(() => document.querySelector('[data-slot="toast"]').textContent === 'הועתק.');
+    const clip = await a.page.evaluate(() => navigator.clipboard.readText());
+    const copyLabels = await a.page.locator('#panel-info .info-phrase [data-action="info-copy"]').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label') ?? ''));
+    pass('K2 copy: the "where is the toilet" button copies the Thai text; every phrase copy button has its own name',
+      clip === 'ห้องน้ำอยู่ที่ไหน' && copyLabels.length === 13 && copyLabels.every((l) => l.trim()) && new Set(copyLabels).size === 13, { clip, copyLabels });
+
+    // ---------- K3: conduct by topic with type badges; royal "not legal advice"; banknote = foreign government warning ----------
+    const conduct = await a.page.evaluate(() => ({
+      groups: [...document.querySelectorAll('#panel-info [data-conduct-group]')].map((g) => ({ g: g.dataset.conductGroup, n: g.querySelectorAll('.info-rule').length })),
+      badgeless: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => !r.querySelector('.info-type')?.textContent.trim()).length,
+      royal: document.querySelector('[data-conduct-key="royal-law"]')?.textContent ?? '',
+      banknote: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => /שטר/.test(r.querySelector('.info-value')?.textContent ?? '')).map((r) => r.dataset.type),
+      bargain: document.querySelector('[data-conduct-key="bargain"]')?.dataset.type,
+      noSource: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => !/https:\/\//.test(r.querySelector('.info-src')?.textContent ?? '')).length,
+    }));
+    pass('K3 conduct: temple, people, shopping, law in order; every rule has a type badge and source; royal law says "not legal advice"; banknotes only as a foreign government warning; bargaining is advice',
+      conduct.groups.map((x) => x.g).join() === 'temple,people,shopping,law' && conduct.groups.every((x) => x.n > 0) && conduct.badgeless === 0 && conduct.noSource === 0
+      && /אינו ייעוץ משפטי/.test(conduct.royal) && JSON.stringify(conduct.banknote) === '["gov-warning"]' && conduct.bargain === 'advice', conduct);
+    if (SHOTS) {
+      await a.page.locator('#info-conduct-title').scrollIntoViewIfNeeded();
+      await a.page.screenshot({ path: `${OUT}/after-info-mobile-conduct.png` });
+    }
+
+    // ---------- K4: emergency: same five tel: links, each with a "when to use" line; no 1155 near fire; no 1672 hours ----------
+    const sos = await a.page.locator('#panel-info [data-slot="info-sos"] .info-row').evaluateAll((els) => els.map((li) => ({
+      key: li.dataset.infoKey, href: li.querySelector('a.info-call')?.getAttribute('href'), use: li.querySelector('.info-use')?.textContent ?? '', text: li.textContent,
+    })));
+    const fire = sos.find((r) => r.href === 'tel:199')?.text ?? '';
+    const info1672 = sos.find((r) => r.href === 'tel:1672')?.text ?? '';
+    pass('K4 emergency: the five tel: links are unchanged and in order, each with a "when to use" line; the fire row never shows 1155; 1672 shows no hours',
+      JSON.stringify(sos.map((r) => r.href)) === JSON.stringify(['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672']) && sos.every((r) => r.use.trim())
+      && !/1155/.test(fire) && !/\d{1,2}:\d{2}|24\/7|24 שעות/.test(info1672), { sos });
+
+    // ---------- K5: source links: <a href=https> target=_blank rel=noopener noreferrer; nothing loaded from them before a tap ----------
+    const links = await a.page.locator('#panel-info a.info-src-url').evaluateAll((as) => as.map((x) => ({ href: x.getAttribute('href'), target: x.target, rel: x.rel })));
+    const badLinks = links.filter((l) => !/^https:\/\//.test(l.href) || l.target !== '_blank' || l.rel.split(' ').sort().join(' ') !== 'noopener noreferrer');
+    const wikiLinks = links.filter((l) => l.href.startsWith('https://en.wiktionary.org/wiki/')).length;
+    pass('K5 source links: every source URL is a link (https, new tab, rel="noopener noreferrer"); Wiktionary links are there; no outside request before a tap',
+      links.length >= 30 && badLinks.length === 0 && wikiLinks >= 13 && outside.length === 0, { count: links.length, wikiLinks, badLinks, outside: [...outside] });
+    await a.ctx.close();
+
+    // ---------- K6: 390px and desktop, light and dark: RTL, no sideways scroll, Thai stays LTR inside RTL ----------
+    const layout = {};
+    for (const [vp, name] of [[MOBILE, 'mobile'], [DESKTOP, 'desktop']]) {
+      for (const scheme of ['light', 'dark']) {
+        const o = await open(browser, { viewport: vp, extra: { colorScheme: scheme } });
+        await guideReady(o.page);
+        layout[`${name}-${scheme}`] = await o.page.evaluate(() => ({
+          rtl: document.documentElement.dir === 'rtl',
+          noScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+          overflow: [...document.querySelectorAll('#panel-info .info-phrase, #panel-info .info-rule, #panel-info .info-src-url')]
+            .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > document.documentElement.clientWidth + 1); }).length,
+        }));
+        if (SHOTS) await o.page.screenshot({ path: `${OUT}/after-info-${name}-${scheme}.png`, fullPage: true });
+        await o.ctx.close();
+      }
+    }
+    pass('K6 390px and desktop, light and dark: page is RTL, no sideways scroll, no card or link sticks out of the screen',
+      Object.values(layout).every((x) => x.rtl && x.noScroll && x.overflow === 0), layout);
+
+    // ---------- K7: tools screen unchanged: one link to "מידע וחירום", no phrase shortcut ----------
+    {
+      const o = await open(browser, { route: 'tools' });
+      const tools = await o.page.evaluate(() => {
+        const p = document.querySelector('#panel-tools');
+        return { info: p.querySelectorAll('a[href="#/info"]').length, phrase: /ביטוי|תאילנדית/.test(p.textContent) };
+      });
+      await o.page.click('#panel-tools a[href="#/info"]');
+      await o.page.waitForFunction(() => location.hash === '#/info' && !document.querySelector('#panel-info').hidden);
+      pass('K7 tools screen: still one link to "מידע וחירום" and it opens the screen; no new phrase shortcut', tools.info === 1 && !tools.phrase, tools);
+      await o.ctx.close();
+    }
+
+    // ---------- K8: airplane mode: cached, close and reopen offline, the guide and numbers are all there ----------
+    {
+      const o = await open(browser, { route: 'home', sw: true });
+      await o.page.evaluate(() => navigator.serviceWorker.ready);
+      await o.page.reload();
+      await o.page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });
+      const cached = await o.page.evaluate(async (v) => {
+        const c = await caches.open(`tisa-${v}`);
+        const out = {};
+        for (const f of ['./data/info/th.json', './src/js/info-view.js', './src/js/core/info.js', './src/css/main.css']) out[f] = !!(await c.match(f));
+        return out;
+      }, VERSION);
+      await o.ctx.setOffline(true);
+      await o.page.close();
+      const p2 = await o.ctx.newPage();
+      watch(p2);
+      await p2.goto(`${BASE}#/info`);
+      await ready(p2);
+      await guideReady(p2);
+      const again = await p2.evaluate(() => ({
+        phrases: document.querySelectorAll('[data-list="phrases"] .info-phrase').length,
+        particles: document.querySelectorAll('[data-list="particles"] .info-phrase').length,
+        rules: document.querySelectorAll('#panel-info .info-rule').length,
+        sos: document.querySelectorAll('[data-slot="info-sos"] .info-row').length,
+        uses: document.querySelectorAll('[data-slot="info-sos"] .info-use').length,
+        offline: navigator.onLine === false,
+      }));
+      if (SHOTS) await p2.screenshot({ path: `${OUT}/after-info-airplane-reopen-mobile.png`, fullPage: true });
+      pass('K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the five numbers with "when to use" are all there',
+        Object.values(cached).every(Boolean) && again.phrases === 10 && again.particles === 3 && again.rules === DATA.conduct.items.length && again.sos === 5 && again.uses === 5 && again.offline,
+        { cached, version: VERSION, again });
+      await o.ctx.close();
+    }
+  } catch (error) {
+    pass('run', false, { error: String(error.stack ?? error) });
+  } finally {
+    pass('no JS errors, no outside requests', errors.length === 0 && outside.length === 0, { errors, outside });
+    fs.writeFileSync(`${OUT}/info-134-browser.json`, JSON.stringify(results, null, 2));
+    for (const [id, r] of Object.entries(results)) console.log(`${r.result}  ${id}`);
+    const ok = Object.values(results).every((r) => r.result === 'PASS');
+    console.log(ok ? 'ALL PASS' : 'SOME FAIL');
+    await browser.close();
+    server.kill();
+    process.exitCode = ok ? 0 : 1;
+  }
+})();

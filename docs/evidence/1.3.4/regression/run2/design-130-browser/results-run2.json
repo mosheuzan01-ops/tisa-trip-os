@@ -1,0 +1,1851 @@
+{
+ "PASS-PX": {
+  "result": "PASS",
+  "states": {
+   "light-390-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "light-390-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "light-1440-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "light-1440-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "dark-390-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "dark-390-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 69524,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 127140,
+     "maxDelta": 0
+    }
+   },
+   "dark-1440-front": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   },
+   "dark-1440-back": {
+    "card": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 122888,
+     "maxDelta": 0
+    },
+    "shadow": {
+     "sameSize": true,
+     "diff": 0,
+     "checked": 228800,
+     "maxDelta": 0
+    }
+   }
+  }
+ },
+ "PASS-STY": {
+  "result": "PASS",
+  "styles": {
+   "light-390-front": [],
+   "light-390-back": [],
+   "light-1440-front": [],
+   "light-1440-back": [],
+   "dark-390-front": [],
+   "dark-390-back": [],
+   "dark-1440-front": [],
+   "dark-1440-back": []
+  },
+  "tokens": {
+   "light-390-front": [],
+   "light-390-back": [],
+   "light-1440-front": [],
+   "light-1440-back": [],
+   "dark-390-front": [],
+   "dark-390-back": [],
+   "dark-1440-front": [],
+   "dark-1440-back": []
+  }
+ },
+ "BG": {
+  "result": "PASS",
+  "home-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "money-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "checklist-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "tools-light-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "money-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "checklist-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "tools-light-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "money-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "checklist-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "tools-dark-390": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "home-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "itinerary-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "money-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "checklist-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  },
+  "tools-dark-1440": {
+   "usesImage": true,
+   "loaded": true
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "knownHero": [
+   "home-light-390 \"הטיול שלכם:\" 5.85",
+   "home-light-390 \"תאילנד\" 4.03",
+   "home-light-1440 \"הטיול שלכם:\" 6.01",
+   "home-light-1440 \"תאילנד\" 4.11",
+   "home-dark-390 \"הטיול שלכם:\" 1.33",
+   "home-dark-390 \"תאילנד\" 1",
+   "tools-dark-390 \"כלים\" 1.22",
+   "tools-dark-390 \"מבט על כל הטיול\" 2.03",
+   "home-dark-1440 \"הטיול שלכם:\" 1.93",
+   "home-dark-1440 \"תאילנד\" 1.17",
+   "tools-dark-1440 \"כלים\" 3.52",
+   "tools-dark-1440 \"מבט על כל הטיול\" 7.04"
+  ],
+  "measured": {
+   "home-light-390": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 5.85,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.03,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.3,
+     "need": 4.5
+    }
+   ],
+   "itinerary-light-390": [
+    {
+     "text": "תאילנד",
+     "worst": 9.86,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 7.38,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 5.41,
+     "need": 4.5
+    },
+    {
+     "text": "אתם כאן היום",
+     "worst": 5.52,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 11.39,
+     "need": 3
+    },
+    {
+     "text": "עזיבה ב-28 בדצמ׳. לפי הש",
+     "worst": 6.04,
+     "need": 4.5
+    },
+    {
+     "text": "הצעת מסלול, לא הוזמן. נב",
+     "worst": 10.74,
+     "need": 4.5
+    },
+    {
+     "text": "בנגקוק",
+     "worst": 10.96,
+     "need": 3
+    },
+    {
+     "text": "21 בדצמ׳ – 24 בדצמ׳",
+     "worst": 10.91,
+     "need": 4.5
+    },
+    {
+     "text": "3 לילות",
+     "worst": 5.84,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 11.03,
+     "need": 3
+    },
+    {
+     "text": "24 בדצמ׳ – 28 בדצמ׳",
+     "worst": 10.86,
+     "need": 4.5
+    },
+    {
+     "text": "4 לילות",
+     "worst": 5.88,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 7.75,
+     "need": 4.5
+    }
+   ],
+   "money-light-390": [
+    {
+     "text": "תקציב",
+     "worst": 9.49,
+     "need": 3
+    },
+    {
+     "text": "תקציב לחופשה",
+     "worst": 5.83,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 10.16,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 5.83,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 11.24,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 6.76,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 10.88,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 4.95,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 7.05,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 6.95,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 8.03,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 6.51,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 7.7,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.09,
+     "need": 4.5
+    }
+   ],
+   "checklist-light-390": [
+    {
+     "text": "רשימות",
+     "worst": 7.42,
+     "need": 3
+    },
+    {
+     "text": "מחברת הטיול",
+     "worst": 8.26,
+     "need": 4.5
+    },
+    {
+     "text": "0 מתוך 61 מוכנים",
+     "worst": 8.34,
+     "need": 4.5
+    },
+    {
+     "text": "הכנות",
+     "worst": 9.95,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 25 (0%)",
+     "worst": 9.76,
+     "need": 4.5
+    },
+    {
+     "text": "תיק יד",
+     "worst": 9.9,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 20 (0%)",
+     "worst": 9.73,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה",
+     "worst": 9.55,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 12 (0%)",
+     "worst": 9.43,
+     "need": 4.5
+    },
+    {
+     "text": "אחרי הנחיתה",
+     "worst": 9.37,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 4 (0%)",
+     "worst": 9.3,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 7.75,
+     "need": 4.5
+    }
+   ],
+   "tools-light-390": [
+    {
+     "text": "כלים",
+     "worst": 7.37,
+     "need": 3
+    },
+    {
+     "text": "מבט על כל הטיול",
+     "worst": 5.89,
+     "need": 4.5
+    },
+    {
+     "text": "טיסות ומעברים",
+     "worst": 15.58,
+     "need": 3
+    },
+    {
+     "text": "טיסות, נסיעות וצ'ק-אין",
+     "worst": 6.68,
+     "need": 4.5
+    },
+    {
+     "text": "לוח שנה",
+     "worst": 15.42,
+     "need": 3
+    },
+    {
+     "text": "כל הימים במבט אחד",
+     "worst": 6.56,
+     "need": 4.5
+    },
+    {
+     "text": "תמונות",
+     "worst": 15.15,
+     "need": 3
+    },
+    {
+     "text": "נשמרות רק במכשיר",
+     "worst": 6.45,
+     "need": 4.5
+    },
+    {
+     "text": "מקומות שמורים",
+     "worst": 15.15,
+     "need": 3
+    },
+    {
+     "text": "מה רוצים לראות ולאכול",
+     "worst": 6.45,
+     "need": 4.5
+    },
+    {
+     "text": "סיכום הטיול",
+     "worst": 14.78,
+     "need": 3
+    },
+    {
+     "text": "ימים, הוצאות ותמונות",
+     "worst": 6.27,
+     "need": 4.5
+    },
+    {
+     "text": "משקל מזוודה",
+     "worst": 14.15,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה חכמה: הצעות לאריז",
+     "worst": 14.22,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.09,
+     "need": 4.5
+    }
+   ],
+   "home-light-1440": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 6.01,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.11,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "הקמת הטיול",
+     "worst": 15.48,
+     "need": 3
+    },
+    {
+     "text": "2 / 2",
+     "worst": 11.66,
+     "need": 4.5
+    },
+    {
+     "text": "הכול מוכן. אפשר לערוך בכ",
+     "worst": 11.92,
+     "need": 4.5
+    },
+    {
+     "text": "עריכת תאריכים",
+     "worst": 9.73,
+     "need": 4.5
+    },
+    {
+     "text": "עריכת תקציב",
+     "worst": 14.92,
+     "need": 4.5
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 15.34,
+     "need": 3
+    },
+    {
+     "text": "מסמכים: בגרסה עתידית",
+     "worst": 6.47,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 9.14,
+     "need": 4.5
+    }
+   ],
+   "itinerary-light-1440": [
+    {
+     "text": "תאילנד",
+     "worst": 10.2,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 7.26,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 5.42,
+     "need": 4.5
+    },
+    {
+     "text": "אתם כאן היום",
+     "worst": 5.31,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 10.85,
+     "need": 3
+    },
+    {
+     "text": "עזיבה ב-28 בדצמ׳. לפי הש",
+     "worst": 5.76,
+     "need": 4.5
+    },
+    {
+     "text": "הצעת מסלול, לא הוזמן. נב",
+     "worst": 10.67,
+     "need": 4.5
+    },
+    {
+     "text": "בנגקוק",
+     "worst": 11.17,
+     "need": 3
+    },
+    {
+     "text": "21 בדצמ׳ – 24 בדצמ׳",
+     "worst": 11.07,
+     "need": 4.5
+    },
+    {
+     "text": "3 לילות",
+     "worst": 5.93,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 10.96,
+     "need": 3
+    },
+    {
+     "text": "24 בדצמ׳ – 28 בדצמ׳",
+     "worst": 10.94,
+     "need": 4.5
+    },
+    {
+     "text": "4 לילות",
+     "worst": 5.82,
+     "need": 4.5
+    },
+    {
+     "text": "מעבר מבנגקוק: עוד לא הוז",
+     "worst": 6.61,
+     "need": 4.5
+    },
+    {
+     "text": "קו סמוי",
+     "worst": 11,
+     "need": 3
+    },
+    {
+     "text": "בהמשך",
+     "worst": 5.34,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.09,
+     "need": 4.5
+    }
+   ],
+   "money-light-1440": [
+    {
+     "text": "תקציב",
+     "worst": 9.98,
+     "need": 3
+    },
+    {
+     "text": "תקציב לחופשה",
+     "worst": 5.89,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 10.24,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 6.22,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 12.84,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 7.93,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 12.13,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 9.7,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 11.63,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 9.81,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 11.92,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 10.2,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 12.04,
+     "need": 4.5
+    },
+    {
+     "text": "התחייבות עתידית",
+     "worst": 10.71,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 12.49,
+     "need": 4.5
+    },
+    {
+     "text": "שמור לטיסה",
+     "worst": 11.06,
+     "need": 4.5
+    },
+    {
+     "text": "‏5,000 ‏₪",
+     "worst": 12.49,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 11.22,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 12.86,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.27,
+     "need": 4.5
+    }
+   ],
+   "checklist-light-1440": [
+    {
+     "text": "רשימות",
+     "worst": 7.05,
+     "need": 3
+    },
+    {
+     "text": "מחברת הטיול",
+     "worst": 8.59,
+     "need": 4.5
+    },
+    {
+     "text": "0 מתוך 61 מוכנים",
+     "worst": 8.14,
+     "need": 4.5
+    },
+    {
+     "text": "הכנות",
+     "worst": 9.84,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 25 (0%)",
+     "worst": 9.83,
+     "need": 4.5
+    },
+    {
+     "text": "תיק יד",
+     "worst": 9.83,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 20 (0%)",
+     "worst": 9.74,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה",
+     "worst": 9.51,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 12 (0%)",
+     "worst": 9.43,
+     "need": 4.5
+    },
+    {
+     "text": "אחרי הנחיתה",
+     "worst": 9.37,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 4 (0%)",
+     "worst": 9.3,
+     "need": 4.5
+    },
+    {
+     "text": "צ'ק ליסט",
+     "worst": 7.18,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 7.23,
+     "need": 4.5
+    }
+   ],
+   "tools-light-1440": [
+    {
+     "text": "כלים",
+     "worst": 6.98,
+     "need": 3
+    },
+    {
+     "text": "מבט על כל הטיול",
+     "worst": 5.44,
+     "need": 4.5
+    },
+    {
+     "text": "טיסות ומעברים",
+     "worst": 15.06,
+     "need": 3
+    },
+    {
+     "text": "טיסות, נסיעות וצ'ק-אין",
+     "worst": 6.45,
+     "need": 4.5
+    },
+    {
+     "text": "לוח שנה",
+     "worst": 15.03,
+     "need": 3
+    },
+    {
+     "text": "כל הימים במבט אחד",
+     "worst": 6.45,
+     "need": 4.5
+    },
+    {
+     "text": "תמונות",
+     "worst": 15.15,
+     "need": 3
+    },
+    {
+     "text": "נשמרות רק במכשיר",
+     "worst": 6.49,
+     "need": 4.5
+    },
+    {
+     "text": "מקומות שמורים",
+     "worst": 15.06,
+     "need": 3
+    },
+    {
+     "text": "מה רוצים לראות ולאכול",
+     "worst": 6.45,
+     "need": 4.5
+    },
+    {
+     "text": "סיכום הטיול",
+     "worst": 14.9,
+     "need": 3
+    },
+    {
+     "text": "ימים, הוצאות ותמונות",
+     "worst": 6.44,
+     "need": 4.5
+    },
+    {
+     "text": "משקל מזוודה",
+     "worst": 14.79,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה חכמה: הצעות לאריז",
+     "worst": 15.02,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 7.47,
+     "need": 4.5
+    }
+   ],
+   "home-dark-390": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.33,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.6,
+     "need": 4.5
+    }
+   ],
+   "itinerary-dark-390": [
+    {
+     "text": "תאילנד",
+     "worst": 13.31,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 6.19,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 8.68,
+     "need": 4.5
+    },
+    {
+     "text": "אתם כאן היום",
+     "worst": 8.97,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 14.81,
+     "need": 3
+    },
+    {
+     "text": "עזיבה ב-28 בדצמ׳. לפי הש",
+     "worst": 11.39,
+     "need": 4.5
+    },
+    {
+     "text": "הצעת מסלול, לא הוזמן. נב",
+     "worst": 13.78,
+     "need": 4.5
+    },
+    {
+     "text": "01",
+     "worst": 9.22,
+     "need": 4.5
+    },
+    {
+     "text": "בנגקוק",
+     "worst": 11.28,
+     "need": 3
+    },
+    {
+     "text": "21 בדצמ׳ – 24 בדצמ׳",
+     "worst": 10.04,
+     "need": 4.5
+    },
+    {
+     "text": "3 לילות",
+     "worst": 8.59,
+     "need": 4.5
+    },
+    {
+     "text": "עבר",
+     "worst": 9.49,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 13.24,
+     "need": 3
+    },
+    {
+     "text": "24 בדצמ׳ – 28 בדצמ׳",
+     "worst": 12.9,
+     "need": 4.5
+    },
+    {
+     "text": "4 לילות",
+     "worst": 9.16,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.63,
+     "need": 4.5
+    }
+   ],
+   "money-dark-390": [
+    {
+     "text": "תקציב",
+     "worst": 3.03,
+     "need": 3
+    },
+    {
+     "text": "תקציב לחופשה",
+     "worst": 11.13,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 7.32,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 11.3,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 12.19,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 8.12,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 13.03,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 11.02,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 11.99,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 13.01,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.04,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 5.84,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 7.26,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 11.71,
+     "need": 4.5
+    }
+   ],
+   "checklist-dark-390": [
+    {
+     "text": "רשימות",
+     "worst": 5.32,
+     "need": 3
+    },
+    {
+     "text": "מחברת הטיול",
+     "worst": 10.11,
+     "need": 4.5
+    },
+    {
+     "text": "0 מתוך 61 מוכנים",
+     "worst": 11.18,
+     "need": 4.5
+    },
+    {
+     "text": "הכנות",
+     "worst": 6.22,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 25 (0%)",
+     "worst": 5.43,
+     "need": 4.5
+    },
+    {
+     "text": "תיק יד",
+     "worst": 6.13,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 20 (0%)",
+     "worst": 5.24,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה",
+     "worst": 6.26,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 12 (0%)",
+     "worst": 5.54,
+     "need": 4.5
+    },
+    {
+     "text": "אחרי הנחיתה",
+     "worst": 7.95,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 4 (0%)",
+     "worst": 7.17,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.63,
+     "need": 4.5
+    }
+   ],
+   "tools-dark-390": [
+    {
+     "text": "כלים",
+     "worst": 1.22,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "מבט על כל הטיול",
+     "worst": 2.03,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "טיסות ומעברים",
+     "worst": 13.93,
+     "need": 3
+    },
+    {
+     "text": "טיסות, נסיעות וצ'ק-אין",
+     "worst": 8.31,
+     "need": 4.5
+    },
+    {
+     "text": "לוח שנה",
+     "worst": 15.01,
+     "need": 3
+    },
+    {
+     "text": "כל הימים במבט אחד",
+     "worst": 8.79,
+     "need": 4.5
+    },
+    {
+     "text": "תמונות",
+     "worst": 14.18,
+     "need": 3
+    },
+    {
+     "text": "נשמרות רק במכשיר",
+     "worst": 8.15,
+     "need": 4.5
+    },
+    {
+     "text": "מקומות שמורים",
+     "worst": 13.94,
+     "need": 3
+    },
+    {
+     "text": "מה רוצים לראות ולאכול",
+     "worst": 7.53,
+     "need": 4.5
+    },
+    {
+     "text": "סיכום הטיול",
+     "worst": 12.93,
+     "need": 3
+    },
+    {
+     "text": "ימים, הוצאות ותמונות",
+     "worst": 7.61,
+     "need": 4.5
+    },
+    {
+     "text": "משקל מזוודה",
+     "worst": 11.11,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה חכמה: הצעות לאריז",
+     "worst": 11.89,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.86,
+     "need": 4.5
+    }
+   ],
+   "home-dark-1440": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.93,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1.17,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "הקמת הטיול",
+     "worst": 15.31,
+     "need": 3
+    },
+    {
+     "text": "2 / 2",
+     "worst": 10.73,
+     "need": 4.5
+    },
+    {
+     "text": "הכול מוכן. אפשר לערוך בכ",
+     "worst": 11.09,
+     "need": 4.5
+    },
+    {
+     "text": "עריכת תאריכים",
+     "worst": 8.65,
+     "need": 4.5
+    },
+    {
+     "text": "עריכת תקציב",
+     "worst": 14.64,
+     "need": 4.5
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 12.13,
+     "need": 3
+    },
+    {
+     "text": "מסמכים: בגרסה עתידית",
+     "worst": 6.2,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 9.76,
+     "need": 4.5
+    }
+   ],
+   "itinerary-dark-1440": [
+    {
+     "text": "תאילנד",
+     "worst": 14.6,
+     "need": 4.5
+    },
+    {
+     "text": "המסלול",
+     "worst": 7.31,
+     "need": 3
+    },
+    {
+     "text": "7 תחנות, 30 לילות",
+     "worst": 8.46,
+     "need": 4.5
+    },
+    {
+     "text": "אתם כאן היום",
+     "worst": 9.12,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 15.07,
+     "need": 3
+    },
+    {
+     "text": "עזיבה ב-28 בדצמ׳. לפי הש",
+     "worst": 11.44,
+     "need": 4.5
+    },
+    {
+     "text": "הצעת מסלול, לא הוזמן. נב",
+     "worst": 14.85,
+     "need": 4.5
+    },
+    {
+     "text": "01",
+     "worst": 9.22,
+     "need": 4.5
+    },
+    {
+     "text": "בנגקוק",
+     "worst": 14.39,
+     "need": 3
+    },
+    {
+     "text": "21 בדצמ׳ – 24 בדצמ׳",
+     "worst": 14.52,
+     "need": 4.5
+    },
+    {
+     "text": "3 לילות",
+     "worst": 9.69,
+     "need": 4.5
+    },
+    {
+     "text": "עבר",
+     "worst": 10.42,
+     "need": 4.5
+    },
+    {
+     "text": "קו טאו",
+     "worst": 14.07,
+     "need": 3
+    },
+    {
+     "text": "24 בדצמ׳ – 28 בדצמ׳",
+     "worst": 13.6,
+     "need": 4.5
+    },
+    {
+     "text": "4 לילות",
+     "worst": 10.06,
+     "need": 4.5
+    },
+    {
+     "text": "מעבר מבנגקוק: עוד לא הוז",
+     "worst": 8.1,
+     "need": 4.5
+    },
+    {
+     "text": "03",
+     "worst": 10.04,
+     "need": 4.5
+    },
+    {
+     "text": "קו סמוי",
+     "worst": 13.03,
+     "need": 3
+    },
+    {
+     "text": "בהמשך",
+     "worst": 11.58,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.48,
+     "need": 4.5
+    }
+   ],
+   "money-dark-1440": [
+    {
+     "text": "תקציב",
+     "worst": 4.47,
+     "need": 3
+    },
+    {
+     "text": "תקציב לחופשה",
+     "worst": 11.3,
+     "need": 4.5
+    },
+    {
+     "text": "‏20,000 ‏₪",
+     "worst": 7.38,
+     "need": 3
+    },
+    {
+     "text": "בערך ‏5,405 ‏$ או ‏200,0",
+     "worst": 11.46,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 13.42,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 4.19,
+     "need": 3
+    },
+    {
+     "text": "שולמו 0% מהתקציב",
+     "worst": 8.43,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי לפני התכנון: ‏15,00",
+     "worst": 10.09,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי היום: ‏576 ‏₪",
+     "worst": 14.67,
+     "need": 4.5
+    },
+    {
+     "text": "שולם",
+     "worst": 12.55,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.25,
+     "need": 4.5
+    },
+    {
+     "text": "מתוכנן",
+     "worst": 13.03,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.4,
+     "need": 4.5
+    },
+    {
+     "text": "התחייבות עתידית",
+     "worst": 11.27,
+     "need": 4.5
+    },
+    {
+     "text": "‏0 ‏₪",
+     "worst": 17.23,
+     "need": 4.5
+    },
+    {
+     "text": "שמור לטיסה",
+     "worst": 12.65,
+     "need": 4.5
+    },
+    {
+     "text": "‏5,000 ‏₪",
+     "worst": 14.83,
+     "need": 4.5
+    },
+    {
+     "text": "פנוי אחרי התכנון",
+     "worst": 5.21,
+     "need": 4.5
+    },
+    {
+     "text": "‏15,000 ‏₪",
+     "worst": 15.61,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.45,
+     "need": 4.5
+    }
+   ],
+   "checklist-dark-1440": [
+    {
+     "text": "רשימות",
+     "worst": 4.47,
+     "need": 3
+    },
+    {
+     "text": "מחברת הטיול",
+     "worst": 11.74,
+     "need": 4.5
+    },
+    {
+     "text": "0 מתוך 61 מוכנים",
+     "worst": 11.97,
+     "need": 4.5
+    },
+    {
+     "text": "הכנות",
+     "worst": 6.1,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 25 (0%)",
+     "worst": 5.43,
+     "need": 4.5
+    },
+    {
+     "text": "תיק יד",
+     "worst": 6.1,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 20 (0%)",
+     "worst": 5.24,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה",
+     "worst": 6.19,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 12 (0%)",
+     "worst": 5.54,
+     "need": 4.5
+    },
+    {
+     "text": "אחרי הנחיתה",
+     "worst": 7.95,
+     "need": 3
+    },
+    {
+     "text": "0 מתוך 4 (0%)",
+     "worst": 7.17,
+     "need": 4.5
+    },
+    {
+     "text": "צ'ק ליסט",
+     "worst": 5.99,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 12.24,
+     "need": 4.5
+    }
+   ],
+   "tools-dark-1440": [
+    {
+     "text": "כלים",
+     "worst": 3.52,
+     "need": 3,
+     "known": true
+    },
+    {
+     "text": "מבט על כל הטיול",
+     "worst": 7.04,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "טיסות ומעברים",
+     "worst": 14.17,
+     "need": 3
+    },
+    {
+     "text": "טיסות, נסיעות וצ'ק-אין",
+     "worst": 8.25,
+     "need": 4.5
+    },
+    {
+     "text": "לוח שנה",
+     "worst": 15.35,
+     "need": 3
+    },
+    {
+     "text": "כל הימים במבט אחד",
+     "worst": 8.6,
+     "need": 4.5
+    },
+    {
+     "text": "תמונות",
+     "worst": 15.53,
+     "need": 3
+    },
+    {
+     "text": "נשמרות רק במכשיר",
+     "worst": 8.92,
+     "need": 4.5
+    },
+    {
+     "text": "מקומות שמורים",
+     "worst": 15.08,
+     "need": 3
+    },
+    {
+     "text": "מה רוצים לראות ולאכול",
+     "worst": 8.57,
+     "need": 4.5
+    },
+    {
+     "text": "סיכום הטיול",
+     "worst": 13.47,
+     "need": 3
+    },
+    {
+     "text": "ימים, הוצאות ותמונות",
+     "worst": 7.52,
+     "need": 4.5
+    },
+    {
+     "text": "משקל מזוודה",
+     "worst": 12.84,
+     "need": 4.5
+    },
+    {
+     "text": "מזוודה חכמה: הצעות לאריז",
+     "worst": 12.44,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 11.67,
+     "need": 4.5
+    }
+   ]
+  }
+ },
+ "FILL": {
+  "result": "PASS",
+  "fill": {
+   "light-360": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "light-390": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "light-1440": {
+    "bg": "rgb(43, 179, 163)",
+    "color": "rgb(27, 20, 8)",
+    "ratio": 7.02
+   },
+   "dark-360": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   },
+   "dark-390": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   },
+   "dark-1440": {
+    "bg": "rgb(232, 131, 58)",
+    "color": "rgb(21, 16, 5)",
+    "ratio": 6.98
+   }
+  }
+ },
+ "MIX": {
+  "result": "PASS",
+  "mix": {}
+ },
+ "NAME": {
+  "result": "PASS",
+  "h1": "תקציב",
+  "tab": "תקציב",
+  "hash": "#/money",
+  "panel": true
+ },
+ "CAP": {
+  "result": "PASS",
+  "light-360": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "light-390": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "light-1440": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-360": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-390": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  },
+  "dark-1440": {
+   "text": "\"מס׳ · יעד · תאריכים · סטטוס\"",
+   "dir": "rtl",
+   "whole": true,
+   "hidden": false
+  }
+ },
+ "SCROLL": {
+  "result": "PASS"
+ },
+ "DATA": {
+  "result": "PASS",
+  "light-360": true,
+  "light-390": true,
+  "light-1440": true,
+  "dark-360": true,
+  "dark-390": true,
+  "dark-1440": true
+ },
+ "TOTAL": {
+  "result": "PASS",
+  "light": {
+   "view": {
+    "showVisible": true,
+    "formHidden": true,
+    "amount": "‏20,000 ‏₪",
+    "fx": "בערך ‏5,405 ‏$ או ‏200,000 ‏฿",
+    "label": "תקציב לחופשה",
+    "penName": "עריכת התקציב",
+    "penW": 44,
+    "penH": 44,
+    "round": true
+   },
+   "opened": {
+    "formVisible": true,
+    "focused": true,
+    "showHidden": true
+   },
+   "back": {
+    "showVisible": true,
+    "amount": "‏21,000 ‏₪",
+    "focusPen": true
+   },
+   "before": {
+    "totalMinor": null,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": null
+   },
+   "after": {
+    "totalMinor": 2100000,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": "total"
+   },
+   "ok": true
+  },
+  "dark": {
+   "view": {
+    "showVisible": true,
+    "formHidden": true,
+    "amount": "‏20,000 ‏₪",
+    "fx": "בערך ‏5,405 ‏$ או ‏200,000 ‏฿",
+    "label": "תקציב לחופשה",
+    "penName": "עריכת התקציב",
+    "penW": 44,
+    "penH": 44,
+    "round": true
+   },
+   "opened": {
+    "formVisible": true,
+    "focused": true,
+    "showHidden": true
+   },
+   "back": {
+    "showVisible": true,
+    "amount": "‏21,000 ‏₪",
+    "focusPen": true
+   },
+   "before": {
+    "totalMinor": null,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": null
+   },
+   "after": {
+    "totalMinor": 2100000,
+    "cats": "{\"flight\":500000,\"lodging\":500000,\"food\":350000,\"transport\":220000,\"attractions\":230000,\"insurance-sim-gear\":100000,\"misc\":100000,\"emergency\":250000}",
+    "anchor": "total"
+   },
+   "ok": true
+  }
+ },
+ "BARE": {
+  "result": "PASS",
+  "light": {
+   "hero": true,
+   "rates": true,
+   "head": true,
+   "track": "rgb(217, 199, 162)"
+  },
+  "dark": {
+   "hero": true,
+   "rates": true,
+   "head": true,
+   "track": "rgb(43, 42, 40)"
+  }
+ },
+ "OFFLINE": {
+  "result": "PASS",
+  "cached": {
+   "home-light-mist": true,
+   "home-dark-gold": true,
+   "route-light-sea": true,
+   "route-dark-storm": true
+  },
+  "offHome": true,
+  "offRoute": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

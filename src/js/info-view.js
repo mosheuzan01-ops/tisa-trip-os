@@ -4,7 +4,9 @@
 // Calls use tel: links (they need a phone signal); maps open only on tap and only from a verified address (rule 5).
 // Own class names and data attributes (rule 14). All copy from locales; the facts come only from the data file.
 import { interpolate } from './core/i18n.js';
-import { isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX } from './core/info.js';
+import {
+  isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX, CONDUCT_GROUPS, phraseItems, particleItems, conductByGroup,
+} from './core/info.js';
 import { copyText } from './places-view.js';
 import { tipButton } from './tip.js';
 
@@ -25,6 +27,25 @@ const FIELD_ORDER = ['name', 'nameTh', 'address', 'addressTh', 'phone', 'hours',
 const pick = (v, locale) => (v && typeof v === 'object' ? v[locale] ?? v.he ?? v.en ?? '' : v ?? '');
 const day = (iso, fmtLocale) => new Intl.DateTimeFormat(fmtLocale, { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const byOrder = (a, b) => FIELD_ORDER.indexOf(a.key) - FIELD_ORDER.indexOf(b.key);
+
+/** 1.3.4: a source link. It opens only when the user taps it (RULES.md rule 5); nothing is loaded in the background. */
+function srcLink(url, text) {
+  const a = el('a', 'info-src-url', text ?? url);
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.dir = 'auto';
+  return a;
+}
+
+/** "Source: <title>. Checked on <date>." with a link to the page, or null when the source is unknown. */
+function srcLine(ctx, key, cls = 'info-src', template = 'info.source') {
+  const src = ctx.info.sources?.[key];
+  if (!src?.url) return null;
+  const p = el('p', cls);
+  p.append(el('span', null, interpolate(ctx.t(template), { title: pick(src.title, ctx.locale), date: day(src.checkedAt, ctx.fmtLocale) })), ' ', srcLink(src.url));
+  return p;
+}
 
 /** One detail: label, status, value (or how to check it), source and date, and its actions. */
 function row(ctx, item, label, path) {
@@ -47,12 +68,14 @@ function row(ctx, item, label, path) {
   const src = sourceOf(ctx.info, item);
   const meta = el('p', 'info-src');
   if (item.status === 'verified-official' && src) {
-    meta.append(el('span', null, interpolate(t('info.source'), { title: pick(src.title, locale), date: day(item.checkedAt, fmtLocale) })), ' ');
-    const url = el('span', 'info-src-url', src.url);
-    url.dir = 'ltr';
-    meta.append(url);
+    meta.append(el('span', null, interpolate(t('info.source'), { title: pick(src.title, locale), date: day(item.checkedAt, fmtLocale) })), ' ', srcLink(src.url));
   } else meta.textContent = interpolate(t('info.userGiven'), { date: day(item.checkedAt, fmtLocale) });
+  if (item.use) li.append(el('p', 'info-use', pick(item.use, locale)));
   li.append(meta);
+  if (item.useSource && item.useSource !== item.source) {
+    const more = srcLine(ctx, item.useSource, 'info-src', 'info.useSource');
+    if (more) li.append(more);
+  }
   const tel = telHref(item);
   if (tel || item.kind === 'phone' || item.kind === 'address') {
     const acts = el('div', 'info-acts');
@@ -153,6 +176,117 @@ function card(ctx, { key, title, sub, fields, badge, fold = false, open = false 
   return c;
 }
 
+/** 1.3.4: one Thai phrase or polite particle: Thai script (copy on tap), Latin, approximate Hebrew sound, meaning, when to
+ *  use it, the phrase source (TAT) and the language check (Wiktionary, a community dictionary, never shown as official). */
+function phraseCard(ctx, x) {
+  const { t, locale, fmtLocale, info } = ctx;
+  const c = el('li', 'card surface info-phrase');
+  c.dataset.phraseKey = x.key;
+  const th = el('p', 'info-thai', x.value.th);
+  th.lang = 'th';
+  th.dir = 'ltr';
+  const latin = el('p', 'info-latin', x.value.latin);
+  latin.lang = 'th-Latn';
+  latin.dir = 'ltr';
+  const head = el('div', 'info-phrase-head');
+  head.append(el('p', 'info-phrase-meaning', pick(x.meaning, locale)));
+  const copy = el('button', 'btn btn-ghost info-copy info-phrase-copy');
+  copy.type = 'button';
+  copy.dataset.action = 'info-copy';
+  copy.dataset.copy = x.value.th;
+  copy.innerHTML = `${icon('i-copy')}<span></span>`;
+  copy.querySelector('span').textContent = t('info.phrase.copy');
+  copy.setAttribute('aria-label', interpolate(t('info.phrase.copyLabel'), { meaning: pick(x.meaning, locale) }));
+  head.append(copy);
+  c.append(head, th, latin, el('p', 'info-sound', interpolate(t('info.phrase.sound'), { he: x.value.he })), el('p', 'info-use', pick(x.when, locale)));
+  const src = el('div', 'info-phrase-src');
+  if (x.source !== x.langSources?.[0]) {
+    const own = srcLine(ctx, x.source);
+    if (own) src.append(own);
+  }
+  const lang = el('p', 'info-src info-lang');
+  lang.append(el('span', null, interpolate(t('info.lang'), { date: day(x.checkedAt, fmtLocale) })), ' ');
+  (x.langSources ?? []).forEach((k, i) => {
+    const s = info.sources?.[k];
+    if (!s?.url) return;
+    if (i) lang.append(', ');
+    const a = srcLink(s.url, decodeURIComponent(s.url.split('/wiki/')[1] ?? s.url));
+    a.lang = 'th';
+    lang.append(a);
+  });
+  src.append(lang);
+  c.append(src);
+  return c;
+}
+
+/** 1.3.4: one conduct rule with its label (law, site rule, custom, advice, foreign government warning) and its source. */
+function ruleRow(ctx, x) {
+  const { t, locale } = ctx;
+  const li = el('li', 'info-row info-rule');
+  li.dataset.conductKey = x.key;
+  li.dataset.type = x.type;
+  li.dataset.status = x.status;
+  li.append(el('span', `badge info-type is-${x.type}`, t(`info.type.${x.type}`)), el('p', 'info-value', pick(x.value, locale)));
+  if (x.note) li.append(el('p', 'info-note-text info-rule-note', pick(x.note, locale)));
+  const src = srcLine(ctx, x.source);
+  if (src) li.append(src);
+  return li;
+}
+
+/** 1.3.4: the guide: polite particles, the 10 phrases, then conduct rules by topic. Only parts that are not hidden. */
+function guide(ctx) {
+  const { t, locale, info } = ctx;
+  const out = [];
+  const phrases = phraseItems(info);
+  const particles = particleItems(info);
+  if (phrases.length || particles.length) {
+    const sec = el('section', 'info-guide info-phrases');
+    sec.setAttribute('aria-labelledby', 'info-phrases-title');
+    const h = el('h3', 'info-guide-title', t('info.phrases.title'));
+    h.id = 'info-phrases-title';
+    sec.append(h);
+    if (info.phrases.lead) sec.append(el('p', 'muted info-guide-lead', pick(info.phrases.lead, locale)));
+    if (particles.length) {
+      const hp = el('h4', 'info-sub-title', t('info.particles.title'));
+      sec.append(hp);
+      if (info.phrases.particlesNote) sec.append(el('p', 'muted info-guide-lead', pick(info.phrases.particlesNote, locale)));
+      const ul = el('ul', 'info-phrase-list');
+      ul.dataset.list = 'particles';
+      ul.append(...particles.map((x) => phraseCard(ctx, x)));
+      sec.append(ul);
+    }
+    if (phrases.length) {
+      sec.append(el('h4', 'info-sub-title', t('info.phrases.list')));
+      const ul = el('ul', 'info-phrase-list');
+      ul.dataset.list = 'phrases';
+      ul.append(...phrases.map((x) => phraseCard(ctx, x)));
+      sec.append(ul);
+    }
+    out.push(sec);
+  }
+  const groups = conductByGroup(info);
+  if (CONDUCT_GROUPS.some((g) => groups[g].length)) {
+    const sec = el('section', 'info-guide info-conduct');
+    sec.setAttribute('aria-labelledby', 'info-conduct-title');
+    const h = el('h3', 'info-guide-title', t('info.conduct.title'));
+    h.id = 'info-conduct-title';
+    sec.append(h);
+    if (info.conduct.lead) sec.append(el('p', 'muted info-guide-lead', pick(info.conduct.lead, locale)));
+    for (const g of CONDUCT_GROUPS) {
+      if (!groups[g].length) continue;
+      const card = el('article', 'card surface info-card info-conduct-group');
+      card.dataset.conductGroup = g;
+      card.append(el('h4', 'info-card-title', t(`info.conduct.group.${g}`)));
+      const ul = el('ul', 'info-list');
+      ul.append(...groups[g].map((x) => ruleRow(ctx, x)));
+      card.append(ul);
+      sec.append(card);
+    }
+    out.push(sec);
+  }
+  return out;
+}
+
 function build(ctx) {
   const { t, locale, info } = ctx;
   const sos = $('[data-slot="info-sos"]');
@@ -180,7 +314,7 @@ function build(ctx) {
   $('[data-slot="info-insurance"]').replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
   $('[data-slot="info-insurance"] details').open = true;
   const hiddenNotes = ['phrases', 'conduct'].filter((p) => info[p]?.status === 'hidden').map((p) => el('p', 'muted', pick(info[p].note, locale)));
-  $('[data-slot="info-more"]').replaceChildren(...hiddenNotes);
+  $('[data-slot="info-more"]').replaceChildren(...hiddenNotes, ...guide(ctx));
   $('[data-slot="info-checked"]').textContent = interpolate(t('info.checkedAll'), { date: day(info.checkedAt, ctx.fmtLocale) });
 }
 

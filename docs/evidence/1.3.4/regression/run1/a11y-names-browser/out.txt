@@ -1,0 +1,2 @@
+{"total":145,"checked":145,"byChrome":118,"byDom":27,"named":141,"known":["import-file","photos-import-file","flights-import-file","photo-file"],"unnamed":[],"errors":[],"result":"PASS"}
+ALL PASS
