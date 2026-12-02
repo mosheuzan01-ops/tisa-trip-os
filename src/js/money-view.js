@@ -9,7 +9,7 @@ import {
   dailyAllowance, filterExpenses, pieSlices, convertAll, atmCost, affordability, toCsv, stampRates,
   dailyBase, moveBetween, renameCategory, categoryLabel, visibleCategories, CATEGORY_NAME_MAX,
   parseWholeShekels, setTotal, suggestSplit, applySuggestion, withProfile, fxApprox,
-  ringShare,
+  ringShare, expenseDefaults,
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
@@ -88,6 +88,8 @@ function dailyText(ctx, m) {
   return t(m.daily.kind === 'after' ? 'money.today.after' : 'money.today.noDates');
 }
 
+let setBudgetBtn = null; // 1.3.6: home "no budget yet" button (index.html), kept while it is out of the page
+
 const filters = { date: '', category: '', destinationId: '' };
 let query = ''; // 0.5.1 text search (screen only, not saved)
 
@@ -105,8 +107,15 @@ export function renderMoney(ctx) {
   // Home: "left for today" under the clock
   const home = $('[data-slot="today-money"]');
   if (home) {
-    home.textContent = dailyText(ctx, m);
+    // 1.3.6: on home, "no budget yet" comes with one button to the budget sheet (it used to say "set it on home").
+    // The button lives in index.html (so the app's data-open listener is bound to it) and moves into this row.
+    setBudgetBtn ??= $('[data-slot="today-set-budget"]');
+    home.textContent = s.hasBudget ? dailyText(ctx, m) : t('money.today.noBudgetHome');
     home.hidden = false;
+    if (setBudgetBtn) {
+      setBudgetBtn.hidden = s.hasBudget;
+      if (!s.hasBudget) home.append(setBudgetBtn);
+    }
     home.dataset.kind = s.hasBudget ? m.daily.kind : 'none';
     home.closest('.today')?.classList.toggle('is-over', s.hasBudget && m.daily.kind === 'over'); // soft dark red, not a shout
   }
@@ -582,9 +591,11 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       form.destinationId.value = exp.destinationId ?? '';
     } else {
       // Sensible defaults the user can change: today's date (trip clock), the stop of today, paid, cash.
+      // 1.3.6: category and currency of the last expense added (the first one: first category, shekels).
+      const start = expenseDefaults(m.trip.expenses, categoryIds(m.pack), currenciesFor(m.rates));
       form.date.value = today;
-      form.currency.value = BASE_CURRENCY;
-      form.category.value = categoryIds(m.pack)[0];
+      form.currency.value = start.currency;
+      form.category.value = start.category;
       form.status.value = 'paid';
       form.method.value = 'cash';
       const here = stops.find((x) => x.startDate <= today && today <= x.endDate);

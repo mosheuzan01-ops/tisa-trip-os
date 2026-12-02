@@ -152,6 +152,7 @@
               <p class="today-status" data-slot="today-status" hidden></p>
               <p class="today-stop" data-slot="today-stop" hidden></p>
               <p class="today-money" data-slot="today-money" hidden></p>
+              <button class="today-set-budget" type="button" data-slot="today-set-budget" data-open="budget" data-i18n="today.setBudget" hidden>להגדרת תקציב</button>
               <p class="today-time"><span class="clock ltr" data-slot="clock">--:--</span><span class="today-where" data-slot="clock-label"></span></p>
               <p class="muted" data-i18n="today.empty" data-slot="today-sub">כשתקבעו תאריכים, כאן יופיע מה מחכה לכם היום.</p>
             </section>
@@ -592,16 +593,16 @@
 
         <section class="card surface lists-progress" aria-labelledby="lists-progress-title">
           <h2 class="sr-only" id="lists-progress-title" data-i18n="lists.progress">התקדמות</h2>
-          <div class="bar-row"><span class="bar-label" data-i18n="lists.prep">הכנות</span><span class="bar-num" data-slot="prep-num"></span></div>
+          <button class="bar-row" type="button" data-jump="prep"><span class="bar-label" data-i18n="lists.prep">הכנות</span><span class="bar-num" data-slot="prep-num"></span></button>
           <span class="meter" role="progressbar" aria-labelledby="prep-label" data-slot="prep-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="prep-fill"></span></span>
           <span class="sr-only" id="prep-label" data-i18n="lists.prep">הכנות</span>
-          <div class="bar-row"><span class="bar-label" data-i18n="lists.carry">תיק יד</span><span class="bar-num" data-slot="carry-num"></span></div>
+          <button class="bar-row" type="button" data-jump="carry"><span class="bar-label" data-i18n="lists.carry">תיק יד</span><span class="bar-num" data-slot="carry-num"></span></button>
           <span class="meter" role="progressbar" aria-labelledby="carry-label" data-slot="carry-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="carry-fill"></span></span>
           <span class="sr-only" id="carry-label" data-i18n="lists.carry">תיק יד</span>
-          <div class="bar-row"><span class="bar-label" data-i18n="lists.bag">מזוודה</span><span class="bar-num" data-slot="bag-num"></span></div>
+          <button class="bar-row" type="button" data-jump="bag"><span class="bar-label" data-i18n="lists.bag">מזוודה</span><span class="bar-num" data-slot="bag-num"></span></button>
           <span class="meter" role="progressbar" aria-labelledby="bag-label" data-slot="bag-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="bag-fill"></span></span>
           <span class="sr-only" id="bag-label" data-i18n="lists.bag">מזוודה</span>
-          <div class="bar-row"><span class="bar-label" data-i18n="lists.arrival">אחרי הנחיתה</span><span class="bar-num" data-slot="arrival-num"></span></div>
+          <button class="bar-row" type="button" data-jump="arrival"><span class="bar-label" data-i18n="lists.arrival">אחרי הנחיתה</span><span class="bar-num" data-slot="arrival-num"></span></button>
           <span class="meter" role="progressbar" aria-labelledby="arrival-label" data-slot="arrival-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="arrival-fill"></span></span>
           <span class="sr-only" id="arrival-label" data-i18n="lists.arrival">אחרי הנחיתה</span>
         </section>

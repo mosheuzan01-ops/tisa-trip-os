@@ -127,6 +127,19 @@ export function makeExpense(input, rates, makeId, existing = null) {
   };
 }
 
+/**
+ * 1.3.6: where a new expense starts. On the road most expenses repeat the last one's category and currency (food in
+ * baht, then food in baht again), so a new one starts from the last expense added (the end of the list). A category
+ * or currency that is no longer offered falls back on its own: the first category, and shekels.
+ */
+export function expenseDefaults(expenses, categories = [], currencies = [BASE_CURRENCY]) {
+  const last = Array.isArray(expenses) && expenses.length ? expenses[expenses.length - 1] : null;
+  return {
+    category: last && categories.includes(last.category) ? last.category : categories[0],
+    currency: last && currencies.includes(last.currency) ? last.currency : BASE_CURRENCY,
+  };
+}
+
 /** Same expense, edited. The original rate stays unless the amount or currency changed. */
 export function editExpense(old, input, rates) {
   const sameMoney = parseMoney(input.amount) === old.amountMinor && input.currency === old.currency;

@@ -1,0 +1,98 @@
+{
+ "run": "3",
+ "pass": 6,
+ "fail": 0,
+ "results": {
+  "SETUP": {
+   "result": "PASS",
+   "budgetGold": true,
+   "datesGold": false,
+   "afterBothDoneDatesGold": true
+  },
+  "NOBUDGET": {
+   "result": "PASS",
+   "homeText": "עוד אין תקציב.להגדרת תקציב",
+   "btnShown": true,
+   "opened": true,
+   "hiddenOnceSet": true,
+   "moneyText": "עוד אין תקציב. מזינים סכום בכרטיס שלמעלה."
+  },
+  "EXPENSE": {
+   "result": "PASS",
+   "first": {
+    "category": "flight",
+    "currency": "ILS"
+   },
+   "second": {
+    "category": "food",
+    "currency": "THB"
+   }
+  },
+  "JUMP": {
+   "result": "PASS",
+   "prep": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "carry": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "bag": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "arrival": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   }
+  },
+  "MISSING": {
+   "result": "PASS",
+   "calendar": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 73,
+     "h": 73
+    }
+   ],
+   "summary": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 71,
+     "h": 71
+    }
+   ],
+   "photos": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 97,
+     "h": 97
+    }
+   ]
+  },
+  "RUN": {
+   "result": "PASS",
+   "errors": [],
+   "outside": []
+  }
+ }
+}

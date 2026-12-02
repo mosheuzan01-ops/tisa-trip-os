@@ -4,7 +4,7 @@
 import { interpolate } from './core/i18n.js';
 import { todayIn } from './core/trip.js';
 import {
-  GROUPS, SECTIONS, TASK_STATUSES, validateItem, makeItem, progress, needsCheck, validateVerify, seedTasks,
+  GROUPS, SECTIONS, TASK_STATUSES, groupSection, validateItem, makeItem, progress, needsCheck, validateVerify, seedTasks,
   validateTask, makeTask, taskState, openTasks, nextTask, cleanItems, cleanTasks, hideDone,
   missingBuiltins, addBuiltins, needsBuiltinOffer, declineBuiltinOffer,
 } from './core/checklist.js';
@@ -57,6 +57,9 @@ function setBar(ctx, kind, bar) {
   const meter = $(`[data-slot="${kind}-meter"]`);
   meter.setAttribute('aria-valuenow', String(bar.pct ?? 0));
   meter.setAttribute('aria-valuetext', bar.total ? interpolate(t('lists.barNum'), bar) : t('lists.barEmpty'));
+  // 1.3.6: on the lists screen each section note is a button to its section; its name says so, with the count.
+  const jump = $(`#panel-checklist [data-jump="${kind}"]`);
+  if (jump) jump.setAttribute('aria-label', `${interpolate(t('lists.jump'), { name: t(`lists.${kind}`) })}, ${$(`[data-slot="${kind}-num"]`).textContent}`);
 }
 
 export function renderLists(ctx) {
@@ -121,8 +124,11 @@ export function renderLists(ctx) {
     const all = s.items.filter((x) => x.group === g);
     const list = shownItems.filter((x) => x.group === g);
     const card = el('section', 'card surface list-group');
+    card.dataset.section = groupSection(g); // 1.3.6: the section notes above jump here
     const head = el('div', 'list-group-head');
-    head.append(el('h3', 'tool-title', t(`list.group.${g}`)), el('span', 'bar-num', interpolate(t('lists.barNum'), { done: all.filter((x) => x.done).length, total: all.length })));
+    const title = el('h3', 'tool-title', t(`list.group.${g}`));
+    title.tabIndex = -1;
+    head.append(title, el('span', 'bar-num', interpolate(t('lists.barNum'), { done: all.filter((x) => x.done).length, total: all.length })));
     const ul = el('ul', 'items');
     for (const x of list) {
       const li = el('li', `item${x.done ? ' is-done' : ''}`);
@@ -316,6 +322,19 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
       if (action === 'task-toggle') { const x = trip.tasks.find((i) => i?.id === id); if (x) x.status = box.checked ? 'done' : 'open'; }
     }, { now: true });
     if (!result?.ok) ctx.toast('form.saveFailed');
+  });
+  // 1.3.6: a section note jumps to that section's first group on the page (61 items make one long page).
+  panel.addEventListener('click', (e) => {
+    const jump = e.target.closest('button[data-jump]');
+    if (!jump) return;
+    const group = panel.querySelector(`.list-group[data-section="${jump.dataset.jump}"]`);
+    if (!group) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // The search bar sticks to the top of the screen: the group lands just under it, never behind it.
+    const bar = panel.querySelector('[data-slot="lists-bar"]');
+    const under = (bar && !bar.hidden ? bar.getBoundingClientRect().height : 0) + 16;
+    window.scrollTo({ top: Math.max(0, group.getBoundingClientRect().top + window.scrollY - under), behavior: still ? 'auto' : 'smooth' });
+    group.querySelector('h3').focus({ preventScroll: true });
   });
   panel.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');

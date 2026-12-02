@@ -41,8 +41,9 @@ test('Q135 the local server sends WOFF2 with its font type', () => {
   assert.match(readText('scripts/serve.js'), /'\.woff2': 'font\/woff2'/);
 });
 
-test('Q135-V version 1.3.5 everywhere it appears', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.5');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.3.5');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.5'/);
+// 1.3.6: the exact version is pinned by tests/review-136.test.js (R136-V); here, the same version in all three places
+test('Q135-V one version everywhere it appears', () => {
+  const v = JSON.parse(readText('package.json')).version;
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, v);
+  assert.match(readText('sw.js'), new RegExp(`VERSION = '${v.replace(/\./g, '\\.')}'`));
 });
