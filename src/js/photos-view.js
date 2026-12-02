@@ -59,7 +59,17 @@ export async function fillThumbs(ctx, root) {
     btn?.setAttribute('title', ctx.t('photo.missing'));
     img.removeAttribute('data-thumb-id');
     img.remove();
-    if (btn && !btn.querySelector('.photo-missing')) btn.prepend(el('span', 'photo-missing', ctx.t('photo.missing')));
+    // 1.3.6: the tile is 64-96px, so it shows an icon and a short label; the full sentence goes in its name and title
+    // (the long sentence used to be cut off in the calendar and summary tiles).
+    if (btn && !btn.querySelector('.photo-missing')) {
+      const name = btn.getAttribute('aria-label');
+      btn.setAttribute('aria-label', name ? `${name}. ${ctx.t('photo.missing')}` : ctx.t('photo.missing'));
+      const mark = el('span', 'photo-missing');
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}i-image"/></svg>`;
+      mark.append(el('span', 'photo-missing-text', ctx.t('photo.missingShort')));
+      btn.prepend(mark);
+    }
   }
 }
 

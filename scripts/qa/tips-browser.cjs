@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { sampleState } = require('./lib/sample-trip.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -46,6 +47,11 @@ const firstVisible = (page, key) => page.locator(`button[data-tip="${key}"]:visi
 async function open(browser, { viewport = MOBILE, theme = 'light', sw = false, route = 'home' } = {}) {
   const state = await sampleState();
   state.settings.theme = theme;
+  // 1.3.6: the "before what is planned" line (and its info button) shows only once something is planned, so the
+  // sample trip gets one planned expense here (sample data only, rule 16)
+  const trip = state.trips[state.activeTripId];
+  const [money, { TH }] = await Promise.all(['src/js/core/money.js', 'data/packs/th.js'].map((p) => import(pathToFileURL(path.join(ROOT, p)).href)));
+  trip.expenses = [...(trip.expenses ?? []), money.makeExpense({ amount: '1000', currency: 'ILS', category: 'food', date: trip.destinations[0].startDate, destinationId: trip.destinations[0].id, description: 'הוצאת דוגמה', method: 'card', status: 'planned', note: '' }, money.effectiveRates(trip.rates, TH.planningRates), () => 'tips-planned-1')];
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', timezoneId: 'Asia/Bangkok', ...(sw ? {} : { serviceWorkers: 'block' }) });
   await ctx.addInitScript((x) => { if (!localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); }, JSON.stringify(state));
   const page = await ctx.newPage();

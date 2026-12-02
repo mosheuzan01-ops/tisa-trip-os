@@ -581,6 +581,13 @@ body::before {
   text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; border-radius: var(--radius-sm);
 }
 .today-stop-link:hover { text-decoration-color: var(--accent); }
+/* 1.3.6: "no budget yet" on home, with the one button that opens the budget sheet (looks like the stop link). */
+.today-money:has(.today-set-budget:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); }
+.today-set-budget {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--title); font: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; cursor: pointer;
+}
+.today-set-budget:hover { text-decoration-color: var(--accent); }
 
 /* ---------- Stage 4: money (same calm surface language; colors only from tokens) ---------- */
 .money { display: grid; gap: var(--space-4); }
@@ -745,6 +752,13 @@ body::before {
 .groups { display: grid; gap: var(--space-3); }
 .list-group { display: grid; gap: var(--space-2); padding: var(--space-4); }
 .list-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+/* 1.3.6: the four section notes on lists are buttons that jump to their section. */
+button.bar-row { width: 100%; margin: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; transition: translate var(--dur-fast) var(--ease-out); }
+button.bar-row:hover { translate: 0 -2px; }
+button.bar-row:active { translate: 0 1px; }
+.list-group { scroll-margin-top: var(--space-4); }
+.list-group h3:focus:not(:focus-visible) { outline: none; }
+@media (prefers-reduced-motion: reduce) { button.bar-row, button.bar-row:hover, button.bar-row:active { transition: none; translate: none; } }
 .items { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .item { display: grid; gap: var(--space-1); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
 .item:first-child { border-top: 0; }
@@ -913,7 +927,8 @@ body::before {
 .photo-thumb img, .cal-photo img, .sum-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .photo-thumb:hover, .cal-photo:hover, .sum-thumb:hover { border-color: var(--accent); }
 .photo-thumb.is-missing, .cal-photo.is-missing, .sum-thumb.is-missing { border-style: dashed; }
-.photo-missing { padding: var(--space-1); font-size: var(--text-caption); line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+.photo-missing { display: grid; justify-items: center; align-content: center; gap: 2px; max-width: 100%; padding: var(--space-1); font-size: var(--text-caption); font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
+.photo-missing .icon { width: 22px; height: 22px; opacity: .8; }
 .photo-star-mark { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
 .photo-star-mark .icon { width: 16px; height: 16px; }
 .photo-warn { border-inline-start-color: var(--danger); }

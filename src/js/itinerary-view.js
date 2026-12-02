@@ -161,7 +161,7 @@ export function renderItinerary(ctx) {
       iconButton('i-trash', interpolate(t('stop.deleteLabel'), { name: stop.name }), 'stop-delete', stop.id),
     );
     li.append(actions);
-    // 'now' is the app's own "today" badge in the head; done and ahead get a status tag (CSS adds DONE / AHEAD).
+    // 'now' is the app's own "today" badge in the head; done and ahead get a status tag (one Hebrew word each).
     const status = statuses[stop.id];
     if (status === 'done' || status === 'ahead') li.append(el('span', 'stop-status is-' + status, t(`itin.status.${status}`)));
     return li;

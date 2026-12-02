@@ -87,8 +87,8 @@ async function addExpense(page, o) {
     const today = (await page.locator('[data-slot="money-today"]').textContent()).trim();
     // Stage 13 (owner, 2026-11-22): the saver profile's flight (2,600) is set aside until a flight expense covers it:
     // free 9,800 - 1,000 - 2,000 - 2,600 = 4,200; before planning 9,800 - 1,000 - 2,600 = 6,200; 4,200 / 15 days = 280.
-    pass('S4-18', big === 4200 && /פנוי לפני התכנון: .*6,200/.test(before) && /^פנוי היום: .*280/.test(today)
-      && (await page.locator('#money-free-label').textContent()).trim() === 'פנוי אחרי התכנון', { big, before, today });
+    pass('S4-18', big === 4200 && /לפני מה שמתוכנן: .*6,200/.test(before) && /^פנוי היום: .*280/.test(today)
+      && (await page.locator('#money-free-label').textContent()).trim() === 'נשאר להוציא', { big, before, today });
 
     // S4-19: is it worth it?
     await page.click('[data-slot="tools-fold"] summary');

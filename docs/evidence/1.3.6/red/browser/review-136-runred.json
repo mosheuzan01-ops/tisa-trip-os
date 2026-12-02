@@ -1,0 +1,82 @@
+{
+ "run": "red",
+ "pass": 1,
+ "fail": 5,
+ "results": {
+  "SETUP": {
+   "result": "FAIL",
+   "budgetGold": false,
+   "datesGold": true,
+   "afterBothDoneDatesGold": true
+  },
+  "NOBUDGET": {
+   "result": "FAIL",
+   "homeText": "עוד אין תקציב. קובעים אותו בבית או כאן.",
+   "btnShown": false,
+   "opened": false,
+   "hiddenOnceSet": true,
+   "moneyText": "עוד אין תקציב. קובעים אותו בבית או כאן."
+  },
+  "EXPENSE": {
+   "result": "FAIL",
+   "first": {
+    "category": "flight",
+    "currency": "ILS"
+   },
+   "second": {
+    "category": "flight",
+    "currency": "ILS"
+   }
+  },
+  "JUMP": {
+   "result": "FAIL",
+   "prep": {
+    "button": false
+   },
+   "carry": {
+    "button": false
+   },
+   "bag": {
+    "button": false
+   },
+   "arrival": {
+    "button": false
+   }
+  },
+  "MISSING": {
+   "result": "FAIL",
+   "calendar": [
+    {
+     "fits": false,
+     "named": false,
+     "title": true,
+     "w": 73,
+     "h": 73
+    }
+   ],
+   "summary": [
+    {
+     "fits": false,
+     "named": false,
+     "title": true,
+     "w": 71,
+     "h": 71
+    }
+   ],
+   "photos": [
+    {
+     "fits": true,
+     "named": false,
+     "title": true,
+     "w": 97,
+     "h": 97
+    }
+   ]
+  },
+  "RUN": {
+   "result": "PASS",
+   "errors": [],
+   "outside": []
+  }
+ }
+}

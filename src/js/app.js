@@ -4,7 +4,7 @@ import { loadConfig, loadLocale, loadCountry, loadCountryInfo, loadPacking } fro
 import { createTranslator, resolveLocale, interpolate } from './core/i18n.js';
 import { buildTitle, validateCountry } from './core/country.js';
 import {
-  todayIn, tripStatus, validateDates, setupProgress,
+  todayIn, tripStatus, validateDates, setupProgress, nextSetupStep,
 } from './core/trip.js';
 import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
 import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
@@ -301,11 +301,17 @@ function renderTrip({ t, locale, country, trip }) {
   $('[data-slot="setup-count"]').textContent = interpolate(t('setup.count'), { done: progress.done, total: progress.total });
   $('[data-slot="setup-fill"]').style.width = `${(progress.done / progress.total) * 100}%`;
   $('[data-slot="setup-text"]').textContent = t(progress.done === progress.total ? 'setup.textDone' : 'setup.text');
+  // 1.3.6: the gold button is the next open step (a new install has dates and no budget: budget is gold).
+  const next = nextSetupStep(progress);
   for (const btn of $$('[data-step]')) {
     const done = progress[btn.dataset.step];
     const label = btn.querySelector('[data-label-set]');
     label.textContent = t(done ? label.dataset.labelSet : label.dataset.i18n);
     btn.classList.toggle('is-done', done);
+    const gold = btn.dataset.step === next;
+    btn.classList.toggle('btn-solid', gold);
+    btn.classList.toggle('metal-btn', gold);
+    btn.classList.toggle('btn-ghost', !gold);
   }
 
   // Today card + dates on the pass

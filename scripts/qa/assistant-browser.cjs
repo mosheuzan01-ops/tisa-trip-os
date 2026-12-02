@@ -115,7 +115,7 @@ async function context(browser, w, h, tag) {
     const howHidden = await page.locator('[data-slot="ast-how"] .how-body').isHidden();
     await page.click('[data-slot="ast-how"] summary');
     const how = await txt(page, '[data-slot="ast-how"]');
-    pass(`AB-2 money (${tag})`, sameNumbers && /פנוי לפני התכנון/.test(money) && /פנוי אחרי התכנון/.test(money) && /פנוי היום/.test(money)
+    pass(`AB-2 money (${tag})`, sameNumbers && /לפני מה שמתוכנן/.test(money) && /נשאר להוציא/.test(money) && /פנוי היום/.test(money)
       && /אוכל/.test(warn) && howHidden && /15,270/.test(how) && /3,000/.test(how) && /2,000/.test(how) && /23 ימים/.test(how) && /בנגקוק/.test(how),
     { fromMoney, money: money.slice(0, 200), warn, how: how.slice(0, 300) });
 

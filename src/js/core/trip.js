@@ -85,3 +85,8 @@ export function setupProgress(trip = {}) {
   const budget = Boolean(trip.budget && Number(trip.budget.amount) > 0 && trip.budget.currency);
   return { done: Number(dates) + Number(budget), total: 2, dates, budget };
 }
+
+/** 1.3.6: the step the setup card's gold button belongs to: the first one still open (dates, then budget). */
+export function nextSetupStep(progress = {}) {
+  return ['dates', 'budget'].find((k) => !progress[k]) ?? 'dates';
+}
