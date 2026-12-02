@@ -71,3 +71,23 @@ test('R136-5 a missing photo shows a short label; the full sentence is in the ti
   assert.match(src, /photo\.missingShort/);
   assert.match(src, /aria-label/);
 });
+
+// Round 2 (owner, 2026-12-02, same PR): the budget figures and the route tags.
+test('R136-6 route tags: one word, in Hebrew (no DONE / AHEAD / NOW drawn next to it)', () => {
+  const css = readText('src/css/design.css');
+  for (const code of ['DONE', 'AHEAD', 'NOW']) assert.doesNotMatch(css, new RegExp(`content:\\s*"${code}"`), code);
+  for (const k of ['itin.status.done', 'itin.status.ahead', 'itin.badge.today']) assert.ok(HE[k] && EN[k], k);
+});
+
+test('R136-7 budget: one name for what is left, no "free after / free before planning" pair', () => {
+  assert.equal(HE['money.free.title'], 'נשאר להוציא');
+  assert.equal(HE['money.freeShort'], HE['money.free.title']);
+  assert.equal(HE['tip.freeAfter.name'], HE['money.free.title']);
+  assert.equal(EN['money.freeShort'], EN['money.free.title']);
+  for (const [L, a, b] of [[HE, 'פנוי אחרי התכנון', 'פנוי לפני התכנון'], [EN, 'Free after planning', 'Free before planning']]) {
+    for (const [k, v] of Object.entries(L)) assert.ok(!v.includes(a) && !v.includes(b), `${k}: ${v}`);
+  }
+  assert.match(HTML, /data-i18n="money\.free\.title">נשאר להוציא</);
+  // the "before what is planned" line shows only when it says something new (it differs from what is left)
+  assert.match(readText('src/js/money-view.js'), /before\.hidden = !s\.hasBudget \|\| s\.freeBeforePlanMinor === s\.freeMinor/);
+});

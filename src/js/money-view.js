@@ -136,6 +136,7 @@ export function renderMoney(ctx) {
   const before = $('[data-slot="money-free-before"]');
   before.textContent = s.hasBudget ? interpolate(t('money.freeBefore'), { amount: fm(s.freeBeforePlanMinor) }) : '';
   if (s.hasBudget) before.append(tipButton(t, 'freeBefore'));
+  before.hidden = !s.hasBudget || s.freeBeforePlanMinor === s.freeMinor;
   const today = $('[data-slot="money-today"]');
   today.textContent = s.unconvertible ? interpolate(t('money.unconvertible'), { cur: s.unconvertible }) : dailyText(ctx, m);
   if (!s.unconvertible && s.hasBudget && (m.daily.kind === 'ok' || m.daily.kind === 'over')) today.append(tipButton(t, 'today'));

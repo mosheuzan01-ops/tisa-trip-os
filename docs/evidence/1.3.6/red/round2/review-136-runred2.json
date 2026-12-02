@@ -1,0 +1,204 @@
+{
+ "run": "red2",
+ "pass": 6,
+ "fail": 4,
+ "results": {
+  "SETUP": {
+   "result": "PASS",
+   "budgetGold": true,
+   "datesGold": false,
+   "afterBothDoneDatesGold": true
+  },
+  "NOBUDGET": {
+   "result": "PASS",
+   "homeText": "עוד אין תקציב.להגדרת תקציב",
+   "btnShown": true,
+   "opened": true,
+   "hiddenOnceSet": true,
+   "moneyText": "עוד אין תקציב. מזינים סכום בכרטיס שלמעלה."
+  },
+  "EXPENSE": {
+   "result": "PASS",
+   "first": {
+    "category": "flight",
+    "currency": "ILS"
+   },
+   "second": {
+    "category": "food",
+    "currency": "THB"
+   }
+  },
+  "JUMP": {
+   "result": "PASS",
+   "prep": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "carry": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "bag": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   },
+   "arrival": {
+    "focused": true,
+    "top": 144,
+    "inView": true,
+    "seen": true,
+    "tag": "BUTTON"
+   }
+  },
+  "MISSING": {
+   "result": "PASS",
+   "calendar": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 73,
+     "h": 73
+    }
+   ],
+   "summary": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 71,
+     "h": 71
+    }
+   ],
+   "photos": [
+    {
+     "fits": true,
+     "named": true,
+     "title": true,
+     "w": 97,
+     "h": 97
+    }
+   ]
+  },
+  "BUDGET-light": {
+   "result": "FAIL",
+   "a": {
+    "ring": "פנוי אחרי התכנון",
+    "free": "‏15,000 ‏₪",
+    "row": "פנוי אחרי התכנון",
+    "rowAmount": "‏15,000 ‏₪",
+    "beforeShown": true,
+    "before": "פנוי לפני התכנון: ‏15,000 ‏₪",
+    "oldWords": true,
+    "today": "פנוי היום: ‏468 ‏₪"
+   },
+   "b": {
+    "ring": "פנוי אחרי התכנון",
+    "free": "‏15,000 ‏₪",
+    "row": "פנוי אחרי התכנון",
+    "rowAmount": "‏15,000 ‏₪",
+    "beforeShown": true,
+    "before": "פנוי לפני התכנון: ‏15,000 ‏₪",
+    "oldWords": true,
+    "today": "פנוי היום: ‏468 ‏₪"
+   }
+  },
+  "BUDGET-dark": {
+   "result": "FAIL",
+   "a": {
+    "ring": "פנוי אחרי התכנון",
+    "free": "‏15,000 ‏₪",
+    "row": "פנוי אחרי התכנון",
+    "rowAmount": "‏15,000 ‏₪",
+    "beforeShown": true,
+    "before": "פנוי לפני התכנון: ‏15,000 ‏₪",
+    "oldWords": true,
+    "today": "פנוי היום: ‏468 ‏₪"
+   },
+   "b": {
+    "ring": "פנוי אחרי התכנון",
+    "free": "‏15,000 ‏₪",
+    "row": "פנוי אחרי התכנון",
+    "rowAmount": "‏15,000 ‏₪",
+    "beforeShown": true,
+    "before": "פנוי לפני התכנון: ‏15,000 ‏₪",
+    "oldWords": true,
+    "today": "פנוי היום: ‏468 ‏₪"
+   }
+  },
+  "ROUTE-light": {
+   "result": "FAIL",
+   "kinds": [
+    "stop-status is-done",
+    "badge stop-badge-today",
+    "stop-status is-ahead"
+   ],
+   "tags": [
+    {
+     "kind": "stop-status is-done",
+     "text": "עבר",
+     "before": "\"DONE\" / \"\""
+    },
+    {
+     "kind": "badge stop-badge-today",
+     "text": "היום",
+     "before": "\"NOW\" / \"\""
+    },
+    {
+     "kind": "stop-status is-ahead",
+     "text": "בהמשך",
+     "before": "\"AHEAD\" / \"\""
+    },
+    {
+     "kind": "stop-status is-ahead",
+     "text": "בהמשך",
+     "before": "\"AHEAD\" / \"\""
+    }
+   ]
+  },
+  "ROUTE-dark": {
+   "result": "FAIL",
+   "kinds": [
+    "stop-status is-done",
+    "badge stop-badge-today",
+    "stop-status is-ahead"
+   ],
+   "tags": [
+    {
+     "kind": "stop-status is-done",
+     "text": "עבר",
+     "before": "\"DONE\" / \"\""
+    },
+    {
+     "kind": "badge stop-badge-today",
+     "text": "היום",
+     "before": "\"NOW\" / \"\""
+    },
+    {
+     "kind": "stop-status is-ahead",
+     "text": "בהמשך",
+     "before": "\"AHEAD\" / \"\""
+    },
+    {
+     "kind": "stop-status is-ahead",
+     "text": "בהמשך",
+     "before": "\"AHEAD\" / \"\""
+    }
+   ]
+  },
+  "RUN": {
+   "result": "PASS",
+   "errors": [],
+   "outside": []
+  }
+ }
+}

@@ -52,7 +52,9 @@ const figures = async (page) => {
     .map((s) => [s, document.querySelector(`[data-slot="${s}"]`)?.textContent?.trim() ?? null]).concat([['reserved', document.querySelector('[data-slot="money-reserved-row"]')?.hidden === false ? document.querySelector('[data-slot="money-reserved"]').textContent.trim() : null]])));
   await go(page, 'home');
   const h = await page.evaluate(() => Object.fromEntries(['kpi-total', 'kpi-spent', 'kpi-left', 'today-money'].map((s) => [s, document.querySelector(`[data-slot="${s}"]`)?.textContent?.trim() ?? null])));
-  return { ...m, ...h };
+  // 1.3.6 renamed the labels ("נשאר להוציא", "לפני מה שמתוכנן"); V5 is about the figures, so only the numbers are compared
+  const nums = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v === null ? null : (v.match(/\d[\d,.]*/g) || []).join(' ')]));
+  return nums({ ...m, ...h });
 };
 
 (async () => {

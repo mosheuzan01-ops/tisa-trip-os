@@ -10,6 +10,9 @@
 //           to that section's first group; its heading lands in view, not behind the sticky search bar, and gets focus
 // MISSING   a photo whose file is not on the phone: the tile's text fits inside the tile (no clipped words) at 390 in
 //           the calendar, summary and photos screens; the full sentence stays in the tile's name and title
+// BUDGET    (round 2) light and dark: the ring and the list both say "נשאר להוציא", with the same amount; "לפני מה
+//           שמתוכנן" shows only once something is planned (it then differs); no "פנוי אחרי/לפני התכנון" on the screen
+// ROUTE     (round 2) light and dark, mid-trip: done, today and ahead tags each show one Hebrew word, nothing drawn before it
 // RUN       no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.3.6/browser), PORT (default 8261), RUN.
 const { chromium } = require('playwright');
@@ -26,10 +29,11 @@ const RUN = process.env.RUN ?? '1';
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
 
-async function open(browser, base, { seed = null, route = 'home', w = 390, h = 844 } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', reducedMotion: 'reduce', deviceScaleFactor: 1 });
-  if (seed) await ctx.addInitScript((x) => { if (!localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); }, JSON.stringify(seed));
+async function open(browser, base, { seed = null, route = 'home', w = 390, h = 844, scheme = 'light', time = null } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  if (seed) await ctx.addInitScript((x) => { if (!localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); }, JSON.stringify({ ...seed, settings: { ...seed.settings, theme: scheme } }));
   const page = await ctx.newPage();
+  if (time) await page.clock.setFixedTime(new Date(time));
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')) outside.push(u); });
   await page.goto(`${base}index.html#/${route}`);
@@ -130,6 +134,42 @@ const isGold = (page, step) => page.$eval(`[data-step="${step}"]`, (b) => b.clas
       }
       const all = Object.values(out).flat();
       pass('MISSING', all.length >= 3 && all.every((x) => x.fits && x.named && x.title), out);
+    }
+    // BUDGET (round 2): one name for what is left ("נשאר להוציא") in the ring and in the list; the "before what is
+    // planned" line only when it differs; no "פנוי אחרי/לפני התכנון" left on the screen; the figures themselves unchanged
+    for (const scheme of ['light', 'dark']) {
+      const seed = await sampleState();
+      const { ctx, page } = await open(browser, base, { seed, route: 'money', scheme });
+      const read = () => page.evaluate(() => {
+        const vis = (s) => { const n = document.querySelector(s); return Boolean(n && !n.hidden && n.offsetParent); };
+        const hero = document.querySelector('#panel-money .money-hero').innerText;
+        return { ring: document.querySelector('#money-free-label').textContent.trim(), free: document.querySelector('[data-slot="money-free"]').textContent.trim(),
+          row: document.querySelector('[data-i18n="money.freeShort"]').textContent.trim(), rowAmount: document.querySelector('[data-slot="money-free-small"]').textContent.trim(),
+          beforeShown: vis('[data-slot="money-free-before"]'), before: document.querySelector('[data-slot="money-free-before"]').textContent.trim(),
+          oldWords: /פנוי (אחרי|לפני) התכנון/.test(hero), today: document.querySelector('[data-slot="money-today"]').textContent.trim() };
+      });
+      const a = await read();
+      await page.click('#panel-money [data-action="expense-add"]'); await page.waitForSelector('#dlg-expense[open]');
+      await page.fill('#dlg-expense input[name="amount"]', '1000'); await page.selectOption('#dlg-expense select[name="status"]', 'planned'); await page.selectOption('#dlg-expense select[name="category"]', 'food');
+      await page.click('#dlg-expense [type="submit"]'); await page.waitForSelector('#dlg-expense[open]', { state: 'detached' });
+      const b = await read();
+      await page.screenshot({ path: path.join(OUT, `budget-390-${scheme}-run${RUN}.png`) });
+      await ctx.close();
+      pass(`BUDGET-${scheme}`, a.ring === 'נשאר להוציא' && a.row === a.ring && a.rowAmount === a.free && !a.beforeShown && !a.oldWords
+        && b.beforeShown && /^לפני מה שמתוכנן: /.test(b.before) && b.free !== b.before.replace(/^[^:]*: /, '') && !b.oldWords && /^פנוי היום/.test(b.today), { a, b });
+    }
+    // ROUTE (round 2): each status tag shows one word, in Hebrew; nothing drawn before it (no DONE / AHEAD / NOW)
+    for (const scheme of ['light', 'dark']) {
+      const seed = await sampleState();
+      const { ctx, page } = await open(browser, base, { seed, route: 'itinerary', scheme, time: '2030-12-26T05:00:00Z' });
+      const tags = await page.$$eval('#panel-itinerary :is(.stop-status, .stop-badge-today)', (l) => l.filter((n) => n.offsetParent).map((n) => {
+        const c = getComputedStyle(n, '::before').content;
+        return { kind: n.className, text: n.textContent.trim(), before: c === 'none' || c === 'normal' ? '' : c };
+      }));
+      await page.screenshot({ path: path.join(OUT, `route-390-${scheme}-run${RUN}.png`) });
+      await ctx.close();
+      const kinds = new Set(tags.map((x) => x.kind));
+      pass(`ROUTE-${scheme}`, kinds.size === 3 && tags.every((x) => x.before === '' && /^[֐-׿ ]+$/.test(x.text)), { kinds: [...kinds], tags: tags.slice(0, 4) });
     }
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });
   } finally {
