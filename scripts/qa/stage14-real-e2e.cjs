@@ -123,14 +123,17 @@ const kick = (page) => page.evaluate(() => dispatchEvent(new Event('online')));
     }
 
     // R4 share with the friend
-    await A.click('[data-cloud="share"]');
-    await A.waitForSelector('#dlg-cloud-share[open]');
-    await A.fill('#dlg-cloud-share [name="email"]', 'e2e-pending@example.com');
-    await A.click('#dlg-cloud-share [type="submit"]');
+    // 1.3.7: the add-to-trip email form is in "חברי הטיול" (owner only), unchanged
+    await A.click('[data-cloud="members"]');
+    await A.waitForSelector('#dlg-cloud-members[open] [data-slot="cloud-add-friend"]:not([hidden])');
+    await A.fill('#dlg-cloud-members [name="email"]', 'e2e-pending@example.com');
+    await A.click('#dlg-cloud-members [data-form="cloud-share"] [type="submit"]');
     await A.waitForFunction(() => /לא נמצא/.test(document.querySelector('[data-slot="cloud-share-error"]').textContent), null, { timeout: T });
-    await A.fill('#dlg-cloud-share [name="email"]', 'e2e-friend@example.com');
-    await A.click('#dlg-cloud-share [type="submit"]');
-    await closed(A, '#dlg-cloud-share');
+    await A.fill('#dlg-cloud-members [name="email"]', 'e2e-friend@example.com');
+    await A.click('#dlg-cloud-members [data-form="cloud-share"] [type="submit"]');
+    await A.waitForFunction(() => /e2e-friend/.test(document.querySelector('[data-slot="cloud-members-list"]').textContent), null, { timeout: T });
+    await A.keyboard.press('Escape');
+    await closed(A, '#dlg-cloud-members');
     const ctxB = await context(browser, null);
     const B = await open(ctxB, 'friend'); pages.push(B);
     await signIn(B, 'e2e-friend@example.com');
@@ -150,7 +153,7 @@ const kick = (page) => page.evaluate(() => dispatchEvent(new Event('online')));
     await B.fill('[data-form="settings-dates"] [name="start"]', '2031-01-01');
     await B.click('[data-form="settings-dates"] [type="submit"]');
     await toast(B, /רק בעל הטיול/);
-    pass('R5 the friend cannot change the trip dates or share further', (await data(B)).trips[tripId].startDate === tA.startDate && await B.isHidden('[data-cloud="share"]'));
+    pass('R5 the friend cannot change the trip dates or share further', (await data(B)).trips[tripId].startDate === tA.startDate && await B.isHidden('#dlg-cloud-members [data-slot="cloud-add-friend"]'));
 
     // R6 airplane mode on the owner's phone
     await ctxA.setOffline(true);

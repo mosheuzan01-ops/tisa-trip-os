@@ -12,7 +12,11 @@
   <meta property="og:locale" content="he_IL">
   <meta property="og:title" content="LATISA, תכנון הטיול במקום אחד">
   <meta property="og:description" content="מסלול, תקציב, רשימות ומסמכים של הטיול במקום אחד. עובד גם בלי אינטרנט, והנתונים נשמרים רק במכשיר שלכם. גרסה ניסיונית.">
-  <meta property="og:image" content="https://mosheuzan01-ops.github.io/tisa-trip-os/icons/icon-512.png">
+  <meta property="og:image" content="https://mosheuzan01-ops.github.io/tisa-trip-os/icons/share-512.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="הלוגו של LATISA">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -1878,18 +1882,25 @@
         </form>
       </dialog>
 
+      <!-- 1.3.7: "שיתוף עם חבר" shares the app: a ready invite with the app's own link, to copy (src/js/core/app-invite.js).
+           It gives no access to a trip. Adding a friend to a trip is in "חברי הטיול" (owner only), below. -->
       <dialog class="sheet dmetal" id="dlg-cloud-share" aria-labelledby="dlg-cloud-share-title">
-        <form class="sheet-form" data-form="cloud-share" novalidate>
-          <h2 id="dlg-cloud-share-title" data-i18n="cloud.share">שיתוף עם חבר</h2>
-          <p class="sheet-hint" data-i18n="cloud.share.hint">החבר צריך חשבון מאושר. הוא יראה רק את החלק המשותף של הטיול.</p>
-          <p class="sheet-hint" data-i18n="cloud.share.hintAccount">יצירת חשבון לא מוסיפה את החבר לטיול. אחרי שהמנהל אישר אותו, מוסיפים אותו כאן לפי המייל.</p>
-          <label class="field"><span data-i18n="cloud.f.friendEmail">המייל של החבר</span><input class="ltr" type="email" name="email" autocomplete="off" inputmode="email" maxlength="254" aria-describedby="cloud-share-error"></label>
-          <p class="form-error" id="cloud-share-error" role="alert" data-slot="cloud-share-error"></p>
-          <div class="sheet-actions">
-            <button class="btn metal-btn" type="submit" data-i18n="cloud.share.send">שיתוף</button>
-            <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        <div class="sheet-form">
+          <div class="invite-head">
+            <img class="invite-logo" src="./icons/icon-192.png" alt="" width="56" height="56" loading="lazy">
+            <h2 id="dlg-cloud-share-title" data-i18n="cloud.share">שיתוף עם חבר</h2>
           </div>
-        </form>
+          <p class="sheet-hint" data-i18n="invite.lead">שולחים לחבר הזמנה ל-LATISA: מעתיקים ומדביקים בוואטסאפ או בכל מקום אחר.</p>
+          <p class="sheet-hint" data-i18n="invite.previewLabel">כך ההודעה תיראה:</p>
+          <p class="invite-preview" data-slot="invite-text"></p>
+          <p class="sheet-hint" data-i18n="invite.noTrip">הקישור לא מצרף לטיול. החבר נרשם, המנהל מאשר אותו, ואז בעל הטיול מוסיף אותו ב"חברי הטיול".</p>
+          <p class="sheet-hint" data-slot="invite-status" role="status"></p>
+          <div class="sheet-actions">
+            <button class="btn metal-btn" type="button" data-slot="invite-copy-text"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-copy"/></svg><span data-i18n="invite.copyText">העתקת ההודעה</span></button>
+            <button class="btn btn-ghost" type="button" data-slot="invite-copy-link"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-copy"/></svg><span data-i18n="invite.copyLink">העתקת הקישור</span></button>
+            <button class="btn btn-ghost" type="button" data-close data-i18n="cloud.close">סגירה</button>
+          </div>
+        </div>
       </dialog>
 
       <dialog class="sheet dmetal" id="dlg-cloud-members" aria-labelledby="dlg-cloud-members-title">
@@ -1897,6 +1908,17 @@
           <h2 id="dlg-cloud-members-title" data-i18n="cloud.members">חברי הטיול</h2>
           <p class="sheet-hint" data-slot="cloud-members-hint"></p>
           <ul class="cloud-list" data-slot="cloud-members-list"></ul>
+          <!-- 1.3.7: the add-to-trip email form (was in "שיתוף עם חבר"), unchanged: the trip owner only, same server call. -->
+          <form class="cloud-add-friend" data-form="cloud-share" data-slot="cloud-add-friend" novalidate hidden>
+            <h3 data-i18n="cloud.addFriend.title">הוספת חבר לטיול</h3>
+            <p class="sheet-hint" data-i18n="cloud.share.hint">החבר צריך חשבון מאושר. הוא יראה רק את החלק המשותף של הטיול.</p>
+            <p class="sheet-hint" data-i18n="cloud.share.hintAccount">יצירת חשבון לא מוסיפה את החבר לטיול. אחרי שהמנהל אישר אותו, מוסיפים אותו כאן לפי המייל.</p>
+            <label class="field"><span data-i18n="cloud.f.friendEmail">המייל של החבר</span><input class="ltr" type="email" name="email" autocomplete="off" inputmode="email" maxlength="254" aria-describedby="cloud-share-error"></label>
+            <p class="form-error" id="cloud-share-error" role="alert" data-slot="cloud-share-error"></p>
+            <div class="sheet-actions">
+              <button class="btn metal-btn" type="submit" data-i18n="cloud.addFriend.send">הוספה לטיול</button>
+            </div>
+          </form>
           <div class="sheet-actions">
             <button class="btn btn-ghost" type="button" data-close data-i18n="cloud.close">סגירה</button>
           </div>

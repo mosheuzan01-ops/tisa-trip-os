@@ -159,7 +159,8 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: pa
       await page.goto(`${BASE}#/settings`); await page.waitForSelector('#panel-settings:not([hidden])');
       const lib = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('vendor/supabase')).length);
       const visible = await page.$$eval('[data-slot="cloud-card"] [data-cloud]', (bs) => bs.filter((b) => !b.hidden && !b.closest('[hidden]')).map((b) => b.dataset.cloud));
-      pass('S14-1c cloud set up but no session: no library, no request to Supabase, only "sign in" and "sign up"; pill hidden', lib === 0 && sb.log.length === 0 && JSON.stringify(visible) === '["signin","signup"]' && await page.isHidden('[data-slot="cloud-pill"]'), { lib, calls: sb.log.length, visible });
+      // 1.3.7: "שיתוף עם חבר" (the app invite, no request) is shown without an account too
+      pass('S14-1c cloud set up but no session: no library, no request to Supabase, only "sign in", "sign up" and the app invite; pill hidden', lib === 0 && sb.log.length === 0 && JSON.stringify(visible) === '["signin","signup","share"]' && await page.isHidden('[data-slot="cloud-pill"]'), { lib, calls: sb.log.length, visible });
       pass('S14-1d the app works without signing in: home and data as before', before === await data(page) && JSON.parse(before).trips[JSON.parse(before).activeTripId].destinations.length > 0);
       await shot(page, 'settings-signed-out-390-light');
       // keyboard: the sign-in dialog from the keyboard, focus inside, Esc closes, focus back
@@ -361,15 +362,18 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: pa
     }
 
     // ---------------- S14-3 sharing ----------------
-    await pageA.click('[data-cloud="share"]');
-    await pageA.waitForSelector('#dlg-cloud-share[open]');
-    await pageA.fill('#dlg-cloud-share [name="email"]', 'nobody@example.com');
-    await pageA.click('#dlg-cloud-share [type="submit"]');
+    // 1.3.7: the add-to-trip email form is in "חברי הטיול" (owner only), unchanged; "שיתוף עם חבר" shares the app.
+    await pageA.click('[data-cloud="members"]');
+    await pageA.waitForSelector('#dlg-cloud-members[open] [data-slot="cloud-add-friend"]:not([hidden])');
+    await pageA.fill('#dlg-cloud-members [name="email"]', 'nobody@example.com');
+    await pageA.click('#dlg-cloud-members [data-form="cloud-share"] [type="submit"]');
     await pageA.waitForFunction(() => document.querySelector('[data-slot="cloud-share-error"]').textContent.length > 0);
     const notFound = await pageA.textContent('[data-slot="cloud-share-error"]');
-    await pageA.fill('#dlg-cloud-share [name="email"]', 'friend-b@example.com');
-    await pageA.click('#dlg-cloud-share [type="submit"]');
-    await closed(pageA, '#dlg-cloud-share');
+    await pageA.fill('#dlg-cloud-members [name="email"]', 'friend-b@example.com');
+    await pageA.click('#dlg-cloud-members [data-form="cloud-share"] [type="submit"]');
+    await pageA.waitForFunction(() => /friend-b|Sample B/.test(document.querySelector('[data-slot="cloud-members-list"]').textContent), null, { timeout: 10000 });
+    await pageA.keyboard.press('Escape');
+    await closed(pageA, '#dlg-cloud-members');
     const tripId = JSON.parse(original).activeTripId;
     // KEYBOARD-2: the account dialogs that need a sign-in (the keyboard crawler of stage 13 cannot reach them)
     const kb = [];
@@ -399,7 +403,12 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: pa
     await pageB.click('[data-form="settings-dates"] [type="submit"]');
     await pageB.waitForFunction(() => /רק בעל הטיול/.test(document.querySelector('[data-slot="toast"]').textContent));
     const tB2 = JSON.parse(await data(pageB)).trips[tripId];
-    const shareHidden = await pageB.isHidden('[data-cloud="share"]');
+    // 1.3.7: "שיתוף עם חבר" (the app invite) is for everyone; adding to the trip stays owner only (the form in members)
+    await pageB.click('[data-cloud="members"]');
+    await pageB.waitForFunction(() => document.querySelector('[data-slot="cloud-members-list"]').children.length > 0, null, { timeout: 10000 });
+    const shareHidden = await pageB.isHidden('#dlg-cloud-members [data-slot="cloud-add-friend"]');
+    await pageB.keyboard.press('Escape');
+    await closed(pageB, '#dlg-cloud-members');
     pass('S14-3c a friend cannot change the trip dates or share it further (owner only)', tB2.startDate === beforeDates[0] && shareHidden, { start: tB2.startDate });
     // a stranger does not see it
     {

@@ -1440,5 +1440,17 @@
   "cloud.admin.addNotApproved": "The user is not approved yet. Approve them first.",
   "cloud.admin.approveFirst": "To add them to a trip, approve them first.",
   "cloud.share.hintAccount": "Making an account does not add your friend to the trip. After the admin approves them, add them here by email.",
-  "cloud.admin.pendingShort": "Users waiting for approval"
+  "cloud.admin.pendingShort": "Users waiting for approval",
+  "invite.lead": "Send a friend an invite to LATISA: copy it and paste it in WhatsApp or anywhere else.",
+  "invite.previewLabel": "How the message will look:",
+  "invite.text": "Hi! I wanted to share LATISA with you: a trip planning app, with the route, budget, lists and documents in one place. It works offline too, for free.\nTo sign in or sign up:",
+  "invite.approve": "After you sign up, the app's admin approves the account.",
+  "invite.noTrip": "The link does not add anyone to a trip. Your friend signs up, the admin approves them, and then the trip owner adds them in \"Trip members\".",
+  "invite.copyText": "Copy message",
+  "invite.copyLink": "Copy link",
+  "invite.copied": "Message copied. You can paste it in WhatsApp.",
+  "invite.linkCopied": "Link copied.",
+  "invite.copyFailed": "Could not copy. Select the message and copy it by hand.",
+  "cloud.addFriend.title": "Add a friend to the trip",
+  "cloud.addFriend.send": "Add to trip"
 }

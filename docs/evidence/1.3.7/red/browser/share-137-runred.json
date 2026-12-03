@@ -1,0 +1,36 @@
+{
+  "run": "red",
+  "total": 7,
+  "fail": 6,
+  "results": {
+    "SA1": {
+      "result": "FAIL",
+      "error": "assert: \"שיתוף עם חבר\" is hidden when signed out"
+    },
+    "SA2": {
+      "result": "FAIL",
+      "error": "assert: \"שיתוף עם חבר\" is hidden when signed out"
+    },
+    "SA5a": {
+      "result": "FAIL",
+      "error": "assert: \"שיתוף עם חבר\" is hidden when signed out"
+    },
+    "SA3": {
+      "result": "FAIL",
+      "error": "assert: no add-to-trip form in \"חברי הטיול\""
+    },
+    "SA5b": {
+      "result": "FAIL",
+      "error": "assert: no add-to-trip form in \"חברי הטיול\""
+    },
+    "SA4": {
+      "result": "FAIL",
+      "error": "page.waitForSelector: Timeout 15000ms exceeded."
+    },
+    "SA5c no page error and nothing loaded from outside": {
+      "result": "PASS",
+      "errors": [],
+      "outside": []
+    }
+  }
+}

@@ -270,9 +270,10 @@ async function run() {
       pass('AD6 no pending users left: the notice and the badge are hidden', await pm.isHidden('[data-slot="home-admin"]') && fake.users.get(P1).status === 'approved');
       // SH1
       await go(pm, base, 'settings');
-      await pm.click('[data-cloud="share"]');
-      await pm.waitForSelector('#dlg-cloud-share[open]');
-      const shareHint = await pm.$$eval('#dlg-cloud-share .sheet-hint', (ps) => ps.map((x) => x.textContent).join(' '));
+      // 1.3.7: the add-to-trip email form (and this hint) moved, unchanged, to "חברי הטיול"
+      await pm.click('[data-cloud="members"]');
+      await pm.waitForSelector('#dlg-cloud-members[open] [data-slot="cloud-add-friend"]:not([hidden])');
+      const shareHint = await pm.$$eval('#dlg-cloud-members [data-slot="cloud-add-friend"] .sheet-hint', (ps) => ps.map((x) => x.textContent).join(' '));
       await shot(pm, 'share-dialog-390');
       pass('SH1 the share dialog: an account alone does not add anyone to a trip', /לא מוסיפה/.test(shareHint), { shareHint });
       await ctxM.close();

@@ -16,10 +16,11 @@ const HTML = readText('index.html');
 const CATS = ['flight', 'food', 'lodging', 'emergency'];
 const CURS = ['ILS', 'THB', 'USD'];
 
-test('R136-V version 1.3.6 everywhere it appears', () => {
-  assert.equal(readJson('package.json').version, '1.3.6');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.3.6');
-  assert.match(readText('sw.js'), /VERSION = '1\.3\.6'/);
+// 1.3.7: the exact version is pinned by tests/share-137.test.js (S137-V); here, the same version in all three places
+test('R136-V one version everywhere it appears', () => {
+  const v = readJson('package.json').version;
+  assert.equal(readJson('config/app.config.json').appVersion, v);
+  assert.match(readText('sw.js'), new RegExp(`VERSION = '${v.replace(/\./g, '\\.')}'`));
 });
 
 test('R136-1 the setup card picks its gold button from the open steps', async () => {

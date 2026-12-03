@@ -1,0 +1,51 @@
+{
+  "run": "3",
+  "total": 7,
+  "fail": 0,
+  "results": {
+    "SA1 signed out: \"שיתוף עם חבר\" is shown; its window has LATISA and the app's own link on its own line, and no email field": {
+      "result": "PASS",
+      "label": "שיתוף עם חבר",
+      "text": "היי! רציתי לשתף אותך ב-LATISA: אפליקציה לתכנון טיול, עם מסלול, תקציב, רשימות ומסמכים במקום אחד. עובדת גם בלי אינטרנט, בחינם.\nלכניסה ולהרשמה:\nhttp://127.0.0.1:8237/\n\nאחרי ההרשמה, מנהל האפליקציה מאשר את החשבון."
+    },
+    "SA2 \"copy message\" copies exactly the preview, \"copy link\" copies the link; the window says so; nothing sent to the server": {
+      "result": "PASS",
+      "copied": [
+        "היי! רציתי לשתף אותך ב-LATISA: אפליקציה לתכנון טיול, עם מסלול, תקציב, רשימות ומסמכים במקום אחד. עובדת גם בלי אינטרנט, בחינם.\nלכניסה ולהרשמה:\nhttp://127.0.0.1:8237/\n\nאחרי ההרשמה, מנהל האפליקציה מאשר את החשבון.",
+        "http://127.0.0.1:8237/"
+      ],
+      "s1": "ההודעה הועתקה. אפשר להדביק בוואטסאפ.",
+      "s2": "הקישור הועתק.",
+      "calls": []
+    },
+    "SA5a 390px: no sideways scroll in the share window": {
+      "result": "PASS"
+    },
+    "SA3 the owner: \"חברי הטיול\" has the email form; an unknown address is refused; the friend is added with one share_trip call and shows in the list": {
+      "result": "PASS",
+      "notFound": "לא נמצא משתמש מאושר עם המייל הזה. בקשו מהחבר להירשם, ומהמנהל לאשר אותו.",
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/rest/v1/rpc/share_trip",
+          "fn": "share_trip",
+          "uid": "00000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "member": true
+    },
+    "SA5b 390px: no sideways scroll in \"חברי הטיול\"": {
+      "result": "PASS"
+    },
+    "SA4 the friend shares the app too, but has no add-to-trip form (owner only)": {
+      "result": "PASS",
+      "formHidden": true,
+      "shareShown": true
+    },
+    "SA5c no page error and nothing loaded from outside": {
+      "result": "PASS",
+      "errors": [],
+      "outside": []
+    }
+  }
+}
