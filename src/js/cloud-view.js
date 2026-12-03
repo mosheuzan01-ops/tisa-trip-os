@@ -8,6 +8,8 @@ import { createCloudApi, toCloudError } from './core/cloud-api.js';
 import { emptySyncState, runSync, downloadTrip, noteLocalChanges, pendingCount, unlinkAll, resendAll, markBackup, markMoveFailed, migrateTrip, singleFlight, deleteTripFromAccount } from './core/sync-engine.js';
 import { interpolate } from './core/i18n.js';
 import { badgeDue, badgeCount, pendingOf } from './core/admin-users.js';
+import { inviteUrl, inviteText } from './core/app-invite.js';
+import { copyText } from './places-view.js';
 
 const LIB = './vendor/supabase/supabase-js-2.119.2.umd.js';
 const LIB_INTEGRITY = 'sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM='; // = the pin in tests/stage14-vendor.test.js
@@ -385,7 +387,7 @@ export function setupCloud(ctx, { wireDialog }) {
     if (!EMAIL.test(email)) { shareErr.textContent = t('cloud.err.email'); shareForm.email.setAttribute('aria-invalid', 'true'); shareForm.email.focus(); return; }
     try {
       const res = await cloud.api.share(ctx.trip().id, email);
-      if (res === 'ok') { dlg.share.close(); ctx.toast('cloud.share.done'); return; }
+      if (res === 'ok') { shareForm.reset(); ctx.toast('cloud.share.done'); showMembers(); return; } // 1.3.7: in "חברי הטיול", the list shows them
       shareErr.textContent = t('cloud.share.notFound');
     } catch (err) { shareErr.textContent = t(`cloud.err.${toCloudError(err).kind}`); }
   });
@@ -400,13 +402,31 @@ export function setupCloud(ctx, { wireDialog }) {
     $('[data-close]', dlg.confirm).focus();
   }
 
+  // ---------- 1.3.7: "שיתוף עם חבר" shares the app (an invite to copy; no server, no trip access) ----------
+  const inviteBox = $('[data-slot="invite-text"]');
+  const inviteStatus = $('[data-slot="invite-status"]');
+  let invite = { text: '', url: '' };
+  function openInvite(from) {
+    const url = inviteUrl(location.href);
+    invite = { url, text: inviteText({ t, url }) };
+    inviteBox.textContent = invite.text;
+    inviteStatus.textContent = '';
+    open(dlg.share, from);
+    $('[data-slot="invite-copy-text"]').focus();
+  }
+  const copyInvite = (what, okKey) => async () => { inviteStatus.textContent = t(await copyText(invite[what]) ? okKey : 'invite.copyFailed'); };
+  $('[data-slot="invite-copy-text"]').addEventListener('click', copyInvite('text', 'invite.copied'));
+  $('[data-slot="invite-copy-link"]').addEventListener('click', copyInvite('url', 'invite.linkCopied'));
+
   async function showMembers(from) {
     const list = $('[data-slot="cloud-members-list"]');
     const tripId = ctx.trip().id;
     const owner = cloud.sync.trips?.[tripId]?.role === 'owner';
     list.replaceChildren();
     $('[data-slot="cloud-members-hint"]').textContent = t(owner ? 'cloud.members.hintOwner' : 'cloud.members.hintMember');
-    if (!dlg.members.open) open(dlg.members, from);
+    // 1.3.7: the add-to-trip email form (moved here from "שיתוף עם חבר", unchanged), for the trip owner only
+    $('[data-slot="cloud-add-friend"]').hidden = !owner;
+    if (!dlg.members.open) { shareForm.reset(); shareErr.textContent = ''; shareForm.email.removeAttribute('aria-invalid'); open(dlg.members, from); }
     let people;
     try { people = await cloud.api.people(tripId); } catch (err) { $('[data-slot="cloud-members-hint"]').textContent = t(`cloud.err.${toCloudError(err).kind}`); return; }
     for (const p of people) {
@@ -510,7 +530,7 @@ export function setupCloud(ctx, { wireDialog }) {
     if (a === 'signin' || a === 'signup') openAuth(a, b);
     if (a === 'password') openAuth('newpass', b); // e.g. after the admin set a temporary password (docs/BACKEND_HE.md)
     if (a === 'retry') { await ensureApi().catch(() => {}); refresh(); }
-    if (a === 'share') { shareForm.reset(); shareErr.textContent = ''; open(dlg.share, b); shareForm.email.focus(); }
+    if (a === 'share') openInvite(b); // 1.3.7: shares the app; adding to a trip is in "חברי הטיול"
     if (a === 'members') showMembers(b);
     if (a === 'upload') offerMigrate(true);
     if (a === 'delete') openDelete(b);
@@ -645,7 +665,7 @@ export function renderCloud(ctx) {
   show('signin', configured && (st === 'signed-out' || st === 'expired'));
   show('signup', configured && st === 'signed-out');
   show('retry', configured && (st === 'pending' || (st === 'approved' && cloud.net === 'offline')));
-  show('share', signedIn && active?.linked && active.role === 'owner');
+  show('share', configured); // 1.3.7: shares the app, for everyone; adding to a trip stays owner only (members)
   show('members', signedIn && Boolean(active?.linked));
   show('upload', signedIn && !active?.linked && !cloud.sync.restorePending);
   show('delete', signedIn && Boolean(active?.linked) && active.role === 'owner' && !cloud.sync.restorePending);

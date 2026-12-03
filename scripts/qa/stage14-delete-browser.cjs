@@ -164,9 +164,9 @@ const toast = (page, re) => page.waitForFunction((s) => new RegExp(s).test(docum
     await waitPill(pageA, 'מסונכרן');
     await pageA.waitForTimeout(500);
     const offered = await pageA.isVisible('#dlg-cloud-migrate[open]');
-    pass('DB6 the phone keeps its copy byte for byte, now "on this device only"; share, members and delete are gone; no move offered by itself',
+    pass('DB6 the phone keeps its copy byte for byte, now "on this device only"; members (with its add-to-trip form) and delete are gone; no move offered by itself',
       JSON.stringify(JSON.parse(afterDelete).trips) === JSON.stringify(JSON.parse(original).trips) && JSON.stringify(JSON.parse(await data(pageA)).trips) === JSON.stringify(JSON.parse(original).trips)
-      && /במכשיר בלבד/.test(await label()) && !actions.includes('delete') && !actions.includes('share') && !actions.includes('members') && actions.includes('upload') && !offered,
+      && /במכשיר בלבד/.test(await label()) && !actions.includes('delete') && !actions.includes('members') && actions.includes('upload') && !offered,
       { actions, label: await label(), offered });
 
     // DB8 the photos on the phone are untouched (after the delete and the reload above)

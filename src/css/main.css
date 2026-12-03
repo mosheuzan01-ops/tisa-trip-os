@@ -1080,7 +1080,7 @@ button.bar-row:active { translate: 0 1px; }
 .place-share-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--space-1) var(--space-3); }
 .place-share-check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--on-dmetal); cursor: pointer; }
 .place-share-check input, .place-photo-opt input { width: 22px; height: 22px; flex: none; accent-color: var(--metal-4); }
-.place-share-preview { margin: 0; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
+.place-share-preview, .invite-preview { margin: 0; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
 .place-photo-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .place-photo-opt { position: relative; display: block; aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); cursor: pointer; }
 .place-photo-opt img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1227,6 +1227,14 @@ button.bar-row:active { translate: 0 1px; }
 .cloud-admin-note { width: 100%; font-size: var(--text-caption); color: var(--on-dmetal-muted); }
 .cloud-add { display: grid; gap: var(--space-2); width: 100%; }
 .cloud-add .settings-actions { margin: 0; }
+/* 1.3.7: "שיתוף עם חבר" (the app invite) and the add-to-trip form in "חברי הטיול" */
+.invite-head { display: flex; align-items: center; gap: var(--space-3); }
+.invite-head h2 { margin: 0; }
+.invite-preview { unicode-bidi: plaintext; } /* each line keeps its own direction: the link reads left to right */
+.invite-logo { flex: none; width: 56px; height: 56px; border-radius: 14px; }
+.cloud-add-friend { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.cloud-add-friend h3 { margin: 0; }
+.cloud-add-friend[hidden] { display: none; }
 .cloud-blocked { margin-top: var(--space-2); }
 .cloud-blocked summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 
