@@ -20,6 +20,8 @@ test('D8-1: no pink, violet or lavender left in the theme colours (the platinum 
     return (h * 60 + 360) % 360;
   };
   const bad = [...readText('src/css/tokens.css').matchAll(/(--[\w-]+):\s*(#[0-9A-Fa-f]{6})/g)]
+    // The one approved exception (owner, 2026-12-05): the Travel Talk tile, variation 2 "Velvet", is purple by design.
+    .filter(([, name]) => !name.startsWith('--talk-'))
     .filter(([, , hex]) => { const h = hue(hex); return h !== null && h >= 250 && h <= 345; })
     .map(([, name, hex]) => `${name} ${hex}`);
   assert.deepEqual(bad, []);

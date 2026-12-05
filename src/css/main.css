@@ -1285,3 +1285,42 @@ button.bar-row:active { translate: 0 1px; }
 .info-type.is-site-rule { border-color: var(--accent); }
 .info-rule-note { font-weight: 600; }
 .info-conduct-group .info-card-title { font-size: var(--text-body); }
+
+/* ---------- 1.3.9: Travel Talk tile, variation 2 "Velvet" (owner, 2026-12-05). Colours: --talk-* in tokens.css ----------
+   One tile; talk-view.js puts it in the home slot (default) or the Tools slot. The pin is a sibling button laid over the
+   tile's end, never inside the open button. */
+.talk-slot:not(:has(.talk-tile)) { display: none; }
+#panel-tools .talk-slot { margin-top: var(--space-4); }
+.talk-tile { position: relative; }
+html[data-theme] .talk-open {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px;
+  padding: 14px 16px; padding-inline-end: 72px; border-radius: var(--radius-lg); text-align: start; cursor: pointer;
+  background: linear-gradient(135deg, var(--talk-bg-1), var(--talk-bg-2)); color: var(--talk-ink);
+  border: 1px solid var(--talk-line); box-shadow: 0 12px 26px -18px var(--talk-shadow);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base);
+}
+html[data-theme] .talk-open:hover { transform: translateY(-2px); border-color: var(--talk-ink); box-shadow: 0 16px 30px -18px var(--talk-shadow); }
+html[data-theme] .talk-open:active { transform: scale(.985); }
+.talk-coin {
+  flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(160deg, var(--talk-coin-1), var(--talk-coin-2)); color: var(--talk-coin-ink);
+  box-shadow: inset 0 1px 0 var(--talk-coin-hi), 0 5px 12px -6px var(--talk-shadow);
+}
+.talk-coin .icon { width: 26px; height: 26px; stroke-width: 2; }
+.talk-text { display: grid; gap: 2px; min-width: 0; }
+html[data-theme] .talk-name { justify-self: start; font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: var(--talk-ink); }
+.talk-desc { font-size: .9375rem; line-height: 1.35; color: var(--talk-muted); }
+html[data-theme] .talk-pin {
+  position: absolute; top: 50%; inset-inline-end: 14px; translate: 0 -50%;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  background: var(--talk-pin-bg); color: var(--talk-pin-ink); border: 1px solid var(--talk-pin-line);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-base);
+}
+html[data-theme] .talk-pin:hover { border-color: var(--talk-pin-ink); }
+html[data-theme] .talk-pin:active { transform: scale(.92); }
+.talk-pin .icon { width: 20px; height: 20px; }
+html[data-theme] :is(.talk-open, .talk-pin):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] :is(.talk-open, .talk-pin) { transition: none; }
+  html[data-theme] :is(.talk-open, .talk-pin):is(:hover, :active) { transform: none; }
+}

@@ -34,7 +34,10 @@ test('S7-9: real v4 data from Stage 6 migrates to v5 with nothing lost', () => {
   const b = out.trips.t;
   for (const k of Object.keys(a)) assert.deepEqual(k === 'budget' ? preV6(b[k]) : b[k], a[k], k);
   assert.deepEqual(b.photos, []);
-  assert.deepEqual(out.settings, before.settings);
+  // 1.3.9 (8 -> 9) adds one setting, where the Travel Talk tile sits; every setting that was there stays as it was.
+  const { travelTalkPlace, ...settings } = out.settings;
+  assert.equal(travelTalkPlace, 'home');
+  assert.deepEqual(settings, before.settings);
   assert.deepEqual(validateState(out), []);
 });
 

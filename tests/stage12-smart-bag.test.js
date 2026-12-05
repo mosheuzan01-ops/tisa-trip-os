@@ -192,7 +192,7 @@ test('B-12 weather later: an extension point that takes a forecast; today it get
 });
 
 test('B-13 (S12-5) migration 7 -> 8 adds an empty smartBag; checklist, bags, places and everything else stay exactly', () => {
-  assert.equal(SCHEMA_VERSION, 8);
+  assert.ok(SCHEMA_VERSION >= 8, 'the 7 -> 8 step stays in the chain (1.3.9 added 8 -> 9)');
   const opts = { now: () => new Date('2030-11-01T10:00:00Z'), appVersion: '0.11.0', makeId: () => 'trip-1', countryCode: 'TH', tripName: 'תאילנד' };
   const old = createDefaultState(opts);
   old.schemaVersion = 7;
@@ -203,7 +203,7 @@ test('B-13 (S12-5) migration 7 -> 8 adds an empty smartBag; checklist, bags, pla
   delete t.smartBag;
   const snap = structuredClone(t);
   const next = migrate(structuredClone(old), opts);
-  assert.equal(next.schemaVersion, 8);
+  assert.equal(next.schemaVersion, SCHEMA_VERSION);
   assert.deepEqual(validateState(next), []);
   const nt = next.trips[next.activeTripId];
   assert.deepEqual(nt.smartBag, { activities: [] });
