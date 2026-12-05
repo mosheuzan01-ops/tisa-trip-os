@@ -9,6 +9,8 @@ import { currenciesFor } from './core/money.js';
 import { formatDate } from './core/itinerary.js';
 import { moneyState, formatMinor } from './money-view.js';
 import { makeId } from './core/ids.js';
+import { removeItemDocs } from './core/trip-docs.js';
+import { docLine, fillDocThumbs, deleteDocFiles } from './doc-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -73,8 +75,10 @@ export function renderTransfers(ctx) {
       a.rel = 'noopener noreferrer';
       li.append(a);
     }
+    if (x.kind === 'flight') li.append(docLine(ctx, { list: 'transfers', id: x.id }, routeText(t, x))); // 1.3.9 PR 3
     return li;
   }));
+  fillDocThumbs(ctx, box);
   if (focused) box.querySelector(`[data-action="${focused[0]}"][data-id="${CSS.escape(String(focused[1]))}"]`)?.focus();
 }
 
@@ -148,7 +152,11 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
     const id = deleting;
     if (!id) return;
     const withExpense = dlgDel.querySelector('[name="withExpense"]').checked;
+    let docs = [];
     const result = ctx.change((st) => {
+      const r = removeItemDocs(st.trips[st.activeTripId], 'transfers', id); // 1.3.9 PR 3: its document photo goes too
+      docs = r.removed;
+      st.trips[st.activeTripId] = r.trip;
       const trip = st.trips[st.activeTripId];
       const next = removeTransfer(trip, id, withExpense);
       trip.transfers = next.transfers;
@@ -156,6 +164,7 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
       trip.checkins = next.checkins; // 6.0d: a linked check-in stays, unlinked
     }, { now: true });
     ctx.toast(result?.ok ? 'transfer.deleted' : 'form.saveFailed');
+    if (result?.ok) deleteDocFiles(docs);
     opener = panel.querySelector('[data-action="transfer-edit"]') ?? panel.querySelector('[data-action="transfer-add"]');
     dlgDel.close();
   });

@@ -768,6 +768,8 @@
           </button>
         </div>
         <input class="sr-only" type="file" id="photo-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        <!-- 1.3.9 PR 3: one photo of a document (ticket, hotel booking), kept on this phone only -->
+        <input class="sr-only" type="file" id="doc-file" accept="image/*" tabindex="-1" aria-hidden="true">
         <p class="muted photo-busy" role="status" data-slot="photo-busy" hidden></p>
         <section class="card surface money-empty" data-slot="photo-empty" aria-labelledby="photo-empty-title" hidden>
           <h2 class="tool-title" id="photo-empty-title" data-i18n="photo.empty.title">עוד אין תמונות</h2>
@@ -1606,6 +1608,32 @@
         <p class="sheet-hint" id="dlg-photo-delete-text" data-i18n="photo.deleteText">התמונה תימחק מהטלפון. אם היא לא נמצאת בגיבוי תמונות, אי אפשר להחזיר אותה.</p>
         <div class="sheet-actions">
           <button class="btn metal-btn" type="button" data-action="photo-delete-yes" data-i18n="photo.deleteYes">כן, למחוק</button>
+          <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 1.3.9 PR 3: a document photo of a flight or a hotel -->
+    <dialog class="sheet dmetal" id="dlg-doc" aria-labelledby="dlg-doc-title" aria-describedby="dlg-doc-hint">
+      <div class="sheet-form">
+        <h2 id="dlg-doc-title" data-i18n="doc.dlgTitle">צילום המסמך</h2>
+        <img class="photo-big doc-big" data-slot="doc-big" alt="" loading="lazy">
+        <p class="sheet-hint" data-slot="doc-missing" data-i18n="doc.missingLong" hidden>הקובץ לא שמור בטלפון הזה. אפשר להחזיר אותו מגיבוי תמונות, או לצרף צילום חדש.</p>
+        <p class="sheet-hint" id="dlg-doc-hint" data-i18n="doc.hint">נשמר רק בטלפון הזה ובגיבוי התמונות. לא נשלח לשום מקום.</p>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="button" data-close data-i18n="doc.close">סגירה</button>
+          <button class="btn btn-ghost" type="button" data-action="doc-replace" data-i18n="doc.replace">החלפת הצילום</button>
+          <button class="btn btn-ghost" type="button" data-action="doc-remove" data-i18n="doc.remove">הסרת הצילום</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet dmetal" id="dlg-doc-delete" aria-labelledby="dlg-doc-delete-title" aria-describedby="dlg-doc-delete-text">
+      <div class="sheet-form">
+        <h2 id="dlg-doc-delete-title" data-i18n="doc.removeTitle">להסיר את צילום המסמך?</h2>
+        <p class="sheet-hint" id="dlg-doc-delete-text" data-i18n="doc.removeText">הצילום יימחק מהטלפון. אם הוא לא נמצא בגיבוי תמונות, אי אפשר להחזיר אותו.</p>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="button" data-action="doc-remove-yes" data-i18n="doc.removeYes">כן, להסיר</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
         </div>
       </div>

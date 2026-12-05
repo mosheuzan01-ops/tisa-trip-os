@@ -30,10 +30,10 @@ test('T139-1 talkPlace: home by default; only "home" or "tools" is ever returned
   assert.equal(otherTalkPlace('garage'), 'tools', 'an unknown place counts as home');
 });
 
-test('T139-2 a new install keeps Travel Talk on home (settings.travelTalkPlace = "home") at schema 9', () => {
-  assert.equal(SCHEMA_VERSION, 9);
+test('T139-2 a new install keeps Travel Talk on home (settings.travelTalkPlace = "home") at schema 9 and later', () => {
+  assert.ok(SCHEMA_VERSION >= 9, 'PR 3 (1.3.9) added 9 -> 10');
   const s = createDefaultState(opts);
-  assert.equal(s.schemaVersion, 9);
+  assert.equal(s.schemaVersion, SCHEMA_VERSION);
   assert.equal(s.settings.travelTalkPlace, 'home');
   assert.deepEqual(validateState(s), []);
 });
@@ -60,9 +60,10 @@ test('T139-4 migration 8 -> 9 only adds settings.travelTalkPlace = "home"; every
   t.smartBag = { activities: ['trek'] };
   const snap = structuredClone(old);
   const next = migrate(structuredClone(old), opts);
-  assert.equal(next.schemaVersion, 9);
+  assert.equal(next.schemaVersion, SCHEMA_VERSION); // 1.3.9 PR 3 goes on to 10, which adds trip.entry only
   assert.deepEqual(validateState(next), []);
   assert.equal(next.settings.travelTalkPlace, 'home');
+  for (const trip of Object.values(next.trips)) assert.equal(trip.entry?.status, 'pending');
   const { travelTalkPlace, ...restSettings } = next.settings;
   assert.deepEqual(restSettings, snap.settings, 'other settings, including unknown ones, are untouched');
   assert.deepEqual(next.trips, snap.trips, 'trips are untouched');

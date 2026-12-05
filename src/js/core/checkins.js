@@ -39,6 +39,8 @@ export function makeCheckin(input, makeId, existing = null) {
     link: txt(input.link),
     note: txt(input.note),
     done: existing?.done === true,
+    // 1.3.9 PR 3: a hotel's document photo stays when the check-in is edited
+    ...(typeof existing?.docPhotoId === 'string' ? { docPhotoId: existing.docPhotoId } : {}),
   };
 }
 

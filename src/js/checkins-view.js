@@ -10,6 +10,8 @@ import { safeLink } from './core/transfers.js';
 import { zoneDiffMinutes, convertLocal } from './core/timezones.js';
 import { formatDate, sortStops, cleanStops } from './core/itinerary.js';
 import { makeId } from './core/ids.js';
+import { removeItemDocs } from './core/trip-docs.js';
+import { docLine, fillDocThumbs, deleteDocFiles } from './doc-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -118,8 +120,10 @@ export function renderCheckins(ctx) {
       a.rel = 'noopener noreferrer';
       li.append(a);
     }
+    if (c.kind === 'hotel') li.append(docLine(ctx, { list: 'checkins', id: c.id }, c.title)); // 1.3.9 PR 3
     return li;
   }));
+  fillDocThumbs(ctx, box);
   if (focused) box.querySelector(`[data-action="${focused[0]}"][data-id="${CSS.escape(String(focused[1]))}"]`)?.focus();
 
   renderHomeCheckin(ctx);
@@ -156,6 +160,7 @@ export function setupCheckins(ctx, { wireDialog, showFormErrors }) {
   const commit = (fn, message) => {
     const result = ctx.change(fn, { now: true });
     ctx.toast(result?.ok ? message : 'form.saveFailed');
+    return result?.ok === true;
   };
 
   const dlg = $('#dlg-checkin');
@@ -214,7 +219,15 @@ export function setupCheckins(ctx, { wireDialog, showFormErrors }) {
   $('[data-action="checkin-delete-yes"]').addEventListener('click', () => {
     const id = deleting;
     if (!id) return;
-    commit((st) => { const trip = st.trips[st.activeTripId]; trip.checkins = (trip.checkins ?? []).filter((x) => x?.id !== id); }, 'checkin.deleted');
+    let docs = [];
+    const ok = commit((st) => {
+      const r = removeItemDocs(st.trips[st.activeTripId], 'checkins', id); // 1.3.9 PR 3: its document photo goes too
+      docs = r.removed;
+      st.trips[st.activeTripId] = r.trip;
+      const trip = st.trips[st.activeTripId];
+      trip.checkins = (trip.checkins ?? []).filter((x) => x?.id !== id);
+    }, 'checkin.deleted');
+    if (ok) deleteDocFiles(docs);
     opener = panel.querySelector('[data-action="checkin-add"]');
     dlgDel.close();
   });

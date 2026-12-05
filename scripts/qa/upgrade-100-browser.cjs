@@ -4,7 +4,7 @@
 // serves this version: banner, tap, and the data and every money figure must be exactly as before. No "anchor" is
 // added and nothing is split again (owner, 2026-11-22: existing users see exactly what they saw).
 // V1 1.0.0 shows the sample; V2 banner, no reload before the tap; V3 this version after the tap
-// V4 the saved data is byte-for-byte the same (trips and settings; 1.3.9 only adds settings.travelTalkPlace = "home"); no anchor
+// V4 the saved data is byte-for-byte the same (trips and settings; 1.3.9 only adds settings.travelTalkPlace = "home" and trip.entry = pending); no anchor
 // V5 the money screen and the home card show the same figures as in 1.0.0; V6 the photo file is still there
 // Waits for UI state (rule 6). Run 3 times. QA_OUT (default docs/evidence/v1.0.1/browser), PORT (default 8197).
 const { chromium } = require('playwright');
@@ -107,9 +107,15 @@ const figures = async (page) => {
     // (b = before, a = after.)
     const { travelTalkPlace, ...aSettings } = a.settings;
     const sameSettings = JSON.stringify(aSettings) === JSON.stringify(b.settings) && travelTalkPlace === 'home';
+    // 1.3.9 PR 3 (schema 9 -> 10) adds exactly one field to each trip, entry = pending with nothing filled in; the rest
+    // of every trip stays byte-for-byte.
+    const PENDING = JSON.stringify({ status: 'pending', visaValidUntil: null, admittedUntil: null, tdacConfirmed: false, docs: [] });
+    const entryOk = Object.values(a.trips).every((t) => JSON.stringify(t.entry) === PENDING);
+    const aTrips = Object.fromEntries(Object.entries(a.trips).map(([id, { entry, ...rest }]) => [id, rest]));
+    const sameTrips = JSON.stringify(aTrips) === JSON.stringify(b.trips) && entryOk;
     pass('V4 the saved data is exactly the same (trips and settings); no "anchor" was added and nothing was split again',
-      JSON.stringify(a.trips) === JSON.stringify(b.trips) && sameSettings && !/"anchor"/.test(after),
-      { sameTrips: JSON.stringify(a.trips) === JSON.stringify(b.trips), sameSettings, travelTalkPlace });
+      sameTrips && sameSettings && !/"anchor"/.test(after),
+      { sameTrips, entryOk, sameSettings, travelTalkPlace });
     const diff = Object.keys(figBefore).filter((k) => figBefore[k] !== figAfter[k]);
     if (SHOTS) { await go(page, 'money'); await page.screenshot({ path: `${OUT}/upgrade-100-money-mobile.jpg`, type: 'jpeg', quality: 80 }); }
     pass('V5 every money figure on the money screen and the home card is the same as in 1.0.0', diff.length === 0, { diff, figBefore, figAfter });

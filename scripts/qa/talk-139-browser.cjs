@@ -10,7 +10,7 @@
 //         the Tools tab; the pin there brings it back home and saves "home"
 // KEYS    the pin is reached with Tab and works with Enter; its name says where it will move the tile
 // OLD     data from 1.3.8 (schema 8, no travelTalkPlace) opens with the tile on home; the saved data is schema 9, the
-//         trips are exactly as before, and the pre-migration copy (tisa:premigration:v8) is kept
+//         trips are exactly as before (1.3.9 PR 3: plus trip.entry, pending; the data is then schema 10), and the pre-migration copy (tisa:premigration:v8) is kept
 // RUN     no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.3.9-pr2/browser), PORT (default 8391), RUN.
 const { chromium } = require('playwright');
@@ -22,6 +22,7 @@ const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.3.9-pr2/browser');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8391);
+const SCHEMA = Number(/SCHEMA_VERSION = (\d+)/.exec(fs.readFileSync(path.join(ROOT, 'src/js/core/schema.js'), 'utf8'))[1]);
 const RUN = process.env.RUN ?? '1';
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
@@ -157,8 +158,10 @@ const fit = (page) => page.evaluate(() => {
       const { ctx, page } = await open(browser, base, { seed: old });
       const slot = await where(page);
       const st = await page.evaluate(() => ({ now: JSON.parse(localStorage.getItem('tisa:v1')), copy: localStorage.getItem('tisa:premigration:v8') }));
-      const tripsSame = JSON.stringify(st.now.trips) === JSON.stringify(old.trips);
-      pass('OLD', slot === 'talk-home' && st.now.schemaVersion === 9 && st.now.settings.travelTalkPlace === 'home' && tripsSame && !!st.copy,
+      // 1.3.9 PR 3: the chain goes on to 10, which adds trip.entry ("pending") only; every other trip field is as before
+      const strip = (trips) => Object.fromEntries(Object.entries(trips).map(([id, t]) => { const { entry, ...rest } = t; return [id, rest]; }));
+      const tripsSame = JSON.stringify(strip(st.now.trips)) === JSON.stringify(strip(old.trips)) && Object.values(st.now.trips).every((t) => t.entry?.status === 'pending');
+      pass('OLD', slot === 'talk-home' && st.now.schemaVersion === SCHEMA && st.now.settings.travelTalkPlace === 'home' && tripsSame && !!st.copy,
         { slot, schemaVersion: st.now.schemaVersion, place: st.now.settings.travelTalkPlace, tripsSame, premigrationCopy: !!st.copy });
       await ctx.close();
     }
