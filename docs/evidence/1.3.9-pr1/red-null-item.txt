@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+ok 1 - E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+  ---
+  duration_ms: 1.01726
+  type: 'test'
+  ...
+# Subtest: E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+ok 2 - E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+  ---
+  duration_ms: 0.438851
+  type: 'test'
+  ...
+# Subtest: E139-3 not verified stays not verified: whether the arrival day counts has no value
+ok 3 - E139-3 not verified stays not verified: whether the arrival day counts has no value
+  ---
+  duration_ms: 0.120393
+  type: 'test'
+  ...
+# Subtest: E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+not ok 4 - E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+  ---
+  duration_ms: 8.636082
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: a null rule does not crash the info screen
+    Actual message: "Cannot read properties of null (reading 'key')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of null (reading 'key')"
+  name: 'TypeError'
+  stack: |-
+    validateInfo (file:///home/user/tisa-trip-os/src/js/core/info.js:106:80)
+    file:///home/user/tisa-trip-os/tests/entry-139.test.js:81:38
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:81:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:81:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E139-5 no community or unofficial source is used for entry rules
+ok 5 - E139-5 no community or unofficial source is used for entry rules
+  ---
+  duration_ms: 0.210065
+  type: 'test'
+  ...
+# Subtest: E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+ok 6 - E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+  ---
+  duration_ms: 0.562522
+  type: 'test'
+  ...
+# Subtest: E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+ok 7 - E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+  ---
+  duration_ms: 0.347606
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.918091

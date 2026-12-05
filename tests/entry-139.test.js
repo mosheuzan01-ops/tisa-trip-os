@@ -76,6 +76,10 @@ test('E139-4 the validator checks entry lines: unknown source, missing date and 
   assert.ok(validateInfo(d, TODAY).includes('entry.stayLimit.days'), 'days is a whole number');
   d = clone(); d.entry.stayLimit.sources = ['nope'];
   assert.ok(validateInfo(d, TODAY).includes('entry.stayLimit.sources'), 'threshold source');
+  d = clone(); d.entry.items.push(null);
+  let errs = [];
+  assert.doesNotThrow(() => { errs = validateInfo(d, TODAY); }, 'a null rule does not crash the info screen');
+  assert.ok(errs.includes('entry.items'), 'a null rule is refused');
   d = clone(); delete d.entry;
   assert.deepEqual(validateInfo(d, TODAY), [], 'an info file without entry rules is still valid');
 });

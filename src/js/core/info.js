@@ -103,7 +103,10 @@ export function validateInfo(data, today) {
           if (s.status !== 'verified-official') errs.push('entry.stayLimit.status');
         }
       }
-      for (const x of e.items) errs.push(...checkItem({ ...x, path: `entry.${x.key}` }, sources, today));
+      for (const x of e.items) {
+        if (!isObj(x)) { errs.push('entry.items'); continue; }
+        errs.push(...checkItem({ ...x, path: `entry.${x.key}` }, sources, today));
+      }
     }
   }
   return errs;
