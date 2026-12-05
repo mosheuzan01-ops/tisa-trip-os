@@ -1,0 +1,4 @@
+not ok 16 - D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR \#71)
+  code: 'ERR_ASSERTION'
+# pass 15
+# fail 1
