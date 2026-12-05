@@ -1,0 +1,75 @@
+{
+  "LINE": {
+    "result": "PASS",
+    "flight": true,
+    "bus": false,
+    "hotel": true,
+    "flightCheckin": false,
+    "label": "צירוף צילום מסמך: תל אביב – בנגקוק"
+  },
+  "ADD": {
+    "result": "PASS",
+    "d1": "1db6558f-7414-4d75-8509-47730a6e3c21",
+    "kind": "doc",
+    "thumb1": true,
+    "addToast": "צילום המסמך נשמר בטלפון."
+  },
+  "VIEW": {
+    "result": "PASS",
+    "big": true,
+    "back": true
+  },
+  "HOTEL": {
+    "result": "PASS",
+    "h1doc": "292bb890-2d40-476d-aa08-08727b682f28",
+    "kept": "292bb890-2d40-476d-aa08-08727b682f28"
+  },
+  "GALLERY": {
+    "result": "PASS",
+    "thumbs": 0,
+    "empty": true
+  },
+  "REPLACE": {
+    "result": "PASS",
+    "d1": "1db6558f-7414-4d75-8509-47730a6e3c21",
+    "d2": "580371f3-02c7-4699-912c-c83947e2eb42"
+  },
+  "BACKUP": {
+    "result": "PASS",
+    "docsInZip": [
+      "292bb890-2d40-476d-aa08-08727b682f28",
+      "580371f3-02c7-4699-912c-c83947e2eb42"
+    ],
+    "filesOk": true
+  },
+  "RESTORE": {
+    "result": "PASS",
+    "missingBefore": true,
+    "flight": true,
+    "hotel": true
+  },
+  "REMOVE": {
+    "result": "PASS",
+    "h1doc": "292bb890-2d40-476d-aa08-08727b682f28"
+  },
+  "DELETE": {
+    "result": "PASS",
+    "d2": "580371f3-02c7-4699-912c-c83947e2eb42",
+    "photos": 0
+  },
+  "SHOTS": {
+    "result": "PASS"
+  },
+  "OLD": {
+    "result": "PASS",
+    "schemaVersion": 10,
+    "same": true,
+    "pending": true,
+    "copy": true
+  },
+  "RUN": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
+  }
+}

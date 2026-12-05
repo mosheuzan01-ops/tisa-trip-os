@@ -1,0 +1,4 @@
+rerun4 stage13-keyboard-browser exit=0 ALL PASS
+rerun4 upgrade-100-browser exit=0 ALL PASS
+rerun5 stage13-keyboard-browser exit=0 ALL PASS
+rerun5 upgrade-100-browser exit=0 ALL PASS
