@@ -293,6 +293,51 @@
    "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%B0",
    "checkedAt": "2026-11-30",
    "type": "community-dictionary"
+  },
+  "thai-emb-tlv-visa": {
+   "title": {
+    "he": "שגרירות תאילנד בתל אביב: ויזה",
+    "en": "Royal Thai Embassy, Tel Aviv: VISA"
+   },
+   "url": "https://telaviv.thaiembassy.org/en/page/visa?menu=6af84665771fd29615069dd4",
+   "checkedAt": "2026-12-05",
+   "type": "government"
+  },
+  "thai-emb-tlv-2026": {
+   "title": {
+    "he": "שגרירות תאילנד בתל אביב: עדכון הפטור מוויזה, בתוקף מ-15.9.2026",
+    "en": "Royal Thai Embassy, Tel Aviv: revision of the visa exemption, effective 15 September 2026"
+   },
+   "url": "https://telaviv.thaiembassy.org/en/content/the-revision-of-thailand-s-visa-exemption-and-voa?cate=5d7513dd15e39c3598006af6",
+   "checkedAt": "2026-12-05",
+   "type": "government"
+  },
+  "tat-visa-2026": {
+   "title": {
+    "he": "TAT Newsroom: כללי הפטור החדשים (30 ו-15 יום) מ-15 בספטמבר",
+    "en": "TAT Newsroom: new 30-day and 15-day visa exemption rules from 15 September"
+   },
+   "url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+   "checkedAt": "2026-12-05",
+   "type": "tourism-authority"
+  },
+  "thai-emb-dc-visa": {
+   "title": {
+    "he": "שגרירות תאילנד בוושינגטון: מידע על ויזה",
+    "en": "Royal Thai Embassy, Washington D.C.: visa information"
+   },
+   "url": "https://washingtondc.thaiembassy.org/en/page/visa-information",
+   "checkedAt": "2026-12-05",
+   "type": "government"
+  },
+  "thai-emb-ba-tdac": {
+   "title": {
+    "he": "שגרירות תאילנד בבואנוס איירס: איך ממלאים TDAC",
+    "en": "Royal Thai Embassy, Buenos Aires: how to submit the TDAC"
+   },
+   "url": "https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td",
+   "checkedAt": "2026-12-05",
+   "type": "government"
   }
  },
  "emergency": [
@@ -1816,5 +1861,158 @@
    "he": "כללי התנהגות מוצגים רק ממקור שמצוין לידם.",
    "en": "Conduct rules are shown only from a named source."
   }
+ },
+ "entry": {
+  "status": "verified-official",
+  "lead": {
+   "he": "כללי כניסה לבעלי דרכון ישראלי, מתוך מקורות רשמיים של ממשלת תאילנד. הכללים יכולים להשתנות: בודקים שוב לפני הטיסה.",
+   "en": "Entry rules for Israeli passport holders, from official Thai government sources. Rules can change: check again before the flight."
+  },
+  "stayLimit": {
+   "days": 30,
+   "nationality": "IL",
+   "purpose": "tourism",
+   "effectiveFrom": "2026-09-15",
+   "status": "verified-official",
+   "sources": [
+    "thai-emb-tlv-visa",
+    "tat-visa-2026"
+   ],
+   "checkedAt": "2026-12-05"
+  },
+  "items": [
+   {
+    "key": "exemption-30",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-tlv-visa",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "ישראלים יכולים להיכנס לתאילנד בלי ויזה, לתיירות, לשהייה של עד 30 יום.",
+     "en": "Israeli citizens may enter Thailand without a visa, for tourism, for a stay of up to 30 days."
+    }
+   },
+   {
+    "key": "effective-date",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "tat-visa-2026",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "הכלל של 30 יום בתוקף מ-15 בספטמבר 2026.",
+     "en": "The 30-day rule is in effect from 15 September 2026."
+    },
+    "note": {
+     "he": "ישראל ברשימת 60 המדינות של הפטור ל-30 יום (TAT). דף השגרירות בתל אביב מציג את אותו תאריך בכותרת ההודעה.",
+     "en": "Israel is on the list of 60 countries for the 30-day exemption (TAT). The Tel Aviv embassy shows the same date in its announcement title."
+    }
+   },
+   {
+    "key": "conditions",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-tlv-visa",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "הפטור מותנה בעמידה בכל תנאי הכניסה, למשל דרכון בתוקף, הוכחה להמשך נסיעה ואמצעים מספיקים.",
+     "en": "The exemption depends on meeting all entry conditions, such as a valid passport, proof of onward travel and sufficient funds."
+    }
+   },
+   {
+    "key": "over-30-visa",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-tlv-visa",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "מי שמתכוון לשהות בתאילנד יותר מ-30 יום צריך ויזה לפני היציאה.",
+     "en": "Travellers who intend to stay longer than 30 days need a visa before departure."
+    }
+   },
+   {
+    "key": "extension",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-dc-visa",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "אפשר לבקש הארכה של עד 30 יום. ההארכה לפי שיקול דעת פקיד ההגירה בלבד, ואינה מובטחת.",
+     "en": "An extension of up to 30 days may be requested. It is solely at the discretion of the immigration officer and is not guaranteed."
+    },
+    "note": {
+     "he": "מקור רשמי, אבל מדף השגרירות בוושינגטון. הפרט הזה לא מופיע בדף השגרירות בתל אביב.",
+     "en": "Official, but from the Washington embassy page. This detail is not on the Tel Aviv embassy page."
+    }
+   },
+   {
+    "key": "tdac-required",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-ba-tdac",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "כל מי שאינו אזרח תאילנד ממלא כרטיס הגעה דיגיטלי (TDAC) לפני הכניסה.",
+     "en": "Every non-Thai national completes the Thailand Digital Arrival Card (TDAC) before entry."
+    },
+    "note": {
+     "he": "האתר הרשמי: tdac.immigration.go.th. לא משלמים לאתרים אחרים.",
+     "en": "Official site: tdac.immigration.go.th. Do not pay other websites."
+    }
+   },
+   {
+    "key": "tdac-window",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-ba-tdac",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "ממלאים את ה-TDAC בחלון של 3 ימים לפני ההגעה.",
+     "en": "The TDAC is submitted within a 3-day window before arrival."
+    }
+   },
+   {
+    "key": "tdac-free",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-ba-tdac",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "מילוי ה-TDAC בחינם.",
+     "en": "The TDAC is free of charge."
+    }
+   },
+   {
+    "key": "tdac-single-entry",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-ba-tdac",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "כל TDAC טוב לכניסה אחת. בכל כניסה ממלאים חדש.",
+     "en": "Each TDAC is valid for a single entry. A new one is needed for every entry."
+    }
+   },
+   {
+    "key": "tdac-children",
+    "kind": "text",
+    "status": "verified-official",
+    "source": "thai-emb-ba-tdac",
+    "checkedAt": "2026-12-05",
+    "value": {
+     "he": "גם ילדים ותינוקות צריכים TDAC. ההורה או האפוטרופוס ממלא עבורם.",
+     "en": "Children and infants need a TDAC too. A parent or guardian completes it for them."
+    }
+   },
+   {
+    "key": "tdac-arrival-day",
+    "kind": "text",
+    "status": "unverified",
+    "value": null,
+    "how": {
+     "he": "לבדוק באתר הרשמי tdac.immigration.go.th אם יום ההגעה נספר בתוך 3 הימים.",
+     "en": "Check on the official site tdac.immigration.go.th whether the arrival day counts within the 3 days."
+    }
+   }
+  ]
  }
 }

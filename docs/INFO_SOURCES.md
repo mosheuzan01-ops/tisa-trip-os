@@ -183,6 +183,36 @@
 
 **מיקוח:** TAT כותב על thao rai: "Perfect for bargaining or shopping at markets". זו המלצה כללית בלבד. אין רשימת מקומות מאומתת.
 
+## כללי כניסה לישראלים (1.3.9, נבדקו ב-2026-12-05)
+
+הנתונים נמצאים ב-`data/info/th.json` › `entry`. אף מסך לא מציג אותם עדיין; ה-PR-ים הבאים של 1.3.9 קוראים מהם. כל שורה נבדקה מול הדף עצמו ב-2026-12-05. הכללים יכולים להשתנות, ולכן בודקים שוב לפני הטיסה.
+
+**הסף כנתון:** `entry.stayLimit` = ‏30 יום, לבעלי דרכון ישראלי, לתיירות, בתוקף מ-2026-09-15. המקורות: דף הוויזה של השגרירות בתל אביב ו-TAT Newsroom.
+
+| נושא | כלל | קישור | תאריך בדיקה | סטטוס |
+|---|---|---|---|---|
+| פטור מוויזה | ישראלים נכנסים בלי ויזה, לתיירות, לשהייה של עד 30 יום | https://telaviv.thaiembassy.org/en/page/visa?menu=6af84665771fd29615069dd4 | 2026-12-05 | מאומת ממקור רשמי |
+| תאריך תחילה | בתוקף מ-15 בספטמבר 2026. ישראל ברשימת 60 המדינות של הפטור ל-30 יום (מספר 25 ברשימה) | https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/ | 2026-12-05 | מאומת ממקור רשמי |
+| תאריך תחילה | כותרת ההודעה של השגרירות: "Effective from 15 September 2026". גוף ההודעה לא נטען בבדיקה, רק הכותרת והתאריך | https://telaviv.thaiembassy.org/en/content/the-revision-of-thailand-s-visa-exemption-and-voa?cate=5d7513dd15e39c3598006af6 | 2026-12-05 | מאומת ממקור רשמי |
+| תנאי הפטור | עמידה בכל תנאי הכניסה, למשל דרכון בתוקף, הוכחה להמשך נסיעה ואמצעים מספיקים | https://telaviv.thaiembassy.org/en/page/visa?menu=6af84665771fd29615069dd4 | 2026-12-05 | מאומת ממקור רשמי |
+| יותר מ-30 יום | מי שמתכוון לשהות יותר מ-30 יום צריך ויזה לפני היציאה | https://telaviv.thaiembassy.org/en/page/visa?menu=6af84665771fd29615069dd4 | 2026-12-05 | מאומת ממקור רשמי |
+| הארכה | עד 30 יום, לפי שיקול דעת פקיד ההגירה בלבד. רשמי, אבל לא מופיע בדף השגרירות בתל אביב | https://washingtondc.thaiembassy.org/en/page/visa-information | 2026-12-05 | מאומת ממקור רשמי |
+| אמצעים | 20,000 באט לאדם או 40,000 באט למשפחה, במזומן או שווה ערך. רשמי, אבל לא מופיע בדף השגרירות בתל אביב (שם כתוב רק "sufficient funds") | https://washingtondc.thaiembassy.org/en/page/visa-information | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | חובה לכל מי שאינו אזרח תאילנד. האתר הרשמי: tdac.immigration.go.th | https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | ממלאים בחלון של 3 ימים לפני ההגעה | https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | בחינם | https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | טוב לכניסה אחת. בכל כניסה ממלאים חדש | https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | גם ילדים ותינוקות. ההורה או האפוטרופוס ממלא | https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td | 2026-12-05 | מאומת ממקור רשמי |
+| TDAC | האם יום ההגעה נספר בתוך 3 הימים | — | — | טרם אומת |
+
+**מה לא נכנס, ולמה:**
+- **יום ההגעה ב-TDAC:** חמישה דפי שגרירות רשמיים (בואנוס איירס, דובאי, סידני, לונדון, קולומבו) כותבים "3 ימים לפני ההגעה" ולא אומרים אם יום ההגעה נספר. לכן זה "טרם אומת", בלי ערך. לבדוק ב-tdac.immigration.go.th.
+- **דף שגרירות ישראל בבנגקוק** (new.embassies.gov.il/thailand) עדיין כותב "automatic for 60 days" מ-15 ביולי 2024. הדף לא עודכן אחרי השינוי של 15 בספטמבר 2026, ולכן הוא לא משמש מקור.
+- **קובץ ה-PDF של משרד החוץ התאילנדי** (image.mfa.go.th, "Status as of 31 August 2026") מציין את תאריך התחילה ומונה את ישראל, אבל בטקסט שחולץ ממנו אי אפשר לקשור את ישראל לקבוצת 30 הימים. לכן הוא לא משמש מקור לשורה אחת כאן.
+- **הסכום (20,000 / 40,000 באט) מתועד רק כאן**, ולא ב-`th.json`: כלל G16 (`tests/project-rules.test.js`) לא מתיר סכומים בקובצי `data/info`. אם צריך להציג אותו במסך, זו החלטה נפרדת של בעל המוצר.
+- **אתרים לא רשמיים** (tdac.info, אתרי סוכנויות ואתרי חדשות) לא משמשים מקור לאף שורה.
+- **גבול יבשתי:** לפי TAT, מי שאינו פטור מהמגבלה נכנס בפטור דרך גבול יבשתי עד פעמיים בשנה קלנדרית. לא נכנס ל-PR הזה, כי הוא מחוץ להיקף שאושר.
+
 ## מה נותר "טרם אומת" ואיך לאמת לפני הטיסה
 
 | קבוצה | פרט | סטטוס | איך לאמת |
