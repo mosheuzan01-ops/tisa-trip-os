@@ -1,0 +1,174 @@
+{
+  "PLACE": {
+    "result": "PASS",
+    "place": [
+      {
+        "scheme": "light",
+        "w": 320,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      },
+      {
+        "scheme": "light",
+        "w": 390,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      },
+      {
+        "scheme": "light",
+        "w": 1440,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      },
+      {
+        "scheme": "dark",
+        "w": 320,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      },
+      {
+        "scheme": "dark",
+        "w": 390,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      },
+      {
+        "scheme": "dark",
+        "w": 1440,
+        "slot": "talk-home",
+        "below": true,
+        "above": true,
+        "width": true,
+        "visible": true,
+        "toolsEmpty": true
+      }
+    ]
+  },
+  "FIT": {
+    "result": "PASS",
+    "fits": [
+      {
+        "scheme": "light",
+        "w": 320,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      },
+      {
+        "scheme": "light",
+        "w": 390,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      },
+      {
+        "scheme": "light",
+        "w": 1440,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      },
+      {
+        "scheme": "dark",
+        "w": 320,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      },
+      {
+        "scheme": "dark",
+        "w": 390,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      },
+      {
+        "scheme": "dark",
+        "w": 1440,
+        "inside": true,
+        "clipped": false,
+        "overlap": false,
+        "pinW": 44,
+        "pinH": 44,
+        "pageScroll": false
+      }
+    ]
+  },
+  "OPEN": {
+    "result": "PASS",
+    "hash": "#/talk",
+    "title": "Travel Talk",
+    "tab": "home",
+    "emptyListHidden": true
+  },
+  "PIN": {
+    "result": "PASS",
+    "s1": "tools",
+    "s2": "home",
+    "afterReload": "talk-tools",
+    "homeSlotHidden": true,
+    "toolsAbove": true,
+    "coloursKept": true,
+    "tab2": "tools",
+    "toast": "Travel Talk עבר למסך הכלים. משם אפשר להחזיר אותו.",
+    "toast2": "Travel Talk חזר למסך הבית.",
+    "focus": "tools-title",
+    "focus2": "tools-tab-title",
+    "label1": "העברת Travel Talk למסך הכלים",
+    "label2": "החזרת Travel Talk למסך הבית"
+  },
+  "KEYS": {
+    "result": "PASS",
+    "onPin": true,
+    "ring": true,
+    "moved": "talk-tools"
+  },
+  "OLD": {
+    "result": "PASS",
+    "slot": "talk-home",
+    "schemaVersion": 9,
+    "place": "home",
+    "tripsSame": true,
+    "premigrationCopy": true
+  },
+  "RUN": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
+  }
+}
