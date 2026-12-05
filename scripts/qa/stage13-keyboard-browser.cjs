@@ -225,6 +225,36 @@ async function checkDialog(page, id) {
       const ok = await page.waitForSelector('#dlg-note-delete[open]', { timeout: 2000 }).then(() => true, () => false);
       if (ok) record('dlg-note-delete', `calendar > note-edit ${day} > note-delete`, await checkDialog(page, 'dlg-note-delete'));
     }
+    // 1.3.9 PR 3: the document sheet opens only when a document is attached (the sample trip has none), and its
+    // "remove" dialog opens from inside it. Here the sample hotel gets a document first (sample image only).
+    if (!reached.has('dlg-doc') || !reached.has('dlg-doc-delete')) {
+      const { attachDoc } = await import(require('node:url').pathToFileURL(path.join(ROOT, 'src/js/core/trip-docs.js')).href);
+      const { makePhoto } = await import(require('node:url').pathToFileURL(path.join(ROOT, 'src/js/core/photos.js')).href);
+      const withDoc = structuredClone(st);
+      const t = withDoc.trips[withDoc.activeTripId];
+      const r = attachDoc(t, { list: 'checkins', id: t.checkins[0].id }, makePhoto({ id: 'kb-doc-1', width: 40, height: 30, bytes: 100, addedAt: '2030-11-01T10:00:00.000Z' }));
+      withDoc.trips[withDoc.activeTripId] = r.trip;
+      await fresh(page, JSON.stringify(withDoc), 'transfers');
+      await page.evaluate(async () => {
+        const { putPhoto } = await import('/src/js/photo-store.js');
+        const c = new OffscreenCanvas(40, 30); c.getContext('2d').fillRect(0, 0, 40, 30);
+        const buf = await (await c.convertToBlob({ type: 'image/jpeg' })).arrayBuffer();
+        await putPhoto({ id: 'kb-doc-1', type: 'image/jpeg', full: buf, thumb: buf.slice(0) });
+      });
+      await page.evaluate(() => { const b = document.querySelector('#panel-transfers [data-action="doc-open"]'); b.scrollIntoView({ block: 'center' }); b.focus(); window.__opener = b; });
+      await page.keyboard.press('Enter');
+      if (await page.waitForSelector('#dlg-doc[open]', { timeout: 2000 }).then(() => true, () => false)) {
+        record('dlg-doc', 'transfers > hotel document', await checkDialog(page, 'dlg-doc'));
+        await page.evaluate(() => { const b = document.querySelector('#panel-transfers [data-action="doc-open"]'); b.focus(); });
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('#dlg-doc[open]');
+        await page.evaluate(() => { document.querySelector('#dlg-doc [data-action="doc-remove"]').focus(); window.__opener = null; });
+        await page.keyboard.press('Enter');
+        if (await page.waitForSelector('#dlg-doc-delete[open]', { timeout: 2000 }).then(() => true, () => false)) {
+          record('dlg-doc-delete', 'transfers > hotel document > remove', await checkDialog(page, 'dlg-doc-delete'));
+        }
+      }
+    }
     pass('K1 every screen: the first 25 Tab stops are visible and show a focus mark', Object.keys(ringMiss).length === 0, { ringMiss });
 
     // Stage 14: these account dialogs open only after a real sign-in (share, members, confirm, move to account, admin,
