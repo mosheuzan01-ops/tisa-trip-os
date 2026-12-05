@@ -22,6 +22,8 @@ const PRECACHE = [
   './assets/bg/tools-dark-lagoon.webp',
   './src/css/tokens.css',
   './src/js/app.js',
+  './src/js/talk-view.js',
+  './src/js/core/talk-place.js',
   './src/js/itinerary-view.js',
   './src/js/money-view.js',
   './src/js/fit-figures.js',

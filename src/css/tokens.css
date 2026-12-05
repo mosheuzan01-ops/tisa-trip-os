@@ -144,6 +144,12 @@
   --glass-edge: rgba(255, 255, 255, .7);
   --muted-on-image: #625340;
   --veil-route: linear-gradient(180deg, rgba(244, 248, 247, .36) 0%, rgba(244, 248, 247, .08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, .22) 100%);
+  /* 1.3.9: Travel Talk tile, variation 2 "Velvet" (owner, 2026-12-05). Light: lavender velvet, deep purple coin, platinum-white pin */
+  --talk-bg-1: #F3ECFC; --talk-bg-2: #E4D7F7; --talk-line: #B9A2DE;
+  --talk-ink: #3F1A78; --talk-muted: #4E4064;
+  --talk-coin-1: #5A2A9E; --talk-coin-2: #3A1670; --talk-coin-ink: #FFFFFF; --talk-coin-hi: rgba(255, 255, 255, .35);
+  --talk-pin-bg: #FFFFFF; --talk-pin-ink: #4B1F8A; --talk-pin-line: #C9B6E8;
+  --talk-shadow: rgba(63, 26, 120, .38);
 }
 
 /* ---------- Dark ---------- */
@@ -251,6 +257,12 @@
   --glass-edge: rgba(255, 255, 255, .1);
   --muted-on-image: #CDCFD4;
   --veil-route: linear-gradient(180deg, rgba(7, 7, 8, .44) 0%, rgba(7, 7, 8, .18) 34%, rgba(7, 7, 8, .1) 66%, rgba(7, 7, 8, .4) 100%);
+  /* 1.3.9: Travel Talk tile, variation 2 "Velvet". Dark: deep purple velvet, gold coin and title, gold-ringed pin */
+  --talk-bg-1: #40206F; --talk-bg-2: #28124D; --talk-line: #8A6BB8;
+  --talk-ink: #F2CD72; --talk-muted: #E6DDF3;
+  --talk-coin-1: #F6D98B; --talk-coin-2: #D4A548; --talk-coin-ink: #2A1250; --talk-coin-hi: rgba(255, 248, 225, .8);
+  --talk-pin-bg: #2E1656; --talk-pin-ink: #EBC56A; --talk-pin-line: #B8923F;
+  --talk-shadow: rgba(0, 0, 0, .6);
 }
 
 /* ---------- 1.2.0 final design: colours of single components (design.css) ----------

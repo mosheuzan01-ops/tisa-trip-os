@@ -2,8 +2,9 @@
 // Shape and rules are documented in docs/BACKUP_FORMAT.md; a backup file carries this same object.
 import { isIsoDate, daysBetween } from './trip.js';
 import { toMinor } from './money.js';
+import { TALK_PLACES } from './talk-place.js';
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 export const DEFAULT_QUESTION_LIMIT = 50;
 export const BACKUP_REMINDER_DAYS = 7;
 
@@ -44,7 +45,7 @@ export function createDefaultState({ now, appVersion, makeId, countryCode, tripN
     appVersion,
     createdAt: at,
     updatedAt: at,
-    settings: { language, theme: null, lastBackupAt: null, assistantQuestionLimit: DEFAULT_QUESTION_LIMIT },
+    settings: { language, theme: null, lastBackupAt: null, assistantQuestionLimit: DEFAULT_QUESTION_LIMIT, travelTalkPlace: 'home' },
     activeTripId: trip.id,
     trips: { [trip.id]: trip },
   };
@@ -63,6 +64,7 @@ export function validateState(state) {
     if (!THEMES.includes(s.theme ?? null)) errors.push('settings.theme');
     if (s.lastBackupAt !== null && typeof s.lastBackupAt !== 'string') errors.push('settings.lastBackupAt');
     if (!Number.isInteger(s.assistantQuestionLimit) || s.assistantQuestionLimit < 0) errors.push('settings.assistantQuestionLimit');
+    if (!TALK_PLACES.includes(s.travelTalkPlace)) errors.push('settings.travelTalkPlace');
   }
   if (!isObj(state.trips)) return [...errors, 'trips'];
   if (!(state.activeTripId in state.trips)) errors.push('activeTripId');
@@ -179,6 +181,13 @@ const MIGRATIONS = {
       next.trips[id] = { ...trip, smartBag: isObj(sb) && Array.isArray(sb.activities) ? sb : { ...(isObj(sb) ? sb : {}), activities: [] } };
     }
     return next;
+  },
+  // 8 -> 9 (1.3.9): where the Travel Talk tile sits on this phone, home by default. Only an addition: a valid place that
+  // is already there is kept, and every trip and every other setting (unknown ones too) stays exactly as it was.
+  8(old) {
+    const s = isObj(old.settings) ? old.settings : {};
+    const place = TALK_PLACES.includes(s.travelTalkPlace) ? s.travelTalkPlace : 'home';
+    return { ...old, schemaVersion: 9, settings: { ...s, travelTalkPlace: place } };
   },
 };
 

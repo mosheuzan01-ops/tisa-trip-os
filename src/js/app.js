@@ -30,6 +30,7 @@ import { setupTips } from './tip.js';
 import { renderSmartBag, setupSmartBag } from './smart-bag-view.js';
 import { validateInfo } from './core/info.js';
 import { setupCloud, renderCloud } from './cloud-view.js';
+import { setupTalk, renderTalk } from './talk-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -51,6 +52,7 @@ const SCREENS = {
   places: { tab: 'tools', title: 'screen.places', icon: 'i-pin' }, // Stage 10; 1.1.4: opened from the tools tab
   info: { tab: 'home', title: 'screen.info', icon: 'i-sos' }, // Stage 11, opened from home (tile and emergency button)
   assistant: { tab: 'home', title: 'screen.assistant', icon: 'i-chat' }, // opened from home; the home tab stays lit
+  talk: { tab: 'home', title: 'screen.talk', icon: 'i-mic', soon: true }, // 1.3.9: the Travel Talk tile; tab follows the tile's place (talk-view.js)
   settings: {},
 };
 const LEGACY_ROUTES = { budget: 'money', lists: 'checklist', map: 'home' }; // Stage 1 used #budget and #lists; the map tab was removed in 0.2.2
@@ -106,7 +108,7 @@ async function boot() {
   const fmtLocale = country.dateFormatLocale?.[locale] ?? locale;
   const ctx = {
     t, locale, fmtLocale, country, config, storage, pack, info, packing,
-    state: loaded.state, status: loaded.status, lastSave: null, route: 'home', waitingWorker: null,
+    state: loaded.state, status: loaded.status, lastSave: null, route: 'home', waitingWorker: null, screens: SCREENS,
     storageKey: `${prefix}v1`, rev: 0, // Stage 14: the sync checks rev to never overwrite an edit made while it ran
   };
   ctx.trip = () => ctx.state.trips[ctx.state.activeTripId];
@@ -128,6 +130,7 @@ async function boot() {
   };
   ctx.render = () => {
     applyTheme(ctx.state.settings.theme);
+    renderTalk(ctx);
     renderTrip({ t, locale, country, trip: tripView(ctx) });
     renderSettings(ctx);
     renderItinerary(ctx);
@@ -161,6 +164,7 @@ async function boot() {
   setupPass(t);
   setupClock(country, locale, t);
   ctx.toast = setupToast(t);
+  setupTalk(ctx); // before the router, so a reload on #/talk lights the tab the tile is in
   setupRouter(ctx);
   setupSheets(ctx);
   setupSettings(ctx);
@@ -522,6 +526,7 @@ function setupRouter(ctx) {
       $('[data-slot="soon-icon"]').setAttribute('href', ICONS + screen.icon);
       $('[data-slot="soon-text"]').textContent = t('soon.future'); // no stage numbers: a future version (owner, 2026-11-19)
       for (const a of $$('.soon-link', more)) a.hidden = a.dataset.route === route;
+      more.closest('.soon-more').hidden = $$('.soon-link', more).every((a) => a.hidden); // 1.3.9: no empty "on the way" list
     }
     renderBanners(ctx);
     if (focus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }

@@ -5,6 +5,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { sampleState } = require('./lib/sample-trip.cjs');
+const SCHEMA = Number(/SCHEMA_VERSION = (\d+)/.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'src/js/core/schema.js'), 'utf8'))[1]); // 1.3.9: the current schema (9), not a fixed number
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage12/browser');
@@ -134,7 +135,7 @@ async function open(browser, { viewport = MOBILE, theme = 'light', sw = false, r
     await page.waitForFunction(() => !document.querySelector('#dlg-import').open);
     const restored = await trip(page);
     pass('L6 (S12-6) the tick on an added item survives a reload; the backup file has the activities and ticks; a restore brings them back',
-      afterReload === true && backup.schemaVersion === 8 && JSON.stringify(bt.smartBag) === JSON.stringify({ activities: ['snorkel'] })
+      afterReload === true && backup.schemaVersion === SCHEMA && JSON.stringify(bt.smartBag) === JSON.stringify({ activities: ['snorkel'] })
       && bt.checklist.find((x) => x.id === firstSmart.id).done === true
       && JSON.stringify(restored.smartBag) === JSON.stringify({ activities: ['snorkel'] }) && restored.checklist.find((x) => x.id === firstSmart.id).done === true,
       { afterReload, schema: backup.schemaVersion, smartBag: restored.smartBag });
