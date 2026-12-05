@@ -91,6 +91,11 @@ export function makePhoto({ id, date = null, dateSource = null, width, height, b
 /** Photos that can be shown. Broken entries stay in the saved data; they are only skipped. */
 export const cleanPhotos = (list) => (Array.isArray(list) ? list.filter((x) => isObj(x) && typeof x.id === 'string' && x.id) : []);
 
+/** 1.3.9 PR 3: a document photo (a ticket, a booking, TDAC, a visa) sits in trip.photos with kind "doc". */
+export const isDocPhoto = (p) => isObj(p) && p.kind === 'doc';
+/** The trip's own photos, without documents: what the gallery, the slideshow, the summary and the place picker show. */
+export const galleryPhotos = (list) => cleanPhotos(list).filter((p) => !isDocPhoto(p));
+
 /** Where a photo belongs: a stop picked by hand, the stop of its date, or not assigned (outside the route, or no date). */
 export function placeOf(photo, trip) {
   const stops = cleanStops(trip?.destinations);
@@ -109,7 +114,7 @@ const byDateThenAdded = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 
 
 /** Photos by day (trip order) and the ones not assigned to any stop. */
 export function groupPhotos(trip) {
-  const all = cleanPhotos(trip?.photos);
+  const all = galleryPhotos(trip?.photos);
   const days = new Map();
   const unassigned = [];
   for (const p of [...all].sort((a, b) => byDateThenAdded({ ...a, date: a.date ?? '~' }, { ...b, date: b.date ?? '~' }))) { // no date last
@@ -162,8 +167,8 @@ export function toggleFeatured(photos, id) {
  * evenly over the trip (auto), as before.
  */
 export function slideshow(trip, max = FEATURE_MAX) {
-  const dated = cleanPhotos(trip?.photos).map((p) => ({ ...p, date: p.date ?? '' })).sort(byDateThenAdded);
-  const pick = (list) => list.map((p) => cleanPhotos(trip.photos).find((x) => x.id === p.id));
+  const dated = galleryPhotos(trip?.photos).map((p) => ({ ...p, date: p.date ?? '' })).sort(byDateThenAdded);
+  const pick = (list) => list.map((p) => galleryPhotos(trip.photos).find((x) => x.id === p.id));
   const starred = dated.filter((p) => p.featured);
   const linked = new Set((Array.isArray(trip?.places) ? trip.places : []).flatMap((x) => (isObj(x) && Array.isArray(x.photoIds) ? x.photoIds : [])));
   const fromPlaces = dated.filter((p) => !p.featured && linked.has(p.id));

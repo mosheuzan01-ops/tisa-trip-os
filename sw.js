@@ -24,6 +24,8 @@ const PRECACHE = [
   './src/js/app.js',
   './src/js/talk-view.js',
   './src/js/core/talk-place.js',
+  './src/js/core/trip-docs.js',
+  './src/js/doc-view.js',
   './src/js/itinerary-view.js',
   './src/js/money-view.js',
   './src/js/fit-figures.js',

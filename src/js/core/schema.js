@@ -3,8 +3,9 @@
 import { isIsoDate, daysBetween } from './trip.js';
 import { toMinor } from './money.js';
 import { TALK_PLACES } from './talk-place.js';
+import { emptyEntry, isValidEntry } from './trip-docs.js';
 
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 export const DEFAULT_QUESTION_LIMIT = 50;
 export const BACKUP_REMINDER_DAYS = 7;
 
@@ -34,6 +35,7 @@ export function createTrip({ makeId, countryCode, tripName }) {
   trip.smartBag = emptySmartBag();
   trip.archive = emptyArchive();
   trip.templateOffer = null;
+  trip.entry = emptyEntry(); // 1.3.9 PR 3
   return trip;
 }
 
@@ -78,6 +80,7 @@ export function validateState(state) {
     if (isObj(trip.luggage) && !Array.isArray(trip.luggage.bags)) errors.push(`trip.${id}.luggage.bags`);
     if (!isObj(trip.smartBag) || !Array.isArray(trip.smartBag.activities)) errors.push(`trip.${id}.smartBag`);
     if (!isObj(trip.archive) || !Array.isArray(trip.archive.budgets) || !Array.isArray(trip.archive.routes)) errors.push(`trip.${id}.archive`);
+    if (!isValidEntry(trip.entry)) errors.push(`trip.${id}.entry`);
     if (isObj(trip.budget) && (!isObj(trip.budget.categoryNames) || !Array.isArray(trip.budget.hidden))) errors.push(`trip.${id}.budget.names`);
   }
   return errors;
@@ -188,6 +191,15 @@ const MIGRATIONS = {
     const s = isObj(old.settings) ? old.settings : {};
     const place = TALK_PLACES.includes(s.travelTalkPlace) ? s.travelTalkPlace : 'home';
     return { ...old, schemaVersion: 9, settings: { ...s, travelTalkPlace: place } };
+  },
+  // 9 -> 10 (1.3.9 PR 3): the entry status of each trip, "pending" with no dates and no documents. Only an addition:
+  // a valid entry that is already there is kept, and every other field (photos and unknown ones too) stays as it was.
+  9(old) {
+    const next = { ...old, schemaVersion: 10, trips: {} };
+    for (const [id, trip] of Object.entries(old.trips ?? {})) {
+      next.trips[id] = isObj(trip) ? { ...trip, entry: isValidEntry(trip.entry) ? trip.entry : emptyEntry() } : trip;
+    }
+    return next;
   },
 };
 

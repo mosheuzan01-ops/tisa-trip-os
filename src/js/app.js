@@ -21,6 +21,7 @@ import { setupTransfers, renderTransfers } from './transfers-view.js';
 import { renderAssistant } from './assistant-view.js';
 import { renderCalendar, revealToday, setupCalendar } from './calendar-view.js';
 import { renderCheckins, setupCheckins } from './checkins-view.js';
+import { setupDocs } from './doc-view.js';
 import { renderLuggage, setupLuggage } from './luggage-view.js';
 import { renderPhotos, setupPhotos, renderPhotoBackup, setupPhotoBackup } from './photos-view.js';
 import { renderSummary, setupSummary } from './summary-view.js';
@@ -176,6 +177,7 @@ async function boot() {
   setupTransfers(ctx, { wireDialog, showFormErrors });
   setupCalendar(ctx, { wireDialog, showFormErrors });
   setupCheckins(ctx, { wireDialog, showFormErrors });
+  setupDocs(ctx, { wireDialog }); // 1.3.9 PR 3: document photos on flights and hotels
   setupLuggage(ctx, { wireDialog, showFormErrors });
   setupPhotos(ctx, { wireDialog, showFormErrors });
   setupSummary(ctx, { wireDialog, showFormErrors });

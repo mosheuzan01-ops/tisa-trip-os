@@ -14,7 +14,7 @@ import { locate, geoPermission } from './core/geo.js';
 import {
   SHARE_FIELDS, DEFAULT_SHARE_FIELDS, shareText, exportPlaces, placesFileName, parsePlaces, mergePlaces,
 } from './core/place-share.js';
-import { cleanPhotos, FEATURE_MAX } from './core/photos.js';
+import { galleryPhotos, FEATURE_MAX } from './core/photos.js';
 import { fillThumbs } from './photos-view.js';
 import { makeId } from './core/ids.js';
 import { setupSearch } from './search-view.js';
@@ -61,7 +61,7 @@ export function renderPlaces(ctx) {
   const all = cleanPlaces(trip.places);
   const stops = stopsOf(trip);
   const counts = placeCounts(all);
-  const photoIds = new Set(cleanPhotos(trip.photos).map((x) => x.id));
+  const photoIds = new Set(galleryPhotos(trip.photos).map((x) => x.id));
 
   // My location
   $('[data-slot="place-here-text"]').textContent = hereText(ctx);
@@ -244,7 +244,7 @@ export function setupPlaces(ctx, { wireDialog, showFormErrors }) {
   }
   // Photos of the place: existing photos, linked by id (no copy). Stars are not touched here.
   function fillPhotoPick(trip, chosen) {
-    const photos = cleanPhotos(trip.photos);
+    const photos = galleryPhotos(trip.photos);
     const list = $('[data-slot="place-photo-pick"]');
     $('[data-slot="place-photos-hint"]').textContent = photos.length ? interpolate(t('place.photos.hint'), { max: FEATURE_MAX }) : t('place.photos.none');
     list.replaceChildren(...photos.map((ph, i) => {
@@ -271,7 +271,7 @@ export function setupPlaces(ctx, { wireDialog, showFormErrors }) {
       stopId: form.stopId.value, plannedDate: form.plannedDate.value, visitedDate: form.visitedDate.value, note: form.note.value,
       // Links to existing photos by id. Links to photos that are not on this phone (deleted) are kept as they were.
       photoIds: [...form.querySelectorAll('[name="photoIds"]:checked')].map((x) => x.value)
-        .concat((editing?.photoIds ?? []).filter((id) => !cleanPhotos(trip.photos).some((x) => x.id === id))),
+        .concat((editing?.photoIds ?? []).filter((id) => !galleryPhotos(trip.photos).some((x) => x.id === id))),
     };
     const errors = validatePlace(input, { stopIds: stopsOf(trip).map((s) => s.id), trip });
     if (errors.length) { showFormErrors(t, form, errors, 'placeErr'); return; }

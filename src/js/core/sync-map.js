@@ -6,17 +6,17 @@
 //   trip header (name, country, dates): shared, changed only by the trip owner (the trips table, not records).
 //   personal (only this user): budget, rates, checklist, tasks, luggage, smart suitcase, journal, check-ins, events,
 //     info notes, assistant, archive, expenses that are not split, own flight price/status/note/booking/seat,
-//     photo links of places, and any field this version does not know (kept, never dropped).
+//     photo links of places, 1.3.9: document photo links (docPhotoId) and the entry status, and any field this version does not know (kept, never dropped).
 //   on this phone only: photos (and their files in IndexedDB), the one-time offers.
 // Nothing is ever lost on the way: entries without a usable id travel as one personal "loose" record per list.
 
 export const META_FIELDS = ['name', 'countryCode', 'startDate', 'endDate'];
 export const LOCAL_ONLY = ['id', 'photos', 'templateOffer', 'builtinOffer'];
-export const TRANSFER_PERSONAL = ['priceMinor', 'currency', 'seatPriceMinor', 'expenseId', 'seat', 'booking', 'status', 'note'];
+export const TRANSFER_PERSONAL = ['priceMinor', 'currency', 'seatPriceMinor', 'expenseId', 'seat', 'booking', 'status', 'note', 'docPhotoId'];
 export const PLACE_PERSONAL = ['photoIds'];
 const SHARED_LISTS = { destinations: 'stop', places: 'place', transfers: 'transfer', people: 'person', repayments: 'repayment' };
 const PERSONAL_LISTS = { checklist: 'item', tasks: 'task', checkins: 'checkin', events: 'event' };
-const PERSONAL_OBJECTS = ['budget', 'rates', 'luggage', 'smartBag', 'journal', 'info', 'assistant', 'archive'];
+const PERSONAL_OBJECTS = ['budget', 'rates', 'luggage', 'smartBag', 'journal', 'info', 'assistant', 'archive', 'entry'];
 const LIST_OF_KIND = Object.fromEntries([...Object.entries(SHARED_LISTS), ...Object.entries(PERSONAL_LISTS), ['expenses', 'expense']].map(([f, k]) => [k, f]));
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

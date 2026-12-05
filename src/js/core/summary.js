@@ -2,7 +2,7 @@
 // function the money screen uses: nothing here adds expenses up again. Pure functions; tests/stage7-core.test.js.
 import { isIsoDate, daysBetween } from './trip.js';
 import { sortStops, cleanStops, stopNights } from './itinerary.js';
-import { cleanPhotos } from './photos.js';
+import { galleryPhotos } from './photos.js';
 
 /** Days, places reached by `today` (trip order), money by category, and the photo count. */
 export function tripSummary(trip, money, today) {
@@ -16,7 +16,7 @@ export function tripSummary(trip, money, today) {
     spentMinor: money.paidMinor + money.plannedMinor + money.committedMinor + money.emergency.usedMinor,
     categories: money.categories.filter((c) => c.usedMinor > 0).sort((a, b) => b.usedMinor - a.usedMinor),
     emergency: money.emergency,
-    photos: cleanPhotos(trip?.photos).length,
+    photos: galleryPhotos(trip?.photos).length,
   };
 }
 
