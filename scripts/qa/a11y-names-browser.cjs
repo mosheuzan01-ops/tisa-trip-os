@@ -19,8 +19,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8133);
 const BASE = `http://127.0.0.1:${PORT}/`;
 const v5 = fs.readFileSync(path.join(ROOT, 'tests/fixtures/v5-stage7.json'), 'utf8');
-// 1.3.9 PR 3: doc-file is the same hidden picker as photo-file, opened by the visible "attach document" button.
-const KNOWN_FILE_INPUTS = ['photo-file', 'import-file', 'photos-import-file', 'flights-import-file', 'doc-file'];
+// 1.3.9 PR 3 and 5: doc-file and audio-import-file are hidden pickers as photo-file, opened by visible buttons ("attach document", "restore from backup").
+const KNOWN_FILE_INPUTS = ['photo-file', 'import-file', 'photos-import-file', 'flights-import-file', 'doc-file', 'audio-import-file'];
 const FIELDS = 'input:not([type=hidden]), select, textarea';
 
 (async () => {
