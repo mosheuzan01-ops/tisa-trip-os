@@ -151,7 +151,9 @@ test('T139-11 copy: Hebrew and English keys for the tile, the pin (both directio
 test('T139-12 the router knows #/talk; it lights the tab of the place the tile is in', () => {
   const app = readText('src/js/app.js');
   const screens = app.slice(app.indexOf('const SCREENS = {'), app.indexOf('};', app.indexOf('const SCREENS = {')));
-  assert.match(screens, /\btalk: \{[^}]*title: 'screen\.talk'[^}]*icon: 'i-mic'[^}]*soon: true/);
+  assert.match(screens, /\btalk: \{[^}]*title: 'screen\.talk'[^}]*icon: 'i-mic'/);
+  // PR 4 (2026-12-05): #/talk is a real screen now, no longer "coming soon" (tests/talk-screen-139.test.js).
+  assert.doesNotMatch(screens.split('\n').find((l) => /^\s*talk:/.test(l)), /soon: true/);
   assert.match(readMaybe('src/js/talk-view.js'), /SCREENS|screen\.tab|tab =/);
 });
 

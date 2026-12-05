@@ -80,7 +80,7 @@ const status = (page, name) => card(page, name).locator('[data-slot="bag-status"
       await page.click('#panel-checklist [data-go="luggage"]');
       await page.locator('#panel-luggage').waitFor();
       const url = new URL(page.url()).hash;
-      const lit = await page.locator('[role="tab"][aria-selected="true"]').getAttribute('data-tab');
+      const lit = await page.locator('.tabbar-list [role="tab"][aria-selected="true"]').getAttribute('data-tab');
       const empty = await page.locator('[data-slot="luggage-empty"]').isVisible();
       await page.goBack();
       await page.locator('#panel-checklist').waitFor();

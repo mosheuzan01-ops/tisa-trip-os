@@ -35,8 +35,11 @@ export function docLine(ctx, target, name) {
   const b = el('button', doc ? 'doc-open' : 'doc-add');
   b.type = 'button';
   b.dataset.action = doc ? 'doc-open' : 'doc-attach';
-  b.dataset.docList = target.list;
-  b.dataset.docId = target.id;
+  if (target.entry) b.dataset.docEntry = target.entry; // 1.3.9 PR 4: TDAC or visa, on the Travel Talk screen
+  else {
+    b.dataset.docList = target.list;
+    b.dataset.docId = target.id;
+  }
   b.setAttribute('aria-label', interpolate(t(doc ? 'doc.openLabel' : 'doc.addLabel'), { name }));
   if (doc) {
     const img = el('img', 'doc-thumb');
@@ -76,9 +79,10 @@ export function setupDocs(ctx, { wireDialog }) {
   const big = $('[data-slot="doc-big"]');
   let target = null;
   let opener = null;
-  const button = () => (target?.list
-    ? document.querySelector(`[data-doc-list="${target.list}"][data-doc-id="${CSS.escape(String(target.id))}"]`)
-    : null);
+  const button = () => {
+    if (target?.entry) return document.querySelector(`[data-doc-entry="${CSS.escape(target.entry)}"]`);
+    return target?.list ? document.querySelector(`[data-doc-list="${target.list}"][data-doc-id="${CSS.escape(String(target.id))}"]`) : null;
+  };
   const restore = () => { (button() ?? (opener?.isConnected ? opener : null))?.focus(); };
   wireDialog(dlg, () => { if (!dlgDel.open && !input.dataset.picking) restore(); big.removeAttribute('src'); });
   wireDialog(dlgDel, () => restore());
@@ -157,9 +161,9 @@ export function setupDocs(ctx, { wireDialog }) {
   });
 
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-action^="doc-"][data-doc-list]');
+    const b = e.target.closest('button[data-action^="doc-"]:is([data-doc-list], [data-doc-entry])');
     if (!b) return;
-    const to = { list: b.dataset.docList, id: b.dataset.docId };
+    const to = b.dataset.docEntry ? { entry: b.dataset.docEntry } : { list: b.dataset.docList, id: b.dataset.docId };
     if (b.dataset.action === 'doc-attach') pick(to, b);
     if (b.dataset.action === 'doc-open') open(to, b);
   });

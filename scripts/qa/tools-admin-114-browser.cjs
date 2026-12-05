@@ -112,13 +112,13 @@ async function run() {
         homeInfo.title === 'קיצורי דרך' && JSON.stringify(homeInfo.tiles) === JSON.stringify(['itinerary', 'money', 'checklist', 'info']) && homeInfo.admin === true, homeInfo);
 
       const nav = [];
-      const tabs = await page.$$eval('[role="tab"]', (ts) => ts.map((t) => [t.dataset.tab, t.dataset.route]));
+      const tabs = await page.$$eval('.tabbar-list [role="tab"]', (ts) => ts.map((t) => [t.dataset.tab, t.dataset.route]));
       for (const [tab, route] of tabs) {
-        await page.click(`[role="tab"][data-tab="${tab}"]`);
+        await page.click(`.tabbar-list [role="tab"][data-tab="${tab}"]`);
         await page.waitForSelector(`#panel-${route}:not([hidden])`, { timeout: 4000 }).catch(() => {});
         nav.push(await page.evaluate(([tb, r]) => ({ tab: tb, shown: !document.querySelector(`#panel-${r}`)?.hidden, lit: document.querySelector(`[data-tab="${tb}"]`).getAttribute('aria-selected') === 'true', hash: location.hash }), [tab, route]));
       }
-      await page.focus('[role="tab"][data-tab="home"]');
+      await page.focus('.tabbar-list [role="tab"][data-tab="home"]');
       const keys = [];
       for (let i = 0; i < 5; i += 1) { await page.keyboard.press('ArrowLeft'); keys.push(await page.evaluate(() => document.activeElement.dataset.tab)); }
       pass('NAV1 five tabs (home, itinerary, budget, lists, tools): each shows its screen and is lit; arrow keys reach all five',
@@ -148,7 +148,7 @@ async function run() {
         await page.setViewportSize({ width: w, height: h });
         await go(page, base, 'tools');
         lay.push(await page.evaluate((width) => {
-          const tabsEl = [...document.querySelectorAll('[role="tab"]')];
+          const tabsEl = [...document.querySelectorAll('.tabbar-list [role="tab"]')];
           return {
             width,
             sideScroll: document.documentElement.scrollWidth > window.innerWidth,

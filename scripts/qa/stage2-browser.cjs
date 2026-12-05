@@ -66,7 +66,7 @@ async function datesOnlyIfAsked(page) {
     const open = async (route) => {
       if (route === 'settings') await page.click('.settings-btn');
       else if (route === 'home') await page.click('[data-tab="home"]');
-      else if (await page.locator(`[role="tab"][data-route="${route}"]`).count()) await page.click(`[role="tab"][data-route="${route}"]`);
+      else if (await page.locator(`.tabbar-list [role="tab"][data-route="${route}"]`).count()) await page.click(`.tabbar-list [role="tab"][data-route="${route}"]`);
       else if (route === 'assistant') { await page.click('[data-tab="home"]'); await page.click('#panel-home [data-go="assistant"]'); } // a real screen since 0.5.4, opened from home
       else if (route === 'info') { await page.click('[data-tab="home"]'); await page.click('.tile[data-go="info"]'); } // a real screen since 0.10.0 (stage 11), opened from home
       else if (route === 'transfers') { await page.click('[data-tab="tools"]'); await page.click('#panel-tools [data-go="transfers"]'); } // a real screen since 0.5.3; 1.1.4: opened from the tools tab

@@ -1,0 +1,33 @@
+not ok 1 - TS139-1 confirmed flights: flights marked booked or paid only, in date and time order
+  code: 'ERR_ASSERTION'
+not ok 2 - TS139-2 entry flights: arrival = first confirmed flight, exit = last; one confirmed flight is not an exit
+  code: 'ERR_ASSERTION'
+not ok 3 - TS139-3 the declaration: exact text, exit date "20 January 2031", built only from a confirmed exit flight
+  code: 'ERR_ASSERTION'
+not ok 4 - TS139-4 the declaration never states a length of stay or that the stay is approved
+  code: 'ERR_ASSERTION'
+not ok 5 - TS139-5 ready sentences: each only when its document is there; "screen" always; "one moment" always last
+  code: 'ERR_ASSERTION'
+not ok 6 - TS139-6 nights between the arrival and exit flights (31 for 20.12 to 20.1); null without both
+  code: 'ERR_ASSERTION'
+not ok 7 - TS139-7 stay warnings: pending, from 30 nights on exemption, after the visa date, after the stamp date, missing flight
+  code: 'ERR_ASSERTION'
+not ok 8 - TS139-8 warning texts: Hebrew, as approved, with no promise; the limit is read from the data file
+  code: 'ERR_ASSERTION'
+not ok 9 - TS139-9 work and extension sentences, and the polite ending in both forms
+  code: 'ERR_ASSERTION'
+not ok 10 - TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wiktionary source (community, not official)
+  code: 'ERR_ASSERTION'
+ok 11 - TS139-11 "מידע וחירום" shows exactly what it showed before (10 phrases, 3 particles)
+not ok 12 - TS139-12 Thai politeness: 4 topics, 13 phrases, existing ones reused (no copy)
+  code: 'ERR_ASSERTION'
+not ok 13 - TS139-13 validateInfo: a topic must be known, and a Travel Talk-only phrase needs one
+  code: 'ERR_ASSERTION'
+not ok 14 - TS139-14 nothing Thai or Thai-audio goes into the border sentences
+  code: 'ERR_ASSERTION'
+not ok 15 - TS139-15 the new phrases are documented in INFO_SOURCES.md
+  code: 'ERR_ASSERTION'
+not ok 16 - TS139-16 the screen: \#/talk is a real screen with two tabs, works offline, no browser speech for Thai
+  code: 'ERR_ASSERTION'
+# pass 1
+# fail 15

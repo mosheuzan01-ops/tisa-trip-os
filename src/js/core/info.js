@@ -12,7 +12,10 @@ const KINDS = ['phone', 'address', 'text', 'url'];
 export const CONDUCT_GROUPS = ['temple', 'people', 'shopping', 'law'];
 export const CONDUCT_TYPES = ['law', 'site-rule', 'custom', 'advice', 'gov-warning'];
 export const SOURCE_TYPES = ['government', 'tourism-authority', 'organization', 'community-dictionary'];
-const PHRASE_GROUPS = ['phrase', 'particle'];
+// 1.3.9 PR 4: "talk" = a phrase shown only in Travel Talk ("נימוס בתאית"), never in "מידע וחירום".
+const PHRASE_GROUPS = ['phrase', 'particle', 'talk'];
+/** 1.3.9 PR 4: the topics of "נימוס בתאית" in Travel Talk. A phrase joins one with its `topic` field (no copy of it). */
+export const TALK_TOPICS = ['basic', 'food', 'greet', 'travel'];
 const THAI_ONLY = /^[\u0E00-\u0E7F\s/]+$/;
 const PRIORITIES = ['high', 'normal', 'low'];
 const THAI = /[฀-๿]/;
@@ -72,6 +75,8 @@ export function validateInfo(data, today) {
     if (!hasValue(v.latin) || !hasValue(v.he)) errs.push(`phrases.${x.key}.sound`);
     if (!hasValue(x.meaning) || !hasValue(x.when)) errs.push(`phrases.${x.key}.meaning`);
     if (!Array.isArray(x.langSources) || !x.langSources.length || x.langSources.some((k) => !isObj(sources[k]))) errs.push(`phrases.${x.key}.langSources`);
+    if (x.topic !== undefined ? !TALK_TOPICS.includes(x.topic) : x.group === 'talk') errs.push(`phrases.${x.key}.topic`);
+    if (x.note !== undefined && !hasValue(x.note)) errs.push(`phrases.${x.key}.note`);
   }
   for (const x of data.conduct?.items ?? []) {
     if (!CONDUCT_TYPES.includes(x.type)) errs.push(`conduct.${x.key}.type`);
@@ -109,6 +114,21 @@ export function validateInfo(data, today) {
       }
     }
   }
+  if (data.talk !== undefined) errs.push(...validateTalkText(data.talk)); // 1.3.9 PR 4
+  return errs;
+}
+
+/** 1.3.9 PR 4: the ready sentences of Travel Talk, in the approved order. */
+export const TALK_SENTENCE_KEYS = ['returnTicket', 'hotelBooking', 'screen', 'arrivalCard', 'oneMoment'];
+
+/** Problems in the Travel Talk text of an info file (data/info/<id>.json, "talk"), as short codes. Empty = valid. */
+export function validateTalkText(text) {
+  if (!text || typeof text !== 'object') return ['talk'];
+  const errs = [];
+  if (typeof text.declaration !== 'string' || !text.declaration.includes('{exitDate}')) errs.push('talk.declaration');
+  for (const k of TALK_SENTENCE_KEYS) if (!hasValue(text.sentences?.[k])) errs.push(`talk.sentences.${k}`);
+  for (const k of ['work', 'extension']) if (!hasValue(text[k])) errs.push(`talk.${k}`);
+  if (!Array.isArray(text.politeEnd) || text.politeEnd.some((x) => !hasValue(x?.th) || !hasValue(x?.he) || !['man', 'woman'].includes(x?.who))) errs.push('talk.politeEnd');
   return errs;
 }
 
@@ -154,6 +174,12 @@ export const noteOf = (info, key) => cleanNotes(info?.notes)[key] ?? '';
 const shownPart = (data, part) => (isShown(data?.[part]) ? (data[part].items ?? []).filter((x) => x.status === 'verified-official') : []);
 export const phraseItems = (data) => shownPart(data, 'phrases').filter((x) => (x.group ?? 'phrase') === 'phrase');
 export const particleItems = (data) => shownPart(data, 'phrases').filter((x) => x.group === 'particle');
+/** 1.3.9 PR 4: shown phrases by Travel Talk topic, in TALK_TOPICS order and file order inside each. */
+export function talkPhrasesByTopic(data) {
+  const out = Object.fromEntries(TALK_TOPICS.map((g) => [g, []]));
+  for (const x of shownPart(data, 'phrases')) if (out[x.topic]) out[x.topic].push(x);
+  return out;
+}
 
 /** Conduct rules by topic, in CONDUCT_GROUPS order. */
 export function conductByGroup(data) {

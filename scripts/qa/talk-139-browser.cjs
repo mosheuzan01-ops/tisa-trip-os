@@ -93,7 +93,7 @@ const fit = (page) => page.evaluate(() => {
       await page.click('.talk-open');
       await page.waitForSelector('#panel-soon:not([hidden])');
       const openOk = await page.evaluate(() => ({ hash: location.hash, title: document.querySelector('[data-slot="soon-title"]').textContent,
-        tab: document.querySelector('[role="tab"][aria-selected="true"]')?.dataset.tab, emptyListHidden: document.querySelector('.soon-more').hidden }));
+        tab: document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab, emptyListHidden: document.querySelector('.soon-more').hidden }));
       pass('OPEN', openOk.hash === '#/talk' && openOk.title === 'Travel Talk' && openOk.tab === 'home' && openOk.emptyListHidden, openOk);
 
       await page.goBack();
@@ -109,7 +109,7 @@ const fit = (page) => page.evaluate(() => {
       await page.reload();
       await page.waitForSelector('#panel-home:not([hidden])');
       const afterReload = await where(page);
-      await page.click('[role="tab"][data-tab="tools"]');
+      await page.click('.tabbar-list [role="tab"][data-tab="tools"]');
       await page.waitForSelector('#panel-tools:not([hidden])');
       const tools = await page.evaluate(() => {
         const t = document.querySelector('[data-slot="talk-tile"]').getBoundingClientRect();
@@ -120,7 +120,7 @@ const fit = (page) => page.evaluate(() => {
       const label2 = await page.getAttribute('.talk-pin', 'aria-label');
       await page.click('.talk-open');
       await page.waitForSelector('#panel-soon:not([hidden])');
-      const tab2 = await page.evaluate(() => document.querySelector('[role="tab"][aria-selected="true"]')?.dataset.tab);
+      const tab2 = await page.evaluate(() => document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab);
       await page.goBack();
       await page.waitForSelector('#panel-tools:not([hidden])');
       await page.click('.talk-pin');
