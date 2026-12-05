@@ -210,8 +210,8 @@ test('D139-14 editing a hotel check-in keeps its document', () => {
   assert.equal('docPhotoId' in makeCheckin(hotel, () => 'x', null), false, 'a new check-in has no document field');
 });
 
-test('D139-15 version stays 1.3.7 until the last PR; the new module is precached for offline', () => {
+test('D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new module is precached for offline', () => {
   assert.match(readText('sw.js'), /'\.\/src\/js\/core\/trip-docs\.js'/);
   assert.match(readText('sw.js'), /'\.\/src\/js\/doc-view\.js'/);
-  assert.equal(JSON.parse(readText('package.json')).version, '1.3.7');
+  assert.equal(JSON.parse(readText('package.json')).version, '1.3.9');
 });

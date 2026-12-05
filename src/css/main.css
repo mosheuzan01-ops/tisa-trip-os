@@ -1394,3 +1394,20 @@ html[data-theme] :is(.talk-open, .talk-pin):focus-visible { outline: 3px solid v
 .talk-rule-src a.info-src-url, .talk-warn a.info-src-url, .talk-src a.info-src-url { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; vertical-align: middle; }
 .talk-from bdi { unicode-bidi: isolate; }
 @media (min-width: 1024px) { #panel-talk > * { max-width: 760px; } }
+
+/* 1.3.9 PR 5: recording buttons next to each Travel Talk sentence and Thai phrase. */
+.rec { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.rec:empty, .rec[hidden] { display: none; }
+.rec-btn { min-height: var(--tap); padding-inline: var(--space-3); font-size: var(--text-caption); }
+.rec-btn .icon { width: 18px; height: 18px; }
+.rec-btn.is-quiet { min-width: var(--tap); padding-inline: 0; justify-content: center; }
+.rec-btn.is-recording { border-color: var(--danger); color: var(--danger); }
+.rec-time { color: var(--danger); font-weight: 700; font-size: var(--text-caption); }
+.talk-say-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.talk-say-head .tool-title { margin: 0; }
+.rec-all[hidden] { display: none; }
+.talk-declare-block { display: grid; gap: var(--space-2); }
+.talk-say .is-playing { box-shadow: inset 4px 0 0 var(--accent); padding-inline-start: var(--space-3); }
+[dir="rtl"] .talk-say .is-playing { box-shadow: inset -4px 0 0 var(--accent); }
+.talk-polite-row .rec { flex-basis: 100%; }
+.talk-audio .settings-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

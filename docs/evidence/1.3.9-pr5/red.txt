@@ -1,0 +1,18 @@
+not ok 1 - A139-1 keys: one per border sentence and per Thai phrase; nothing else
+  code: 'ERR_ASSERTION'
+not ok 2 - A139-2 file type: mp4 (iPhone) or webm (others) or ogg; anything else is refused
+  code: 'ERR_ASSERTION'
+not ok 3 - A139-3 backup ZIP: audio.json + audio/<key>.<ext>; read back exactly; name tisa-audio-<date>.zip
+  code: 'ERR_ASSERTION'
+not ok 4 - A139-4 reading a backup: bad keys, unknown types and missing files are skipped; not a ZIP, wrong format, future version
+  code: 'ERR_ASSERTION'
+not ok 5 - A139-5 restoring adds what is missing and never replaces a recording that is already here
+  code: 'ERR_ASSERTION'
+not ok 6 - A139-6 play in order: the declaration, then the shown ready sentences; never Thai, work, extension or the polite ending
+  code: 'ERR_ASSERTION'
+not ok 7 - A139-7 the audio store: tisa-audio in IndexedDB, nothing in localStorage, cached for offline; no browser speech anywhere
+  code: 'ERR_ASSERTION'
+not ok 8 - A139-8 the microphone is asked for only on a tap, and the page allows recorded audio (media-src blob:)
+  code: 'ERR_ASSERTION'
+# pass 0
+# fail 8
