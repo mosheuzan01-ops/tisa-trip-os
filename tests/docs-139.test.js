@@ -215,3 +215,17 @@ test('D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new mod
   assert.match(readText('sw.js'), /'\.\/src\/js\/doc-view\.js'/);
   assert.equal(JSON.parse(readText('package.json')).version, '1.3.9');
 });
+
+test('D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR #71)', () => {
+  const src = readText('src/js/doc-view.js');
+  const start = src.indexOf("input.addEventListener('change'");
+  const body = src.slice(start, src.indexOf('\n  });', start));
+  const firstAwait = body.indexOf('await ');
+  assert.ok(start > 0 && firstAwait > 0, 'the change handler and its first await');
+  const before = body.slice(0, firstAwait);
+  const after = body.slice(firstAwait);
+  assert.match(before, /const to = target;/, 'the target is copied before the first await');
+  assert.match(before, /const tripId = ctx\.trip\(\)\?\.id;/, 'the trip is copied before the first await');
+  assert.doesNotMatch(after, /\btarget\b/, 'after an await the shared target (which a second tap can change) is not read');
+  assert.doesNotMatch(after, /s\.activeTripId/, 'after an await the active trip (which a trip switch can change) is not read');
+});

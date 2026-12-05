@@ -101,6 +101,10 @@ export function setupDocs(ctx, { wireDialog }) {
     const file = input.files?.[0];
     delete input.dataset.picking;
     if (!file || !target) return;
+    // The item and the trip are fixed now: a second tap or a trip switch while the image is being made must not move
+    // this document to another item (Graphify review, PR #71).
+    const to = target;
+    const tripId = ctx.trip()?.id;
     let out;
     try { out = await compress(file); } catch { ctx.toast('photo.err.read'); return; }
     const id = makeId();
@@ -111,11 +115,13 @@ export function setupDocs(ctx, { wireDialog }) {
     let replaced = null;
     let ok = false;
     const result = ctx.change((s) => {
-      const r = attachDoc(s.trips[s.activeTripId], target, photo);
+      const trip = s.trips[tripId];
+      if (!trip) return;
+      const r = attachDoc(trip, to, photo);
       if (!r.ok) return;
       ok = true;
       replaced = r.replaced;
-      s.trips[s.activeTripId] = r.trip;
+      s.trips[tripId] = r.trip;
     }, { now: true });
     input.value = '';
     if (!ok || !result?.ok) { await deleteDocFiles([id]); ctx.toast('form.saveFailed'); return; }
