@@ -3,8 +3,8 @@
 // PLACE   light and dark, 390 and 1440: on home the tile sits right under "קיצורי דרך", above the four tiles, as wide
 //         as the tiles grid; the Tools slot is empty and takes no room
 // FIT     at 320, 390 and 1440 nothing in the tile is cut: the name, the line under it and the pin fit; pin >= 44px
-// OPEN    tapping the tile opens #/talk, the "coming soon" screen titled Travel Talk, with the home tab lit, and no
-//         empty "מסכים שבדרך" heading under it
+// OPEN    tapping the tile opens #/talk, the Travel Talk screen (since PR 4; it was the "coming soon" screen in PR 2),
+//         with the home tab lit
 // PIN     the pin moves the tile to the Tools tab (above the list, whose colours keep their order), says so, keeps the
 //         keyboard on the home heading, and saves travelTalkPlace = "tools"; a reload keeps it there; #/talk then lights
 //         the Tools tab; the pin there brings it back home and saves "home"
@@ -36,7 +36,7 @@ async function open(browser, base, { seed, route = 'home', w = 390, h = 844, sch
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')) outside.push(u); });
   await page.goto(`${base}index.html#/${route}`);
-  await page.waitForSelector(`#panel-${route === 'talk' ? 'soon' : route}:not([hidden])`);
+  await page.waitForSelector(`#panel-${route}:not([hidden])`);
   await page.evaluate(() => document.fonts.ready);
   return { ctx, page };
 }
@@ -91,10 +91,10 @@ const fit = (page) => page.evaluate(() => {
     {
       const { ctx, page } = await open(browser, base, { seed });
       await page.click('.talk-open');
-      await page.waitForSelector('#panel-soon:not([hidden])');
-      const openOk = await page.evaluate(() => ({ hash: location.hash, title: document.querySelector('[data-slot="soon-title"]').textContent,
-        tab: document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab, emptyListHidden: document.querySelector('.soon-more').hidden }));
-      pass('OPEN', openOk.hash === '#/talk' && openOk.title === 'Travel Talk' && openOk.tab === 'home' && openOk.emptyListHidden, openOk);
+      await page.waitForSelector('#panel-talk:not([hidden])');
+      const openOk = await page.evaluate(() => ({ hash: location.hash, title: document.querySelector('#panel-talk h1').textContent.trim(),
+        tab: document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab, soonHidden: document.querySelector('#panel-soon').hidden }));
+      pass('OPEN', openOk.hash === '#/talk' && openOk.title === 'Travel Talk' && openOk.tab === 'home' && openOk.soonHidden, openOk);
 
       await page.goBack();
       await page.waitForSelector('#panel-home:not([hidden])');
@@ -119,7 +119,7 @@ const fit = (page) => page.evaluate(() => {
       await page.screenshot({ path: path.join(OUT, `tools-pinned-light-390-run${RUN}.png`) });
       const label2 = await page.getAttribute('.talk-pin', 'aria-label');
       await page.click('.talk-open');
-      await page.waitForSelector('#panel-soon:not([hidden])');
+      await page.waitForSelector('#panel-talk:not([hidden])');
       const tab2 = await page.evaluate(() => document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab);
       await page.goBack();
       await page.waitForSelector('#panel-tools:not([hidden])');
