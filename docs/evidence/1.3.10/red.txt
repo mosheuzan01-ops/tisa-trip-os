@@ -1,0 +1,5 @@
+FAIL  PHOTO {"result":"FAIL","loaded":true,"atOpen":{"h":120,"top":157.4375,"sheetH":674.5625,"loaded":false},"afterLoad":{"h":244.5,"top":32.9375,"sheetH":799.0625}}
+FAIL  DOC {"result":"FAIL","loaded":true,"atOpen":{"h":120,"top":420.625,"sheetH":411.375,"loaded":false},"afterLoad":{"h":326,"top":214.625,"sheetH":617.375}}
+PASS  CLOSE 
+PASS  RUN 
+img-size-1310: 2 PASS, 2 FAIL

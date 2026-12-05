@@ -1,0 +1,42 @@
+{
+ "PHOTO": {
+  "result": "PASS",
+  "loaded": true,
+  "atOpen": {
+   "h": 244.5,
+   "top": 32.9375,
+   "sheetH": 799.0625,
+   "loaded": false
+  },
+  "afterLoad": {
+   "h": 244.5,
+   "top": 32.9375,
+   "sheetH": 799.0625
+  }
+ },
+ "DOC": {
+  "result": "PASS",
+  "loaded": true,
+  "atOpen": {
+   "h": 326,
+   "top": 214.625,
+   "sheetH": 617.375,
+   "loaded": false
+  },
+  "afterLoad": {
+   "h": 326,
+   "top": 214.625,
+   "sheetH": 617.375
+  }
+ },
+ "CLOSE": {
+  "result": "PASS",
+  "photo": true,
+  "doc": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

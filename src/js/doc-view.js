@@ -2,9 +2,9 @@
 // existing IndexedDB store (photo-store.js), the data keeps only its id (core/trip-docs.js). Nothing is uploaded and
 // nothing is read from the image. The entry documents (TDAC, visa) use the same functions from the Travel Talk screen.
 import { interpolate } from './core/i18n.js';
-import { makePhoto } from './core/photos.js';
+import { boxSize, makePhoto } from './core/photos.js';
 import { attachDoc, detachDoc, docOf } from './core/trip-docs.js';
-import { compress, deletePhoto, forgetUrls, photoUrl, putPhoto, supported } from './photo-store.js';
+import { compress, deletePhoto, forgetUrls, photoUrl, putPhoto, reserveBox, supported } from './photo-store.js';
 import { makeId } from './core/ids.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -84,7 +84,7 @@ export function setupDocs(ctx, { wireDialog }) {
     return target?.list ? document.querySelector(`[data-doc-list="${target.list}"][data-doc-id="${CSS.escape(String(target.id))}"]`) : null;
   };
   const restore = () => { (button() ?? (opener?.isConnected ? opener : null))?.focus(); };
-  wireDialog(dlg, () => { if (!dlgDel.open && !input.dataset.picking) restore(); big.removeAttribute('src'); });
+  wireDialog(dlg, () => { if (!dlgDel.open && !input.dataset.picking) restore(); big.removeAttribute('src'); reserveBox(big, null); });
   wireDialog(dlgDel, () => restore());
 
   /** Pick a file for `to` (also used by the Travel Talk screen for TDAC and visa). */
@@ -137,11 +137,13 @@ export function setupDocs(ctx, { wireDialog }) {
     opener = from;
     big.alt = t('doc.bigAlt');
     big.removeAttribute('src');
+    reserveBox(big, boxSize(doc));
     $('[data-slot="doc-missing"]').hidden = true;
     dlg.showModal();
     const url = await photoUrl(doc.id, 'full').catch(() => null);
     if (!dlg.open) return;
     big.hidden = !url;
+    if (!url) reserveBox(big, null);
     $('[data-slot="doc-missing"]').hidden = Boolean(url);
     if (url) big.src = url;
   }
