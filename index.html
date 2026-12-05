@@ -308,7 +308,10 @@
 
         <div class="talk-pane" id="talk-border" role="tabpanel" aria-labelledby="talk-tab-border">
           <section class="card surface talk-say" aria-labelledby="talk-say-title">
-            <h2 class="tool-title" id="talk-say-title" data-i18n="talk.say.title">מה אומרים לפקיד</h2>
+            <div class="talk-say-head">
+              <h2 class="tool-title" id="talk-say-title" data-i18n="talk.say.title">מה אומרים לפקיד</h2>
+              <button class="btn btn-ghost rec-all" type="button" data-action="rec-sequence" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-play"/></svg><span data-i18n="audio.playAll">השמעה ברצף</span></button>
+            </div>
             <div data-slot="talk-declaration"></div>
             <ul class="talk-lines" data-slot="talk-lines"></ul>
             <div class="talk-polite" data-slot="talk-polite"></div>
@@ -341,11 +344,13 @@
             <summary class="fold-head"><h2 data-i18n="talk.work.title">אם הפקיד שואל אם תעבדו</h2></summary>
             <label class="split-check"><input type="checkbox" name="talk-work-ok"><span data-i18n="talk.work.confirm">המשפט נכון עבורי</span></label>
             <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-work-text" hidden></p>
+            <div class="rec" data-rec-key="talk:work" data-slot="talk-work-rec" hidden></div>
           </details>
           <details class="card surface fold talk-more" data-slot="talk-ext">
             <summary class="fold-head"><h2 data-i18n="talk.ext.title">אם צריך לברר הארכה</h2></summary>
             <p class="muted" data-i18n="talk.ext.note">שאלה בלבד. הארכה לפי שיקול דעת פקיד ההגירה, ואינה מובטחת.</p>
             <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-ext-text"></p>
+            <div class="rec" data-rec-key="talk:extension"></div>
           </details>
         </div>
 
@@ -353,6 +358,17 @@
           <p class="muted" data-i18n="talk.thai.lead">ההגייה בעברית היא קירוב ולא מעבירה את הטונים. גבר מסיים ב-ครับ ואישה ב-ค่ะ.</p>
           <div class="talk-topics" data-slot="talk-topics"></div>
         </div>
+
+        <!-- 1.3.9 PR 5: the recordings (both tabs): how many, their own backup ZIP, and delete all -->
+        <details class="card surface fold talk-audio" data-slot="talk-audio">
+          <summary class="fold-head"><h2 data-i18n="audio.title">ההקלטות שלי</h2><span class="fold-sub" data-slot="audio-count"></span></summary>
+          <p class="muted" data-i18n="audio.lead">ההקלטות נשמרות רק בטלפון הזה, לא בגיבוי הרגיל ולא בענן. לשמירה: גיבוי הקלטות.</p>
+          <div class="settings-actions">
+            <button class="btn btn-ghost" type="button" data-action="audio-export"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-download"/></svg><span data-i18n="audio.export">גיבוי הקלטות</span></button>
+            <button class="btn btn-ghost" type="button" data-action="audio-import"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="audio.import">שחזור מגיבוי</span></button>
+            <button class="btn btn-ghost" type="button" data-action="audio-delete-all"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-trash"/></svg><span data-i18n="audio.deleteAll">מחיקת כל ההקלטות</span></button>
+          </div>
+        </details>
       </section>
 
       <section class="panel soon" id="panel-soon" role="tabpanel" hidden>
@@ -831,6 +847,7 @@
         <input class="sr-only" type="file" id="photo-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
         <!-- 1.3.9 PR 3: one photo of a document (ticket, hotel booking), kept on this phone only -->
         <input class="sr-only" type="file" id="doc-file" accept="image/*" tabindex="-1" aria-hidden="true">
+        <input class="sr-only" type="file" id="audio-import-file" accept=".zip,application/zip" tabindex="-1" aria-hidden="true">
         <p class="muted photo-busy" role="status" data-slot="photo-busy" hidden></p>
         <section class="card surface money-empty" data-slot="photo-empty" aria-labelledby="photo-empty-title" hidden>
           <h2 class="tool-title" id="photo-empty-title" data-i18n="photo.empty.title">עוד אין תמונות</h2>
@@ -1274,6 +1291,18 @@
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
         </div>
       </form>
+    </dialog>
+
+    <!-- 1.3.9 PR 5: delete one Travel Talk recording, or all of them (audio-view.js) -->
+    <dialog class="sheet dmetal" id="dlg-audio-delete" aria-labelledby="dlg-audio-delete-title" aria-describedby="dlg-audio-delete-text">
+      <div class="sheet-form">
+        <h2 id="dlg-audio-delete-title" data-i18n="audio.deleteTitle">למחוק את ההקלטה?</h2>
+        <p class="sheet-hint" id="dlg-audio-delete-text" data-slot="audio-delete-text"></p>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="button" data-action="audio-delete-yes" data-i18n="audio.deleteYes">כן, למחוק</button>
+          <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        </div>
+      </div>
     </dialog>
 
     <!-- Trip setup dialogs (data stays on this device) -->

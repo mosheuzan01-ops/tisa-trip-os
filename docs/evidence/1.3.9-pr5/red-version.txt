@@ -1,0 +1,4 @@
+not ok 9 - A139-9 the last PR of 1.3.9 raises the version to 1.3.9 in all three places
+  code: 'ERR_ASSERTION'
+# pass 8
+# fail 1

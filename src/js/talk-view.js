@@ -48,7 +48,8 @@ export function setupTalk(ctx) {
 // ---------------------------------------------------------------------------------------------------------------------
 // 1.3.9 PR 4 (owner, 2026-12-05): the Travel Talk screen (#/talk). Logic: core/talk.js (border control) and
 // core/info.js (Thai phrases by topic). The English sentences are fixed text for the officer; everything else is in the
-// app language, for the user only. No sound here: Thai is never read by the browser (owner), and recordings come later.
+// app language, for the user only. Sound comes only from the user's own recordings (audio-view.js, PR 5): Thai is never
+// read by the browser (owner).
 
 const ICON = (name) => `<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#${name}"/></svg>`;
 const el = (tag, className, text) => {
@@ -82,6 +83,14 @@ let screenReady = false; // set once the screen's events are wired (setupTalkScr
 let workOk = false; // "the sentence is true for me": asked again each time the app opens (nothing is stored)
 
 const entryOf = (trip) => (isValidEntry(trip?.entry) ? trip.entry : emptyEntry());
+/** An empty recording slot; audio-view.js draws its buttons (record, play, again, delete). */
+const recSlot = (key, name, kind = 'talk') => {
+  const d = el('div', 'rec');
+  d.dataset.recKey = key;
+  d.dataset.recName = name;
+  d.dataset.recKind = kind;
+  return d;
+};
 const flightName = (f) => [f.flightNo, `${f.from} - ${f.to}`].filter(Boolean).join(' · ');
 
 function renderSay(ctx, trip) {
@@ -91,7 +100,10 @@ function renderSay(ctx, trip) {
   const d = declaration(trip, text);
   host.replaceChildren();
   if (d.ok) {
-    host.append(en('p', 'talk-en talk-declare', d.text));
+    const block = el('div', 'talk-declare-block');
+    block.dataset.playKey = 'talk:declaration';
+    block.append(en('p', 'talk-en talk-declare', d.text), recSlot('talk:declaration', t('talk.say.title')));
+    host.append(block);
     const exit = entryFlights(trip).exit;
     const from = el('p', 'muted talk-from');
     const [before, after] = t('talk.say.from').split('{flight}');
@@ -114,6 +126,7 @@ function renderSay(ctx, trip) {
   ul.replaceChildren(...readySentences(trip, text).map((s) => {
     const li = el('li', 'talk-line');
     li.dataset.line = s.key;
+    li.dataset.playKey = `talk:${s.key}`;
     li.append(en('p', 'talk-en talk-en-sm', s.text));
     if (s.doc) {
       const b = el('button', 'btn btn-ghost talk-doc');
@@ -124,6 +137,7 @@ function renderSay(ctx, trip) {
       b.append(el('span', null, t(`talk.doc.${s.key}`)));
       li.append(b);
     }
+    li.append(recSlot(`talk:${s.key}`, s.text));
     return li;
   }));
   const polite = $('[data-slot="talk-polite"]');
@@ -132,7 +146,7 @@ function renderSay(ctx, trip) {
     const list = el('ul', 'talk-polite-list');
     for (const p of text.politeEnd) {
       const li = el('li', 'talk-polite-row');
-      li.append(thai('span', 'talk-thai-sm', p.th), el('span', 'talk-sound', p.he), el('span', 'muted', t(`talk.polite.${p.who}`)));
+      li.append(thai('span', 'talk-thai-sm', p.th), el('span', 'talk-sound', p.he), el('span', 'muted', t(`talk.polite.${p.who}`)), recSlot(`talk:polite-${p.who}`, `${p.he} (${t(`talk.polite.${p.who}`)})`));
       list.append(li);
     }
     polite.append(list, el('p', 'muted talk-small', t('talk.polite.note')));
@@ -216,6 +230,7 @@ function renderThai(ctx) {
       latin.lang = 'th-Latn';
       li.append(latin, el('p', 'talk-meaning', pick(x.meaning, locale)));
       if (x.note) li.append(el('p', 'talk-note', pick(x.note, locale)));
+      li.append(recSlot(`phrase:${x.key}`, pick(x.meaning, locale), 'phrase'));
       const src = el('p', 'info-src talk-src');
       const own = info.sources?.[x.source];
       const official = own?.type && own.type !== 'community-dictionary';
@@ -242,8 +257,11 @@ export function renderTalkScreen(ctx) {
   const work = $('[data-slot="talk-work-text"]');
   work.textContent = ctx.info?.talk?.work ?? '';
   work.hidden = !workOk;
+  $('[data-slot="talk-work-rec"]').hidden = !workOk;
   $('input[name="talk-work-ok"]').checked = workOk;
   $('[data-slot="talk-ext-text"]').textContent = ctx.info?.talk?.extension ?? '';
+  for (const k of ['work', 'extension']) $(`[data-rec-key="talk:${k}"]`).dataset.recName = ctx.info?.talk?.[k] ?? '';
+  ctx.fillRec?.($('#panel-talk')); // 1.3.9 PR 5: the recording buttons
 }
 
 function selectTab(name, { focus = false } = {}) {

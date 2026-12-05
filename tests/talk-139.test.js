@@ -181,8 +181,8 @@ test('T139-14 the new files work offline: the service worker precaches them', ()
   for (const f of ['./src/js/talk-view.js', './src/js/core/talk-place.js']) assert.ok(sw.includes(`'${f}'`), f);
 });
 
-test('T139-15 the version does not change in PR 2 (it rises to 1.3.9 only in the last PR)', () => {
-  assert.equal(readJson('package.json').version, '1.3.7');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.3.7');
-  assert.match(readText('sw.js'), /const VERSION = '1\.3\.7';/);
+test('T139-15 the version did not change in PR 2; it rose to 1.3.9 in the last PR (pinned by A139-9)', () => {
+  assert.equal(readJson('package.json').version, '1.3.9');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.3.9');
+  assert.match(readText('sw.js'), /const VERSION = '1\.3\.9';/);
 });

@@ -32,6 +32,7 @@ import { renderSmartBag, setupSmartBag } from './smart-bag-view.js';
 import { validateInfo } from './core/info.js';
 import { setupCloud, renderCloud } from './cloud-view.js';
 import { setupTalk, renderTalk, setupTalkScreen } from './talk-view.js';
+import { setupAudio } from './audio-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -178,6 +179,7 @@ async function boot() {
   setupCalendar(ctx, { wireDialog, showFormErrors });
   setupCheckins(ctx, { wireDialog, showFormErrors });
   setupDocs(ctx, { wireDialog }); // 1.3.9 PR 3: document photos on flights and hotels
+  setupAudio(ctx, { wireDialog }); // 1.3.9 PR 5: own recordings for Travel Talk (before the screen draws its slots)
   setupTalkScreen(ctx); // 1.3.9 PR 4: the Travel Talk screen (uses ctx.pickDoc / ctx.openDoc from setupDocs)
   setupLuggage(ctx, { wireDialog, showFormErrors });
   setupPhotos(ctx, { wireDialog, showFormErrors });

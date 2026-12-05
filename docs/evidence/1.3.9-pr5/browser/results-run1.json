@@ -1,0 +1,111 @@
+{
+  "LAZY": {
+    "result": "PASS",
+    "mic": 0,
+    "slots": 20
+  },
+  "RECORD": {
+    "result": "PASS",
+    "mic": 1,
+    "keys": [
+      "talk:declaration"
+    ],
+    "actions": [
+      "rec-play",
+      "rec-start",
+      "rec-delete"
+    ],
+    "toast": "ההקלטה נשמרה בטלפון."
+  },
+  "PLAY": {
+    "result": "PASS",
+    "plays": [
+      "blob:"
+    ],
+    "label": "עצירת ההשמעה: מה אומרים לפקיד",
+    "spoke": 0
+  },
+  "SEQUENCE": {
+    "result": "PASS",
+    "before": true,
+    "plays": 2,
+    "text": "עצירת ההשמעה"
+  },
+  "PHRASE": {
+    "result": "PASS",
+    "keys": [
+      "phrase:khop-khun",
+      "talk:declaration",
+      "talk:screen"
+    ]
+  },
+  "RELOAD": {
+    "result": "PASS",
+    "actions": [
+      "rec-play",
+      "rec-start",
+      "rec-delete"
+    ],
+    "noAudioInLs": true,
+    "ls": "tisa:v113204"
+  },
+  "BACKUP": {
+    "result": "PASS",
+    "name": "tisa-audio-2026-12-05.zip",
+    "names": [
+      "audio.json",
+      "audio/phrase_khop-khun.m4a",
+      "audio/talk_declaration.m4a",
+      "audio/talk_screen.m4a"
+    ],
+    "count": "3 הקלטות"
+  },
+  "DELETE": {
+    "result": "PASS",
+    "k0": [
+      "phrase:khop-khun",
+      "talk:declaration",
+      "talk:screen"
+    ],
+    "k1": [
+      "phrase:khop-khun",
+      "talk:declaration"
+    ]
+  },
+  "RESTORE": {
+    "result": "PASS",
+    "k0": [],
+    "k1": [
+      "phrase:khop-khun",
+      "talk:declaration",
+      "talk:screen"
+    ],
+    "t1": "3 הקלטות שוחזרו.",
+    "t2": "כל ההקלטות שבגיבוי כבר בטלפון.",
+    "t3": "זה לא קובץ גיבוי הקלטות.",
+    "actions": [
+      "rec-play",
+      "rec-start",
+      "rec-delete"
+    ]
+  },
+  "DENIED": {
+    "result": "PASS",
+    "toast": "אין הרשאה למיקרופון. אפשר לאשר אותה בהגדרות הדפדפן.",
+    "keys": [],
+    "actions": [
+      "rec-start"
+    ]
+  },
+  "OFFLINE": {
+    "result": "PASS",
+    "plays": [
+      "blob:"
+    ]
+  },
+  "RUN": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
+  }
+}
