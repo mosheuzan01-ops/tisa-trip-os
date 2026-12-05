@@ -329,7 +329,7 @@ async function addTask(page, { title, due, status }) {
     pass('S5-13', before.items === 21 && hidden.items === 20 && before.tasks === 7 && hidden.tasks === 6 && back === 21 && /1 מתוך 10/.test(hidden.bar), { before, hidden, back });
 
     // S5-15 regressions: (1) bar numbers are not forced left-to-right, (2) row buttons sit on the item's own row,
-    // (3) on a phone the home card sits right after "today", below the pass.
+    // (3) on a phone the home card sits right after "today"; since 1.3.9 the shortcuts sit above both, below the pass.
     const ltrNums = await page.locator('.bar-num.ltr').count();
     const rowsOk = await page.evaluate(() => [...document.querySelectorAll('.item, .task')].every((li) => li.querySelector(':scope > .item-top > .row-actions') && !li.querySelector(':scope > .stop-actions')));
     await page.click('[data-tab="home"]');
@@ -338,7 +338,7 @@ async function addTask(page, { title, due, status }) {
       const top = (sel) => document.querySelector(sel).getBoundingClientRect().top;
       return { pass: top('.pass'), today: top('.today'), lists: top('.home-lists'), tools: top('.tools') };
     });
-    pass('S5-15', ltrNums === 0 && rowsOk && order.pass < order.today && order.today < order.lists && order.lists < order.tools, { ltrNums, rowsOk, order });
+    pass('S5-15', ltrNums === 0 && rowsOk && order.pass < order.tools && order.tools < order.today && order.today < order.lists, { ltrNums, rowsOk, order });
 
     // S5-14: edited rates show the date; back to planning rates shows no date
     await page.click('[data-tab="budget"]');
