@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: HO-1 phone: shortcuts come right after the pass/setup and before "today" and the tasks card
+not ok 1 - HO-1 phone: shortcuts come right after the pass/setup and before "today" and the tasks card
+  ---
+  duration_ms: 1.267998
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/home-order-139.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: 'shortcuts above the countdown card'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/home-order-139.test.js:25:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48.488824
