@@ -255,6 +255,23 @@ async function checkDialog(page, id) {
         }
       }
     }
+    // 1.3.9 PR 5: "delete recording" opens only when a recording exists. A sample clip (a few silent bytes) is put in
+    // IndexedDB 'tisa-audio' first; no microphone is used here.
+    if (!reached.has('dlg-audio-delete')) {
+      await fresh(page, seedRich, 'talk');
+      await page.evaluate(async () => {
+        const { putClip } = await import('/src/js/audio-store.js');
+        await putClip({ key: 'talk:screen', type: 'audio/webm', data: new Uint8Array([26, 69, 223, 163]).buffer, bytes: 4, durationMs: 500, recordedAt: '2030-11-01T10:00:00.000Z' });
+      });
+      await page.reload();
+      await ready(page);
+      await page.waitForSelector('[data-rec-key="talk:screen"]:not(button) [data-action="rec-delete"]');
+      await page.evaluate(() => { const b = document.querySelector('[data-rec-key="talk:screen"]:not(button) [data-action="rec-delete"]'); b.scrollIntoView({ block: 'center' }); b.focus(); window.__opener = b; });
+      await page.keyboard.press('Enter');
+      if (await page.waitForSelector('#dlg-audio-delete[open]', { timeout: 2000 }).then(() => true, () => false)) {
+        record('dlg-audio-delete', 'talk > recording > delete', await checkDialog(page, 'dlg-audio-delete'));
+      }
+    }
     pass('K1 every screen: the first 25 Tab stops are visible and show a focus mark', Object.keys(ringMiss).length === 0, { ringMiss });
 
     // Stage 14: these account dialogs open only after a real sign-in (share, members, confirm, move to account, admin,
