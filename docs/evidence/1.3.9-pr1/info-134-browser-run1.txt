@@ -1,0 +1,10 @@
+PASS  K1 guide: exactly the 10 phrases and 3 polite particles; each with Thai (lang=th), Latin, Hebrew sound, meaning, when to use and "בדיקה לשונית: Wiktionary"
+PASS  K2 copy: the "where is the toilet" button copies the Thai text; every phrase copy button has its own name
+PASS  K3 conduct: temple, people, shopping, law in order; every rule has a type badge and source; royal law says "not legal advice"; banknotes only as a foreign government warning; bargaining is advice
+PASS  K4 emergency: the five tel: links are unchanged and in order, each with a "when to use" line; the fire row never shows 1155; 1672 shows no hours
+PASS  K5 source links: every source URL is a link (https, new tab, rel="noopener noreferrer"); Wiktionary links are there; no outside request before a tap
+PASS  K6 390px and desktop, light and dark: page is RTL, no sideways scroll, no card or link sticks out of the screen
+PASS  K7 tools screen: still one link to "מידע וחירום" and it opens the screen; no new phrase shortcut
+PASS  K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the five numbers with "when to use" are all there
+PASS  no JS errors, no outside requests
+ALL PASS

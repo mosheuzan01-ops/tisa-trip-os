@@ -1,0 +1,10 @@
+Info screen, before (worktree of origin/main ba6b5d7) vs after (this branch), same script: scripts/qa/info-134-browser.cjs.
+Compared with PIL ImageChops.difference, per file. Screenshots are not committed (rule 20); they stay outside the repo.
+after-info-airplane-reopen-mobile.png (390, 18324) identical
+after-info-desktop-dark.png (1280, 14364) identical
+after-info-desktop-light.png (1280, 14364) identical
+after-info-mobile-conduct.png (390, 844) identical
+after-info-mobile-dark.png (390, 18242) identical
+after-info-mobile-light.png (390, 18242) identical
+after-info-mobile-phrases.png (390, 844) identical
+Result: no visible change (expected: PR 1 changes data and docs only).

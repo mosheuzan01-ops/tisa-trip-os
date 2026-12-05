@@ -1,0 +1,292 @@
+{
+  "K1 guide: exactly the 10 phrases and 3 polite particles; each with Thai (lang=th), Latin, Hebrew sound, meaning, when to use and \"בדיקה לשונית: Wiktionary\"": {
+    "result": "PASS",
+    "phrases": [
+      {
+        "key": "sawatdi",
+        "th": "สวัสดี",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "sa-wat-di",
+        "sound": "הגייה מקורבת: סַה-וַאט-דִי",
+        "meaning": "שלום",
+        "use": "ברכה בפגישה ובפרידה, וגם כשעונים לטלפון.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: สวัสดี"
+      },
+      {
+        "key": "khop-khun",
+        "th": "ขอบคุณ",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "khop-khun",
+        "sound": "הגייה מקורבת: קוֹפּ-קוּן",
+        "meaning": "תודה",
+        "use": "כשמודים על עזרה, שירות או מתנה.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ขอบคุณ"
+      },
+      {
+        "key": "mai-pen-rai",
+        "th": "ไม่เป็นไร",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "mai-pen-rai",
+        "sound": "הגייה מקורבת: מַאי-פֶּן-רַאי",
+        "meaning": "לא נורא, אין בעיה",
+        "use": "כדי להרגיע שהכול בסדר. בשפת דיבור גם סירוב מנומס (\"לא, תודה\").",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ไม่เป็นไร"
+      },
+      {
+        "key": "chai-mai-chai",
+        "th": "ใช่ / ไม่ใช่",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "chai / mai-chai",
+        "sound": "הגייה מקורבת: צַ'אי / מַאי-צַ'אי",
+        "meaning": "כן, נכון / לא, לא נכון",
+        "use": "כדי לאשר או להכחיש משהו.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ใช่"
+      },
+      {
+        "key": "thao-rai",
+        "th": "เท่าไร",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "thao-rai",
+        "sound": "הגייה מקורבת: תָאוֹ-רַאי",
+        "meaning": "כמה (זה עולה)?",
+        "use": "כששואלים מחיר, בקניות ובשווקים. בדיבור כותבים גם เท่าไหร่.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: เท่าไร"
+      },
+      {
+        "key": "hong-nam",
+        "th": "ห้องน้ำอยู่ที่ไหน",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "hong-nam yu thi-nai",
+        "sound": "הגייה מקורבת: הוֹנְג-נַאם יוּ תִי-נַאי",
+        "meaning": "איפה השירותים?",
+        "use": "כשמחפשים שירותים.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ห้องน้ำ, ที่ไหน"
+      },
+      {
+        "key": "chuai-duai",
+        "th": "ช่วยด้วย",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "chuai-duai",
+        "sound": "הגייה מקורבת: צ'וּאַי-דוּאַי",
+        "meaning": "הצילו! עזרה!",
+        "use": "קריאה דחופה לעזרה. במקרה חירום לחייג גם 191 או 1669.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ช่วยด้วย"
+      },
+      {
+        "key": "a-roi-mak",
+        "th": "อร่อยมาก",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "a-roi mak",
+        "sound": "הגייה מקורבת: אַ-רוֹי מָאק",
+        "meaning": "טעים מאוד",
+        "use": "כדי להחמיא על האוכל.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: อร่อย, มาก"
+      },
+      {
+        "key": "ao-an-ni",
+        "th": "เอาอันนี้",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "ao an-ni",
+        "sound": "הגייה מקורבת: אָאוֹ אַן-נִי",
+        "meaning": "אני אקח את זה",
+        "use": "בקנייה, או כשבוחרים משהו ומצביעים עליו.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: เอา, อันนี้"
+      },
+      {
+        "key": "kho-thot",
+        "th": "ขอโทษ",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "kho-thot",
+        "sound": "הגייה מקורבת: קוֹ-תוֹט",
+        "meaning": "סליחה",
+        "use": "התנצלות, בקשת תשומת לב או \"סליחה, אפשר לעבור?\". כדאי להוסיף אחריה מילת נימוס.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ขอโทษ"
+      }
+    ],
+    "particles": [
+      {
+        "key": "khrap",
+        "th": "ครับ",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "khrap",
+        "sound": "הגייה מקורבת: קְרַאפּ",
+        "meaning": "מילת נימוס (גבר)",
+        "use": "גבר מוסיף אותה בסוף משפט, שאלה או תשובה.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ครับ"
+      },
+      {
+        "key": "kha-falling",
+        "th": "ค่ะ",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "kha",
+        "sound": "הגייה מקורבת: קָה (בטון יורד)",
+        "meaning": "מילת נימוס (אישה)",
+        "use": "אישה מוסיפה אותה בסוף משפט, תשובה או בקשה.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: ค่ะ"
+      },
+      {
+        "key": "kha-high",
+        "th": "คะ",
+        "lang": "th",
+        "dir": "ltr",
+        "latin": "kha",
+        "sound": "הגייה מקורבת: קָה (בטון גבוה)",
+        "meaning": "מילת נימוס בשאלה (אישה)",
+        "use": "אישה מוסיפה אותה בסוף שאלה.",
+        "lang2": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-30.11.2026: คะ"
+      }
+    ]
+  },
+  "K2 copy: the \"where is the toilet\" button copies the Thai text; every phrase copy button has its own name": {
+    "result": "PASS",
+    "clip": "ห้องน้ำอยู่ที่ไหน",
+    "copyLabels": [
+      "העתקת הביטוי בתאית: מילת נימוס (גבר)",
+      "העתקת הביטוי בתאית: מילת נימוס (אישה)",
+      "העתקת הביטוי בתאית: מילת נימוס בשאלה (אישה)",
+      "העתקת הביטוי בתאית: שלום",
+      "העתקת הביטוי בתאית: תודה",
+      "העתקת הביטוי בתאית: לא נורא, אין בעיה",
+      "העתקת הביטוי בתאית: כן, נכון / לא, לא נכון",
+      "העתקת הביטוי בתאית: כמה (זה עולה)?",
+      "העתקת הביטוי בתאית: איפה השירותים?",
+      "העתקת הביטוי בתאית: הצילו! עזרה!",
+      "העתקת הביטוי בתאית: טעים מאוד",
+      "העתקת הביטוי בתאית: אני אקח את זה",
+      "העתקת הביטוי בתאית: סליחה"
+    ]
+  },
+  "K3 conduct: temple, people, shopping, law in order; every rule has a type badge and source; royal law says \"not legal advice\"; banknotes only as a foreign government warning; bargaining is advice": {
+    "result": "PASS",
+    "groups": [
+      {
+        "g": "temple",
+        "n": 9
+      },
+      {
+        "g": "people",
+        "n": 6
+      },
+      {
+        "g": "shopping",
+        "n": 2
+      },
+      {
+        "g": "law",
+        "n": 3
+      }
+    ],
+    "badgeless": 0,
+    "royal": "חוקביקורת על המלוכה אסורה בחוק בתאילנד. לפי ממשלת בריטניה, החוק מתפרש באופן רחב, העונש מאסר ארוך, ואנשים הואשמו גם על שיתוף כתבות ברשת.מידע כללי ממקור ממשלתי זר. אינו ייעוץ משפטי.מקור: ממשלת בריטניה (GOV.UK): בטיחות וחוקים בתאילנד. נבדק ב-30.11.2026. https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+    "banknote": [
+      "gov-warning"
+    ],
+    "bargain": "advice",
+    "noSource": 0
+  },
+  "K4 emergency: the five tel: links are unchanged and in order, each with a \"when to use\" line; the fire row never shows 1155; 1672 shows no hours": {
+    "result": "PASS",
+    "sos": [
+      {
+        "key": "emergency.ambulance",
+        "href": "tel:1669",
+        "use": "פציעה, מחלה פתאומית או תאונה: אמבולנס וחילוץ (המכון הלאומי לרפואת חירום).",
+        "text": "אמבולנס וחילוץמאומת ממקור רשמי1669פציעה, מחלה פתאומית או תאונה: אמבולנס וחילוץ (המכון הלאומי לרפואת חירום).מקור: ממשלת תאילנד (thailand.go.th): מספרי טלפון חשובים. נבדק ב-30.11.2026. https://www.thailand.go.th/issue-focus-detail/009_152חיוג ⁦1669⁩העתקה"
+      },
+      {
+        "key": "emergency.police",
+        "href": "tel:191",
+        "use": "כל מקרה דחוף. לפי ממשלת בריטניה, 191 הוא גם מספר כללי לאמבולנס, לכיבוי אש ולמשטרה.",
+        "text": "משטרה (כל מקרה דחוף)מאומת ממקור רשמי191כל מקרה דחוף. לפי ממשלת בריטניה, 191 הוא גם מספר כללי לאמבולנס, לכיבוי אש ולמשטרה.מקור: ממשלת תאילנד (thailand.go.th): מספרי טלפון חשובים. נבדק ב-30.11.2026. https://www.thailand.go.th/issue-focus-detail/009_152ההסבר: ממשלת בריטניה (GOV.UK): עזרה בתאילנד. נבדק ב-30.11.2026. https://www.gov.uk/foreign-travel-advice/thailand/getting-helpחיוג ⁦191⁩העתקה"
+      },
+      {
+        "key": "emergency.fire",
+        "href": "tel:199",
+        "use": "שריפה. אפשר לחייג גם 191, המספר הכללי.",
+        "text": "כיבוי אשמאומת ממקור רשמי199המספר מאומת מול ממשלת בריטניה. במקורות יש סתירה, והיא מתועדת במסמך המקורות של האפליקציה.שריפה. אפשר לחייג גם 191, המספר הכללי.מקור: ממשלת בריטניה (GOV.UK): עזרה בתאילנד. נבדק ב-30.11.2026. https://www.gov.uk/foreign-travel-advice/thailand/getting-helpחיוג ⁦199⁩העתקה"
+      },
+      {
+        "key": "emergency.tourist-police",
+        "href": "tel:1155",
+        "use": "עזרה לתיירים מול המשטרה. לפי רשות התיירות (TAT), זמינה 24 שעות ביממה.",
+        "text": "משטרת תייריםמאומת ממקור רשמי1155עזרה לתיירים מול המשטרה. לפי רשות התיירות (TAT), זמינה 24 שעות ביממה.מקור: ממשלת תאילנד (thailand.go.th): מספרי טלפון חשובים. נבדק ב-30.11.2026. https://www.thailand.go.th/issue-focus-detail/009_152ההסבר: רשות התיירות של תאילנד (TAT Newsroom): מידע למבקרים. נבדק ב-30.11.2026. https://www.tatnews.org/visitor-information/חיוג ⁦1155⁩העתקה"
+      },
+      {
+        "key": "emergency.tourist-info",
+        "href": "tel:1672",
+        "use": "מרכז המידע לתיירים של רשות התיירות (TAT): מידע ועזרה. שעות הפעילות לא אומתו. במקרה חירום: 191, 1669 או 1155.",
+        "text": "מידע וסיוע לתיירים (TAT)מאומת ממקור רשמי1672מרכז המידע לתיירים של רשות התיירות (TAT): מידע ועזרה. שעות הפעילות לא אומתו. במקרה חירום: 191, 1669 או 1155.מקור: ממשלת תאילנד (thailand.go.th): מספרי טלפון חשובים. נבדק ב-30.11.2026. https://www.thailand.go.th/issue-focus-detail/009_152חיוג ⁦1672⁩העתקה"
+      }
+    ]
+  },
+  "K5 source links: every source URL is a link (https, new tab, rel=\"noopener noreferrer\"); Wiktionary links are there; no outside request before a tap": {
+    "result": "PASS",
+    "count": 84,
+    "wikiLinks": 16,
+    "badLinks": [],
+    "outside": []
+  },
+  "K6 390px and desktop, light and dark: page is RTL, no sideways scroll, no card or link sticks out of the screen": {
+    "result": "PASS",
+    "mobile-light": {
+      "rtl": true,
+      "noScroll": true,
+      "overflow": 0
+    },
+    "mobile-dark": {
+      "rtl": true,
+      "noScroll": true,
+      "overflow": 0
+    },
+    "desktop-light": {
+      "rtl": true,
+      "noScroll": true,
+      "overflow": 0
+    },
+    "desktop-dark": {
+      "rtl": true,
+      "noScroll": true,
+      "overflow": 0
+    }
+  },
+  "K7 tools screen: still one link to \"מידע וחירום\" and it opens the screen; no new phrase shortcut": {
+    "result": "PASS",
+    "info": 1,
+    "phrase": false
+  },
+  "K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the five numbers with \"when to use\" are all there": {
+    "result": "PASS",
+    "cached": {
+      "./data/info/th.json": true,
+      "./src/js/info-view.js": true,
+      "./src/js/core/info.js": true,
+      "./src/css/main.css": true
+    },
+    "version": "1.3.7",
+    "again": {
+      "phrases": 10,
+      "particles": 3,
+      "rules": 20,
+      "sos": 5,
+      "uses": 5,
+      "offline": true
+    }
+  },
+  "no JS errors, no outside requests": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
+  }
+}

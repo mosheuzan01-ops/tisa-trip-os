@@ -1,0 +1,519 @@
+TAP version 13
+# Subtest: E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+not ok 1 - E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+  ---
+  duration_ms: 1.368579
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: 'entry.stayLimit exists'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:19:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+not ok 2 - E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+  ---
+  duration_ms: 0.286732
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: 'exemption-30'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:41:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: E139-3 not verified stays not verified: whether the arrival day counts has no value
+not ok 3 - E139-3 not verified stays not verified: whether the arrival day counts has no value
+  ---
+  duration_ms: 0.12679
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: 'the open question is listed'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:61:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+not ok 4 - E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+  ---
+  duration_ms: 0.212613
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: 'the file has entry rules to break'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E139-5 no community or unofficial source is used for entry rules
+not ok 5 - E139-5 no community or unofficial source is used for entry rules
+  ---
+  duration_ms: 4.97375
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:83:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(keys.size >= 3)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+not ok 6 - E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+  ---
+  duration_ms: 1.191955
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /## כללי כניסה לישראלים/. Input:
+    
+    '# מקורות: מסך "מידע וחירום" (שלב 11)\n' +
+      '\n' +
+      'נוצר מתוך `data/info/th.json`. הבדיקות נעשו ב-2026-11-22, מול הדף עצמו (לא מתוך תקציר של מנוע חיפוש). ב-2026-11-30 (1.3.4) נבדקו שוב מספרי החירום, ונוספו ביטויים בתאית וכללי התנהגות.\n' +
+      '\n' +
+      '**ארבעה סטטוסים:** מאומת ממקור רשמי / נמסר על ידי המשתמש / טרם אומת / לא מוצג. לפרט שטרם אומת אין ערך בקובץ.\n' +
+      '\n' +
+      '## טבלת מקורות\n' +
+      '\n' +
+      '| קבוצה | פרט | ערך | קישור | תאריך בדיקה | סטטוס |\n' +
+      '|---|---|---|---|---|---|\n' +
+      '| חירום | אמבולנס וחילוץ | 1669 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |\n' +
+      '| חירום | משטרה (כל מקרה דחוף) | 191 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |\n' +
+      '| חירום | כיבוי אש | 199 | https://www.gov.uk/foreign-travel-advice/thailand/getting-help | 2026-11-30 | מאומת ממקור רשמי |\n' +
+      '| חירום | משטרת תיירים | 1155 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |\n' +
+      '| חירום | מידע וסיוע לתיירים (TAT) | 1672 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |\n' +
+      '| שגרירות ישראל בבנגקוק | כתובת | Ocean Tower 2, 25th floor, 75 Sukhumvit Soi 19, Bangkok | — | 2026-11-22 | נמסר על ידי המשתמש |\n' +
+      '| שגרירות ישראל בבנגקוק | טלפון | — | — | — | טרם אומת |\n' +
+      '| שגרירות ישראל בבנגקוק | טלפון חירום | — | — | — | לא מוצג |\n' +
+      '| בית חב"ד בנגקוק | כתובת | 18 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200, Thailand | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חב"ד בנגקוק | טלפון | +66 2 629 2770 | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חב"ד בנגקוק | שעות | בית חב"ד: מ-09:00 עד 00:00 | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: בנגקוק (high) | שם | Bangkok Hospital (Headquarters) | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: בנגקוק (high) | שם בתאית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: בנגקוק (high) | אתר רשמי | https://www.bangkokhospital.com/en/bangkok | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: בנגקוק (high) | כתובת | 2 Soi Soonvijai 7, New Petchburi Rd., Huaykwang, Bangkok 10310 Thailand | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: בנגקוק (high) | טלפון | +66 2 310 3000 | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: בנגקוק (high) | מיון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: בנגקוק (high) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: בנגקוק (high) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: בנגקוק (high) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: בנגקוק (high) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו סמוי (high) | שם | Bangkok Hospital Samui | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קו סמוי (high) | שם בתאית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו סמוי (high) | אתר רשמי | https://www.bangkokhospital.com/en/samui | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קו סמוי (high) | כתובת | 57 Moo 3, Taweerat Phadee Rd, Bophud, Koh Samui, Surat Thani 84320 Thailand | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קו סמוי (high) | טלפון | +66 77 429 500 | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קו סמוי (high) | מיון | מיון 24 שעות | https://www.bangkokhospital.com/en/samui/center-clinic/trauma/trauma-and-emergency-departmen-bsh/overview | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קו סמוי (high) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו סמוי (high) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו סמוי (high) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו סמוי (high) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | שם | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | שם בתאית | โรงพยาบาลกระบี่นครินทร์ อินเตอร์เนชั่นแนล | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קראבי (normal) | אתר רשמי | https://www.krabinakharin.co.th/ | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קראבי (normal) | כתובת | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | כתובת בתאית | เลขที่ 1 ถ.พิศาลภพ ต.ปากน้ำ อ.เมือง จ.กระบี่ 81000 | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קראבי (normal) | טלפון | 075-626-555 | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קראבי (normal) | שעות | פתוח 24 שעות (כך כתוב בכותרת האתר הרשמי) | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קראבי (normal) | מיון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קראבי (normal) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | שם | Phangan International Hospital | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | שם בתאית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | אתר רשמי | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | כתובת | 1/17 Moo 1 Baan Tai, Koh Phangan, Suratthani, Thailand 84280 | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | טלפון | 077-429-559 | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | שעות | פתוח 24 שעות | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | מיון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קופנגן (רק אם במסלול) (normal) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | שם | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | שם בתאית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | אתר רשמי | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | כתובת | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | טלפון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | מיון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: קו טאו (normal) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | שם | Bangkok Hospital Siriroj | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | שם בתאית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | אתר רשמי | https://www.bangkokhospital.com/en/siriroj | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | כתובת | 44 Chaloem Phrakiat Rama 9 Rd, Wichit, Mueang, Phuket 83000 Thailand | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | טלפון | +66 76 361 888 | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | מיון | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | שירות באנגלית | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | הסדר ביטוח | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | אישור מראש | — | — | — | טרם אומת |\n' +
+      '| בית חולים: פוקט (רק אם במסלול) (normal) | אופן תשלום | — | — | — | טרם אומת |\n' +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | שם | Nakornping Hospital | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | שם בתאית | โรงพยาบาลนครพิงค์ | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | אתר רשמי | https://www.nkp-hospital.go.th/ | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | כתובת | — | — | — | טרם אומת |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | כתובת בתאית | 159 หมู่ที่ 10 ถนนโชตนา ตำบลดอนแก้ว อำเภอแม่ริม จังหวัดเชียงใหม่ 50180 | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | טלפון | 053-999-200 | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | מיון | — | — | — | טרם אומת |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | שירות באנגלית | — | — | — | טרם אומת |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | הסדר ביטוח | — | — | — | טרם אומת |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | אישור מראש | — | — | — | טרם אומת |\n" +
+      "| בית חולים: צ'אנג מאי (לא במסלול) (low) | אופן תשלום | — | — | — | טרם אומת |\n" +
+      '\n' +
+      '**הערה על כיבוי אש (נבדק שוב ב-2026-11-30):** יש סתירה במקורות. ממשלת בריטניה (GOV.UK, ‏getting-help, עודכן ב-26.11.2026) מציינת "Fire: 199". בדף של ממשלת תאילנד (thailand.go.th/issue-focus-detail/009_152'... 15861 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # מקורות: מסך "מידע וחירום" (שלב 11)
+    
+    נוצר מתוך `data/info/th.json`. הבדיקות נעשו ב-2026-11-22, מול הדף עצמו (לא מתוך תקציר של מנוע חיפוש). ב-2026-11-30 (1.3.4) נבדקו שוב מספרי החירום, ונוספו ביטויים בתאית וכללי התנהגות.
+    
+    **ארבעה סטטוסים:** מאומת ממקור רשמי / נמסר על ידי המשתמש / טרם אומת / לא מוצג. לפרט שטרם אומת אין ערך בקובץ.
+    
+    ## טבלת מקורות
+    
+    | קבוצה | פרט | ערך | קישור | תאריך בדיקה | סטטוס |
+    |---|---|---|---|---|---|
+    | חירום | אמבולנס וחילוץ | 1669 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |
+    | חירום | משטרה (כל מקרה דחוף) | 191 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |
+    | חירום | כיבוי אש | 199 | https://www.gov.uk/foreign-travel-advice/thailand/getting-help | 2026-11-30 | מאומת ממקור רשמי |
+    | חירום | משטרת תיירים | 1155 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |
+    | חירום | מידע וסיוע לתיירים (TAT) | 1672 | https://www.thailand.go.th/issue-focus-detail/009_152 | 2026-11-30 | מאומת ממקור רשמי |
+    | שגרירות ישראל בבנגקוק | כתובת | Ocean Tower 2, 25th floor, 75 Sukhumvit Soi 19, Bangkok | — | 2026-11-22 | נמסר על ידי המשתמש |
+    | שגרירות ישראל בבנגקוק | טלפון | — | — | — | טרם אומת |
+    | שגרירות ישראל בבנגקוק | טלפון חירום | — | — | — | לא מוצג |
+    | בית חב"ד בנגקוק | כתובת | 18 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200, Thailand | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חב"ד בנגקוק | טלפון | +66 2 629 2770 | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חב"ד בנגקוק | שעות | בית חב"ד: מ-09:00 עד 00:00 | https://chabadthailand.co.il/houses/bangkok/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: בנגקוק (high) | שם | Bangkok Hospital (Headquarters) | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: בנגקוק (high) | שם בתאית | — | — | — | טרם אומת |
+    | בית חולים: בנגקוק (high) | אתר רשמי | https://www.bangkokhospital.com/en/bangkok | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: בנגקוק (high) | כתובת | 2 Soi Soonvijai 7, New Petchburi Rd., Huaykwang, Bangkok 10310 Thailand | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: בנגקוק (high) | טלפון | +66 2 310 3000 | https://www.bangkokhospital.com/en/directory?area=bangkok | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: בנגקוק (high) | מיון | — | — | — | טרם אומת |
+    | בית חולים: בנגקוק (high) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: בנגקוק (high) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: בנגקוק (high) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: בנגקוק (high) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: קו סמוי (high) | שם | Bangkok Hospital Samui | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קו סמוי (high) | שם בתאית | — | — | — | טרם אומת |
+    | בית חולים: קו סמוי (high) | אתר רשמי | https://www.bangkokhospital.com/en/samui | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קו סמוי (high) | כתובת | 57 Moo 3, Taweerat Phadee Rd, Bophud, Koh Samui, Surat Thani 84320 Thailand | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קו סמוי (high) | טלפון | +66 77 429 500 | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קו סמוי (high) | מיון | מיון 24 שעות | https://www.bangkokhospital.com/en/samui/center-clinic/trauma/trauma-and-emergency-departmen-bsh/overview | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קו סמוי (high) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: קו סמוי (high) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: קו סמוי (high) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: קו סמוי (high) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | שם | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | שם בתאית | โรงพยาบาลกระบี่นครินทร์ อินเตอร์เนชั่นแนล | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קראבי (normal) | אתר רשמי | https://www.krabinakharin.co.th/ | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קראבי (normal) | כתובת | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | כתובת בתאית | เลขที่ 1 ถ.พิศาลภพ ต.ปากน้ำ อ.เมือง จ.กระบี่ 81000 | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קראבי (normal) | טלפון | 075-626-555 | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קראבי (normal) | שעות | פתוח 24 שעות (כך כתוב בכותרת האתר הרשמי) | https://www.krabinakharin.co.th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קראבי (normal) | מיון | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: קראבי (normal) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שם | Phangan International Hospital | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שם בתאית | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | אתר רשמי | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | כתובת | 1/17 Moo 1 Baan Tai, Koh Phangan, Suratthani, Thailand 84280 | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | טלפון | 077-429-559 | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שעות | פתוח 24 שעות | https://www.bangkokhospital.com/en/samui/branch/phangan-international-hospital | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | מיון | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | שם | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | שם בתאית | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | אתר רשמי | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | כתובת | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | טלפון | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | מיון | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: קו טאו (normal) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | שם | Bangkok Hospital Siriroj | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | שם בתאית | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | אתר רשמי | https://www.bangkokhospital.com/en/siriroj | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | כתובת | 44 Chaloem Phrakiat Rama 9 Rd, Wichit, Mueang, Phuket 83000 Thailand | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | טלפון | +66 76 361 888 | https://www.bangkokhospital.com/en/directory?area=south | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | מיון | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | אופן תשלום | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | שם | Nakornping Hospital | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | שם בתאית | โรงพยาบาลนครพิงค์ | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | אתר רשמי | https://www.nkp-hospital.go.th/ | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | כתובת | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | כתובת בתאית | 159 หมู่ที่ 10 ถนนโชตนา ตำบลดอนแก้ว อำเภอแม่ริม จังหวัดเชียงใหม่ 50180 | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | טלפון | 053-999-200 | https://www.nkp-hospital.go.th/th/ | 2026-11-22 | מאומת ממקור רשמי |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | מיון | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | שירות באנגלית | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | הסדר ביטוח | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | אישור מראש | — | — | — | טרם אומת |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | אופן תשלום | — | — | — | טרם אומת |
+    
+    **הערה על כיבוי אש (נבדק שוב ב-2026-11-30):** יש סתירה במקורות. ממשלת בריטניה (GOV.UK, ‏getting-help, עודכן ב-26.11.2026) מציינת "Fire: 199". בדף של ממשלת תאילנד (thailand.go.th/issue-focus-detail/009_152) כתוב "1155 for a fire", אבל 1155 מופיע באותו דף, ובכל שאר המקורות, כמספר של משטרת התיירים. לכן באפליקציה 199 מוצג ככיבוי אש, ו-1155 לא מוצג לעולם כמספר כבאות. 191 מוצג כמספר הכללי, לפי GOV.UK ("191 (ambulance, fire, police)").
+    
+    **1672:** מופיע בשני דפי ממשלת תאילנד (009_152 ו-009-017). לא נמצא מקור רשמי לשעות הפעילות, ולכן לא מוצגות שעות.
+    
+    ## מתי משתמשים בכל מספר (1.3.4)
+    
+    | מספר | מתי | מקור ההסבר |
+    |---|---|---|
+    | 191 | כל מקרה דחוף. לפי ממשלת בריטניה, 191 הוא גם מספר כללי לאמבולנס, לכיבוי אש ולמשטרה. | https://www.gov.uk/foreign-travel-advice/thailand/getting-help |
+    | 1155 | עזרה לתיירים מול המשטרה. לפי רשות התיירות (TAT), זמינה 24 שעות ביממה. | https://www.tatnews.org/visitor-information/ |
+    | 1669 | פציעה, מחלה פתאומית או תאונה: אמבולנס וחילוץ (המכון הלאומי לרפואת חירום). | https://www.thailand.go.th/issue-focus-detail/009_152 |
+    | 199 | שריפה. אפשר לחייג גם 191, המספר הכללי. | https://www.gov.uk/foreign-travel-advice/thailand/getting-help |
+    | 1672 | מרכז המידע לתיירים של רשות התיירות (TAT): מידע ועזרה. שעות הפעילות לא אומתו. במקרה חירום: 191, 1669 או 1155. | https://www.thailand.go.th/issue-focus-detail/009_152 |
+    
+    ## סוגי מקורות
+    
+    - **ממשלתי** (`government`): ממשלת תאילנד (thailand.go.th), ממשלת בריטניה (GOV.UK), ממשלת אוסטרליה (Smartraveller).
+    - **רשות התיירות** (`tourism-authority`): TAT Newsroom ‏(tatnews.org), האתר של רשות התיירות של תאילנד.
+    - **ארגון** (`organization`): בתי חולים ובית חב"ד, האתר הרשמי של כל אחד.
+    - **מילון קהילתי** (`community-dictionary`): Wiktionary. **לא מקור רשמי ולא מקור ממשלתי.**
+    
+    **הערה על thailand.go.th/issue-focus-detail/009_026:** הדף נמצא באתר של ממשלת תאילנד, אבל בתחתיתו כתוב "Source: Holiday Inn Pattaya". כלומר, האתר הממשלתי מצטט מקור לא ממשלתי (מלון). כללי הנימוס מהדף הזה מסומנים "מנהג", ולא "חוק".
+    
+    **מדריך המקדשים (thailand.go.th/public/visit-thailand-detail/009_138):** המקור המרכזי לכללי המקדשים. הדף כותב במפורש ש-"details may vary from place to place", ולכן הכללים מסומנים "כלל של המקום" או "מנהג", ולא "חוק".
+    
+    ## ביטויים בתאית (1.3.4, נבדקו ב-2026-11-30)
+    
+    **שני מקורות לכל ביטוי:**
+    1. **הביטוי והמשמעות:** TAT Newsroom, "10 Essential Thai Phrases Every Tourist Should Know" (https://www.tatnews.org/2024/10/10-essential-thai-phrases-every-tourist-should-know/). הדף נותן תעתיק לטיני ומשמעות באנגלית, **בלי כתב תאי**.
+    2. **הכתיב התאי, התעתיק וההגייה:** Wiktionary, דף נפרד לכל מילה. הנתונים שנבדקו: הכתיב, התעתיק של המכון המלכותי (Royal Institute) ו-IPA.
+    
+    **המגבלות של Wiktionary:**
+    - זה מילון שנערך בידי קהילה. **הוא לא מקור רשמי**, והאפליקציה לא מציגה אותו כמקור רשמי. ליד כל ביטוי כתוב: "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי".
+    - חלק מהערכים מפנים ל-Thai Dictionary Project ‏(UC Berkeley) ולמכון המלכותי של תאילנד, אבל הבדיקה נעשתה מול Wiktionary עצמו, לא מול המקורות האלה.
+    - המילון הרשמי של ממלכת תאילנד (dictionary.orst.go.th) לא נפתח בבדיקה אוטומטית, ולכן לא נבדק.
+    - ביטויים של כמה מילים שאין להם ערך משלהם (ห้องน้ำอยู่ที่ไหน, อร่อยมาก, เอาอันนี้) נבדקו מילה אחר מילה. המבנה "X อยู่ที่ไหน" מופיע כדוגמה בערך ที่ไหน.
+    - **ההגייה בעברית היא קירוב** שנגזר מה-IPA. התעתיק הלטיני וההגייה בעברית לא מעבירים את הטונים של התאית.
+    
+    **לא נוספו בסבב הזה** (החלטת בעל המוצר, 2026-11-30): "לא הבנתי", "בלי חריף", "אפשר הנחה" ו"צריך רופא". כל מילה בהם אומתה, אבל לא נמצא מקור למשפט השלם.
+    
+    | מפתח | תאית | תעתיק | הגייה (מקורבת) | משמעות | בדיקה לשונית |
+    |---|---|---|---|---|---|
+    | sawatdi | สวัสดี | sa-wat-di | סַה-וַאט-דִי | שלום | https://en.wiktionary.org/wiki/%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5 |
+    | khop-khun | ขอบคุณ | khop-khun | קוֹפּ-קוּן | תודה | https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%AD%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%93 |
+    | mai-pen-rai | ไม่เป็นไร | mai-pen-rai | מַאי-פֶּן-רַאי | לא נורא, אין בעיה | https://en.wiktionary.org/wiki/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%A3 |
+    | chai-mai-chai | ใช่ / ไม่ใช่ | chai / mai-chai | צַ'אי / מַאי-צַ'אי | כן, נכון / לא, לא נכון | https://en.wiktionary.org/wiki/%E0%B9%83%E0%B8%8A%E0%B9%88 |
+    | thao-rai | เท่าไร | thao-rai | תָאוֹ-רַאי | כמה (זה עולה)? | https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%84%E0%B8%A3 |
+    | hong-nam | ห้องน้ำอยู่ที่ไหน | hong-nam yu thi-nai | הוֹנְג-נַאם יוּ תִי-נַאי | איפה השירותים? | https://en.wiktionary.org/wiki/%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3, https://en.wiktionary.org/wiki/%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%AB%E0%B8%99 |
+    | chuai-duai | ช่วยด้วย | chuai-duai | צ'וּאַי-דוּאַי | הצילו! עזרה! | https://en.wiktionary.org/wiki/%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2 |
+    | a-roi-mak | อร่อยมาก | a-roi mak | אַ-רוֹי מָאק | טעים מאוד | https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%A2, https://en.wiktionary.org/wiki/%E0%B8%A1%E0%B8%B2%E0%B8%81 |
+    | ao-an-ni | เอาอันนี้ | ao an-ni | אָאוֹ אַן-נִי | אני אקח את זה | https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%AD%E0%B8%B2, https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89 |
+    | kho-thot | ขอโทษ | kho-thot | קוֹ-תוֹט | סליחה | https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%AD%E0%B9%82%E0%B8%97%E0%B8%A9 |
+    | khrap | ครับ | khrap | קְרַאפּ | מילת נימוס (גבר) | https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A |
+    | kha-falling | ค่ะ | kha | קָה (בטון יורד) | מילת נימוס (אישה) | https://en.wiktionary.org/wiki/%E0%B8%84%E0%B9%88%E0%B8%B0 |
+    | kha-high | คะ | kha | קָה (בטון גבוה) | מילת נימוס בשאלה (אישה) | https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%B0 |
+    
+    **מילות הנימוס:** ครับ (גבר, בסוף כל משפט), ค่ะ (אישה, טון יורד, בסוף משפט, תשובה או בקשה), คะ (אישה, טון גבוה, בסוף שאלה). המקור: הערכים ב-Wiktionary. מילות הנימוס תלויות בדובר ובהקשר.
+    
+    ## כללי התנהגות (1.3.4, נבדקו ב-2026-11-30)
+    
+    | נושא | סוג | כלל | מקור |
+    |---|---|---|---|
+    | temple | כלל של המקום | לבוש מכבד: שרוולים ארוכים, מכנסיים ארוכים או חצאית עד הברך. לא גופייה, לא בטן חשופה ולא בגד צמוד או חושפני. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | כלל של המקום | חולצים נעליים לפני הכניסה לאולם או למבנה, ומניחים אותן במדף שליד הדלת. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | כלל של המקום | שקט: הטלפון על שקט, לא מדברים בקול רם, שומרים על ניקיון וזורקים אשפה לפח. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | כלל של המקום | מצלמים רק במקומות שמותר בהם. לא מצלמים אנשים שמתפללים, עושים מדיטציה או משתתפים בטקס. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | כלל של המקום | לא מצטלמים סלפי עם פסל בודהה. מצלמים את הפסל בשקט ובכבוד. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | כלל של המקום | לא יושבים ולא מטפסים על מבנים היסטוריים בתחום המקדש. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | מנהג | לא יושבים כשכפות הרגליים מופנות לפסל בודהה או לנזירים. יושבים בישיבה מזרחית, או עם הברכיים כפופות והרגליים לאחור. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | מנהג | לא דורכים על המפתן המוגבה בפתח האולם. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | temple | מנהג | לא מצביעים באצבע על אנשים או על חלקי המקדש. מראים בכף יד פתוחה. | https://thailand.go.th/public/visit-thailand-detail/009_138 |
+    | people | מנהג | וואי: כפות ידיים צמודות וקידה קלה. ברכה מסורתית, בעיקר כלפי מבוגרים או בעלי מעמד, וגם דרך להודות או להתנצל. המקור לא מציג אותה כחובה. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | people | מנהג | לא נוגעים בראש של אדם אחר: הראש נחשב לחלק הגבוה והחשוב בגוף. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | people | מנהג | לא מצביעים ולא דוחפים דברים ברגל, ולא פוסעים מעל אנשים, אוכל או ספרים: כף הרגל נחשבת נמוכה. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | people | מנהג | חולצים נעליים בכניסה לבית. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | people | מנהג | לא נוגעים בנזירים. לפי המסורת, נשים לא נוגעות בנזיר בשום צורה. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | people | מנהג | ההמנון מושמע כל יום ב-8:00 וב-18:00, בעיקר במשרדי ממשלה. כששומעים אותו, עומדים זקוף. | https://thailand.go.th/issue-focus-detail/009_026 |
+    | shopping | המלצה | לשאול מחיר: เท่าไร (thao-rai). רשות התיירות ממליצה על הביטוי לקניות ולמיקוח בשווקים. | https://www.tatnews.org/2024/10/10-essential-thai-phrases-every-tourist-should-know/ |
+    | shopping | המלצה | מיקוח מקובל בחלק מהשווקים. מתמקחים בנימוס, ורק במקומות שבהם זה נהוג. אין כאן רשימת מקומות מאומתת. | https://www.tatnews.org/2024/10/10-essential-thai-phrases-every-tourist-should-know/ |
+    | law | חוק | ביקורת על המלוכה אסורה בחוק בתאילנד. לפי ממשלת בריטניה, החוק מתפרש באופן רחב, העונש מאסר ארוך, ואנשים הואשמו גם על שיתוף כתבות ברשת. | https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security |
+    | law | אזהרת ממשלה זרה | ממשלת אוסטרליה ממליצה להיזהר בפרסום, בתגובה ובסימון "אהבתי" על תכנים שקשורים למלוכה, גם ברשתות החברתיות. | https://www.smartraveller.gov.au/destinations/asia/thailand |
+    | law | אזהרת ממשלה זרה | ממשלת אוסטרליה מזהירה שהעלבה או השחתה של דמות המלך, גם על שטר כסף, עלולה להוביל למאסר. | https://www.smartraveller.gov.au/destinations/asia/thailand |
+    
+    **בית המלוכה:** ההגדרה "חוק" נשענת על ממשלת בריטניה (GOV.UK, ‏safety-and-security): "Criticising the Thai monarchy (‘lèse-majesté’) is illegal. The law can be interpreted broadly…". זה מידע כללי ממקור ממשלתי זר, **ואינו ייעוץ משפטי**. לא נבדק נוסח החוק התאילנדי עצמו.
+    
+    **שטרות:** רק ממשלת אוסטרליה (Smartraveller) מזכירה השחתה של דמות המלך "including on a bank note". לא נמצא מקור ראשוני מהחוק התאילנדי, ולכן הפרט מסומן "אזהרת ממשלה זרה" ולא "חוק".
+    
+    **מיקוח:** TAT כותב על thao rai: "Perfect for bargaining or shopping at markets". זו המלצה כללית בלבד. אין רשימת מקומות מאומתת.
+    
+    ## מה נותר "טרם אומת" ואיך לאמת לפני הטיסה
+    
+    | קבוצה | פרט | סטטוס | איך לאמת |
+    |---|---|---|---|
+    | שגרירות ישראל בבנגקוק | טלפון | טרם אומת | לבדוק באתר השגרירות (embassies.gov.il) או באתר משרד החוץ. |
+    | שגרירות ישראל בבנגקוק | טלפון חירום | לא מוצג | מספר חירום נייד יוצג רק אחרי אימות באתר רשמי. |
+    | בית חולים: בנגקוק (high) | שם בתאית | טרם אומת | שם בתאית רק מהאתר הרשמי של בית החולים. |
+    | בית חולים: בנגקוק (high) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: בנגקוק (high) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: בנגקוק (high) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: בנגקוק (high) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: בנגקוק (high) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: קו סמוי (high) | שם בתאית | טרם אומת | שם בתאית רק מהאתר הרשמי של בית החולים. |
+    | בית חולים: קו סמוי (high) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: קו סמוי (high) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: קו סמוי (high) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: קו סמוי (high) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: קראבי (normal) | שם | טרם אומת | שם באנגלית: לבדוק בגרסה האנגלית של האתר הרשמי. |
+    | בית חולים: קראבי (normal) | כתובת | טרם אומת | כתובת באנגלית: לבדוק באתר הרשמי. |
+    | בית חולים: קראבי (normal) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: קראבי (normal) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: קראבי (normal) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: קראבי (normal) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: קראבי (normal) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שם בתאית | טרם אומת | שם בתאית רק מהאתר הרשמי של בית החולים. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: קופנגן (רק אם במסלול) (normal) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: קו טאו (normal) | שם | טרם אומת | לא נמצא אתר רשמי של בית חולים או מרפאה בקו טאו. לבדוק מול הביטוח או מול בית החולים בקו סמוי. |
+    | בית חולים: קו טאו (normal) | שם בתאית | טרם אומת | שם בתאית רק מהאתר הרשמי של בית החולים. |
+    | בית חולים: קו טאו (normal) | אתר רשמי | טרם אומת | לבדוק מול מקור רשמי. |
+    | בית חולים: קו טאו (normal) | כתובת | טרם אומת | לבדוק מול מקור רשמי. |
+    | בית חולים: קו טאו (normal) | טלפון | טרם אומת | לבדוק מול מקור רשמי. |
+    | בית חולים: קו טאו (normal) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: קו טאו (normal) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: קו טאו (normal) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: קו טאו (normal) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: קו טאו (normal) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | שם בתאית | טרם אומת | שם בתאית רק מהאתר הרשמי של בית החולים. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: פוקט (רק אם במסלול) (normal) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | כתובת | טרם אומת | כתובת באנגלית: לבדוק באתר הרשמי. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | מיון | טרם אומת | לבדוק באתר בית החולים או בטלפון: מיון ושעות פעילות. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | שירות באנגלית | טרם אומת | לבדוק באתר בית החולים או בטלפון: שירות באנגלית או מחלקה בינלאומית. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | הסדר ביטוח | טרם אומת | לבדוק בפוליסה אחרי רכישת הביטוח: האם יש הסדר עם בית החולים. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | אישור מראש | טרם אומת | לבדוק בפוליסה או במוקד הביטוח: האם צריך אישור מראש. |
+    | בית חולים: צ'אנג מאי (לא במסלול) (low) | אופן תשלום | טרם אומת | לבדוק מול הביטוח ובית החולים: תשלום ישיר או החזר. |
+    
+    **הצעות כלליות:**
+    - **שגרירות:** לפתוח את embassies.gov.il/thailand מהטלפון בישראל (מכאן האתר הציג דף "בבנייה"). לעדכן כתובת וטלפון רק מהאתר, וטלפון חירום נייד רק אם מופיע שם.
+    - **ביטוח:** אחרי רכישת הפוליסה לבדוק בה: הסדר עם כל בית חולים, אישור מראש, תשלום ישיר. עד אז הכול נשאר "טרם אומת".
+    - **מיון ושירות באנגלית:** לבדוק בדף המיון או המחלקה הבינלאומית של כל בית חולים, או בטלפון. לסמן כמאומת רק עם קישור.
+    - **קו טאו:** לא נמצא אתר רשמי. לשאול את הביטוח או את Bangkok Hospital Samui מי מטפל באי.
+    - **קו פי פי:** לא נוסף, כי לא נמצא מקור רשמי ולא ידוע אם האי במסלול.
+    - **אחרי אישור המסלול ב-29.11:** להשאיר רק יעדים שבמסלול, לעדכן עדיפויות, ולא למחוק מידע מאומת.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:92:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+not ok 7 - E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+  ---
+  duration_ms: 1.137184
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/entry-139.test.js:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '2026-09-15',
+    -   '2026-12-05'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '2026-09-15'
+    1: '2026-12-05'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/entry-139.test.js:103:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.324083

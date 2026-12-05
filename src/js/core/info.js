@@ -87,6 +87,25 @@ export function validateInfo(data, today) {
     if (p.status !== 'hidden' && p.items.some((x) => x.status !== 'verified-official')) errs.push(`${part}.unsourced`);
   }
   for (const it of allItems(data)) errs.push(...checkItem(it, sources, today));
+  // 1.3.9: entry rules (optional). Checked like every item, kept out of allItems so nothing new is listed or shown.
+  if (data.entry !== undefined) {
+    const e = data.entry;
+    if (!isObj(e) || !Array.isArray(e.items)) errs.push('entry');
+    else {
+      const s = e.stayLimit;
+      if (s !== undefined) {
+        if (!isObj(s)) errs.push('entry.stayLimit');
+        else {
+          if (!Number.isInteger(s.days) || s.days <= 0) errs.push('entry.stayLimit.days');
+          if (!Array.isArray(s.sources) || !s.sources.length || s.sources.some((k) => !isObj(sources[k]))) errs.push('entry.stayLimit.sources');
+          if (!datedOk(s.checkedAt, today)) errs.push('entry.stayLimit.checkedAt');
+          if (!isIsoDate(s.effectiveFrom)) errs.push('entry.stayLimit.effectiveFrom');
+          if (s.status !== 'verified-official') errs.push('entry.stayLimit.status');
+        }
+      }
+      for (const x of e.items) errs.push(...checkItem({ ...x, path: `entry.${x.key}` }, sources, today));
+    }
+  }
   return errs;
 }
 
