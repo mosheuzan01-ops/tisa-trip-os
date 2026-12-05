@@ -4,7 +4,7 @@
 // serves this version: the old worker shows the "update" banner, the tap reloads, and the data is migrated.
 // U1 0.7.1 opens the sample data (schema 5) with no error, and the photo file is stored
 // U2 the update banner shows; no reload before the tap
-// U3 after the tap: this version, schema 8, the old cache is gone
+// U3 after the tap: this version, the current schema (8; 9 since 1.3.9), the old cache is gone
 // U4 every 0.7.1 field of the trip is unchanged after the migration (new fields only added); settings kept
 // U5 the photo file is still in IndexedDB; no corrupt copy was made
 // U6 the screens show the old data: route, money, lists, calendar note, check-in, bag, photo
@@ -16,6 +16,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const SCHEMA = Number(/SCHEMA_VERSION = (\d+)/.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'src/js/core/schema.js'), 'utf8'))[1]); // 1.3.9: the current schema (9), not a fixed number
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage13/browser');
@@ -161,7 +162,7 @@ function sameOld(before, after, at = 'trip') {
     const after = await stored(page);
     const cachesAfter = await page.evaluate(() => caches.keys());
     pass('U3 after the tap: this version, schema 8, the old cache is gone',
-      shownNew === newVersion && after.schemaVersion === 8 && cachesAfter.includes(`tisa-${newVersion}`) && !cachesAfter.includes(`tisa-${oldVersion}`),
+      shownNew === newVersion && after.schemaVersion === SCHEMA && cachesAfter.includes(`tisa-${newVersion}`) && !cachesAfter.includes(`tisa-${oldVersion}`),
       { shownNew, schema: after.schemaVersion, cachesAfter });
 
     // ---------- U4, U5: nothing from 0.7.1 changed; the photo file is still there ----------
@@ -212,7 +213,7 @@ function sameOld(before, after, at = 'trip') {
     const restored = await stored(page);
     fs.rmSync(file, { force: true });
     pass('U7 a JSON backup from the upgraded app restores to the same trip data',
-      JSON.stringify(restored.trips) === JSON.stringify(saved.trips) && restored.schemaVersion === 8, { name: dl.suggestedFilename() });
+      JSON.stringify(restored.trips) === JSON.stringify(saved.trips) && restored.schemaVersion === SCHEMA, { name: dl.suggestedFilename() });
     await ctx.close();
   } catch (error) {
     pass('run', false, { error: String(error.stack ?? error) });
