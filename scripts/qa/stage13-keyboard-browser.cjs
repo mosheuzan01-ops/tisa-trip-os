@@ -17,7 +17,7 @@ const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage13/brow
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8193);
 const BASE = `http://127.0.0.1:${PORT}/`;
-const SCREENS = ['home', 'itinerary', 'money', 'checklist', 'smart-bag', 'transfers', 'calendar', 'photos', 'places', 'summary', 'luggage', 'info', 'assistant', 'settings'];
+const SCREENS = ['home', 'itinerary', 'money', 'checklist', 'smart-bag', 'transfers', 'calendar', 'photos', 'places', 'summary', 'luggage', 'info', 'talk', 'assistant', 'settings'];
 const results = {};
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
 const errors = [];

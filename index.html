@@ -294,6 +294,67 @@
         </section>
       </section>
 
+      <!-- 1.3.9 PR 4: Travel Talk (#/talk). Two tabs: border control (English sentences, entry status, warnings for the
+           user only) and Thai politeness (the 1.3.4 phrases by topic). Built by talk-view.js; works offline. -->
+      <section class="panel talk" id="panel-talk" role="tabpanel" aria-labelledby="talk-title" hidden>
+        <div class="itin-head">
+          <h1 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span></h1>
+          <p class="muted" data-i18n="talk.lead">משפטים מוכנים באנגלית לביקורת הגבולות, ונימוס בסיסי בתאית. עובד בלי אינטרנט.</p>
+        </div>
+        <div class="talk-tabs" role="tablist" data-i18n-label="talk.tabs" aria-label="Travel Talk">
+          <button class="talk-tab" type="button" role="tab" id="talk-tab-border" data-talk-tab="border" aria-selected="true" aria-controls="talk-border" tabindex="0" data-i18n="talk.tab.border">ביקורת גבולות</button>
+          <button class="talk-tab" type="button" role="tab" id="talk-tab-thai" data-talk-tab="thai" aria-selected="false" aria-controls="talk-thai" tabindex="-1" data-i18n="talk.tab.thai">נימוס בתאית</button>
+        </div>
+
+        <div class="talk-pane" id="talk-border" role="tabpanel" aria-labelledby="talk-tab-border">
+          <section class="card surface talk-say" aria-labelledby="talk-say-title">
+            <h2 class="tool-title" id="talk-say-title" data-i18n="talk.say.title">מה אומרים לפקיד</h2>
+            <div data-slot="talk-declaration"></div>
+            <ul class="talk-lines" data-slot="talk-lines"></ul>
+            <div class="talk-polite" data-slot="talk-polite"></div>
+          </section>
+
+          <div class="talk-warns" data-slot="talk-warns" role="status"></div>
+
+          <section class="card surface talk-entry" aria-labelledby="talk-entry-title">
+            <h2 class="tool-title" id="talk-entry-title" data-i18n="talk.entry.title">איך אתם נכנסים לתאילנד</h2>
+            <p class="muted" data-i18n="talk.entry.lead">רק אתם רואים את זה. מסמנים לפי מה שבדקתם, ומקלידים תאריכים כפי שהם כתובים במסמך.</p>
+            <fieldset class="choice-group">
+              <legend class="sr-only" data-i18n="talk.entry.title">איך אתם נכנסים לתאילנד</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="talk-status" value="exempt"><span data-i18n="talk.status.exempt">פטור מוויזה</span></label>
+                <label class="choice"><input type="radio" name="talk-status" value="visa"><span data-i18n="talk.status.visa">ויזה מאושרת</span></label>
+                <label class="choice"><input type="radio" name="talk-status" value="pending"><span data-i18n="talk.status.pending">בירור לא הושלם</span></label>
+              </div>
+            </fieldset>
+            <p class="muted talk-rule" data-slot="talk-rule"></p>
+            <div class="talk-visa" data-slot="talk-visa" hidden>
+              <label class="field"><span data-i18n="talk.visaValidUntil">הוויזה בתוקף עד (מהמסמך)</span><input class="ltr" type="date" name="talk-visa-until"></label>
+              <div data-slot="talk-visa-doc"></div>
+            </div>
+            <label class="field"><span data-i18n="talk.admittedUntil">מותר לשהות עד (מהחותמת בדרכון, אחרי הנחיתה)</span><input class="ltr" type="date" name="talk-admitted"></label>
+            <label class="split-check"><input type="checkbox" name="talk-tdac"><span data-i18n="talk.tdac">הגשתי את טופס ההגעה (TDAC)</span></label>
+            <div data-slot="talk-tdac-doc"></div>
+          </section>
+
+          <details class="card surface fold talk-more" data-slot="talk-work">
+            <summary class="fold-head"><h2 data-i18n="talk.work.title">אם הפקיד שואל אם תעבדו</h2></summary>
+            <label class="split-check"><input type="checkbox" name="talk-work-ok"><span data-i18n="talk.work.confirm">המשפט נכון עבורי</span></label>
+            <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-work-text" hidden></p>
+          </details>
+          <details class="card surface fold talk-more" data-slot="talk-ext">
+            <summary class="fold-head"><h2 data-i18n="talk.ext.title">אם צריך לברר הארכה</h2></summary>
+            <p class="muted" data-i18n="talk.ext.note">שאלה בלבד. הארכה לפי שיקול דעת פקיד ההגירה, ואינה מובטחת.</p>
+            <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-ext-text"></p>
+          </details>
+        </div>
+
+        <div class="talk-pane" id="talk-thai" role="tabpanel" aria-labelledby="talk-tab-thai" hidden>
+          <p class="muted" data-i18n="talk.thai.lead">ההגייה בעברית היא קירוב ולא מעבירה את הטונים. גבר מסיים ב-ครับ ואישה ב-ค่ะ.</p>
+          <div class="talk-topics" data-slot="talk-topics"></div>
+        </div>
+      </section>
+
       <section class="panel soon" id="panel-soon" role="tabpanel" hidden>
         <div class="soon-box">
           <span class="soon-icon surface"><svg class="icon" aria-hidden="true"><use data-slot="soon-icon" href="./assets/icons.svg#i-route"/></svg></span>

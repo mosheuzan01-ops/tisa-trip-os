@@ -82,12 +82,12 @@ const day = (page, iso) => page.locator(`#panel-calendar [data-date="${iso}"]`);
     // ---------- CB-1: opened from the tools tab (1.1.4), that tab stays lit, Back returns to it ----------
     {
       const { ctx, page } = await open(browser, view, state(), 'tools'); // 1.1.4: opened from the tools tab
-      const tabsBefore = await page.locator('[role="tab"]').count();
+      const tabsBefore = await page.locator('.tabbar-list [role="tab"]').count();
       await page.click('#panel-tools [data-go="calendar"]');
       await page.locator('#panel-calendar').waitFor();
       const url = new URL(page.url()).hash;
-      const lit = await page.locator('[role="tab"][aria-selected="true"]').getAttribute('data-tab');
-      const tabsAfter = await page.locator('[role="tab"]').count();
+      const lit = await page.locator('.tabbar-list [role="tab"][aria-selected="true"]').getAttribute('data-tab');
+      const tabsAfter = await page.locator('.tabbar-list [role="tab"]').count();
       await page.goBack();
       await page.locator('#panel-tools').waitFor();
       const back = new URL(page.url()).hash;

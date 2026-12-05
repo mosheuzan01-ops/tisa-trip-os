@@ -338,6 +338,42 @@
    "url": "https://buenos-aires.thaiembassy.org/en/content/how-to-submit-the-thailand-digital-arrival-card-td",
    "checkedAt": "2026-12-05",
    "type": "government"
+  },
+  "wkt-karuna": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): กรุณา",
+    "en": "Wiktionary (community-edited dictionary): กรุณา"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%93%E0%B8%B2",
+   "checkedAt": "2026-12-05",
+   "type": "community-dictionary"
+  },
+  "wkt-chek-bin": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): เช็กบิล",
+    "en": "Wiktionary (community-edited dictionary): เช็กบิล"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%81%E0%B8%9A%E0%B8%B4%E0%B8%A5",
+   "checkedAt": "2026-12-05",
+   "type": "community-dictionary"
+  },
+  "wkt-chon-kaeo": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ชนแก้ว",
+    "en": "Wiktionary (community-edited dictionary): ชนแก้ว"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%8A%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7",
+   "checkedAt": "2026-12-05",
+   "type": "community-dictionary"
+  },
+  "wkt-la-kon": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ลาก่อน",
+    "en": "Wiktionary (community-edited dictionary): ลาก่อน"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99",
+   "checkedAt": "2026-12-05",
+   "type": "community-dictionary"
   }
  },
  "emergency": [
@@ -1302,6 +1338,35 @@
     "when": {
      "he": "ברכה בפגישה ובפרידה, וגם כשעונים לטלפון.",
      "en": "A greeting when meeting or leaving, and when answering the phone."
+    },
+    "topic": "greet"
+   },
+   {
+    "key": "la-kon",
+    "group": "talk",
+    "topic": "greet",
+    "status": "verified-official",
+    "source": "wkt-la-kon",
+    "langSources": [
+     "wkt-la-kon"
+    ],
+    "checkedAt": "2026-12-05",
+    "value": {
+     "th": "ลาก่อน",
+     "latin": "la-kon",
+     "he": "לָא-קוֹן"
+    },
+    "meaning": {
+     "he": "להתראות",
+     "en": "Goodbye"
+    },
+    "when": {
+     "he": "בפרידה.",
+     "en": "When leaving."
+    },
+    "note": {
+     "he": "אומר אותו רק מי שעוזב.",
+     "en": "Said only by the person who is leaving."
     }
    },
    {
@@ -1325,6 +1390,11 @@
     "when": {
      "he": "כשמודים על עזרה, שירות או מתנה.",
      "en": "When thanking for help, service or a gift."
+    },
+    "topic": "basic",
+    "note": {
+     "he": "בסוף המשפט מוסיפים ครับ (קְרַאפּ) אם הדובר גבר, ו-ค่ะ (קָה) אם הדוברת אישה.",
+     "en": "Add ครับ (khrap) at the end if the speaker is a man, and ค่ะ (kha) if the speaker is a woman."
     }
    },
    {
@@ -1348,7 +1418,8 @@
     "when": {
      "he": "כדי להרגיע שהכול בסדר. בשפת דיבור גם סירוב מנומס (\"לא, תודה\").",
      "en": "To reassure that all is fine. In casual speech also a polite refusal (\"no, thank you\")."
-    }
+    },
+    "topic": "basic"
    },
    {
     "key": "chai-mai-chai",
@@ -1394,7 +1465,8 @@
     "when": {
      "he": "כששואלים מחיר, בקניות ובשווקים. בדיבור כותבים גם เท่าไหร่.",
      "en": "When asking how much something is, in shops and markets. In speech also written เท่าไหร่."
-    }
+    },
+    "topic": "travel"
    },
    {
     "key": "hong-nam",
@@ -1418,7 +1490,8 @@
     "when": {
      "he": "כשמחפשים שירותים.",
      "en": "When looking for a restroom."
-    }
+    },
+    "topic": "travel"
    },
    {
     "key": "chuai-duai",
@@ -1465,6 +1538,63 @@
     "when": {
      "he": "כדי להחמיא על האוכל.",
      "en": "To compliment the food."
+    },
+    "topic": "food"
+   },
+   {
+    "key": "chek-bin",
+    "group": "talk",
+    "topic": "food",
+    "status": "verified-official",
+    "source": "wkt-chek-bin",
+    "langSources": [
+     "wkt-chek-bin"
+    ],
+    "checkedAt": "2026-12-05",
+    "value": {
+     "th": "เช็กบิล",
+     "latin": "chek-bin",
+     "he": "צֶ'ק-בִּין"
+    },
+    "meaning": {
+     "he": "החשבון, בבקשה",
+     "en": "The bill, please"
+    },
+    "when": {
+     "he": "כשמבקשים את החשבון במסעדה.",
+     "en": "When asking for the bill at a restaurant."
+    },
+    "note": {
+     "he": "הכתיב הנפוץ เช็คบิล מסומן ב-Wiktionary כשגיאת כתיב.",
+     "en": "The common spelling เช็คบิล is marked as a misspelling on Wiktionary."
+    }
+   },
+   {
+    "key": "chon-kaeo",
+    "group": "talk",
+    "topic": "food",
+    "status": "verified-official",
+    "source": "wkt-chon-kaeo",
+    "langSources": [
+     "wkt-chon-kaeo"
+    ],
+    "checkedAt": "2026-12-05",
+    "value": {
+     "th": "ชนแก้ว",
+     "latin": "chon-kaeo",
+     "he": "צ'וֹן-קֶאו"
+    },
+    "meaning": {
+     "he": "לחיים",
+     "en": "Cheers"
+    },
+    "when": {
+     "he": "בהרמת כוסית.",
+     "en": "When raising a glass."
+    },
+    "note": {
+     "he": "רק בהרמת כוסית. לא אומרים אותו אחרי עיטוש.",
+     "en": "Only when raising a glass. Not said after a sneeze."
     }
    },
    {
@@ -1512,6 +1642,35 @@
     "when": {
      "he": "התנצלות, בקשת תשומת לב או \"סליחה, אפשר לעבור?\". כדאי להוסיף אחריה מילת נימוס.",
      "en": "An apology, getting attention, or \"excuse me, may I pass?\". Add a polite particle after it."
+    },
+    "topic": "basic"
+   },
+   {
+    "key": "karuna",
+    "group": "talk",
+    "topic": "basic",
+    "status": "verified-official",
+    "source": "wkt-karuna",
+    "langSources": [
+     "wkt-karuna"
+    ],
+    "checkedAt": "2026-12-05",
+    "value": {
+     "th": "กรุณา",
+     "latin": "ka-ru-na",
+     "he": "קַ-רוּ-נָא"
+    },
+    "meaning": {
+     "he": "בבקשה (לפני בקשה)",
+     "en": "Please (before a request)"
+    },
+    "when": {
+     "he": "מילת נימוס שבאה לפני בקשה, למשל לפני \"לעזור\" או \"לחכות\".",
+     "en": "A polite word placed before a request, for example before \"help\" or \"wait\"."
+    },
+    "note": {
+     "he": "לא עומדת לבד: באה לפני הפועל של הבקשה. בסוף מוסיפים ครับ או ค่ะ.",
+     "en": "Not used alone: it comes before the verb of the request. End with ครับ or ค่ะ."
     }
    },
    {
@@ -1535,7 +1694,8 @@
     "when": {
      "he": "גבר מוסיף אותה בסוף משפט, שאלה או תשובה.",
      "en": "A man adds it at the end of a statement, question or answer."
-    }
+    },
+    "topic": "basic"
    },
    {
     "key": "kha-falling",
@@ -1558,7 +1718,8 @@
     "when": {
      "he": "אישה מוסיפה אותה בסוף משפט, תשובה או בקשה.",
      "en": "A woman adds it at the end of a statement, answer or request."
-    }
+    },
+    "topic": "basic"
    },
    {
     "key": "kha-high",
@@ -2012,6 +2173,36 @@
      "he": "לבדוק באתר הרשמי tdac.immigration.go.th אם יום ההגעה נספר בתוך 3 הימים.",
      "en": "Check on the official site tdac.immigration.go.th whether the arrival day counts within the 3 days."
     }
+   }
+  ]
+ },
+ "talk": {
+  "note": {
+   "he": "משפטים קבועים לביקורת הגבולות (1.3.9, אושרו בידי בעל המוצר ב-2026-12-05). לא מתורגמים: הם נאמרים לפקיד באנגלית.",
+   "en": "Fixed sentences for border control (1.3.9, approved by the product owner on 2026-12-05). Never translated: they are said to the officer in English."
+  },
+  "declaration": "We are here on holiday. We will travel in southern Thailand, on Koh Samui and Koh Phangan, finish in Bangkok, and fly home on {exitDate}.",
+  "sentences": {
+   "returnTicket": "Here is our return ticket.",
+   "hotelBooking": "Here is our hotel booking.",
+   "screen": "Please see the details on my screen.",
+   "arrivalCard": "Here is our arrival card.",
+   "oneMoment": "One moment, please. I will show you."
+  },
+  "work": "We are here purely for tourism and to enjoy our holiday. We do not intend to work in Thailand.",
+  "extension": "If necessary, could you please tell me how to apply for an extension of stay?",
+  "politeEnd": [
+   {
+    "th": "ขอบคุณครับ",
+    "latin": "khop khun khrap",
+    "he": "קוֹפּ קוּן קְרַאפּ",
+    "who": "man"
+   },
+   {
+    "th": "ขอบคุณค่ะ",
+    "latin": "khop khun kha",
+    "he": "קוֹפּ קוּן קָה",
+    "who": "woman"
    }
   ]
  }

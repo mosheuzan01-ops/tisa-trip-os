@@ -31,7 +31,7 @@ import { setupTips } from './tip.js';
 import { renderSmartBag, setupSmartBag } from './smart-bag-view.js';
 import { validateInfo } from './core/info.js';
 import { setupCloud, renderCloud } from './cloud-view.js';
-import { setupTalk, renderTalk } from './talk-view.js';
+import { setupTalk, renderTalk, setupTalkScreen } from './talk-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -53,7 +53,7 @@ const SCREENS = {
   places: { tab: 'tools', title: 'screen.places', icon: 'i-pin' }, // Stage 10; 1.1.4: opened from the tools tab
   info: { tab: 'home', title: 'screen.info', icon: 'i-sos' }, // Stage 11, opened from home (tile and emergency button)
   assistant: { tab: 'home', title: 'screen.assistant', icon: 'i-chat' }, // opened from home; the home tab stays lit
-  talk: { tab: 'home', title: 'screen.talk', icon: 'i-mic', soon: true }, // 1.3.9: the Travel Talk tile; tab follows the tile's place (talk-view.js)
+  talk: { tab: 'home', title: 'screen.talk', icon: 'i-mic' }, // 1.3.9: Travel Talk (PR 4: a real screen); tab follows the tile's place (talk-view.js)
   settings: {},
 };
 const LEGACY_ROUTES = { budget: 'money', lists: 'checklist', map: 'home' }; // Stage 1 used #budget and #lists; the map tab was removed in 0.2.2
@@ -178,6 +178,7 @@ async function boot() {
   setupCalendar(ctx, { wireDialog, showFormErrors });
   setupCheckins(ctx, { wireDialog, showFormErrors });
   setupDocs(ctx, { wireDialog }); // 1.3.9 PR 3: document photos on flights and hotels
+  setupTalkScreen(ctx); // 1.3.9 PR 4: the Travel Talk screen (uses ctx.pickDoc / ctx.openDoc from setupDocs)
   setupLuggage(ctx, { wireDialog, showFormErrors });
   setupPhotos(ctx, { wireDialog, showFormErrors });
   setupSummary(ctx, { wireDialog, showFormErrors });
@@ -487,8 +488,8 @@ function setupSheets(ctx) {
 // ---------- Navigation: #/screen addresses, phone Back button, refresh keeps the screen ----------
 function setupRouter(ctx) {
   const { t } = ctx;
-  const tabs = $$('[role="tab"]');
-  const panels = { home: $('#panel-home'), itinerary: $('#panel-itinerary'), tools: $('#panel-tools'), money: $('#panel-money'), checklist: $('#panel-checklist'), transfers: $('#panel-transfers'), calendar: $('#panel-calendar'), luggage: $('#panel-luggage'), 'smart-bag': $('#panel-smart-bag'), photos: $('#panel-photos'), summary: $('#panel-summary'), places: $('#panel-places'), info: $('#panel-info'), assistant: $('#panel-assistant'), soon: $('#panel-soon'), settings: $('#panel-settings') };
+  const tabs = $$('.tabbar-list [role="tab"]'); // 1.3.9 PR 4: the bottom tab bar only (Travel Talk has its own two tabs)
+  const panels = { home: $('#panel-home'), itinerary: $('#panel-itinerary'), tools: $('#panel-tools'), money: $('#panel-money'), checklist: $('#panel-checklist'), transfers: $('#panel-transfers'), calendar: $('#panel-calendar'), luggage: $('#panel-luggage'), 'smart-bag': $('#panel-smart-bag'), photos: $('#panel-photos'), summary: $('#panel-summary'), places: $('#panel-places'), info: $('#panel-info'), talk: $('#panel-talk'), assistant: $('#panel-assistant'), soon: $('#panel-soon'), settings: $('#panel-settings') };
   const main = $('#main');
   const rtl = () => document.documentElement.dir === 'rtl';
 

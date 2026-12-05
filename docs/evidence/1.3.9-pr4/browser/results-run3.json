@@ -1,0 +1,130 @@
+{
+  "OPEN": {
+    "result": "PASS",
+    "hash": "#/talk",
+    "tab": "home",
+    "border": true,
+    "sel": "border"
+  },
+  "NOEXIT": {
+    "result": "PASS",
+    "declare": false,
+    "task": "עוד אין טיסת יציאה מאושרת, ולכן המשפט הראשי לא נבנה. במסך הטיסות סמנו את טיסת ההגעה ואת טיסת היציאה כ\"הוזמן\" או \"שולם\".למסך הטיסות"
+  },
+  "DECLARE": {
+    "result": "PASS",
+    "text": "We are here on holiday. We will travel in southern Thailand, on Koh Samui and Koh Phangan, finish in Bangkok, and fly home on 20 January 2031.",
+    "lang": "en",
+    "dir": "ltr"
+  },
+  "WARN": {
+    "result": "PASS",
+    "before": [
+      "pending"
+    ],
+    "text": "השהייה המתוכננת: 31 לילות. הפטור לישראלים הוא עד 30 יום, לפי שגרירות תאילנד בתל אביב. בדקו לפני הטיסה.נבדק ב-5.12.2026. מקור: שגרירות תאילנד בתל אביב: ויזה",
+    "link": "https://telaviv.thaiembassy.org/en/page/visa?menu=6af84665771fd29615069dd4"
+  },
+  "STATUS": {
+    "result": "PASS",
+    "saved": {
+      "status": "visa",
+      "visaValidUntil": "2031-01-10",
+      "admittedUntil": "2031-01-15",
+      "tdacConfirmed": true,
+      "docs": []
+    },
+    "after": {
+      "visa": true,
+      "until": "2031-01-10",
+      "admitted": "2031-01-15",
+      "tdac": true
+    }
+  },
+  "TDAC": {
+    "result": "PASS",
+    "before": [
+      "screen",
+      "oneMoment"
+    ],
+    "withDoc": [
+      "screen",
+      "arrivalCard",
+      "oneMoment"
+    ],
+    "unticked": [
+      "screen",
+      "oneMoment"
+    ]
+  },
+  "TICKET": {
+    "result": "PASS",
+    "lines": [
+      "returnTicket",
+      "screen",
+      "oneMoment"
+    ],
+    "img": true
+  },
+  "WORK": {
+    "result": "PASS",
+    "hiddenBefore": true,
+    "shown": true,
+    "inSay": false
+  },
+  "TABS": {
+    "result": "PASS",
+    "focus": "talk-tab-thai",
+    "thai": true,
+    "border": true,
+    "bottom": "home",
+    "hash": "#/talk"
+  },
+  "THAI": {
+    "result": "PASS",
+    "topics": [
+      [
+        "basic",
+        6
+      ],
+      [
+        "food",
+        3
+      ],
+      [
+        "greet",
+        2
+      ],
+      [
+        "travel",
+        2
+      ]
+    ],
+    "opened": true,
+    "card": {
+      "th": "เช็กบิล",
+      "sound": "צֶ'ק-בִּין",
+      "src": "בדיקה לשונית: Wiktionary, מילון שנערך בידי קהילה ואינו מקור רשמי. נבדק ב-5.12.2026: Wiktionary: เช็กบิล"
+    }
+  },
+  "INFO": {
+    "result": "PASS",
+    "phrases": 10,
+    "particles": 3,
+    "newOnes": []
+  },
+  "OFFLINE": {
+    "result": "PASS",
+    "ok": true,
+    "thai": 13
+  },
+  "SHOTS": {
+    "result": "PASS"
+  },
+  "RUN": {
+    "result": "PASS",
+    "errors": [],
+    "outside": [],
+    "spoke": 0
+  }
+}

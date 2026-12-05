@@ -1338,3 +1338,59 @@ html[data-theme] :is(.talk-open, .talk-pin):focus-visible { outline: 3px solid v
 .doc-open.is-missing { border-style: dashed; color: var(--muted); }
 :is(.doc-add, .doc-open):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .doc-big { max-height: 60vh; }
+
+/* 1.3.9 PR 4: the Travel Talk screen (#/talk). Two tabs; the English lines are big enough to show the officer. */
+.talk .itin-head { margin-bottom: var(--space-4); }
+.talk-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1); margin-bottom: var(--space-5);
+  border-radius: var(--radius-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+}
+.talk-tab {
+  min-height: var(--tap); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted);
+  font: inherit; font-weight: 700; cursor: pointer; transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.talk-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); box-shadow: 0 6px 14px -10px var(--shadow-strong); }
+.talk-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.talk-pane { display: grid; gap: var(--space-4); }
+.talk-pane[hidden] { display: none; }
+.talk-en { margin: 0; text-align: left; unicode-bidi: isolate; color: var(--ink); }
+.talk-declare { font-size: var(--text-h3); font-weight: 700; line-height: 1.45; }
+.talk-en-sm { font-size: var(--text-lead); font-weight: 600; line-height: 1.45; }
+.talk-from, .talk-small { font-size: var(--text-caption); margin: var(--space-2) 0 0; }
+.talk-task { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border-inline-start: 4px solid var(--accent); background: var(--surface-2); }
+.talk-task p { margin: 0; line-height: 1.55; }
+.talk-go, .talk-doc { justify-self: start; }
+.talk-lines { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.talk-line { display: grid; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.talk-polite { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.talk-polite-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.talk-polite-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
+.talk-thai-sm { font-size: var(--text-h3); color: var(--ink); unicode-bidi: isolate; }
+.talk-warns { display: grid; gap: var(--space-3); }
+.talk-warns:empty { display: none; }
+.talk-warn { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--danger); }
+.talk-warn-text { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; color: var(--danger); font-weight: 600; line-height: 1.55; }
+.talk-warn-text .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.talk-warn .info-src { margin: var(--space-1) 0 0; }
+.talk-entry { display: grid; gap: var(--space-3); }
+.talk-entry .tool-title, .talk-entry > p { margin: 0; }
+.talk-rule:empty, .talk-rule[hidden] { display: none; }
+.talk-visa { display: grid; gap: var(--space-3); }
+.talk-visa[hidden] { display: none; }
+.talk-more .split-check { margin-top: var(--space-2); }
+.talk-topics { display: grid; gap: var(--space-3); }
+.talk-phrases { list-style: none; margin: 0; padding: 0; display: grid; }
+.talk-phrase { display: grid; gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.talk-phrase:first-child { border-top: 0; padding-top: var(--space-1); }
+.talk-phrase p { margin: 0; }
+.talk-thai { font-size: var(--text-h3); line-height: 1.6; color: var(--ink); unicode-bidi: isolate; }
+.talk-sound { font-size: var(--text-h2); font-weight: 800; color: var(--title); line-height: 1.3; }
+.talk-latin { font: 600 var(--text-caption)/1.4 var(--font-mono); color: var(--muted); unicode-bidi: isolate; }
+.talk-meaning { font-weight: 700; color: var(--ink); }
+.talk-note { color: var(--ink); line-height: 1.55; font-size: var(--text-caption); }
+.talk-src { margin-top: var(--space-1) !important; }
+.talk .split-check { color: var(--ink); font-weight: 600; }
+.talk-rule { display: grid; gap: var(--space-1); margin: 0; line-height: 1.55; }
+.talk-rule-src a.info-src-url, .talk-warn a.info-src-url, .talk-src a.info-src-url { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; vertical-align: middle; }
+.talk-from bdi { unicode-bidi: isolate; }
+@media (min-width: 1024px) { #panel-talk > * { max-width: 760px; } }
