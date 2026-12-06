@@ -10,7 +10,7 @@ import { compress, deletePhoto, forgetUrls, photoUrl, putPhoto, reserveBox, supp
 import { makeId } from './core/ids.js';
 import { boxSize, cleanPhotos } from './core/photos.js';
 import { zipParts } from './core/zip.js';
-import { buildPhotoManifest, photoEntries, parsePhotoBackup, mergePhotos, photoBackupName, LARGE_BYTES } from './core/photo-backup.js';
+import { buildPhotoManifest, photoEntries, parsePhotoBackup, mergePhotos, photoBackupName, LARGE_BYTES, photoCountKey } from './core/photo-backup.js';
 import { getPhoto, hasPhoto } from './photo-store.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -300,8 +300,7 @@ export function renderPhotoBackup(ctx) {
   const photos = cleanPhotos(ctx.trip().photos);
   const bytes = photos.reduce((n, p) => n + (Number.isFinite(p.bytes) ? p.bytes : 0), 0);
   const size = formatBytes(Math.round(bytes * 1.1), ctx.fmtLocale);
-  slot.textContent = !photos.length ? ctx.t('photoBackup.sizeNone')
-    : interpolate(ctx.t(bytes > LARGE_BYTES ? 'photoBackup.big' : 'photoBackup.size'), { n: photos.length, size });
+  slot.textContent = interpolate(ctx.t(photoCountKey(photos.length, bytes)), { n: photos.length, size });
   slot.classList.toggle('is-warn', bytes > LARGE_BYTES);
   $('[data-action="photos-export"]').disabled = !photos.length;
 }

@@ -1,0 +1,73 @@
+{
+ "FILTER": {
+  "result": "PASS",
+  "light": {
+   "position": "sticky",
+   "bg": "rgba(250, 248, 242, 0.76)",
+   "bgImage": "none",
+   "transparent": false,
+   "hitInBar": true,
+   "hit": "SELECT."
+  },
+  "dark": {
+   "position": "sticky",
+   "bg": "rgba(8, 8, 10, 0.72)",
+   "bgImage": "none",
+   "transparent": false,
+   "hitInBar": true,
+   "hit": "SELECT."
+  }
+ },
+ "NOTE": {
+  "result": "PASS",
+  "light": {
+   "text": false,
+   "el": false
+  },
+  "dark": {
+   "text": false,
+   "el": false
+  }
+ },
+ "BAG": {
+  "result": "PASS",
+  "light": [
+   "solid",
+   "solid"
+  ],
+  "dark": [
+   "solid",
+   "solid"
+  ]
+ },
+ "PHOTO1": {
+  "result": "PASS",
+  "line": "תמונה אחת, בערך 1 KB."
+ },
+ "GOLD": {
+  "result": "PASS",
+  "buttons": [
+   {
+    "a": "signin",
+    "primary": true
+   },
+   {
+    "a": "signup",
+    "primary": false
+   },
+   {
+    "a": "share",
+    "primary": false
+   }
+  ]
+ },
+ "WIDTH": {
+  "result": "PASS",
+  "wide": []
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

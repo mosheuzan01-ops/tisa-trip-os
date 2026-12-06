@@ -670,6 +670,11 @@ export function renderCloud(ctx) {
   show('upload', signedIn && !active?.linked && !cloud.sync.restorePending);
   show('delete', signedIn && Boolean(active?.linked) && active.role === 'owner' && !cloud.sync.restorePending);
   show('admin', signedIn && cloud.sync.profile?.role === 'admin');
+  // 1.4.1: one gold button in the row. "Share with a friend" is gold only when "sign in" and "move to account" are not shown.
+  const shareMain = !['signin', 'upload'].some((a) => !$(`[data-cloud="${a}"]`, card)?.hidden);
+  const shareBtn = $('[data-cloud="share"]', card);
+  shareBtn?.classList.toggle('btn-primary', shareMain);
+  shareBtn?.classList.toggle('btn-ghost', !shareMain);
   // 1.1.4: the pending count, for the admin only and only when above 0 (home notice and the "Admin" button)
   const waiting = signedIn && cloud.sync.profile?.role === 'admin' ? badgeCount(cloud.sync.adminPending, cloud.sync.userId) : 0;
   const badge = $('[data-slot="admin-badge"]', card);

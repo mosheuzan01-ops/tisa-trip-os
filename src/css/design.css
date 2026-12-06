@@ -202,7 +202,7 @@ html[data-theme][data-theme] #panel-checklist .filter-bar { background: var(--gr
 html[data-theme][data-theme] #panel-checklist .search-bar input { border: 0; border-bottom: 1.5px solid var(--paper-muted); border-radius: 0; background: transparent; color: var(--paper-ink); }
 html[data-theme][data-theme] #panel-checklist .search-bar input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 html[data-theme][data-theme] #panel-checklist .filter-toggle { color: var(--paper-ink); }
-html[data-theme][data-theme] #panel-checklist .itin-transfers-link { background: var(--grain), var(--paper); color: var(--paper-ink); border: 1px dashed var(--paper-muted); border-radius: 6px 10px 7px 9px; }
+html[data-theme][data-theme] #panel-checklist .itin-transfers-link { background: var(--grain), var(--paper); color: var(--paper-ink); border: 1px solid var(--paper-muted); border-radius: 6px 10px 7px 9px; }
 html[data-theme][data-theme] #panel-checklist .section-title { color: var(--scr-ink); }
 html[data-theme][data-theme] #panel-checklist .btn-primary { background: var(--tick); color: var(--paper); box-shadow: 0 2px 0 var(--c-000000-25); border-color: transparent; }
 html[data-theme="dark"][data-theme][data-theme] #panel-checklist .btn-primary { color: var(--c-1a1206); }
@@ -336,6 +336,6 @@ html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .se
 html[data-theme="light"][data-theme][data-theme][data-theme] #panel-checklist .section-title { color: var(--c-24423a); }
 html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--c-e0a449); color: var(--c-1e1503); }
 html[data-theme="light"][data-theme][data-theme][data-theme] #panel-checklist .btn-primary { background: var(--c-2f4f46); color: var(--c-ffffff); }
-html[data-theme][data-theme][data-theme] #panel-checklist .itin-transfers-link { border-style: dashed; }
+html[data-theme][data-theme][data-theme] #panel-checklist .itin-transfers-link { border-style: solid; }
 html[data-theme][data-theme] body::before { background: var(--p-scrim); }
 html[data-theme] .money-ring circle { stroke-width: 12.9375; }
