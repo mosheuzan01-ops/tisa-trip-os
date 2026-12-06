@@ -346,6 +346,11 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: pa
       const fails = {};
       for (const f of [500, 402, 'network']) {
         await pageA.goto(`${BASE}#/settings`); await pageA.waitForSelector('#panel-settings:not([hidden])');
+        // 1.3.10: start every case fully synced. Before, "before" was sometimes read while a pull was still landing
+        // (S14-6g had just put a newer edit in the cloud), so a case failed about 1 run in 7 under load.
+        const pillNow = await pageA.textContent('[data-slot="cloud-pill-text"]');
+        if (pillNow === 'לא מחובר') await pageA.click('[data-cloud="retry"]');
+        await waitPill(pageA, 'מסונכרן');
         const before = await data(pageA);
         const beforeSync = await pageA.evaluate(() => localStorage.getItem('latisa:sync:v1'));
         fake.fail = f;
