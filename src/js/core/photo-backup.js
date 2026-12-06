@@ -8,6 +8,9 @@ export const PHOTO_FORMAT = 'tisa-photos';
 export const PHOTO_FORMAT_VERSION = 1;
 export const LARGE_BYTES = 100 * 1024 * 1024; // above this the download size is shown as a warning
 
+/** 1.4.1: the locale key for the photo backup size line; one photo is "one photo", not "1 photos". */
+export const photoCountKey = (n, bytes) => (!n ? 'photoBackup.sizeNone'
+  : bytes > LARGE_BYTES ? (n === 1 ? 'photoBackup.bigOne' : 'photoBackup.big') : (n === 1 ? 'photoBackup.sizeOne' : 'photoBackup.size'));
 export const photoBackupName = (now) => `tisa-photos-${now.toISOString().slice(0, 10)}.zip`;
 
 export function buildPhotoManifest(trip, now) {

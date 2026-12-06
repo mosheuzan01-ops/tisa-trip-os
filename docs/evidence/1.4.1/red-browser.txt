@@ -1,0 +1,10 @@
+FAIL  FILTER {"result":"FAIL","light":{"position":"sticky","bg":"rgba(0, 0, 0, 0)","bgImage":"none","transparent":true,"hitInBar":true,"hit":"SELECT."},"dark":{"position":"sticky","bg":"rgba(0, 0, 0, 0)","bgImage":"none","transparent":true,"hitInBar":true,"hit":"SELECT."}}
+FAIL  NOTE {"result":"FAIL","light":{"text":true,"el":true},"dark":{"text":true,"el":true}}
+FAIL  BAG {"result":"FAIL","light":["dashed","dashed"],"dark":["dashed","dashed"]}
+FAIL  AMOUNT {"result":"FAIL","light":{"checked":9,"bad":["total-amount: \"‏20,000 ‏₪\" gap 0.0","money-free: \"‏15,000 ‏₪\" gap 0.0","money-paid: \"‏50 ‏₪\" gap 0.0","money-planned: \"‏0 ‏₪\" gap 0.0","money-committed: \"‏0 ‏₪\" gap 0.0","money-reserved: \"‏4,950 ‏₪\" gap 0.0","money-free-small: \"‏15,000 ‏₪\" gap 0.0","money-total: \"‏20,000 ‏₪\" gap 0.0","exp-amount ltr: \"‏50 ‏₪\" gap 0.0"]},"dark":{"checked":9,"bad":["total-amount: \"‏20,000 ‏₪\" gap 0.0","money-free: \"‏15,000 ‏₪\" gap 0.0","money-paid: \"‏50 ‏₪\" gap 0.0","money-planned: \"‏0 ‏₪\" gap 0.0","money-committed: \"‏0 ‏₪\" gap 0.0","money-reserved: \"‏4,950 ‏₪\" gap 0.0","money-free-small: \"‏15,000 ‏₪\" gap 0.0","money-total: \"‏20,000 ‏₪\" gap 0.0","exp-amount ltr: \"‏50 ‏₪\" gap 0.0"]}}
+FAIL  PHOTO1 {"result":"FAIL","line":"1 תמונות, בערך 1 KB."}
+FAIL  GOLD {"result":"FAIL","buttons":[{"a":"signin","primary":true},{"a":"signup","primary":false},{"a":"share","primary":true}]}
+FAIL  EMPTY {"result":"FAIL","hiddenWhenEmpty":false,"shownWithBudget":true}
+PASS  WIDTH 
+PASS  RUN 
+design-141: 2 PASS, 7 FAIL
