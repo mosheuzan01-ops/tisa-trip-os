@@ -197,3 +197,9 @@ export function storageWarning(estimate) {
 
 /** Stops for the photo dialog's picker, in trip order. */
 export const stopChoices = (trip) => sortStops(cleanStops(trip?.destinations)).map((x) => ({ id: x.id, name: x.name }));
+
+/** 1.3.10: the stored size to reserve for the big image while its file loads, or null when it is not sane. */
+export function boxSize(p) {
+  const ok = (v) => Number.isInteger(v) && v > 0 && v <= MAX_SIDE * 10;
+  return isObj(p) && ok(p.width) && ok(p.height) ? { width: p.width, height: p.height } : null;
+}

@@ -6,9 +6,9 @@ import {
   CAPTION_MAX, dateFromFile, exifDate, groupPhotos, makePhoto, placeOf, removePhoto, stopChoices, storageWarning,
   toggleFeatured, updatePhoto, validatePhotoEdit,
 } from './core/photos.js';
-import { compress, deletePhoto, forgetUrls, photoUrl, putPhoto, supported } from './photo-store.js';
+import { compress, deletePhoto, forgetUrls, photoUrl, putPhoto, reserveBox, supported } from './photo-store.js';
 import { makeId } from './core/ids.js';
-import { cleanPhotos } from './core/photos.js';
+import { boxSize, cleanPhotos } from './core/photos.js';
 import { zipParts } from './core/zip.js';
 import { buildPhotoManifest, photoEntries, parsePhotoBackup, mergePhotos, photoBackupName, LARGE_BYTES } from './core/photo-backup.js';
 import { getPhoto, hasPhoto } from './photo-store.js';
@@ -202,7 +202,7 @@ export function setupPhotos(ctx, { wireDialog, showFormErrors }) {
     const btn = document.querySelector(`#${opener?.closest('.panel')?.id ?? 'panel-photos'} [data-photo-id="${CSS.escape(String(current))}"]`);
     (btn ?? (opener?.isConnected ? opener : null) ?? $('[data-action="photo-add"]'))?.focus();
   };
-  wireDialog(dlg, () => { if (!dlgDel.open) restore(); big.removeAttribute('src'); });
+  wireDialog(dlg, () => { if (!dlgDel.open) restore(); big.removeAttribute('src'); reserveBox(big, null); });
   wireDialog(dlgDel, () => restore());
   const errors = (list) => {
     showFormErrors(t, form, list, 'photoErr');
@@ -239,6 +239,7 @@ export function setupPhotos(ctx, { wireDialog, showFormErrors }) {
     describe();
     big.alt = p.caption || '';
     big.removeAttribute('src');
+    reserveBox(big, boxSize(p));
     dlg.showModal();
     const url = await photoUrl(id, 'full').catch(() => null);
     if (current === id && dlg.open) {

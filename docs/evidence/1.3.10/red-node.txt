@@ -1,0 +1,5 @@
+not ok 1 - I1310-1 boxSize returns the stored size of a photo record
+not ok 2 - I1310-2 boxSize returns null for missing, zero, negative, fractional, huge or non-number sizes
+not ok 3 - I1310-3 the photo and document sheets reserve the size before opening and clear it on close
+# pass 0
+# fail 3

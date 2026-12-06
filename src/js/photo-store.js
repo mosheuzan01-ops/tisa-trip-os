@@ -110,3 +110,8 @@ export async function compress(file) {
   if (!full.blob || !thumb.blob) throw new Error('encode');
   return { full: full.blob, thumb: thumb.blob, width: full.width, height: full.height };
 }
+
+/** 1.3.10: give the big image its stored size before the file arrives (so the sheet does not jump), or clear it. */
+export function reserveBox(img, size) {
+  if (size) { img.width = size.width; img.height = size.height; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
+}

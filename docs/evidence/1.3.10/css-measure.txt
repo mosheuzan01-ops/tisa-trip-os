@@ -1,0 +1,7 @@
+1.3.10 CSS measurement (QA gate 2026-12-05, PageSpeed "render-blocking requests, est. 740 ms").
+Playwright, 412x823, slow 4G (150 ms RTT, 1.6 Mbps), CPU x4, gzip, cache off, median of 5 loads:
+  6 CSS files as today      FCP 1184 ms
+  one concatenated file     FCP 1636 ms
+  one concatenated+minified FCP 1448 ms
+Merging is slower (the 6 files download in parallel). Minifying needs a build step, which the project does not have
+(vanilla, no tools). Decision in this PR: no CSS change. Live PageSpeed mobile is already 97 (LCP 1.4 s, CLS 0).
