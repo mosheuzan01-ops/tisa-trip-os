@@ -7,6 +7,9 @@ import { isIsoDate, daysBetween } from './trip.js';
 export const EMERGENCY = 'emergency';
 export const FLIGHT = 'flight'; // stage 13: its plan is set aside in "free" until flight expenses cover it
 export const BASE_CURRENCY = 'ILS';
+/** 1.4.1: Intl's Hebrew amounts carry right-to-left marks; inside a left-to-right figure they move the space away from
+ * the ₪, so the digits touch it ("20,000₪"). A left-to-right figure drops the marks and keeps "20,000 ₪". */
+export const ltrAmount = (text) => text.replace(/\u200f/g, '');
 export const ANCHOR_TOTAL = 'total'; // 1.0.1: budget.anchor when the user typed one total (docs/BUDGET_AND_START.md)
 export const STATUSES = ['paid', 'planned', 'committed'];
 export const METHODS = ['cash', 'card', 'transfer', 'other'];

@@ -5,6 +5,8 @@
 // PHOTO1   settings with one photo: the photo backup line says "תמונה אחת", not "1 תמונות"
 // BAG      lists, light and dark: the two bag links have a solid paper edge, not a dashed one
 // GOLD     settings signed out: one gold (primary) button in the account row ("כניסה"); "שיתוף עם חבר" is quiet
+// EMPTY    budget on a fresh install: the split list (שולם, מתוכנן, ...) is hidden; it shows once a budget is saved
+// AMOUNT   budget, light and dark: every left-to-right figure has a visible gap between the last digit and ₪
 // WIDTH    320, 390 and 1440, light and dark: no sideways scroll on home, budget, lists and settings
 // RUN      no page errors, no request outside the local server
 // Waits for UI state, not fixed sleeps (rule 6). Run 3 times. QA_OUT (default docs/evidence/1.4.1/browser), PORT (8341), RUN.
@@ -40,7 +42,7 @@ const go = async (page, route) => { await page.evaluate((r) => { location.hash =
   const browser = await chromium.launch();
   try {
     const seed = await richState();
-    const filter = {}; const note = {}; const bag = {};
+    const filter = {}; const note = {}; const bag = {}; const amount = {};
     for (const scheme of ['light', 'dark']) {
       const { ctx, page } = await open(browser, base, { seed, route: 'money', scheme });
       // FILTER: scroll until the bar sticks with the pie under it
@@ -55,6 +57,23 @@ const go = async (page, route) => { await page.evaluate((r) => { location.hash =
         return { position: s.position, bg: s.backgroundColor, bgImage: s.backgroundImage.slice(0, 40), transparent, hitInBar: Boolean(hit && bar.contains(hit)), hit: hit && `${hit.tagName}.${hit.className?.baseVal ?? hit.className}` };
       });
       await page.screenshot({ path: path.join(OUT, `money-filter-${scheme}-390-run${RUN}.png`) });
+      // AMOUNT: digit-to-symbol gap in every LTR figure with ₪
+      await page.evaluate(() => scrollTo(0, 0));
+      amount[scheme] = await page.evaluate(() => {
+        const bad = []; let n = 0;
+        for (const e of document.querySelectorAll('#panel-money .ltr')) {
+          if (!e.getClientRects().length) continue;
+          const tn = [...e.childNodes].find((x) => x.nodeType === 3 && x.textContent.includes('₪'));
+          if (!tn) continue;
+          const s = tn.textContent; const i = s.indexOf('₪'); let d = -1; for (let k = 0; k < s.length; k++) if (/\d/.test(s[k])) d = k;
+          if (d < 0) continue;
+          const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); const sh = r.getBoundingClientRect();
+          r.setStart(tn, d); r.setEnd(tn, d + 1); const dg = r.getBoundingClientRect(); n += 1;
+          const gap = Math.min(Math.abs(sh.left - dg.right), Math.abs(dg.left - sh.right));
+          if (gap < 2) bad.push(`${e.dataset.slot || e.className}: "${s}" gap ${gap.toFixed(1)}`);
+        }
+        return { checked: n, bad };
+      });
       await go(page, 'home');
       note[scheme] = await page.evaluate(() => ({ text: document.querySelector('#panel-home').innerText.includes('בגרסה עתידית'), el: Boolean(document.querySelector('#panel-home .tools-note')) }));
       await go(page, 'checklist');
@@ -64,6 +83,7 @@ const go = async (page, route) => { await page.evaluate((r) => { location.hash =
     pass('FILTER', ['light', 'dark'].every((k) => filter[k].position === 'sticky' && !filter[k].transparent && filter[k].hitInBar), filter);
     pass('NOTE', ['light', 'dark'].every((k) => !note[k].text && !note[k].el), note);
     pass('BAG', ['light', 'dark'].every((k) => bag[k].length === 2 && bag[k].every((s) => s === 'solid')), bag);
+    pass('AMOUNT', ['light', 'dark'].every((k) => amount[k].checked >= 8 && amount[k].bad.length === 0), amount);
 
     // PHOTO1 + GOLD (settings, the sample trip has one photo record; signed out)
     {
@@ -75,6 +95,19 @@ const go = async (page, route) => { await page.evaluate((r) => { location.hash =
       const primaries = gold.filter((b) => b.primary).map((b) => b.a);
       pass('GOLD', primaries.length === 1 && primaries[0] === 'signin' && gold.some((b) => b.a === 'share'), { buttons: gold });
       await page.screenshot({ path: path.join(OUT, `settings-light-390-run${RUN}.png`) });
+      await ctx.close();
+    }
+
+    // EMPTY: fresh install, then save a budget
+    {
+      const { ctx, page } = await open(browser, base, { route: 'money' });
+      const before = await page.$eval('.money-split', (e) => !e.getClientRects().length);
+      await page.screenshot({ path: path.join(OUT, `money-empty-light-390-run${RUN}.png`) });
+      await page.fill('[data-form="total"] [name="total"]', '15000');
+      await page.click('[data-form="total"] [type="submit"]');
+      await page.waitForSelector('[data-slot="total-show"]:not([hidden])');
+      const after = await page.$eval('.money-split', (e) => e.getClientRects().length > 0);
+      pass('EMPTY', before && after, { hiddenWhenEmpty: before, shownWithBudget: after });
       await ctx.close();
     }
 

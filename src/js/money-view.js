@@ -9,7 +9,7 @@ import {
   dailyAllowance, filterExpenses, pieSlices, convertAll, atmCost, affordability, toCsv, stampRates,
   dailyBase, moveBetween, renameCategory, categoryLabel, visibleCategories, CATEGORY_NAME_MAX,
   parseWholeShekels, setTotal, suggestSplit, applySuggestion, withProfile, fxApprox,
-  ringShare, expenseDefaults,
+  ringShare, expenseDefaults, ltrAmount,
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
@@ -103,6 +103,7 @@ export function renderMoney(ctx) {
   const m = moneyState(ctx);
   const s = m.summary;
   const fm = (minor) => formatMinor(minor, BASE_CURRENCY, fmtLocale);
+  const fmLtr = (minor) => ltrAmount(fm(minor)); // 1.4.1: the left-to-right figures on this screen
 
   // Home: "left for today" under the clock
   const home = $('[data-slot="today-money"]');
@@ -121,7 +122,7 @@ export function renderMoney(ctx) {
   }
 
   // Hero
-  $('[data-slot="money-free"]').textContent = s.hasBudget ? fm(s.freeMinor) : '—';
+  $('[data-slot="money-free"]').textContent = s.hasBudget ? fmLtr(s.freeMinor) : '—';
   $('[data-slot="money-free"]').classList.toggle('is-over', s.freeMinor < 0);
   // PR #56: the ring's arc, paid / running budget; its caption says the same in words.
   const share = s.hasBudget ? ringShare(s.paidMinor, s.totalMinor) : null;
@@ -141,12 +142,12 @@ export function renderMoney(ctx) {
   today.textContent = s.unconvertible ? interpolate(t('money.unconvertible'), { cur: s.unconvertible }) : dailyText(ctx, m);
   if (!s.unconvertible && s.hasBudget && (m.daily.kind === 'ok' || m.daily.kind === 'over')) today.append(tipButton(t, 'today'));
   today.dataset.kind = s.hasBudget ? m.daily.kind : 'none';
-  for (const k of ['paid', 'planned', 'committed']) $(`[data-slot="money-${k}"]`).textContent = fm(s[`${k}Minor`]);
-  $('[data-slot="money-free-small"]').textContent = fm(s.freeMinor);
+  for (const k of ['paid', 'planned', 'committed']) $(`[data-slot="money-${k}"]`).textContent = fmLtr(s[`${k}Minor`]);
+  $('[data-slot="money-free-small"]').textContent = fmLtr(s.freeMinor);
   // Stage 13: the money planned for the flight, kept out of "free" until flight expenses cover it (docs/BUDGET_AND_START.md).
   $('[data-slot="money-reserved-row"]').hidden = !(s.hasBudget && s.flightReserveMinor > 0);
-  $('[data-slot="money-reserved"]').textContent = fm(s.flightReserveMinor);
-  $('[data-slot="money-total"]').textContent = fm(s.totalMinor);
+  $('[data-slot="money-reserved"]').textContent = fmLtr(s.flightReserveMinor);
+  $('[data-slot="money-total"]').textContent = fmLtr(s.totalMinor);
   // 1.0.1: the total field (not while it is being typed in), its dollars and baht, and the emergency fund inside the total.
   const totalInput = $('[data-form="total"] [name="total"]');
   if (totalInput && document.activeElement !== totalInput) totalInput.value = s.hasBudget ? wholeShekels(s.totalMinor) : '';
@@ -155,7 +156,7 @@ export function renderMoney(ctx) {
   const editing = totalEditing || !s.hasBudget;
   $('[data-slot="total-show"]').hidden = editing;
   $('[data-form="total"]').hidden = !editing;
-  $('[data-slot="total-amount"]').textContent = s.hasBudget ? fm(s.totalMinor) : '';
+  $('[data-slot="total-amount"]').textContent = s.hasBudget ? fmLtr(s.totalMinor) : '';
   $('[data-slot="total-show-fx"]').textContent = s.hasBudget ? fxText(ctx, s.totalMinor, m.rates) : '';
   if (!moneyRendered) {
     moneyRendered = true;
@@ -166,7 +167,7 @@ export function renderMoney(ctx) {
   }
   refit();
   $('[data-slot="money-emheld-row"]').hidden = !(s.anchored && s.emergencyHeldMinor > 0);
-  $('[data-slot="money-emheld"]').textContent = fm(s.emergencyHeldMinor);
+  $('[data-slot="money-emheld"]').textContent = fmLtr(s.emergencyHeldMinor);
   $('[data-slot="money-estimate"]').hidden = !m.trip.budget?.estimate;
   // 9.0b: daily base (budget without the flight / trip dates), the counts, and the emergency fund kept apart.
   const dates = tripDates(m.trip);
@@ -198,6 +199,8 @@ export function renderMoney(ctx) {
     return seg;
   }));
   bar.hidden = whole === 0;
+  // 1.4.1: a fresh budget screen (no budget and no amount at all) shows no list of zeros under the ring.
+  $('#panel-money .money-split').hidden = !s.hasBudget && whole === 0;
 
   // 1.0.1 "details": what is left to split of the total, and the suggested split (shown only; saved on "approve").
   const unalloc = $('[data-slot="money-unallocated"]');
@@ -214,7 +217,7 @@ export function renderMoney(ctx) {
     const shown = visibleCategories(m.trip.budget, m.expenses, Object.keys(sug)).filter((id) => sug[id] > 0);
     $('[data-slot="suggest-list"]').replaceChildren(...shown.map((id) => {
       const li = el('li');
-      const amount = el('b', 'ltr', fm(sug[id]));
+      const amount = el('b', 'ltr', ltrAmount(fm(sug[id])));
       amount.dataset.suggest = id;
       li.append(el('span', '', catName(ctx, id)), amount);
       return li;
@@ -320,7 +323,7 @@ export function renderMoney(ctx) {
     const li = el('li', `exp surface c-${catIndex(ctx, e.category)}`);
     li.dataset.id = e.id;
     const top = el('div', 'exp-top');
-    const amount = el('span', 'exp-amount ltr', formatMinor(e.amountMinor, e.currency, fmtLocale));
+    const amount = el('span', 'exp-amount ltr', ltrAmount(formatMinor(e.amountMinor, e.currency, fmtLocale)));
     top.append(el('span', 'cat-dot'), el('span', 'exp-name', name), amount);
     const meta = el('p', 'exp-meta');
     meta.append(
@@ -332,7 +335,7 @@ export function renderMoney(ctx) {
       const where = stopNameFor(m.trip, e.destinationId);
       if (where) meta.append(el('span', where.archived ? 'muted' : '', where.archived ? interpolate(t('exp.stopArchived'), { name: where.name }) : where.name));
     }
-    if (e.currency !== BASE_CURRENCY) meta.append(el('span', 'ltr', fm(e.baseMinor)));
+    if (e.currency !== BASE_CURRENCY) meta.append(el('span', 'ltr', ltrAmount(fm(e.baseMinor))));
     li.append(top, meta);
     if (e.note) li.append(el('p', 'exp-note', e.note));
     const actions = el('div', 'stop-actions');
@@ -432,7 +435,7 @@ function renderTools(ctx, m = moneyState(ctx)) {
     sel.value = list.includes(keep) ? keep : BASE_CURRENCY;
   }
   const rows = convertAll(parseMoney(conv.amount.value), sel.value, m.rates);
-  $('[data-slot="convert-out"]').replaceChildren(...rows.map((r) => el('li', r.currency === sel.value ? 'is-from' : '', formatMinor(r.minor, r.currency, fmtLocale))));
+  $('[data-slot="convert-out"]').replaceChildren(...rows.map((r) => el('li', r.currency === sel.value ? 'is-from' : '', ltrAmount(formatMinor(r.minor, r.currency, fmtLocale)))));
 
   // "Is it worth it?": the price in shekels against free money after planning
   const af = $('[data-form="afford"]');
