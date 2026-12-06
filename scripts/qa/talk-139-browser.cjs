@@ -108,6 +108,9 @@ const fit = (page) => page.evaluate(() => {
       const s1 = await saved(page);
       await page.reload();
       await page.waitForSelector('#panel-home:not([hidden])');
+      // 1.3.10: #panel-home is visible in the static HTML, so also wait for the app to finish booting (the version is
+      // filled in at the end of boot). Before, under load the tile was sometimes read before boot had placed it.
+      await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0);
       const afterReload = await where(page);
       await page.click('.tabbar-list [role="tab"][data-tab="tools"]');
       await page.waitForSelector('#panel-tools:not([hidden])');
