@@ -130,7 +130,7 @@ test('B-7: wiring: new trip and reset use readyTrip; every place that saves date
   const app = readText('src/js/app.js');
   assert.match(app, /status === 'new'[^\n]*readyTrip/);
   assert.match(app, /storage\.reset\(\)[\s\S]{0,300}readyTrip/);
-  assert.equal((app.match(/fillRoute\(/g) ?? []).length, 2, 'home dates sheet and settings dates');
+  assert.equal((app.match(/fillRoute\(/g) ?? []).length, 1, 'ctx.saveTripDates (Settings and "עריכת הטיול"); the home dates sheet was removed in 1.4.3');
   const html = readText('index.html');
   assert.match(html, /name="mode" value="template"/);
   assert.match(html, /data-slot="itin-template-card"/);

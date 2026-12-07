@@ -1,0 +1,138 @@
+{
+  "run": "1",
+  "all": "PASS",
+  "results": {
+    "SHOWN": {
+      "result": "PASS",
+      "v0": {
+        "btnShown": true,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "BODY",
+        "start": "2030-12-20",
+        "end": "2031-01-20",
+        "toast": ""
+      },
+      "dates": [
+        "2030-12-20",
+        "2031-01-20"
+      ]
+    },
+    "CANCEL": {
+      "result": "PASS",
+      "v1": {
+        "btnShown": true,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": true,
+        "focus": "cancel",
+        "start": "2030-12-20",
+        "end": "2031-01-20",
+        "toast": ""
+      },
+      "text": [
+        "לנקות את תאריכי הטיול?",
+        "התאריכים יימחקו מהטיול. התחנות, התקציב ושאר הפרטים נשארים."
+      ],
+      "v2": {
+        "btnShown": true,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "dates-clear-open",
+        "start": "2030-12-20",
+        "end": "2031-01-20",
+        "toast": ""
+      },
+      "v3": {
+        "btnShown": true,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "dates-clear-open",
+        "start": "2030-12-20",
+        "end": "2031-01-20",
+        "toast": ""
+      }
+    },
+    "YES": {
+      "result": "PASS",
+      "v4": {
+        "btnShown": false,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "start",
+        "start": "",
+        "end": "",
+        "toast": "נמחק."
+      },
+      "same": true,
+      "otherSame": true,
+      "changedTop": [
+        "updatedAt"
+      ],
+      "stops": [
+        7,
+        7
+      ],
+      "budget": [
+        1500000,
+        1500000
+      ],
+      "expenses": [
+        1,
+        1
+      ]
+    },
+    "RELOAD": {
+      "result": "PASS",
+      "v5": {
+        "btnShown": false,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "BODY",
+        "start": "",
+        "end": "",
+        "toast": ""
+      }
+    },
+    "GONE": {
+      "result": "PASS",
+      "sheet": false,
+      "form": false,
+      "clear": false
+    },
+    "NEW": {
+      "result": "PASS",
+      "v": {
+        "btnShown": false,
+        "inCard": true,
+        "afterSave": true,
+        "label": "ניקוי התאריכים",
+        "open": false,
+        "focus": "MAIN",
+        "start": "",
+        "end": "",
+        "toast": ""
+      },
+      "dates": [
+        null,
+        null
+      ]
+    },
+    "RUN": {
+      "result": "PASS",
+      "errors": [],
+      "outside": []
+    }
+  }
+}

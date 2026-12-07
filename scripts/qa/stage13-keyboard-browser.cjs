@@ -297,10 +297,8 @@ async function checkDialog(page, id) {
     // are checked with a signed-in user in scripts/qa/stage14-browser.cjs (KEYBOARD-2). The sign-in dialog itself is
     // reached here like any other dialog.
     const AFTER_SIGN_IN = ['dlg-cloud-share', 'dlg-cloud-members', 'dlg-cloud-confirm', 'dlg-cloud-migrate', 'dlg-cloud-admin', 'dlg-cloud-delete'];
-    // 1.4.2: the home dates sheet had one opener, the home setup card, which the owner removed (2026-12-07). Trip dates are
-    // edited in Settings and in "עריכת הטיול". The sheet has no button left (reported to the owner), so it can't be reached.
-    const NO_OPENER = ['dlg-dates'];
-    const notReached = allDialogs.filter((d) => !reached.has(d) && !AFTER_SIGN_IN.includes(d) && !NO_OPENER.includes(d));
+    // 1.4.3: the home dates sheet (#dlg-dates) was removed; "ניקוי התאריכים" in Settings opens #dlg-dates-clear.
+    const notReached = allDialogs.filter((d) => !reached.has(d) && !AFTER_SIGN_IN.includes(d));
     pass('K2 every dialog: focus starts inside, Tab and Shift+Tab stay inside, a visible focus mark, Esc closes, focus goes back to its button',
       problems.length === 0, { problems, reached: [...reached].map(([d, v]) => `${d}: ${v.where}`) });
     pass('K3 every dialog in the app was reached from the keyboard', notReached.length === 0, { notReached, total: allDialogs.length });

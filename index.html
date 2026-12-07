@@ -1118,6 +1118,8 @@
             <p class="sheet-hint" data-i18n="settings.dates.hint">התאריכים נשמרים בטיול.</p>
             <p class="form-error" id="set-dates-error" role="alert"></p>
             <button class="btn btn-primary" type="submit" data-i18n="form.save">שמירה</button>
+            <!-- 1.4.3: the only place to clear the dates; it asks first (#dlg-dates-clear). Hidden when there are no dates. -->
+            <button class="link-btn link-btn-calm" type="button" data-action="dates-clear-open" data-i18n="form.clearDates" hidden>ניקוי התאריכים</button>
           </form>
         </section>
 
@@ -1326,22 +1328,17 @@
       </div>
     </dialog>
 
-    <!-- Trip setup dialogs (data stays on this device) -->
-    <dialog class="sheet dmetal" id="dlg-dates" aria-labelledby="dlg-dates-title">
-      <form class="sheet-form" data-form="dates" novalidate>
-        <h2 id="dlg-dates-title" data-i18n="dates.title">תאריכי הטיול</h2>
-        <div class="field-row">
-          <label class="field"><span data-i18n="dates.start">יציאה</span><input class="ltr" type="date" name="start" aria-describedby="dates-error"></label>
-          <label class="field"><span data-i18n="dates.end">חזרה</span><input class="ltr" type="date" name="end" aria-describedby="dates-error"></label>
-        </div>
-        <p class="sheet-hint" data-slot="dates-hint"></p>
-        <p class="form-error" id="dates-error" role="alert" data-slot="dates-error"></p>
+    <!-- Trip setup dialogs (data stays on this device). 1.4.3: the home dates sheet was removed; dates live in Settings. -->
+    <!-- 1.4.3: "ניקוי התאריכים" from Settings, only after a yes. Stops, budget and the rest stay. -->
+    <dialog class="sheet dmetal" id="dlg-dates-clear" aria-labelledby="dlg-dates-clear-title" aria-describedby="dlg-dates-clear-text">
+      <div class="sheet-form">
+        <h2 id="dlg-dates-clear-title" data-i18n="datesClear.title">לנקות את תאריכי הטיול?</h2>
+        <p class="sheet-hint" id="dlg-dates-clear-text" data-i18n="datesClear.text">התאריכים יימחקו מהטיול. התחנות, התקציב ושאר הפרטים נשארים.</p>
         <div class="sheet-actions">
-          <button class="btn metal-btn" type="submit" data-i18n="form.save">שמירה</button>
+          <button class="btn metal-btn btn-danger-solid" type="button" data-action="dates-clear-yes" data-i18n="form.clearDates">ניקוי התאריכים</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
         </div>
-        <button class="link-btn" type="button" data-clear="dates" data-i18n="form.clearDates" hidden>ניקוי התאריכים</button>
-      </form>
+      </div>
     </dialog>
 
     <dialog class="sheet dmetal" id="dlg-budget" aria-labelledby="dlg-budget-title">

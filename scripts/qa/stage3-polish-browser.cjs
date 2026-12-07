@@ -102,7 +102,6 @@ async function seeded(browser, when, bag) {
     await page.click('#onboarding [data-ob="dates-save"]');
     await page.waitForSelector('#dlg-replan[open]', { timeout: 5000 }).catch(() => {});
     const fromHome = await isOpen(page, '#dlg-replan');
-    const datesSheetClosed = !(await isOpen(page, '#dlg-dates'));
     if (fromHome) { await page.check('#dlg-replan input[value="datesOnly"]'); await page.click('#dlg-replan [data-slot="replan-save"]'); }
     await sleep(200);
     const afterHome = await stored(page);
@@ -125,10 +124,10 @@ async function seeded(browser, when, bag) {
     pass('S3-13', opened && prefilled.join() === '2026-12-08,2027-01-06' && rows === 11 && note.length > 0
       && notSavedYet === '2026-12-05' && afterCancel.startDate === '2026-12-05' && afterCancel.destinations[0].startDate === '2026-12-05' && settingsField === '2026-12-05'
       && afterYes.startDate === '2026-12-08' && afterYes.destinations.find((d) => d.name === 'בנגקוק').startDate === '2026-12-08'
-      && fromHome && datesSheetClosed && afterHome.startDate === '2026-12-09' && afterHome.destinations[0].startDate === '2026-12-08'
+      && fromHome && afterHome.startDate === '2026-12-09' && afterHome.destinations[0].startDate === '2026-12-08'
       && !plain.replanOpened && plain.saved === '2026-12-05',
     { opened, prefilled, rows, note, notSavedYet, afterCancel: [afterCancel.startDate, afterCancel.destinations[0]?.startDate], settingsField,
-      afterYes: [afterYes.startDate, afterYes.destinations[0]?.startDate], fromHome, datesSheetClosed, afterHome: [afterHome.startDate, afterHome.destinations[0]?.startDate], plain });
+      afterYes: [afterYes.startDate, afterYes.destinations[0]?.startDate], fromHome, afterHome: [afterHome.startDate, afterHome.destinations[0]?.startDate], plain });
   }
 
   pass('no errors', errors.length === 0, { errors });

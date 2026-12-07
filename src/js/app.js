@@ -4,7 +4,7 @@ import { loadConfig, loadLocale, loadCountry, loadCountryInfo, loadPacking } fro
 import { createTranslator, resolveLocale, interpolate } from './core/i18n.js';
 import { buildTitle, validateCountry } from './core/country.js';
 import {
-  todayIn, tripStatus, validateDates, setupProgress,
+  todayIn, tripStatus, validateDates, setupProgress, clearTripDates,
 } from './core/trip.js';
 import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
 import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
@@ -395,32 +395,26 @@ function wireDialog(dlg, onClose) {
 }
 
 function setupSheets(ctx) {
-  const { t, locale, country, config } = ctx;
-  const city = country.timeZoneCity?.[locale] ?? country.timeZone;
-  for (const el of $$('[data-slot="dates-hint"]')) el.textContent = interpolate(t('dates.hint'), { city });
+  const { t } = ctx;
 
-
-  const sheets = { dates: $('#dlg-dates'), budget: $('#dlg-budget') };
+  // 1.4.3: the home dates sheet was removed (its only opener, the "הקמת הטיול" card, went in 1.4.2). Trip dates are
+  // set and cleared in Settings and in "עריכת הטיול".
+  const sheets = { budget: $('#dlg-budget') };
   let opener = null;
 
   function open(name, from) {
-    if (name === 'dates' && ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; } // Stage 14: shared trip, owner only
     opener = from ?? document.activeElement;
     const dlg = sheets[name];
     const form = dlg.querySelector('form');
     const view = tripView(ctx);
     form.reset();
     showFormErrors(t, form, []);
-    if (name === 'dates' && view.dates) {
-      form.start.value = view.dates.start;
-      form.end.value = view.dates.end;
-    }
     if (name === 'budget') { // 1.0.1: one total in whole shekels; dollars and baht shown small under it
       const total = view.money.hasBudget ? view.money.totalMinor : null;
       form.amount.value = wholeShekels(total);
       $('[data-slot="budget-fx"]').textContent = fxText(ctx, total, moneyState(ctx).rates);
     }
-    dlg.querySelector('[data-clear]').hidden = !(name === 'budget' ? view.homeTotal : view.dates);
+    dlg.querySelector('[data-clear]').hidden = !view.homeTotal;
     dlg.showModal();
     form.querySelector('input').focus();
   }
@@ -432,23 +426,6 @@ function setupSheets(ctx) {
     dlg.close();
     ctx.toast(result?.ok ? message : 'form.saveFailed');
   }
-
-  $('[data-form="dates"]').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const dates = { start: form.start.value, end: form.end.value };
-    const errors = validateDates(dates);
-    if (errors.length) { showFormErrors(t, form, errors); return; }
-    if (ctx.needsReplan?.(dates)) { // stops exist: show the before/after first, save only on yes
-      const from = opener;
-      sheets.dates.close();
-      ctx.openReplan(dates, from);
-      return;
-    }
-    let built = 0; // PR B: a trip with no stops gets the suggested route at once
-    commit((s) => { const trip = s.trips[s.activeTripId]; trip.startDate = dates.start; trip.endDate = dates.end; built = fillRoute(trip, ctx.pack, ctx.locale, () => makeId()).added; }, sheets.dates, 'toast.saved');
-    if (built) ctx.toast('itin.route.built');
-  });
 
   $('[data-form="budget"]').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -465,13 +442,10 @@ function setupSheets(ctx) {
 
   for (const b of $$('[data-clear]')) {
     b.addEventListener('click', () => {
-      const part = b.dataset.clear;
-      if (part === 'dates' && ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; }
       commit((s) => {
         const trip = s.trips[s.activeTripId];
-        if (part === 'dates') { trip.startDate = null; trip.endDate = null; }
-        if (part === 'budget') { trip.budget.totalMinor = null; trip.budget.currency = 'ILS'; delete trip.budget.anchor; }
-      }, sheets[part], 'toast.cleared');
+        trip.budget.totalMinor = null; trip.budget.currency = 'ILS'; delete trip.budget.anchor;
+      }, sheets[b.dataset.clear], 'toast.cleared');
     });
   }
 
@@ -631,6 +605,7 @@ function renderSettings(ctx) {
     form.start.value = trip.startDate ?? '';
     form.end.value = trip.endDate ?? '';
   }
+  $('[data-action="dates-clear-open"]').hidden = trip.startDate == null && trip.endDate == null; // 1.4.3
   const theme = state.settings.theme ?? 'system';
   for (const r of $$('input[name="theme"]', panel)) r.checked = r.value === theme;
   $('[data-slot="last-backup"]').textContent = state.settings.lastBackupAt
@@ -714,6 +689,25 @@ function setupSettings(ctx) {
       datesForm.start.value = ctx.trip().startDate ?? '';
       datesForm.end.value = ctx.trip().endDate ?? '';
     });
+  });
+  // 1.4.3: "ניקוי התאריכים" (the home dates sheet that held it was removed). Asks first; only the dates go.
+  const dlgDatesClear = $('#dlg-dates-clear');
+  const datesClearBtn = $('[data-action="dates-clear-open"]');
+  wireDialog(dlgDatesClear, () => (datesClearBtn.hidden ? datesForm.start : datesClearBtn).focus());
+  datesClearBtn.addEventListener('click', () => {
+    if (ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; } // Stage 14: only the trip owner
+    dlgDatesClear.showModal();
+    dlgDatesClear.querySelector('[data-close]').focus(); // the safe choice first
+  });
+  $('[data-action="dates-clear-yes"]').addEventListener('click', () => {
+    let cleared = false;
+    const result = ctx.change((s) => { cleared = clearTripDates(s); }, { now: true });
+    datesForm.start.value = ctx.trip().startDate ?? '';
+    datesForm.end.value = ctx.trip().endDate ?? '';
+    showFormErrors(t, datesForm, []);
+    datesClearBtn.hidden = ctx.trip().startDate == null && ctx.trip().endDate == null;
+    dlgDatesClear.close();
+    if (cleared) ctx.toast(result?.ok ? 'toast.cleared' : 'form.saveFailed');
   });
   /** New trip dates, the same way everywhere (Settings, and 1.4.2 "עריכת הטיול"): a trip with stops gets the replan
    *  preview and a yes first; a trip with no stops gets the suggested route at once (PR B). Returns false while waiting. */
