@@ -53,6 +53,16 @@ export function validateDates({ start, end } = {}) {
   return [];
 }
 
+/** 1.4.3: "ניקוי התאריכים" in Settings. Removes the active trip's dates and nothing else (stops, budget and other
+ *  trips stay). Returns false when the trip had no dates, so nothing is saved. */
+export function clearTripDates(state) {
+  const trip = state?.trips?.[state.activeTripId];
+  if (!trip || (trip.startDate == null && trip.endDate == null)) return false;
+  trip.startDate = null;
+  trip.endDate = null;
+  return true;
+}
+
 /** Turn user text such as "12,500.50" into a number; NaN if it is not a usable amount. */
 export function parseAmount(text) {
   const clean = String(text ?? '').replace(/[\s,]/g, '');

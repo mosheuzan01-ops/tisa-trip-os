@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: C-1: clearing removes only the trip dates; stops, budget and every other field stay
+ok 1 - C-1: clearing removes only the trip dates; stops, budget and every other field stay
+  ---
+  duration_ms: 2.888365
+  type: 'test'
+  ...
+# Subtest: C-2: other trips and the rest of the state are not touched
+ok 2 - C-2: other trips and the rest of the state are not touched
+  ---
+  duration_ms: 0.600022
+  type: 'test'
+  ...
+# Subtest: C-3: a trip with no dates reports no change, and a new user still starts with no dates
+ok 3 - C-3: a trip with no dates reports no change, and a new user still starts with no dates
+  ---
+  duration_ms: 0.233142
+  type: 'test'
+  ...
+# Subtest: C-4: the Settings dates card has "ניקוי התאריכים", and it asks first in its own dialog
+ok 4 - C-4: the Settings dates card has "ניקוי התאריכים", and it asks first in its own dialog
+  ---
+  duration_ms: 3.886274
+  type: 'test'
+  ...
+# Subtest: C-5: the old home dates sheet and its open, save and clear code are gone (no dead code)
+ok 5 - C-5: the old home dates sheet and its open, save and clear code are gone (no dead code)
+  ---
+  duration_ms: 1.126548
+  type: 'test'
+  ...
+# Subtest: C-6: the version is 1.4.3 in all three places (rule 18)
+ok 6 - C-6: the version is 1.4.3 in all three places (rule 18)
+  ---
+  duration_ms: 0.165416
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.255974
