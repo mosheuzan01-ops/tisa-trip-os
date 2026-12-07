@@ -82,17 +82,12 @@ function blankBudget(tpl, locale) {
   return { ...b, categoriesMinor: Object.fromEntries(Object.keys(b.categoriesMinor).map((k) => [k, 0])), profileId: null, estimate: false };
 }
 
-/** A new (or reset) trip: the built-in checklist; the shared trip dates and the suggested route (stage 13); and,
+/** A new (or reset) trip: the built-in checklist; the suggested route when the trip already has dates; and,
  *  when it has no budget of its own, the template's categories at 0. A trip with data of its own is left as it is:
  *  own dates keep their own route, own stops are never touched, own budget stays. docs/BUDGET_AND_START.md. */
 export function readyTrip(trip, pack, locale, makeId) {
   readyChecklist(trip, pack, locale, makeId);
-  const d = pack?.defaultTrip;
-  const noDates = !isIsoDate(trip.startDate) && !isIsoDate(trip.endDate);
-  if (noDates && !cleanStops(trip.destinations).length && isIsoDate(d?.start) && isIsoDate(d?.end)) {
-    trip.startDate = d.start;
-    trip.endDate = d.end;
-  }
+  // 1.4.2 (owner, 2026-12-07): no preset dates. A trip with its own dates still gets their route.
   fillRoute(trip, pack, locale, makeId);
   const tpl = pack?.budgetTemplates?.find((x) => x.id === TEMPLATE_ID);
   if (!tpl || hasBudget(trip.budget) || trip.budget?.profileId) return;

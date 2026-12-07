@@ -6,7 +6,7 @@
 // R16 backup reminder (S13-2): not before 7 days, shown at 7 days on the home screen only, gone after a backup
 // R17 the version in settings = package.json = config = sw.js (S13-3)
 // R18 privacy (S13-4): the privacy text in settings is visible, reachable from the keyboard, and says what 1.0.0 does
-// R19 new install (docs/BUDGET_AND_START.md): the shared dates and the route, the checklist, no budget ("—"), no template card
+// R19 new install (1.4.2, owner 2026-12-07: no preset dates and no route): the checklist, no budget ("—"), no template card
 // R20 the 20,000 template as a manual choice: free 15,000 with 5,000 set aside for the flight; a 5,000 flight is taken once
 // R21 layout shift (CLS) under 0.1 on every screen, opened with saved data (owner-approved QA rule, 2026-11-22)
 // Waits for UI state (rule 6). Run 3 times. QA_OUT (default docs/evidence/stage13/browser), PORT (default 8194).
@@ -206,19 +206,26 @@ const pngSize = (buf) => (buf.readUInt32BE(0) === 0x89504e47 ? [buf.readUInt32BE
       await ready(page);
       const st = await stored(page);
       const trip = st.trips[st.activeTripId];
-      const home = await page.evaluate(() => ({ pass: document.querySelector('[data-slot="pass-dates"]').textContent, left: document.querySelector('[data-slot="kpi-left"]').textContent, empty: !document.querySelector('[data-slot="budget-empty"]').hidden }));
+      const home = await page.evaluate(() => ({ passHidden: document.querySelector('[data-slot="pass-dates"]').hidden, left: document.querySelector('[data-slot="kpi-left"]').textContent, empty: !document.querySelector('[data-slot="budget-empty"]').hidden }));
       await go(page, 'itinerary');
       const stops = await page.locator('#panel-itinerary [data-slot="stops"] [data-action="stop-edit"]').count();
       await go(page, 'money');
       const money = await page.evaluate(() => ({ free: document.querySelector('[data-slot="money-free"]').textContent, today: document.querySelector('[data-slot="money-today"]').textContent, card: !document.querySelector('[data-slot="template-card"]').hidden, cats: document.querySelectorAll('#panel-money [data-action="cat-edit"]').length }));
       if (SHOTS) await page.screenshot({ path: `${OUT}/new-install-money-mobile.jpg`, type: 'jpeg', quality: 80 });
       const zero = Object.values(trip.budget.categoriesMinor).every((v) => v === 0);
-      pass('R19 new install: shared dates 20.12.2026-20.1.2027 and the route, the checklist, the category names at 0 ("—", no budget yet), no template card',
-        trip.startDate === '2026-12-20' && trip.endDate === '2027-01-20' && trip.destinations.length > 0 && stops === trip.destinations.length && trip.checklist.length > 0
-        && zero && trip.budget.profileId === null && /20 Dec/.test(home.pass) && home.left === '—' && home.empty && money.free === '—' && /עוד אין תקציב/.test(money.today) && !money.card && money.cats >= 7,
+      pass('R19 new install (1.4.2: no preset dates, no route): the checklist, the category names at 0 ("—", no budget yet), no template card',
+        trip.startDate === null && trip.endDate === null && trip.destinations.length === 0 && stops === 0 && trip.checklist.length > 0
+        && zero && trip.budget.profileId === null && home.passHidden && home.left === '—' && home.empty && money.free === '—' && /עוד אין תקציב/.test(money.today) && !money.card && money.cats >= 7,
         { dates: [trip.startDate, trip.endDate], stops, checklist: trip.checklist.length, zero, home, money });
 
       // ---------- R20: the template as a manual choice, then a flight ----------
+      // 1.4.2: a new install has no dates, so R20 enters sample dates of the same length (32 days) first
+      await go(page, 'settings');
+      await page.fill('[data-form="settings-dates"] [name="start"]', '2030-12-20');
+      await page.fill('[data-form="settings-dates"] [name="end"]', '2031-01-20');
+      await page.click('[data-form="settings-dates"] [type="submit"]');
+      await page.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('tisa:v1')); return s.trips[s.activeTripId].startDate === '2030-12-20'; });
+      await go(page, 'money');
       await openMoneyDetails(page); // 1.0.1: the template is under "details"
       await page.locator('#panel-money [data-action="profile-open"]:visible').click(); // the empty state's button is hidden while the category names show
       await page.waitForSelector('#dlg-profile[open]');
@@ -238,7 +245,7 @@ const pngSize = (buf) => (buf.readUInt32BE(0) === 0x89504e47 ? [buf.readUInt32BE
       await page.selectOption('#dlg-transfer [name="kind"]', 'flight');
       await page.fill('#dlg-transfer [name="from"]', 'א');
       await page.fill('#dlg-transfer [name="to"]', 'ב');
-      await page.fill('#dlg-transfer [name="date"]', '2026-12-20');
+      await page.fill('#dlg-transfer [name="date"]', '2030-12-20');
       await page.fill('#dlg-transfer [name="price"]', '5000');
       await page.selectOption('#dlg-transfer [name="currency"]', 'ILS');
       await page.click('#dlg-transfer [type="submit"]');

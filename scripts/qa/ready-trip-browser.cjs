@@ -1,4 +1,5 @@
 // Pre-stage-10, PR B: a new trip comes with the plan20k budget and, once dates are entered, the suggested route.
+// 1.4.2 (owner, 2026-12-07): a fresh install has no preset dates and no route, so T1 checks that. Before that,
 // Stage 13 (owner, 2026-11-22, docs/BUDGET_AND_START.md): T1 and O now check the new start (the shared dates and the
 // route, no budget amounts); T3 starts from a trip with no dates (lib/blank-trip.cjs), as an older version left it.
 // An existing route is rebuilt from the template only after a preview and a yes; the old route goes to the archive.
@@ -81,13 +82,13 @@ async function shots(browser, label) {
     return;
   }
   try {
-    // ---------- T1: a fresh install: the shared dates and the route, the template categories at 0 ----------
+    // ---------- T1: a fresh install: no dates and no route (1.4.2, owner 2026-12-07: no preset dates), the template categories at 0 ----------
     const a = await open(browser, null, 'money');
     const t1 = await trip(a.page);
     const free = await a.page.locator('[data-slot="money-free"]').textContent();
-    pass('T1 fresh install: no budget of its own (template categories at 0, "—"), no template card; the shared dates and their route',
+    pass('T1 fresh install: no budget of its own (template categories at 0, "—"), no template card; no preset dates and no route (1.4.2)',
       t1?.budget.profileId === null && sum(t1.budget.categoriesMinor) === 0 && 'flight' in t1.budget.categoriesMinor && free === '—'
-      && !(await visible(a.page, '[data-slot="template-card"]')) && t1.startDate === '2026-12-20' && t1.endDate === '2027-01-20' && t1.destinations.length >= 5,
+      && !(await visible(a.page, '[data-slot="template-card"]')) && t1.startDate === null && t1.endDate === null && t1.destinations.length === 0,
       { profile: t1?.budget.profileId ?? null, total: t1 ? sum(t1.budget.categoriesMinor) : null, free, dates: [t1?.startDate, t1?.endDate], stops: t1?.destinations.length });
     pass('T2 390px: no sideways scroll on the money screen', !(await hScroll(a.page)));
     if (SHOTS) await a.page.screenshot({ path: `${OUT}/after-fresh-money-mobile.png`, fullPage: true });

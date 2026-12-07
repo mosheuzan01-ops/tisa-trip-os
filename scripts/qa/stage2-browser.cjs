@@ -185,7 +185,7 @@ async function datesOnlyIfAsked(page) {
       disabledAtStart, disabledWrong, offersBackup, enabledRight, afterReset,
     };
     pass('B14', /^tisa-backup-\d{4}-\d{2}-\d{2}\.json$/.test(fileName) && backup.format === 'tisa-backup' && b14.cancelKeptData && imported.startDate === '2026-12-05'
-      && brokenError.length > 0 && brokenDialog === 0 && b14.brokenKeptData && disabledAtStart && disabledWrong && offersBackup && enabledRight && afterReset.start === '2026-12-20' && afterReset.trips === 1, b14); // stage 13: a reset starts from the shared dates
+      && brokenError.length > 0 && brokenDialog === 0 && b14.brokenKeptData && disabledAtStart && disabledWrong && offersBackup && enabledRight && afterReset.start === null && afterReset.trips === 1, b14); // 1.4.2: a reset starts with no preset dates (stage 13 had shared dates)
 
     pass('B19', bag.errors.length === 0 && bag.external.length === 0 && Object.values(nav).every((n) => !n.hscroll)
       && (await page.evaluate(() => document.documentElement.dir === 'rtl' && document.documentElement.lang === 'he')), { errors: bag.errors, external: bag.external, failed: bag.failed });

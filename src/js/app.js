@@ -9,6 +9,7 @@ import {
 import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
 import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
 import { readyTrip, fillRoute } from './core/template.js';
+import { startOnboarding } from './core/onboarding.js';
 import { dataSummary } from './core/device-data.js';
 import { exportBackup, parseBackup, backupFileName } from './core/backup.js';
 import { makeId } from './core/ids.js';
@@ -159,7 +160,8 @@ async function boot() {
   // Pre-stage-10 PR A (owner, 2026-11-21): a new trip comes with the built-in checklist, saved at once so a reload
   // keeps the same items (and ticks). Old data is never filled here: the lists screen offers what is missing.
   // PR B: and the plan20k budget; the route follows as soon as the trip dates are entered (fillRoute).
-  if (loaded.status === 'new') { readyTrip(ctx.trip(), pack, locale, () => makeId()); ctx.lastSave = storage.save(ctx.state); }
+  // 1.4.2: a new install starts the first-run setup (no preset dates; core/onboarding.js).
+  if (loaded.status === 'new') { readyTrip(ctx.trip(), pack, locale, () => makeId()); startOnboarding(ctx.state); ctx.lastSave = storage.save(ctx.state); }
   if (loaded.status === 'new' || loaded.status === 'migrated') requestPersistence().then(() => renderSettings(ctx));
 
   setupTheme(ctx);
@@ -794,6 +796,7 @@ function setupSettings(ctx) {
     if (resetInput.value.trim() !== word) return;
     const { state } = ctx.storage.reset();
     readyTrip(state.trips[state.activeTripId], ctx.pack, ctx.locale, () => makeId());
+    startOnboarding(state); // 1.4.2 (owner, 2026-12-07): a fresh start shows the first-run setup again
     const result = ctx.storage.save(state);
     ctx.state = state;
     ctx.status = 'ok';

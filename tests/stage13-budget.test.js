@@ -45,14 +45,14 @@ test('NB-2 a new trip does not get the "switch to the template" card (it is for 
   assert.ok(TH.budgetTemplates.some((x) => x.id === TEMPLATE_ID), 'the 20,000 template is still in the pack');
 });
 
-test('NB-3 a new trip starts with the shared trip dates and the suggested route, and the built-in checklist', () => {
+// 1.4.2 (owner, 2026-12-07): NB-3 changed by decision. A new trip has NO preset dates and no route; the user picks
+// dates in the first-run setup (tests/onboarding-142.test.js). The built-in checklist is still ready.
+test('NB-3 a new trip starts with no preset dates and no route, and the built-in checklist', () => {
   const trip = fresh();
-  assert.deepEqual(TH.defaultTrip, { start: '2026-12-20', end: '2027-01-20' });
-  assert.equal(trip.startDate, '2026-12-20');
-  assert.equal(trip.endDate, '2027-01-20');
-  const plan = planRoute('2026-12-20', '2027-01-20', TH.routeTemplate, 'he', idGen('x'));
-  assert.deepEqual(trip.destinations.map((d) => [d.name, d.startDate, d.endDate]), plan.stops.map((d) => [d.name, d.startDate, d.endDate]));
-  assert.ok(trip.destinations.length > 0);
+  assert.equal('defaultTrip' in TH, false);
+  assert.equal(trip.startDate, null);
+  assert.equal(trip.endDate, null);
+  assert.equal(trip.destinations.length, 0);
   assert.ok(trip.checklist.length > 0);
 });
 

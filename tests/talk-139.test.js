@@ -182,7 +182,7 @@ test('T139-14 the new files work offline: the service worker precaches them', ()
 });
 
 test('T139-15 the version did not change in PR 2; it rose to 1.3.9 in the last PR (pinned by A139-9)', () => {
-  assert.equal(readJson('package.json').version, '1.4.1');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.1');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.1';/);
+  assert.equal(readJson('package.json').version, '1.4.2');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.2');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.2';/);
 });

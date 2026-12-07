@@ -237,8 +237,8 @@ async function addExpense(page, o) {
     const after = await trip(page);
     fs.unlinkSync(file);
     const same = (k) => JSON.stringify(before[k]) === JSON.stringify(after[k]);
-    // Stage 13: a reset now starts from the shared dates and their route (docs/BUDGET_AND_START.md), not from 0 stops.
-    pass('S4-9', wiped.expenses.length === 0 && wiped.startDate === '2026-12-20' && wiped.destinations.every((x) => x.suggested) && ['destinations', 'budget', 'rates', 'expenses'].every(same) && after.destinations.length === 11 && after.expenses.length === 5,
+    // 1.4.2 (owner 2026-12-07): a reset starts with no preset dates and no route (stage 13 had shared dates and a route).
+    pass('S4-9', wiped.expenses.length === 0 && wiped.startDate === null && wiped.destinations.length === 0 && ['destinations', 'budget', 'rates', 'expenses'].every(same) && after.destinations.length === 11 && after.expenses.length === 5,
       { wiped: { expenses: wiped.expenses.length, destinations: wiped.destinations.length }, same: Object.fromEntries(['destinations', 'budget', 'rates', 'expenses'].map((k) => [k, same(k)])) });
     await ctx.close();
   }
