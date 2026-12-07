@@ -23,7 +23,8 @@ const sum = (o) => Object.values(o).reduce((s, v) => s + v, 0);
 
 // Stage 13 (owner, 2026-11-22, docs/BUDGET_AND_START.md): B-1 now checks the new start. The 20,000 template is no
 // longer the default (each user enters their own budget) and a new trip starts with the shared dates and the route.
-test('B-1: a new trip gets the full checklist, the template categories at 0 (no budget yet), the shared dates and the route', () => {
+// 1.4.2 (owner, 2026-12-07): no preset dates any more, so no route until the user picks dates.
+test('B-1: a new trip gets the full checklist, the template categories at 0 (no budget yet), and no preset dates or route', () => {
   const trip = fresh();
   readyTrip(trip, TH, 'he', idGen('r'));
   assert.equal(trip.budget.profileId, null);
@@ -34,9 +35,9 @@ test('B-1: a new trip gets the full checklist, the template categories at 0 (no 
   assert.equal(trip.templateOffer, 'new', 'no "switch to the template" card for a trip that started in this version');
   assert.equal(trip.checklist.length, TH.checklistBuiltin.length);
   assert.ok(trip.checklist.every((x) => !x.done));
-  assert.equal(trip.startDate, TH.defaultTrip.start);
-  assert.equal(trip.endDate, TH.defaultTrip.end);
-  assert.ok(trip.destinations.length > 0, 'the route for the shared dates');
+  assert.equal(trip.startDate, null);
+  assert.equal(trip.endDate, null);
+  assert.equal(trip.destinations.length, 0, 'no route before the user picks dates');
 });
 
 test('B-2: a trip with its own budget keeps it; readyTrip twice changes nothing', () => {

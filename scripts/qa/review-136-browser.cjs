@@ -1,7 +1,7 @@
 // 1.3.6 browser checks: the five fixes of the 2026-12-02 product review (sample data only, rule 16; no network beyond
-// the local server). Fresh install = the app as a new phone sees it (shared dates, no budget yet).
-// SETUP     home "הקמת הטיול": the gold (primary) button is the next step still open. A new install has dates and no
-//           budget, so "הגדירו תקציב" is gold and "עריכת תאריכים" is the quiet one. Once both are done, dates is gold again
+// the local server). Fresh install = the app as a new phone sees it (1.4.2: no dates and no budget yet).
+// SETUP     home "הקמת הטיול": the gold (primary) button is the next step still open. 1.4.2: a new install has no dates
+//           and no budget, so the dates button is gold and the budget one is quiet; after a budget, dates stays gold
 // NOBUDGET  home today card without a budget: no "בבית" (we are on home), and a button "להגדרת תקציב" opens the budget
 //           sheet. The budget screen's line points to the card above it, also without "בבית"
 // EXPENSE   a new expense starts with the category and currency of the last expense added (not always "טיסה" and ₪);
@@ -64,7 +64,8 @@ const isGold = (page, step) => page.$eval(`[data-step="${step}"]`, (b) => b.clas
       }
       const afterDatesGold = await isGold(page, 'dates');
       const afterBtnShown = await btn.isVisible().catch(() => false);
-      pass('SETUP', budgetGold && !datesGold && afterDatesGold, { budgetGold, datesGold, afterBothDoneDatesGold: afterDatesGold });
+      pass('SETUP', datesGold && !budgetGold && afterDatesGold, // 1.4.2: a new install has no dates, so dates is the first open step
+        { budgetGold, datesGold, afterBothDoneDatesGold: afterDatesGold });
       await ctx.close();
       const m = await open(browser, base, { route: 'money' });
       const moneyText = await m.page.textContent('[data-slot="money-today"]');

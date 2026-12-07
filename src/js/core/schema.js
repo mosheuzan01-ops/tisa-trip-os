@@ -4,6 +4,7 @@ import { isIsoDate, daysBetween } from './trip.js';
 import { toMinor } from './money.js';
 import { TALK_PLACES } from './talk-place.js';
 import { emptyEntry, isValidEntry } from './trip-docs.js';
+import { validateOnboarding } from './onboarding.js';
 
 export const SCHEMA_VERSION = 10;
 export const DEFAULT_QUESTION_LIMIT = 50;
@@ -67,6 +68,7 @@ export function validateState(state) {
     if (s.lastBackupAt !== null && typeof s.lastBackupAt !== 'string') errors.push('settings.lastBackupAt');
     if (!Number.isInteger(s.assistantQuestionLimit) || s.assistantQuestionLimit < 0) errors.push('settings.assistantQuestionLimit');
     if (!TALK_PLACES.includes(s.travelTalkPlace)) errors.push('settings.travelTalkPlace');
+    for (const e of validateOnboarding(s.onboarding)) errors.push(`settings.${e}`); // 1.4.2: optional; missing = done
   }
   if (!isObj(state.trips)) return [...errors, 'trips'];
   if (!(state.activeTripId in state.trips)) errors.push('activeTripId');
