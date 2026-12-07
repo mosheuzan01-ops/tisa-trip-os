@@ -6,6 +6,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage2'); // re-runs can write elsewhere
@@ -54,6 +55,7 @@ async function datesOnlyIfAsked(page) {
   // ---------- B11, B12, B13, B14, B19, B20 ----------
   {
     const ctx = await browser.newContext({ ...VIEW, acceptDownloads: true, serviceWorkers: 'block' });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     const bag = { errors: [], failed: [], external: [] };
     watch(page, bag);
@@ -195,6 +197,7 @@ async function datesOnlyIfAsked(page) {
   // ---------- Stage 1 data moves to the new format in a real browser; corrupt data is kept ----------
   {
     const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block' });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     const bag = { errors: [], failed: [], external: [] };
     watch(page, bag);
@@ -229,6 +232,7 @@ async function datesOnlyIfAsked(page) {
   // ---------- B15: localStorage blocked ----------
   {
     const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block' });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     const bag = { errors: [], failed: [], external: [] };
     watch(page, bag);
@@ -254,6 +258,7 @@ async function datesOnlyIfAsked(page) {
   // ---------- B16 offline, B18 install ----------
   {
     const ctx = await browser.newContext({ ...VIEW });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     await page.goto(base);
     await ready(page);
@@ -268,6 +273,7 @@ async function datesOnlyIfAsked(page) {
   {
     // A separate context for offline: a CDP session in the same context keeps navigator.onLine at true.
     const ctx = await browser.newContext({ ...VIEW });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     await page.goto(base);
     await ready(page);
@@ -307,6 +313,7 @@ async function datesOnlyIfAsked(page) {
     await sleep(600);
     const url = 'http://127.0.0.1:8092/';
     const ctx = await browser.newContext({ ...VIEW });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     const bag = { errors: [], failed: [], external: [] };
     watch(page, bag);

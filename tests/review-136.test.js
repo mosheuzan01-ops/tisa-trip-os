@@ -30,7 +30,9 @@ test('R136-1 the setup card picks its gold button from the open steps', async ()
   assert.equal(trip.nextSetupStep({ dates: true, budget: false }), 'budget');
   assert.equal(trip.nextSetupStep({ dates: false, budget: true }), 'dates');
   assert.equal(trip.nextSetupStep({ dates: true, budget: true }), 'dates'); // all done: the card looks as it did
-  assert.match(readText('src/js/app.js'), /nextSetupStep\(progress\)/);
+  // 1.4.2 (owner, 2026-12-07): the "הקמת הטיול" card was removed from home, so app.js no longer draws it
+  // (tests/onboarding-entry-142.test.js E-6). The pure helper stays, tested above.
+  assert.doesNotMatch(readText('index.html'), /class="card setup/);
 });
 
 test('R136-2 no budget: the copy never sends you "home" and home has a button to the budget sheet', () => {

@@ -113,3 +113,12 @@ html[data-theme][data-theme][data-theme] #panel-money :is(.money-hero, .money-de
 html[data-theme="light"][data-theme][data-theme] #panel-money > .itin-head .display { background: none; color: var(--bt-ink); -webkit-text-fill-color: var(--bt-ink); filter: var(--halo-title); }
 html[data-theme="dark"][data-theme][data-theme] #panel-money > .itin-head .display { filter: var(--halo-title); }
 html[data-theme="light"][data-theme][data-theme] #panel-money .money-ring .ring-track { stroke: var(--ring-track); }
+
+/* 1.4.2: the first-run setup (onboarding-142.css) uses the same photos: home for the welcome and the tour, mist for the
+   questions, sea for the route (owner-approved design v2). html[data-ob-bg] is set by onboarding-view.js. */
+html[data-theme="light"][data-theme][data-theme][data-onboarding][data-ob-bg="home"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-light-beach.webp") center / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-onboarding][data-ob-bg="home"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-home), url("../../assets/bg/home-dark-sunset.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-onboarding][data-ob-bg="mist"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/home-light-mist.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-onboarding][data-ob-bg="mist"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-money), url("../../assets/bg/home-dark-gold.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="light"][data-theme][data-theme][data-onboarding][data-ob-bg="sea"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-light-sea.webp") center / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-onboarding][data-ob-bg="sea"]:has(#onboarding:not([hidden])) body::before { background: var(--veil-route), url("../../assets/bg/route-dark-storm.webp") center / cover no-repeat, var(--bg); }

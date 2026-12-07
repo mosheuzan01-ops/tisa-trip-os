@@ -1,0 +1,1592 @@
+TAP version 13
+# Subtest: E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+ok 1 - E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+  ---
+  duration_ms: 1.859849
+  type: 'test'
+  ...
+# Subtest: E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+not ok 2 - E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+  ---
+  duration_ms: 0.632334
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+not ok 3 - E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+  ---
+  duration_ms: 0.338452
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'new' !== 'draft'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'draft'
+  actual: 'new'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+not ok 4 - E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+  ---
+  duration_ms: 0.216459
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:63:1'
+  failureType: 'testCodeFailure'
+  error: 'startEdit makes the record'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:71:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-5: a draft that already created its trip resumes at the budget step
+not ok 5 - E-5: a draft that already created its trip resumes at the budget step
+  ---
+  duration_ms: 0.837362
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 4
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:96:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+not ok 6 - E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+  ---
+  duration_ms: 0.717714
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:99:1'
+  failureType: 'testCodeFailure'
+  error: 'the "הקמת הטיול" card is gone (owner 2026-12-07)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+            <div class="home-grid">
+              <div class="col">
+                <div class="hero">
+                  <p class="eyebrow" data-i18n="home.eyebrow">הטיול שלכם:</p>
+                  <h1 class="display" data-slot="country"></h1>
+                </div>
+    
+                <!-- 1.1.4: admins only, and only while users wait for approval (cached count, src/js/cloud-view.js). In the app only, no push. -->
+                <button class="home-admin surface" type="button" data-slot="home-admin" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-gear"/></svg>
+                  <span class="home-admin-text" data-slot="home-admin-text"></span>
+                  <span class="count-badge ltr" data-slot="home-admin-count" aria-hidden="true"></span>
+                </button>
+    
+                <button class="home-sos" type="button" data-action="home-emergency">
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-sos"/></svg>
+                  <span class="home-sos-text"><span class="home-sos-title" data-i18n="home.emergency">חירום</span><span class="home-sos-desc" data-i18n="home.emergency.desc">מספרים מאומתים, חיוג בלחיצה</span></span>
+                </button>
+    
+                <!-- 1.3.3 (owner decision): the pass and the link to the budget screen. The link sits next to the pass (a button
+                     cannot hold a button), over the title "תקציב הטיול", and shows only while the budget side is up (design-133.css). -->
+                <div class="home-pass-slot">
+                  <button class="pass" type="button" aria-pressed="false" data-i18n-label="pass.flipLabel" data-label-back="pass.flipLabelBack" aria-label="כרטיס הטיול. הקישו כדי לראות את התקציב">
+                    <span class="pass-inner">
+                      <!-- Front: platinum-gold trip pass with an aircraft window -->
+                      <span class="face front metal">
+                        <span class="porthole" aria-hidden="true">
+                          <span class="porthole-reveal">
+                            <span class="porthole-pane">
+                              <svg class="scene" viewBox="70 38 112 168" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                <defs>
+                                  <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1"><stop class="st-sky1" offset="0"/><stop class="st-sky2" offset=".45"/><stop class="st-sky3" offset=".8"/><stop class="st-sky4" offset="1"/></linearGradient>
+                                  <linearGradient id="g-sea" x1="0" x2="0" y1="0" y2="1"><stop class="st-sea1" offset="0"/><stop class="st-sea2" offset=".35"/><stop class="st-sea3" offset="1"/></linearGradient>
+                                  <radialGradient id="g-sun"><stop class="st-sun-core" offset="0"/><stop class="st-sun-glow" offset=".35"/><stop class="st-sun-fade" offset="1"/></radialGradient>
+                                  <linearGradient id="g-rock" x1="0" x2="1"><stop class="st-rock1" offset="0"/><stop class="st-rock2" offset=".75"/><stop class="st-rock3" offset="1"/></linearGradient>
+                                  <linearGradient id="g-rim" x1="0" x2="0" y1="0" y2="1"><stop class="st-rim" offset="0"/><stop class="st-rim-fade" offset="1"/></linearGradient>
+                                </defs>
+                                <rect width="350" height="132" fill="url(#g-sky)"/>
+                                <circle cx="160" cy="130" r="70" fill="url(#g-sun)" opacity=".75"/>
+                                <circle class="f-sun" cx="160" cy="131" r="13"/>
+                                <path class="f-islands" d="M214 132c2-10 5-14 8-14s4 4 6 6c2-6 5-9 8-9 4 0 5 8 6 17zM262 132c1-6 3-9 5-9s3 3 4 9z"/>
+                                <rect y="131" width="350" height="75" fill="url(#g-sea)"/>
+                                <g class="f-glint">
+                                  <rect x="146" y="135" width="28" height="1.6" rx=".8" opacity=".9"/><rect x="141" y="140" width="38" height="1.6" rx=".8" opacity=".75"/>
+                                  <rect x="150" y="146" width="22" height="1.6" rx=".8" opacity=".7"/><rect x="136" y="152" width="46" height="1.6" rx=".8" opacity=".5"/>
+                                  <rect x="148" y="159" width="28" height="1.6" rx=".8" opacity=".45"/><rect x="132" y="167" width="52" height="1.6" rx=".8" opacity=".3"/>
+                                  <rect x="152" y="176" width="20" height="1.6" rx=".8" opacity=".3"/><rect x="128" y="186" width="58" height="1.6" rx=".8" opacity=".2"/>
+                                </g>
+                                <path d="M0 206V40c10-10 22-14 34-10 10 3 16 0 26 6 12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32-2 12-8 18-6 30 1 10 6 16 10 24z" fill="url(#g-rock)"/>
+                                <path d="M60 36c12 7 14 20 22 30 9 12 4 22 10 34 6 12 14 18 12 32" fill="none" stroke="url(#g-rim)" stroke-width="1.6" opacity=".85"/>
+                                <path class="s-foam" d="M96 192c8-2 14 1 22-1" fill="none" stroke-width="1.2" opacity=".35"/>
+                              </svg>
+                              <span class="porthole-shade"><span class="porthole-grip"></span></span>
+                              <span class="porthole-hole"></span>
+                            </span>
+                          </span>
+                        </span>
+                        <span class="pass-name">
+                          <span class="pass-latin ltr" data-slot="country-latin"></span>
+                          <span class="pass-dates ltr" data-slot="pass-dates" hidden></span>
+                        </span>
+                        <span class="chip-btn on-metal">
+                          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
+                          <span data-i18n="pass.hint">הקישו לתקציב</span>
+                        </span>
+                      </span>
+    
+                      <!-- Back: budget (empty until the traveler sets it; nothing invented) -->
+                      <span class="face back metal">
+                        <span class="back-title" data-i18n="budget.title">תקציב הטיול</span>
+                        <span class="back-empty" data-i18n="budget.empty" data-slot="budget-empty">עוד לא הוגדר</span>
+                        <span class="kpis">
+                          <span class="kpi"><span class="kpi-label" data-i18n="budget.total">תקציב</span><span class="kpi-value" data-slot="kpi-total">—</span></span>
+                          <span class="kpi"><span class="kpi-label" data-i18n="budget.spent">הוצא</span><span class="kpi-value" data-slot="kpi-spent">—</span></span>
+                          <span class="kpi"><span class="kpi-label" data-i18n="budget.left">נשאר</span><span class="kpi-value" data-slot="kpi-left">—</span></span>
+                        </span>
+                        <span class="chip-btn on-metal">
+                          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-flip"/></svg>
+                          <span data-i18n="budget.back">הקישו למיקום</span>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                  <button class="budget-title-link" type="button" data-go="money" data-i18n-label="budget.openScreen" aria-label="פתיחת מסך התקציב">
+                    <span class="budget-title-copy" data-i18n="budget.title" aria-hidden="true">תקציב הטיול</span>
+                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-prev"/></svg>
+                  </button>
+                </div>
+    
+                <section class="card today surface" aria-labelledby="today-title">
+                  <div class="card-head">
+                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-clock"/></svg>
+                    <h2 id="today-title" data-i18n="today.title.unset" data-slot="today-title">מה מחכה לכם</h2>
+                  </div>
+                  <p class="today-status" data-slot="today-status" hidden></p>
+                  <p class="today-stop" data-slot="today-stop" hidden></p>
+                  <p class="today-money" data-slot="today-money" hidden></p>
+                  <button class="today-set-budget" type="button" data-slot="today-set-budget" data-open="budget" data-i18n="today.setBudget" hidden>להגדרת תקציב</button>
+                  <p class="today-time"><span class="clock ltr" data-slot="clock">--:--</span><span class="today-where" data-slot="clock-label"></span></p>
+                  <p class="muted" data-i18n="today.empty" data-slot="today-sub">כשתקבעו תאריכים, כאן יופיע מה מחכה לכם היום.</p>
+                </section>
+    
+                <section class="card surface home-lists" aria-labelledby="home-lists-title">
+                  <button class="home-lists-link" type="button" data-go="checklist">
+                    <span class="card-head">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-list"/></svg>
+                      <span class="home-lists-title" id="home-lists-title" data-i18n="home.lists.title">משימות והכנות</span>
+                    </span>
+                    <span class="home-lists-open" data-slot="home-tasks-open"></span>
+                    <span class="home-lists-next" data-slot="home-tasks-next"></span>
+                    <span class="home-bars">
+                      <span class="home-bar"><span class="home-bar-label" data-slot="home-prep-label"></span><span class="mini-meter" aria-hidden="true"><span class="mini-fill" data-slot="home-prep-fill"></span></span></span>
+                      <span class="home-bar"><span class="home-bar-label" data-slot="home-pack-label"></span><span class="mini-meter" aria-hidden="true"><span class="mini-fill" data-slot="home-pack-fill"></span></span></span>
+                    </span>
+                  </button>
+                  <button class="btn btn-ghost btn-small" type="button" data-go="assistant">
+                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-chat"/></svg><span data-i18n="ast.open">עוזר: מה לעשות היום</span>
+                  </button>
+                  <button class="btn btn-ghost btn-small home-checkin" type="button" data-go="transfers" data-slot="home-checkin" hidden></button>
+                  <button class="btn btn-ghost btn-small" type="button" data-action="task-quick">
+                    <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>
+                  </button>
+                </section>
+              </div>
+    
+              <div class="col">
+                <section class="card setup dmetal" aria-labelledby="setup-title">
+                  <div class="setup-head">
+                    <h2 id="setup-title" data-i18n="setup.title">הקמת הטיול</h2>
+                    <span class="setup-count ltr" data-slot="setup-count">0 / 2</span>
+                  </div>
+                  <span class="progress" aria-hidden="true"><span class="progress-fill" data-slot="setup-fill"></span></span>
+                  <p data-i18n="setup.text" data-slot="setup-text">שני צעדים קטנים, והמסך הזה מתחיל לעבוד בשבילכם.</p>
+                  <div class="setup-actions">
+                    <button class="btn btn-solid metal-btn" type="button" data-open="dates" data-step="dates">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-calendar"/></svg>
+                      <span data-i18n="setup.dates" data-label-set="setup.datesEdit">קבעו תאריכים</span>
+                    </button>
+                    <button class="btn btn-ghost" type="button" data-open="budget" data-step="budget">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-wallet"/></svg>
+                      <span data-i18n="setup.budget" data-label-set="setup.budgetEdit">הגדירו תקציב</span>
+                    </button>
+                  </div>
+                </section>
+    
+                <section class="tools" aria-labelledby="tools-title">
+                  <div class="tools-head">
+                    <h2 id="tools-title" class="section-title" data-i18n="tools.title">קיצורי דרך</h2>
+                  </div>
+                  <!-- 1.3.9: Travel Talk sits here by default; its pin moves it to the Tools tab and back (settings.travelTalkPlace) -->
+                  <div class="talk-slot" data-slot="talk-home">
+                    <div class="talk-tile" data-slot="talk-tile">
+                      <button class="talk-open" type="button" data-go="talk">
+                        <span class="talk-coin" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-mic"/></svg></span>
+                        <span class="talk-text">
+                          <span class="talk-name" lang="en" dir="ltr">Travel Talk</span>
+                          <span class="talk-desc" data-i18n="talk.desc">הסבר מוכן לביקורת הגבולות, באנגלית</span>
+                        </span>
+                      </button>
+                      <button class="talk-pin" type="button" data-action="talk-pin" aria-label="העברת Travel Talk למסך הכלים" data-i18n-label="talk.toTools" title="העברת Travel Talk למסך הכלים">
+                        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-pin"/></svg>
+                      </button>
+                    </div><!-- /talk-tile -->
+                  </div>
+                  <div class="tiles">
+                    <button class="tile surface" type="button" data-go="itinerary">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-route"/></svg>
+                      <span class="tile-name" data-i18n="tools.itinerary">מסלול</span>
+                      <span class="tile-desc" data-i18n="tools.itinerary.desc">יום אחרי יום</span>
+                    </button>
+                    <button class="tile surface" type="button" data-go="money">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-wallet"/></svg>
+                      <span class="tile-name" data-i18n="tools.budget">תקציב</span>
+                      <span class="tile-desc" data-i18n="tools.budget.desc">כמה יצא ונשאר</span>
+                    </button>
+                    <button class="tile surface" type="button" data-go="checklist">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-list"/></svg>
+                      <span class="tile-name" data-i18n="tools.lists">רשימות</span>
+                      <span class="tile-desc" data-i18n="tools.lists.desc">אריזה ומשימות</span>
+                    </button>
+                    <button class="tile surface" type="button" data-go="info">
+                      <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-sos"/></svg>
+                      <span class="tile-name" data-i18n="tools.info">מידע וחירום</span>
+                      <span class="tile-desc" data-i18n="tools.info.desc">חירום, שגרירות ובתי חולים</span>
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <p class="footnote" data-i18n="app.stage">גרסה ניסיונית</p>
+          </section>
+    
+          <!-- Placeholder for the tabs that are not built yet -->
+          <section class="panel info" id="panel-info" role="tabpanel" aria-labelledby="info-title" hidden>
+            <div class="itin-head">
+              <h1 class="display" id="info-title" data-i18n="info.title">מידע וחירום</h1>
+              <p class="muted" data-i18n="info.lead">שמור בטלפון ועובד בלי אינטרנט. ליד כל פרט: מקור ותאריך בדיקה, או "טרם אומת".</p>
+              <p class="muted info-checked" data-slot="info-checked"></p>
+            </div>
+            <p class="card surface info-error" data-slot="info-error" role="alert" data-i18n="info.error" hidden>המידע לא נטען. מספרי חירום: לבדוק בצ'ק-ליסט.</p>
+    
+            <section class="card surface info-sos" id="info-emergency" aria-labelledby="info-sos-title">
+              <h2 class="tool-title" id="info-sos-title" data-i18n="info.sos.title">מספרי חירום</h2>
+              <p class="muted info-dial-note" data-i18n="info.dialNote">חיוג דורש קליטה סלולרית. במצב טיסה החיוג לא מובטח. אפשר להעתיק את המספר.</p>
+              <ul class="info-list" data-slot="info-sos"></ul>
+              <div class="info-sos-other" data-slot="info-sos-other" hidden>
+                <h3 class="info-sub-title" data-i18n="info.sos.other">מספרים שעוד לא אומתו</h3>
+                <ul class="info-list"></ul>
+              </div>
+            </section>
+    
+            <section class="info-section" aria-labelledby="info-contacts-title">
+              <h2 class="section-title" id="info-contacts-title" data-i18n="info.contacts.title">שגרירות ובית חב"ד</h2>
+              <div class="info-cards" data-slot="info-contacts"></div>
+            </section>
+    
+            <section class="info-section" aria-labelledby="info-hospitals-title">
+              <h2 class="section-title" id="info-hospitals-title" data-i18n="info.hospitals.title">בתי חולים לפי יעד</h2>
+              <p class="info-draft" data-slot="info-draft" hidden></p>
+              <div class="info-cards" data-slot="info-hospitals"></div>
+            </section>
+    
+            <section class="card surface info-insurance" aria-labelledby="info-insurance-title">
+              <h2 class="tool-title" id="info-insurance-title" data-i18n="info.insurance.title">ביטוח נסיעות</h2>
+              <p class="muted" data-i18n="info.insurance.lead">עוד לא נרכש ביטוח. כיסוי, הסדר, אישור מראש ותשלום ישיר: טרם אומתו. כאן אפשר לרשום את פרטי הפוליסה כשיהיו.</p>
+              <div data-slot="info-insurance"></div>
+            </section>
+    
+            <section class="info-section info-more" aria-labelledby="info-more-title">
+              <h2 class="section-title" id="info-more-title" data-i18n="info.more.title">תאילנדית וכללי התנהגות</h2>
+              <div data-slot="info-more"></div>
+            </section>
+          </section>
+    
+          <!-- 1.3.9 PR 4: Travel Talk (#/talk). Two tabs: border control (English sentences, entry status, warnings for the
+               user only) and Thai politeness (the 1.3.4 phrases by topic). Built by talk-view.js; works offline. -->
+          <section class="panel talk" id="panel-talk" role="tabpanel" aria-labelledby="talk-title" hidden>
+            <div class="itin-head">
+              <h1 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span></h1>
+              <p class="muted" data-i18n="talk.lead">משפטים מוכנים באנגלית לביקורת הגבולות, ונימוס בסיסי בתאית. עובד בלי אינטרנט.</p>
+            </div>
+            <div class="talk-tabs" role="tablist" data-i18n-label="talk.tabs" aria-label="Travel Talk">
+              <button class="talk-tab" type="button" role="tab" id="talk-tab-border" data-talk-tab="border" aria-selected="true" aria-controls="talk-border" tabindex="0" data-i18n="talk.tab.border">ביקורת גבולות</button>
+              <button class="talk-tab" type="button" role="tab" id="talk-tab-thai" data-talk-tab="thai" aria-selected="false" aria-controls="talk-thai" tabindex="-1" data-i18n="talk.tab.thai">נימוס בתאית</button>
+            </div>
+    
+            <div class="talk-pane" id="talk-border" role="tabpanel" aria-labelledby="talk-tab-border">
+              <section class="card surface talk-say" aria-labelledby="talk-say-title">
+                <div class="talk-say-head">
+                  <h2 class="tool-title" id="talk-say-title" data-i18n="talk.say.title">מה אומרים לפקיד</h2>
+                  <button class="btn btn-ghost rec-all" type="button" data-action="rec-sequence" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-play"/></svg><span data-i18n="audio.playAll">השמעה ברצף</span></button>
+                </div>
+                <div data-slot="talk-declaration"></div>
+                <ul class="talk-lines" data-slot="talk-lines"></ul>
+                <div class="talk-polite" data-slot="talk-polite"></div>
+              </section>
+    
+              <div class="talk-warns" data-slot="talk-warns" role="status"></div>
+    
+              <section class="card surface talk-entry" aria-labelledby="talk-entry-title">
+                <h2 class="tool-title" id="talk-entry-title" data-i18n="talk.entry.title">איך אתם נכנסים לתאילנד</h2>
+                <p class="muted" data-i18n="talk.entry.lead">רק אתם רואים את זה. מסמנים לפי מה שבדקתם, ומקלידים תאריכים כפי שהם כתובים במסמך.</p>
+                <fieldset class="choice-group">
+                  <legend class="sr-only" data-i18n="talk.entry.title">איך אתם נכנסים לתאילנד</legend>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="talk-status" value="exempt"><span data-i18n="talk.status.exempt">פטור מוויזה</span></label>
+                    <label class="choice"><input type="radio" name="talk-status" value="visa"><span data-i18n="talk.status.visa">ויזה מאושרת</span></label>
+                    <label class="choice"><input type="radio" name="talk-status" value="pending"><span data-i18n="talk.status.pending">בירור לא הושלם</span></label>
+                  </div>
+                </fieldset>
+                <p class="muted talk-rule" data-slot="talk-rule"></p>
+                <div class="talk-visa" data-slot="talk-visa" hidden>
+                  <label class="field"><span data-i18n="talk.visaValidUntil">הוויזה בתוקף עד (מהמסמך)</span><input class="ltr" type="date" name="talk-visa-until"></label>
+                  <div data-slot="talk-visa-doc"></div>
+                </div>
+                <label class="field"><span data-i18n="talk.admittedUntil">מותר לשהות עד (מהחותמת בדרכון, אחרי הנחיתה)</span><input class="ltr" type="date" name="talk-admitted"></label>
+                <label class="split-check"><input type="checkbox" name="talk-tdac"><span data-i18n="talk.tdac">הגשתי את טופס ההגעה (TDAC)</span></label>
+                <div data-slot="talk-tdac-doc"></div>
+              </section>
+    
+              <details class="card surface fold talk-more" data-slot="talk-work">
+                <summary class="fold-head"><h2 data-i18n="talk.work.title">אם הפקיד שואל אם תעבדו</h2></summary>
+                <label class="split-check"><input type="checkbox" name="talk-work-ok"><span data-i18n="talk.work.confirm">המשפט נכון עבורי</span></label>
+                <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-work-text" hidden></p>
+                <div class="rec" data-rec-key="talk:work" data-slot="talk-work-rec" hidden></div>
+              </details>
+              <details class="card surface fold talk-more" data-slot="talk-ext">
+                <summary class="fold-head"><h2 data-i18n="talk.ext.title">אם צריך לברר הארכה</h2></summary>
+                <p class="muted" data-i18n="talk.ext.note">שאלה בלבד. הארכה לפי שיקול דעת פקיד ההגירה, ואינה מובטחת.</p>
+                <p class="talk-en talk-en-sm" lang="en" dir="ltr" data-slot="talk-ext-text"></p>
+                <div class="rec" data-rec-key="talk:extension"></div>
+              </details>
+            </div>
+    
+            <div class="talk-pane" id="talk-thai" role="tabpanel" aria-labelledby="talk-tab-thai" hidden>
+              <p class="muted" data-i18n="talk.thai.lead">ההגייה בעברית היא קירוב ולא מעבירה את הטונים. גבר מסיים ב-ครับ ואישה ב-ค่ะ.</p>
+              <div class="talk-topics" data-slot="talk-topics"></div>
+            </div>
+    
+            <!-- 1.3.9 PR 5: the recordings (both tabs): how many, their own backup ZIP, and delete all -->
+            <details class="card surface fold talk-audio" data-slot="talk-audio">
+              <summary class="fold-head"><h2 data-i18n="audio.title">ההקלטות שלי</h2><span class="fold-sub" data-slot="audio-count"></span></summary>
+              <p class="muted" data-i18n="audio.lead">ההקלטות נשמרות רק בטלפון הזה, לא בגיבוי הרגיל ולא בענן. לשמירה: גיבוי הקלטות.</p>
+              <div class="settings-actions">
+                <button class="btn btn-ghost" type="button" data-action="audio-export"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-download"/></svg><span data-i18n="audio.export">גיבוי הקלטות</span></button>
+                <button class="btn btn-ghost" type="button" data-action="audio-import"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="audio.import">שחזור מגיבוי</span></button>
+                <button class="btn btn-ghost" type="button" data-action="audio-delete-all"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-trash"/></svg><span data-i18n="audio.deleteAll">מחיקת כל ההקלטות</span></button>
+              </div>
+            </details>
+          </section>
+    
+          <section class="panel soon" id="panel-soon" role="tabpanel" hidden>
+            <div class="soon-box">
+              <span class="soon-icon surface"><svg class="icon" aria-hidden="true"><use data-slot="soon-icon" href="./assets/icons.svg#i-route"/></svg></span>
+              <span class="badge" data-i18n="common.soon">בקרוב</span>
+              <h1 class="soon-title" data-slot="soon-title"></h1>
+              <p class="muted" data-slot="soon-text"></p>
+              <button class="btn btn-primary" type="button" data-go="home">
+                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-home"/></svg>
+                <span data-i18n="soon.home">חזרה לבית</span>
+              </button>
+            </div>
+            <nav class="soon-more" aria-labelledby="soon-more-title">
+              <h2 class="section-title" id="soon-more-title" data-i18n="soon.more">מסכים שבדרך</h2>
+              <div class="soon-links" data-slot="soon-links"></div>
+            </nav>
+          </section>
+    
+          <!-- ITINERARY (feature 1, Stage 3): stops, nights, today. No calendar, no map. -->
+          <section class="panel itinerary" 
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:102:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-7: the owner's words; no home "continue" card texts
+not ok 7 - E-7: the owner's words; no home "continue" card texts
+  ---
+  duration_ms: 1.101066
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'המשך הכנת טיול'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'המשך הכנת טיול'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:113:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+not ok 8 - E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+  ---
+  duration_ms: 0.870118
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a new install
+    
+    null !== 'open'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'open'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:132:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+not ok 9 - E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+  ---
+  duration_ms: 1.311847
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:144:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /import \{[^}]*setupOnboarding[^}]*\} from '\.\/onboarding-view\.js'/. Input:
+    
+    '// App entry point: data, navigation, settings, offline. Screens never touch storage directly;\n' +
+      '// they change ctx.state through ctx.change(), and the storage layer saves it after a short pause.\n' +
+      "import { loadConfig, loadLocale, loadCountry, loadCountryInfo, loadPacking } from './core/load.js';\n" +
+      "import { createTranslator, resolveLocale, interpolate } from './core/i18n.js';\n" +
+      "import { buildTitle, validateCountry } from './core/country.js';\n" +
+      'import {\n' +
+      '  todayIn, tripStatus, validateDates, setupProgress, nextSetupStep,\n' +
+      "} from './core/trip.js';\n" +
+      "import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';\n" +
+      "import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';\n" +
+      "import { readyTrip, fillRoute } from './core/template.js';\n" +
+      "import { startOnboarding } from './core/onboarding.js';\n" +
+      "import { dataSummary } from './core/device-data.js';\n" +
+      "import { exportBackup, parseBackup, backupFileName } from './core/backup.js';\n" +
+      "import { makeId } from './core/ids.js';\n" +
+      "import { createAutosave } from './core/autosave.js';\n" +
+      "import { setupItinerary, renderItinerary } from './itinerary-view.js';\n" +
+      "import { setupMoney, renderMoney, moneyState, formatMinor, wholeShekels, fxText } from './money-view.js';\n" +
+      "import { parseWholeShekels, setTotal } from './core/money.js';\n" +
+      "import { setupLists, renderLists } from './checklist-view.js';\n" +
+      "import { setupTransfers, renderTransfers } from './transfers-view.js';\n" +
+      "import { renderAssistant } from './assistant-view.js';\n" +
+      "import { renderCalendar, revealToday, setupCalendar } from './calendar-view.js';\n" +
+      "import { renderCheckins, setupCheckins } from './checkins-view.js';\n" +
+      "import { setupDocs } from './doc-view.js';\n" +
+      "import { renderLuggage, setupLuggage } from './luggage-view.js';\n" +
+      "import { renderPhotos, setupPhotos, renderPhotoBackup, setupPhotoBackup } from './photos-view.js';\n" +
+      "import { renderSummary, setupSummary } from './summary-view.js';\n" +
+      "import { renderPlaces, setupPlaces } from './places-view.js';\n" +
+      "import { renderInfo, setupInfo } from './info-view.js';\n" +
+      "import { setupTips } from './tip.js';\n" +
+      "import { renderSmartBag, setupSmartBag } from './smart-bag-view.js';\n" +
+      "import { validateInfo } from './core/info.js';\n" +
+      "import { setupCloud, renderCloud } from './cloud-view.js';\n" +
+      "import { setupTalk, renderTalk, setupTalkScreen } from './talk-view.js';\n" +
+      "import { setupAudio } from './audio-view.js';\n" +
+      '\n' +
+      'const $ = (sel, root = document) => root.querySelector(sel);\n' +
+      'const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];\n' +
+      "const ICONS = './assets/icons.svg#';\n" +
+      '\n' +
+      '// Every screen has an address (#/name). Stage numbers follow the work plan.\n' +
+      'const SCREENS = {\n' +
+      "  home: { tab: 'home' },\n" +
+      "  itinerary: { tab: 'itinerary', title: 'nav.itinerary', icon: 'i-route' },\n" +
+      "  money: { tab: 'budget', title: 'screen.money', icon: 'i-wallet' },\n" +
+      "  checklist: { tab: 'lists', title: 'screen.checklist', icon: 'i-list' },\n" +
+      "  tools: { tab: 'tools', title: 'screen.tools', icon: 'i-grid' }, // 1.1.4: the fifth tab, the tools that look at the whole trip\n" +
+      "  transfers: { tab: 'tools', title: 'screen.transfers', icon: 'i-plane' }, // 1.1.4: opened from the tools tab; that tab stays lit\n" +
+      "  calendar: { tab: 'tools', title: 'screen.calendar', icon: 'i-calendar' }, // 6.0b; 1.1.4: opened from the tools tab\n" +
+      "  luggage: { tab: 'lists', title: 'screen.luggage', icon: 'i-bag' }, // 6.0e, opened from the lists; that tab stays lit\n" +
+      "  'smart-bag': { tab: 'lists', title: 'screen.smartBag', icon: 'i-bag' }, // Stage 12, opened from the lists\n" +
+      "  photos: { tab: 'tools', title: 'screen.photos', icon: 'i-image' }, // 7.0b; 1.1.4: opened from the tools tab\n" +
+      "  summary: { tab: 'tools', title: 'screen.summary', icon: 'i-summary' }, // 7.0c; 1.1.4: opened from the tools tab\n" +
+      "  places: { tab: 'tools', title: 'screen.places', icon: 'i-pin' }, // Stage 10; 1.1.4: opened from the tools tab\n" +
+      "  info: { tab: 'home', title: 'screen.info', icon: 'i-sos' }, // Stage 11, opened from home (tile and emergency button)\n" +
+      "  assistant: { tab: 'home', title: 'screen.assistant', icon: 'i-chat' }, // opened from home; the home tab stays lit\n" +
+      "  talk: { tab: 'home', title: 'screen.talk', icon: 'i-mic' }, // 1.3.9: Travel Talk (PR 4: a real screen); tab follows the tile's place (talk-view.js)\n" +
+      '  settings: {},\n' +
+      '};\n' +
+      "const LEGACY_ROUTES = { budget: 'money', lists: 'checklist', map: 'home' }; // Stage 1 used #budget and #lists; the map tab was removed in 0.2.2\n" +
+      '\n' +
+      'function parseRoute(hash) {\n' +
+      "  const m = /^#\\/?([\\w-]+)/.exec(hash ?? '');\n" +
+      "  const name = m ? (LEGACY_ROUTES[m[1]] ?? m[1]) : 'home';\n" +
+      "  return Object.hasOwn(SCREENS, name) ? name : 'home';\n" +
+      '}\n' +
+      '\n' +
+      'async function boot() {\n' +
+      '  const config = await loadConfig();\n' +
+      '  const locale = resolveLocale(document.documentElement.lang, config);\n' +
+      '  const [dict, country, packModule, infoData, packing] = await Promise.all([\n' +
+      '    loadLocale(locale), loadCountry(config.activeCountry), import(`../../data/packs/${config.activeCountry}.js`).catch(() => ({})),\n' +
+      '    loadCountryInfo(config.activeCountry).catch(() => null),\n' +
+      '    loadPacking(config.activeCountry).catch(() => null),\n' +
+      '  ]);\n' +
+      "  // Stage 11: the info file is used only when it passes every rule (no future date check here: the phone's clock may be off).\n" +
+      '  const info = infoData && validateInfo(infoData).length === 0 ? infoData : null;\n' +
+      '  const pack = Object.values(packModule)[0] ?? null; // planning data: categories, profiles, rates (estimates, not verified)\n' +
+      '  const problems = validateCountry(country);\n' +
+      "  if (problems.length) throw new Error(`Invalid country data: ${problems.join(', ')}`);\n" +
+      '\n' +
+      '  const t = createTranslator(dict);\n' +
+      '  document.documentElement.lang = locale;\n' +
+      '  document.documentElement.dir = dict.dir;\n' +
+      '  document.title = buildTitle(config, country, locale);\n' +
+      '\n' +
+      "  for (const el of $$('[data-i18n]')) el.textContent = t(el.dataset.i18n);\n" +
+      "  for (const el of $$('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));\n" +
+      "  for (const el of $$('[data-i18n-alt]')) el.setAttribute('alt', t(el.dataset.i18nAlt));\n" +
+      "  for (const el of $$('[data-i18n-placeholder]')) el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));\n" +
+      '\n' +
+      '  const place = country.names[locale] ?? country.names.en;\n' +
+      `  for (const el of $$('[data-slot="country"], [data-slot="itin-country"]')) el.textContent = place; // 1.2.0: the route shows it too\n` +
+      `  for (const el of $$('[data-slot="country-latin"]')) el.textContent = country.names.en ?? country.id;\n` +
+      '\n' +
+      '  const prefix = config.storageKeyPrefix;\n' +
+      '  const storage = createStorage({\n' +
+      '    backend: browserBackend(),\n' +
+      '    key: `${prefix}v1`,\n' +
+      '    legacy: { trip: `${prefix}trip`, theme: `${prefix}theme` },\n' +
+      '    corruptPrefix: `${prefix}corrupt:`,\n' +
+      '    now: () => new Date(),\n' +
+      '    appVersion: config.appVersion,\n' +
+      '    makeId: () => makeId(),\n' +
+      '    countryCode: country.id.toUpperCase(),\n' +
+      '    tripName: place,\n' +
+      '    language: locale,\n' +
+      '  });\n' +
+      '  const loaded = storage.load();\n' +
+      '  const fmtLocale = country.dateFormatLocale?.[locale] ?? locale;\n' +
+      '  const ctx = {\n' +
+      '    t, locale, fmtLocale, country, config, storage, pack, info, packing,\n' +
+      "    state: loaded.state, status: loaded.status, lastSave: null, route: 'home', waitingWorker: null, screens: SCREENS,\n" +
+      '    storageKey: `${prefix}v1`, rev: 0, // Stage 14: the sync checks rev to never overwrite an edit made while it ran\n' +
+      '  };\n' +
+      '  ctx.trip = () => ctx.state.trips[ctx.state.activeTripId];\n' +
+      '\n' +
+      '  const autosave = createAutosave((state) => {\n' +
+      '    ctx.lastSave = storage.save(state);\n' +
+      '    renderBanners(ctx);\n' +
+      '    if (ctx.lastSave?.ok) ctx.afterSave?.(); // Stage 14: note what changed for the sync (no-op without an account)\n' +
+      '  });\n' +
+      '  ctx.autosave = autosave;\n' +
+      '  /** Change the data, redraw, and save after a short pause (or right away with { now: true }). */\n' +
+      '  ctx.change = (fn, { now = false } = {}) => {\n' +
+      '    ctx.rev += 1;\n' +
+      '    fn(ctx.state);\n' +
+      '    ctx.render();\n' +
+      '    autosave.schedule(ctx.state);\n' +
+      '    if (now) autosave.flush();\n' +
+      '    return ctx.lastSave;\n' +
+      '  };\n' +
+      '  ctx.render = () => {\n' +
+      '    applyTheme(ctx.state.settings.theme);\n' +
+      '    renderTalk(ctx);\n' +
+      '    renderTrip({ t, locale, country, trip: tripView(ctx) });\n' +
+      '    renderSettings(ctx);\n' +
+      '    renderItinerary(ctx);\n' +
+      '    renderMoney(ctx);\n' +
+      '    renderLists(ctx);\n' +
+      '    renderTransfers(ctx);\n' +
+      '    renderCheckins(ctx);\n' +
+      '    renderCalendar(ctx);\n' +
+      '    renderLuggage(ctx);\n' +
+      '    renderPhotos(ctx);\n' +
+      '    renderSummary(ctx);\n' +
+      '    renderPlaces(ctx);\n' +
+      '    renderInfo(ctx);\n' +
+      '    renderSmartBag(ctx);\n' +
+      '    renderPhotoBackup(ctx);\n' +
+      '    renderAssistant(ctx);\n' +
+      '    renderBanners(ctx);\n' +
+      '    renderCloud(ctx);\n' +
+      '  };\n' +
+      "  addEventListener('pagehide', () => autosave.flush());\n" +
+      "  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosave.flush(); });\n" +
+      '\n' +
+      "  if (loaded.status === 'migrated') ctx.lastSave = storage.save(ctx.state); // move Stage 1 data to the new key (old keys stay)\n" +
+      '  // Pre-stage-10 PR A (owner, 2026-11-21): a new trip comes with the built-in checklist, saved at once so a reload\n' +
+      '  // keeps the same items (and ticks). Old data is never filled here: the lists screen offers what is missing.\n' +
+      '  // PR B: and the plan20k budget; the route follows as soon as the trip dates are entered (fillRoute).\n' +
+      '  // 1.4.2: a new install starts the first-run setup (no preset dates; core/onboarding.js).\n' +
+      "  if (loaded.status === 'new') { readyTrip(ctx.trip(), pack, locale, () => makeId()); startOnboarding(ctx.state); ctx.lastSave = storage.save(ctx.state); }\n" +
+      "  if (loaded.status === 'new' || loaded.status === 'migrated') requestPersistence().then(() => renderSettings(ctx));\n" +
+      '\n' +
+      '  setupTheme(ctx);\n' +
+      '  setupPass(t);\n' +
+      '  setupClock(country, locale, t);\n' +
+      '  ctx.toast = setupToast(t);\n' +
+      '  setupTalk(ctx); // before the router, so a reload on #/talk lights the tab the tile is in\n' +
+      '  setupRouter(ctx);\n' +
+      '  setupSheets(ctx);\n' +
+      '  setupSettings(ctx);\n' +
+      '  ctx.downloadBackup = () => downloadBackup(ctx);\n' +
+      '  setupCloud(ctx, { wireDialog });\n' +
+      '  setupItinerary(ctx, { wireDialog, showFormErrors });\n' +
+      '  setupMoney(ctx, { wireDialog, showFormErrors });\n' +
+      '  setupLists(ctx, { wireDialog, showFormErrors });\n' +
+      '  setupTransfers(ctx, { wireDialog, showFormErrors });\n' +
+      '  setupCalendar(ctx, { wireDialog, showFormErrors });\n' +
+      '  setup'... 33832 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // App entry point: data, navigation, settings, offline. Screens never touch storage directly;
+    // they change ctx.state through ctx.change(), and the storage layer saves it after a short pause.
+    import { loadConfig, loadLocale, loadCountry, loadCountryInfo, loadPacking } from './core/load.js';
+    import { createTranslator, resolveLocale, interpolate } from './core/i18n.js';
+    import { buildTitle, validateCountry } from './core/country.js';
+    import {
+      todayIn, tripStatus, validateDates, setupProgress, nextSetupStep,
+    } from './core/trip.js';
+    import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
+    import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
+    import { readyTrip, fillRoute } from './core/template.js';
+    import { startOnboarding } from './core/onboarding.js';
+    import { dataSummary } from './core/device-data.js';
+    import { exportBackup, parseBackup, backupFileName } from './core/backup.js';
+    import { makeId } from './core/ids.js';
+    import { createAutosave } from './core/autosave.js';
+    import { setupItinerary, renderItinerary } from './itinerary-view.js';
+    import { setupMoney, renderMoney, moneyState, formatMinor, wholeShekels, fxText } from './money-view.js';
+    import { parseWholeShekels, setTotal } from './core/money.js';
+    import { setupLists, renderLists } from './checklist-view.js';
+    import { setupTransfers, renderTransfers } from './transfers-view.js';
+    import { renderAssistant } from './assistant-view.js';
+    import { renderCalendar, revealToday, setupCalendar } from './calendar-view.js';
+    import { renderCheckins, setupCheckins } from './checkins-view.js';
+    import { setupDocs } from './doc-view.js';
+    import { renderLuggage, setupLuggage } from './luggage-view.js';
+    import { renderPhotos, setupPhotos, renderPhotoBackup, setupPhotoBackup } from './photos-view.js';
+    import { renderSummary, setupSummary } from './summary-view.js';
+    import { renderPlaces, setupPlaces } from './places-view.js';
+    import { renderInfo, setupInfo } from './info-view.js';
+    import { setupTips } from './tip.js';
+    import { renderSmartBag, setupSmartBag } from './smart-bag-view.js';
+    import { validateInfo } from './core/info.js';
+    import { setupCloud, renderCloud } from './cloud-view.js';
+    import { setupTalk, renderTalk, setupTalkScreen } from './talk-view.js';
+    import { setupAudio } from './audio-view.js';
+    
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const ICONS = './assets/icons.svg#';
+    
+    // Every screen has an address (#/name). Stage numbers follow the work plan.
+    const SCREENS = {
+      home: { tab: 'home' },
+      itinerary: { tab: 'itinerary', title: 'nav.itinerary', icon: 'i-route' },
+      money: { tab: 'budget', title: 'screen.money', icon: 'i-wallet' },
+      checklist: { tab: 'lists', title: 'screen.checklist', icon: 'i-list' },
+      tools: { tab: 'tools', title: 'screen.tools', icon: 'i-grid' }, // 1.1.4: the fifth tab, the tools that look at the whole trip
+      transfers: { tab: 'tools', title: 'screen.transfers', icon: 'i-plane' }, // 1.1.4: opened from the tools tab; that tab stays lit
+      calendar: { tab: 'tools', title: 'screen.calendar', icon: 'i-calendar' }, // 6.0b; 1.1.4: opened from the tools tab
+      luggage: { tab: 'lists', title: 'screen.luggage', icon: 'i-bag' }, // 6.0e, opened from the lists; that tab stays lit
+      'smart-bag': { tab: 'lists', title: 'screen.smartBag', icon: 'i-bag' }, // Stage 12, opened from the lists
+      photos: { tab: 'tools', title: 'screen.photos', icon: 'i-image' }, // 7.0b; 1.1.4: opened from the tools tab
+      summary: { tab: 'tools', title: 'screen.summary', icon: 'i-summary' }, // 7.0c; 1.1.4: opened from the tools tab
+      places: { tab: 'tools', title: 'screen.places', icon: 'i-pin' }, // Stage 10; 1.1.4: opened from the tools tab
+      info: { tab: 'home', title: 'screen.info', icon: 'i-sos' }, // Stage 11, opened from home (tile and emergency button)
+      assistant: { tab: 'home', title: 'screen.assistant', icon: 'i-chat' }, // opened from home; the home tab stays lit
+      talk: { tab: 'home', title: 'screen.talk', icon: 'i-mic' }, // 1.3.9: Travel Talk (PR 4: a real screen); tab follows the tile's place (talk-view.js)
+      settings: {},
+    };
+    const LEGACY_ROUTES = { budget: 'money', lists: 'checklist', map: 'home' }; // Stage 1 used #budget and #lists; the map tab was removed in 0.2.2
+    
+    function parseRoute(hash) {
+      const m = /^#\/?([\w-]+)/.exec(hash ?? '');
+      const name = m ? (LEGACY_ROUTES[m[1]] ?? m[1]) : 'home';
+      return Object.hasOwn(SCREENS, name) ? name : 'home';
+    }
+    
+    async function boot() {
+      const config = await loadConfig();
+      const locale = resolveLocale(document.documentElement.lang, config);
+      const [dict, country, packModule, infoData, packing] = await Promise.all([
+        loadLocale(locale), loadCountry(config.activeCountry), import(`../../data/packs/${config.activeCountry}.js`).catch(() => ({})),
+        loadCountryInfo(config.activeCountry).catch(() => null),
+        loadPacking(config.activeCountry).catch(() => null),
+      ]);
+      // Stage 11: the info file is used only when it passes every rule (no future date check here: the phone's clock may be off).
+      const info = infoData && validateInfo(infoData).length === 0 ? infoData : null;
+      const pack = Object.values(packModule)[0] ?? null; // planning data: categories, profiles, rates (estimates, not verified)
+      const problems = validateCountry(country);
+      if (problems.length) throw new Error(`Invalid country data: ${problems.join(', ')}`);
+    
+      const t = createTranslator(dict);
+      document.documentElement.lang = locale;
+      document.documentElement.dir = dict.dir;
+      document.title = buildTitle(config, country, locale);
+    
+      for (const el of $$('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+      for (const el of $$('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+      for (const el of $$('[data-i18n-alt]')) el.setAttribute('alt', t(el.dataset.i18nAlt));
+      for (const el of $$('[data-i18n-placeholder]')) el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));
+    
+      const place = country.names[locale] ?? country.names.en;
+      for (const el of $$('[data-slot="country"], [data-slot="itin-country"]')) el.textContent = place; // 1.2.0: the route shows it too
+      for (const el of $$('[data-slot="country-latin"]')) el.textContent = country.names.en ?? country.id;
+    
+      const prefix = config.storageKeyPrefix;
+      const storage = createStorage({
+        backend: browserBackend(),
+        key: `${prefix}v1`,
+        legacy: { trip: `${prefix}trip`, theme: `${prefix}theme` },
+        corruptPrefix: `${prefix}corrupt:`,
+        now: () => new Date(),
+        appVersion: config.appVersion,
+        makeId: () => makeId(),
+        countryCode: country.id.toUpperCase(),
+        tripName: place,
+        language: locale,
+      });
+      const loaded = storage.load();
+      const fmtLocale = country.dateFormatLocale?.[locale] ?? locale;
+      const ctx = {
+        t, locale, fmtLocale, country, config, storage, pack, info, packing,
+        state: loaded.state, status: loaded.status, lastSave: null, route: 'home', waitingWorker: null, screens: SCREENS,
+        storageKey: `${prefix}v1`, rev: 0, // Stage 14: the sync checks rev to never overwrite an edit made while it ran
+      };
+      ctx.trip = () => ctx.state.trips[ctx.state.activeTripId];
+    
+      const autosave = createAutosave((state) => {
+        ctx.lastSave = storage.save(state);
+        renderBanners(ctx);
+        if (ctx.lastSave?.ok) ctx.afterSave?.(); // Stage 14: note what changed for the sync (no-op without an account)
+      });
+      ctx.autosave = autosave;
+      /** Change the data, redraw, and save after a short pause (or right away with { now: true }). */
+      ctx.change = (fn, { now = false } = {}) => {
+        ctx.rev += 1;
+        fn(ctx.state);
+        ctx.render();
+        autosave.schedule(ctx.state);
+        if (now) autosave.flush();
+        return ctx.lastSave;
+      };
+      ctx.render = () => {
+        applyTheme(ctx.state.settings.theme);
+        renderTalk(ctx);
+        renderTrip({ t, locale, country, trip: tripView(ctx) });
+        renderSettings(ctx);
+        renderItinerary(ctx);
+        renderMoney(ctx);
+        renderLists(ctx);
+        renderTransfers(ctx);
+        renderCheckins(ctx);
+        renderCalendar(ctx);
+        renderLuggage(ctx);
+        renderPhotos(ctx);
+        renderSummary(ctx);
+        renderPlaces(ctx);
+        renderInfo(ctx);
+        renderSmartBag(ctx);
+        renderPhotoBackup(ctx);
+        renderAssistant(ctx);
+        renderBanners(ctx);
+        renderCloud(ctx);
+      };
+      addEventListener('pagehide', () => autosave.flush());
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosave.flush(); });
+    
+      if (loaded.status === 'migrated') ctx.lastSave = storage.save(ctx.state); // move Stage 1 data to the new key (old keys stay)
+      // Pre-stage-10 PR A (owner, 2026-11-21): a new trip comes with the built-in checklist, saved at once so a reload
+      // keeps the same items (and ticks). Old data is never filled here: the lists screen offers what is missing.
+      // PR B: and the plan20k budget; the route follows as soon as the trip dates are entered (fillRoute).
+      // 1.4.2: a new install starts the first-run setup (no preset dates; core/onboarding.js).
+      if (loaded.status === 'new') { readyTrip(ctx.trip(), pack, locale, () => makeId()); startOnboarding(ctx.state); ctx.lastSave = storage.save(ctx.state); }
+      if (loaded.status === 'new' || loaded.status === 'migrated') requestPersistence().then(() => renderSettings(ctx));
+    
+      setupTheme(ctx);
+      setupPass(t);
+      setupClock(country, locale, t);
+      ctx.toast = setupToast(t);
+      setupTalk(ctx); // before the router, so a reload on #/talk lights the tab the tile is in
+      setupRouter(ctx);
+      setupSheets(ctx);
+      setupSettings(ctx);
+      ctx.downloadBackup = () => downloadBackup(ctx);
+      setupCloud(ctx, { wireDialog });
+      setupItinerary(ctx, { wireDialog, showFormErrors });
+      setupMoney(ctx, { wireDialog, showFormErrors });
+      setupLists(ctx, { wireDialog, showFormErrors });
+      setupTransfers(ctx, { wireDialog, showFormErrors });
+      setupCalendar(ctx, { wireDialog, showFormErrors });
+      setupCheckins(ctx, { wireDialog, showFormErrors });
+      setupDocs(ctx, { wireDialog }); // 1.3.9 PR 3: document photos on flights and hotels
+      setupAudio(ctx, { wireDialog }); // 1.3.9 PR 5: own recordings for Travel Talk (before the screen draws its slots)
+      setupTalkScreen(ctx); // 1.3.9 PR 4: the Travel Talk screen (uses ctx.pickDoc / ctx.openDoc from setupDocs)
+      setupLuggage(ctx, { wireDialog, showFormErrors });
+      setupPhotos(ctx, { wireDialog, showFormErrors });
+      setupSummary(ctx, { wireDialog, showFormErrors });
+      setupPlaces(ctx, { wireDialog, showFormErrors });
+      setupInfo(ctx);
+      setupTips(ctx, { wireDialog });
+      setupSmartBag(ctx);
+      setupPhotoBackup(ctx);
+      setupServiceWorker(ctx);
+      addEventListener('online', () => renderBanners(ctx));
+      addEventListener('offline', () => renderBanners(ctx));
+      ctx.render();
+      setInterval(() => { renderTrip({ t, locale, country, trip: tripView(ctx) }); renderItinerary(ctx); renderMoney(ctx); renderLists(ctx); renderCheckins(ctx); renderCalendar(ctx); renderSummary(ctx); renderAssistant(ctx); }, 60_000); // keeps "today" right across midnight
+    }
+    
+    /** The home screen reads { dates, budget, money }. Money comes from the Stage 4 summary (whole agorot). */
+    function tripView(ctx) {
+      const trip = ctx.trip();
+      const m = moneyState(ctx);
+      const total = trip.budget?.totalMinor;
+      return {
+        dates: trip.startDate && trip.endDate ? { start: trip.startDate, end: trip.endDate } : undefined,
+        budget: m.summary.hasBudget ? { amount: m.summary.totalMinor / 100, currency: 'ILS' } : undefined,
+        homeTotal: Number.isInteger(total) && total > 0 ? { amount: total / 100, currency: trip.budget.currency } : undefined,
+        hasCategories: m.summary.hasCategories,
+        money: m.summary,
+        fmtLocale: ctx.fmtLocale,
+      };
+    }
+    
+    // ---------- Theme: null = follow the device ----------
+    function systemTheme() {
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.dataset.theme = theme ?? systemTheme();
+      $('.theme-btn')?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    }
+    
+    function setupTheme(ctx) {
+      $('.theme-btn').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        ctx.change((s) => { s.settings.theme = next; });
+      });
+      window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(ctx.state.settings.theme));
+    }
+    
+    function setupPass(t) {
+      const pass = $('.pass');
+      pass.addEventListener('click', () => {
+        const showBudget = pass.getAttribute('aria-pressed') !== 'true';
+        pass.setAttribute('aria-pressed', String(showBudget));
+        pass.setAttribute('aria-label', t(showBudget ? pass.dataset.labelBack : pass.dataset.i18nLabel));
+        pass.classList.remove('is-flipping');
+        void pass.offsetWidth; // restart the lift animation on quick repeat taps
+        pass.classList.add('is-flipping');
+      });
+      $('.pass-inner').addEventListener('animationend', () => pass.classList.remove('is-flipping'));
+      setupTilt(pass);
+    }
+    
+    // Small 3D tilt: the card leans toward the finger or pointer, and the glare follows it.
+    // Only CSS variables change; with reduced motion the card keeps its resting pose.
+    function setupTilt(pass) {
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      const set = (x, y, glare) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          pass.style.setProperty('--tx-s', x.toFixed(3));
+          pass.style.setProperty('--ty-s', y.toFixed(3));
+          pass.style.setProperty('--gx-s', `${((x + 1) * 50).toFixed(1)}%`);
+          pass.style.setProperty('--gy-s', `${((y + 1) * 50).toFixed(1)}%`);
+          pass.style.setProperty('--glare-s', String(glare));
+        });
+      };
+      const follow = (e) => {
+        if (reduce?.matches) return;
+        const r = pass.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        pass.classList.add('is-tilting');
+        set(x, y, 0.6);
+      };
+      const rest = () => {
+        pass.classList.remove('is-tilting');
+        set(0, 0, 0);
+      };
+      pass.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) follow(e); });
+      pass.addEventListener('pointerdown', follow);
+      for (const type of ['pointerleave', 'pointerup', 'pointercancel', 'blur']) pass.addEventListener(type, rest);
+    }
+    
+    function setupClock(country, locale, t) {
+      const city = country.timeZoneCity?.[locale] ?? country.timeZone;
+      $('[data-slot="clock-label"]').textContent = interpolate(t('today.clock'), { city });
+      const fmt = new Intl.DateTimeFormat(country.dateFormatLocale?.[locale] ?? locale, {
+        timeZone: country.timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      });
+      const clock = $('[data-slot="clock"]');
+      const tick = () => { clock.textContent = fmt.format(new Date()); };
+      tick();
+      setInterval(tick, 15_000);
+    }
+    
+    function setupToast(t) {
+      const box = $('[data-slot="toast"]');
+      let timer;
+      return (key, vars) => {
+        box.textContent = vars ? interpolate(t(key), vars) : t(key);
+        box.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => box.classList.remove('show'), 2600);
+      };
+    }
+    
+    // ---------- Trip state on the home screen ----------
+    function formatDay(iso, locale, opts = { day: 'numeric', month: 'long' }) {
+      return new Intl.DateTimeFormat(locale, { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+    }
+    
+    function renderTrip({ t, locale, country, trip }) {
+      const fmtLocale = country.dateFormatLocale?.[locale] ?? locale;
+      const progress = setupProgress(trip);
+      $('[data-slot="setup-count"]').textContent = interpolate(t('setup.count'), { done: progress.done, total: progress.total });
+      $('[data-slot="setup-fill"]').style.width = `${(progress.done / progress.total) * 100}%`;
+      $('[data-slot="setup-text"]').textContent = t(progress.done === progress.total ? 'setup.textDone' : 'setup.text');
+      // 1.3.6: the gold button is the next open step (a new install has dates and no budget: budget is gold).
+      const next = nextSetupStep(progress);
+      for (const btn of $$('[data-step]')) {
+        const done = progress[btn.dataset.step];
+        const label = btn.querySelector('[data-label-set]');
+        label.textContent = t(done ? label.dataset.labelSet : label.dataset.i18n);
+        btn.classList.toggle('is-done', done);
+        const gold = btn.dataset.step === next;
+        btn.classList.toggle('btn-solid', gold);
+        btn.classList.toggle('metal-btn', gold);
+        btn.classList.toggle('btn-ghost', !gold);
+      }
+    
+      // Today card + dates on the pass
+      const status = tripStatus(trip.dates, todayIn(country.timeZone));
+      const statusEl = $('[data-slot="today-status"]');
+      const sub = $('[data-slot="today-sub"]');
+      const passDates = $('[data-slot="pass-dates"]');
+      $('[data-slot="today-title"]').textContent = t(`today.title.${status.phase}`);
+      $('.home').dataset.setup = progress.done === progress.total ? 'done' : 'open';
+      delete $('.home').dataset.boot; // Stage 13 (F1): the home cards show only once their order is known, so nothing jumps
+      if (status.phase === 'unset') {
+        statusEl.hidden = true;
+        sub.textContent = t('today.empty');
+        passDates.hidden = true;
+      } else {
+        const texts = {
+          before: status.daysToGo === 1 ? t('today.before.one') : interpolate(t('today.before.other'), { n: status.daysToGo }),
+          during: interpolate(t('today.during'), status),
+          after: t('today.after'),
+        };
+        // A big figure for the number that matters; screen readers get the full sentence instead.
+        const figure = status.phase === 'before' && status.daysToGo > 1
+          ? { num: status.daysToGo, caption: t('today.before.caption') }
+          : status.phase === 'during' ? { num: status.day, caption: interpolate(t('today.during.caption'), status) } : null;
+        if (figure) {
+          const sr = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: texts[status.phase] });
+          const look = Object.assign(document.createElement('span'), { className: 'status-figure' });
+          look.setAttribute('aria-hidden', 'true');
+          look.append(
+            Object.assign(document.createElement('span'), { className: 'status-num ltr', textContent: String(figure.num) }),
+            Object.assign(document.createElement('span'), { className: 'status-cap', textContent: figure.caption }),
+          );
+          statusEl.replaceChildren(sr, look);
+        } else {
+          statusEl.textContent = texts[status.phase];
+        }
+        statusEl.classList.toggle('has-figure', Boolean(figure));
+        statusEl.hidden = false;
+        const lengthText = status.length === 1 ? t('today.length.one') : interpolate(t('today.length.other'), { n: status.length });
+        sub.textContent = interpolate(t('today.range'), {
+          start: formatDay(trip.dates.start, fmtLocale),
+          end: formatDay(trip.dates.end, fmtLocale, { day: 'numeric', month: 'long', year: 'numeric' }),
+          length: lengthText,
+        });
+        const short = { day: 'numeric', month: 'short' };
+        passDates.textContent = `${formatDay(trip.dates.start, 'en-GB', short)} – ${formatDay(trip.dates.end, 'en-GB', short)}`;
+        passDates.hidden = false;
+      }
+    
+      // Budget on the back of the pass
+      const money = trip.money;
+      $('[data-slot="budget-empty"]').hidden = money.hasBudget;
+      const kpis = { total: money.totalMinor, spent: money.paidMinor, left: money.freeMinor };
+      for (const key of ['total', 'spent', 'left']) {
+        $(`[data-slot="kpi-${key}"]`).textContent = money.hasBudget ? formatMinor(kpis[key], 'ILS', fmtLocale) : '—';
+      }
+    }
+    
+    
+    // ---------- Setup sheets on the home screen (native <dialog>: focus trap, Esc to close) ----------
+    function showFormErrors(t, form, errors, prefix = 'err') {
+      form.querySelector('.form-error').textContent = errors.map((e) => t(`${prefix}.${e}`)).join(' ');
+      for (const input of form.querySelectorAll('input, select, textarea')) {
+        const bad = errors.some((e) => e.startsWith(`${input.name}.`) || (input.name === 'end' && e === 'range.tooLong'));
+        input.setAttribute('aria-invalid', String(bad));
+      }
+      form.querySelector('[aria-invalid="true"]')?.focus();
+    }
+    
+    function wireDialog(dlg, onClose) {
+      // Tap outside the sheet closes it. The <dialog> itself is also the target of a tap on its own top strip (the grab
+      // handle, .sheet::before) and padding, so the tap must land outside the sheet's box too, or what was typed is lost.
+      dlg.addEventListener('click', (e) => {
+        if (e.target !== dlg) return;
+        const r = dlg.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      });
+      for (const b of dlg.querySelectorAll('[data-close]')) b.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('close', onClose);
+    }
+    
+    function setupSheets(ctx) {
+      const { t, locale, country, config } = ctx;
+      const city = country.timeZoneCity?.[locale] ?? country.timeZone;
+      for (const el of $$('[data-slot="dates-hint"]')) el.textContent = interpolate(t('dates.hint'), { city });
+    
+    
+      const sheets = { dates: $('#dlg-dates'), budget: $('#dlg-budget') };
+      let opener = null;
+    
+      function open(name, from) {
+        if (name === 'dates' && ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; } // Stage 14: shared trip, owner only
+        opener = from ?? document.activeElement;
+        const dlg = sheets[name];
+        const form = dlg.querySelector('form');
+        const view = tripView(ctx);
+        form.reset();
+        showFormErrors(t, form, []);
+        if (name === 'dates' && view.dates) {
+          form.start.value = view.dates.start;
+          form.end.value = view.dates.end;
+        }
+        if (name === 'budget') { // 1.0.1: one total in whole shekels; dollars and baht shown small under it
+          const total = view.money.hasBudget ? view.money.totalMinor : null;
+          form.amount.value = wholeShekels(total);
+          $('[data-slot="budget-fx"]').textContent = fxText(ctx, total, moneyState(ctx).rates);
+        }
+        dlg.querySelector('[data-clear]').hidden = !(name === 'budget' ? view.homeTotal : view.dates);
+        dlg.showModal();
+        form.querySelector('input').focus();
+      }
+    
+      for (const dlg of Object.values(sheets)) wireDialog(dlg, () => { if (opener?.isConnected) opener.focus(); });
+    
+      function commit(fn, dlg, message) {
+        const result = ctx.change(fn, { now: true });
+        dlg.close();
+        ctx.toast(result?.ok ? message : 'form.saveFailed');
+      }
+    
+      $('[data-form="dates"]').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const dates = { start: form.start.value, end: form.end.value };
+        const errors = validateDates(dates);
+        if (errors.length) { showFormErrors(t, form, errors); return; }
+        if (ctx.needsReplan?.(dates)) { // stops exist: show the before/after first, save only on yes
+          const from = opener;
+          sheets.dates.close();
+          ctx.openReplan(dates, from);
+          return;
+        }
+        let built = 0; // PR B: a trip with no stops gets the suggested route at once
+        commit((s) => { const trip = s.trips[s.activeTripId]; trip.startDate = dates.start; trip.endDate = dates.end; built = fillRoute(trip, ctx.pack, ctx.locale, () => makeId()).added; }, sheets.dates, 'toast.saved');
+        if (built) ctx.toast('itin.route.built');
+      });
+    
+      $('[data-form="budget"]').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const v = parseWholeShekels(form.amount.value); // 1.0.1: whole shekels, the same rule as the money screen
+        if (Number.isNaN(v)) {
+          form.amount.setAttribute('aria-invalid', 'true');
+          $('[data-slot="budget-error"]').textContent = t('total.err');
+          form.amount.focus();
+          return;
+        }
+        commit((s) => { const trip = s.trips[s.activeTripId]; trip.budget = setTotal(trip.budget, v); }, sheets.budget, 'toast.saved');
+      });
+    
+      for (const b of $$('[data-clear]')) {
+        b.addEventListener('click', () => {
+          const part = b.dataset.clear;
+          if (part === 'dates' && ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; }
+          commit((s) => {
+            const trip = s.trips[s.activeTripId];
+            if (part === 'dates') { trip.startDate = null; trip.endDate = null; }
+            if (part === 'budget') { trip.budget.totalMinor = null; trip.budget.currency = 'ILS'; delete trip.budget.anchor; }
+          }, sheets[part], 'toast.cleared');
+        });
+      }
+    
+      for (const b of $$('[data-open]')) b.addEventListener('click', () => open(b.dataset.open, b));
+    }
+    
+    // ---------- Navigation: #/screen addresses, phone Back button, refresh keeps the screen ----------
+    function setupRouter(ctx) {
+      const { t } = ctx;
+      const tabs = $$('.tabbar-list [role="tab"]'); // 1.3.9 PR 4: the bottom tab bar only (Travel Talk has its own two tabs)
+      const panels = { home: $('#panel-home'), itinerary: $('#panel-itinerary'), tools: $('#panel-tools'), money: $('#panel-money'), checklist: $('#panel-checklist'), transfers: $('#panel-transfers'), calendar: $('#panel-calendar'), luggage: $('#panel-luggage'), 'smart-bag': $('#panel-smart-bag'), photos: $('#panel-photos'), summary: $('#panel-summary'), places: $('#panel-places'), info: $('#panel-info'), talk: $('#panel-talk'), assistant: $('#panel-assistant'), soon: $('#panel-soon'), settings: $('#panel-settings') };
+      const main = $('#main');
+      const rtl = () => document.documentElement.dir === 'rtl';
+    
+      // Links to every screen that is not built yet, so each one is reachable from the navigation.
+      const more = $('[data-slot="soon-links"]');
+      for (const [name, screen] of Object.entries(SCREENS)) {
+        if (!screen.soon) continue;
+        const a = document.createElement('a');
+        a.className = 'soon-link';
+        a.href = `#/${name}`;
+        a.dataset.route = name;
+        a.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}${screen.icon}"/></svg><span></span><span class="soon-link-stage"></span>`;
+        a.querySelector('span').textContent = t(screen.title);
+        a.querySelector('.soon-link-stage').textContent = t('soon.linkFuture');
+        more.append(a);
+      }
+    
+      function show(route, { focus = true } = {}) {
+        ctx.route = route;
+        const screen = SCREENS[route];
+        const kind = route in panels ? route : 'soon';
+        for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== kind;
+        const activeTab = tabs.find((x) => x.dataset.tab === screen.tab);
+        for (const x of tabs) {
+          const on = x === activeTab;
+          x.setAttribute('aria-selected', String(on));
+          x.tabIndex = on || (!activeTab && x === tabs[0]) ? 0 : -1;
+          if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
+        }
+        for (const el of $$('[data-route]')) {
+          if (el.dataset.route === route) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+        }
+        if (kind === 'soon') {
+          if (activeTab) panels.soon.setAttribute('aria-labelledby', activeTab.id); else panels.soon.removeAttribute('aria-labelledby');
+          panels.soon.setAttribute('aria-label', t(screen.title));
+          $('[data-slot="soon-title"]').textContent = t(screen.title);
+          $('[data-slot="soon-icon"]').setAttribute('href', ICONS + screen.icon);
+          $('[data-slot="soon-text"]').textContent = t('soon.future'); // no stage numbers: a future version (owner, 2026-11-19)
+          for (const a of $$('.soon-link', more)) a.hidden = a.dataset.route === route;
+          more.closest('.soon-more').hidden = $$('.soon-link', more).every((a) => a.hidden); // 1.3.9: no empty "on the way" list
+        }
+        renderBanners(ctx);
+        if (focus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+        if (route === 'calendar') revealToday(); // the calendar opens on today while the trip is on
+        if (route === 'photos') renderPhotos(ctx); // also checks how full the storage is
+      }
+    
+      // Tabs keep keyboard focus on the tab bar (Stage 1 behavior); other links move focus to the new screen.
+      let focusNext = true;
+      const go = (route, { focusMain = true } = {}) => {
+        focusNext = focusMain;
+        if (location.hash === `#/${route}`) { show(route, { focus: focusMain }); return; }
+        location.hash = `#/${route}`; // a new history entry, so the phone's Back button returns here
+      };
+      ctx.go = go;
+    
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => go(parseRoute(`#${tab.dataset.route}`), { focusMain: false }));
+        tab.addEventListener('keydown', (e) => {
+          const i = tabs.indexOf(tab);
+          const step = { ArrowLeft: rtl() ? 1 : -1, ArrowRight: rtl() ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+          let next = null;
+          if (step) next = tabs[(i + step + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          for (const x of tabs) x.tabIndex = x === next ? 0 : -1;
+          next.focus();
+        });
+      }
+      for (const el of $$('[data-go]')) el.addEventListener('click', () => go(el.dataset.go));
+      $('.brand').addEventListener('click', (e) => { e.preventDefault(); go('home'); });
+    
+      window.addEventListener('hashchange', () => {
+        const route = parseRoute(location.hash);
+        if (location.hash !== `#/${route}`) history.replaceState(null, '', `#/${route}`); // old #budget links, typos
+        show(route, { focus: focusNext });
+        focusNext = true;
+      });
+      const first = parseRoute(location.hash);
+      if (location.hash !== `#/${first}`) history.replaceState(null, '', `#/${first}`); // tidy old or empty addresses
+      show(first, { focus: false });
+    }
+    
+    // ---------- Banners: storage problems, update, offline, backup reminder ----------
+    function renderBanners(ctx) {
+      const box = $('[data-slot="banners"]');
+      if (!box) return;
+      const { t, storage, status } = ctx;
+      const list = [];
+      if (status === 'corrupt' && storage.mode === 'readonly') {
+        list.push({ kind: 'warn', text: t('banner.corrupt'), actions: [['banner.importAction', 'import'], ['banner.resetAction', 'reset']] });
+      } else if (status === 'future' && storage.mode === 'readonly') {
+        list.push({ kind: 'warn', text: t('banner.future'), actions: [] });
+      } else if (storage.mode === 'unavailable' || ctx.lastSave?.reason === 'unavailable') {
+        list.push({ kind: 'warn', text: t('banner.storageOff'), actions: [] });
+      } else if (ctx.lastSave?.reason === 'quota') {
+        list.push({ kind: 'warn', text: t('banner.storageFull'), actions: [['banner.backupAction', 'export']] });
+      }
+      if (ctx.waitingWorker) list.push({ kind: 'info', text: t('banner.update'), actions: [['banner.updateAction', 'update']] });
+      if (navigator.onLine === false) list.push({ kind: 'info', text: t('banner.offline'), actions: [] });
+      if (ctx.route === 'home' && storage.mode === 'ok' && needsBackupReminder(ctx.state, new Date())) {
+        list.push({ kind: 'soft', text: t('banner.backup'), actions: [['banner.backupAction', 'export']] });
+      }
+      const key = JSON.stringify(list);
+      if (box.dataset.key === key) return; // nothing changed: keep focus and screen-reader state
+      box.dataset.key = key;
+      box.replaceChildren(...list.map((b) => {
+        const el = document.createElement('div');
+        el.className = `banner banner-${b.kind}`;
+        el.setAttribute('role', b.kind === 'warn' ? 'alert' : 'status');
+        const p = document.createElement('p');
+        p.textContent = b.text;
+        el.append(p);
+        if (b.actions.length) {
+          const row = document.createElement('div');
+          row.className = 'banner-actions';
+          for (const [label, action] of b.actions) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'banner-btn';
+            btn.dataset.action = action;
+            btn.textContent = t(label);
+            row.append(btn);
+          }
+          el.append(row);
+        }
+        return el;
+      }));
+      box.hidden = list.length === 0;
+    }
+    
+    // ---------- Settings (feature 8): dates, theme, backup, import, reset, install, limits, version ----------
+    function formatStamp(iso, locale) {
+      return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    }
+    
+    function renderSettings(ctx) {
+      const { t, state, fmtLocale } = ctx;
+      const panel = $('#panel-settings');
+      if (!panel) return;
+      const trip = ctx.trip();
+      const form = $('[data-form="settings-dates"]');
+      if (document.activeElement?.form !== form) {
+        form.start.value = trip.startDate ?? '';
+        form.end.value = trip.endDate ?? '';
+      }
+      const theme = state.settings.theme ?? 'system';
+      for (const r of $$('input[name="theme"]', panel)) r.checked = r.value === theme;
+      $('[data-slot="last-backup"]').textContent = state.settings.lastBackupAt
+        ? interpolate(t('settings.backup.last'), { date: formatStamp(state.settings.lastBackupAt, fmtLocale) })
+        : t('settings.backup.never');
+      $('[data-slot="version-app"]').textContent = ctx.config.appVersion;
+      // Pre-stage-10 PR A: what this side holds, so Safari and the home-screen app can be compared on iPhone.
+      const sum = dataSummary(state);
+      const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+      $('[data-slot="device-data"]').textContent = interpolate(t('settings.device.summary'), {
+        ...sum, where: t(standalone ? 'settings.device.app' : 'settings.device.browser'), date: formatStamp(sum.createdAt, fmtLocale),
+      });
+      $('[data-slot="version-schema"]').textContent = String(state.schemaVersion);
+      const installed = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+      $('[data-slot="install-done"]').hidden = !installed;
+      $('[data-slot="install-btn"]').hidden = installed || !ctx.installPrompt;
+      const persistEl = $('[data-slot="persist-status"]');
+      if (ctx.storage.mode === 'unavailable') persistEl.textContent = t('settings.storage.off');
+      else {
+        isPersisted().then((p) => {
+          persistEl.textContent = t(p === true ? 'settings.storage.persisted' : p === false ? 'settings.storage.notPersisted' : 'settings.storage.unknown');
+        });
+      }
+    }
+    
+    function downloadBackup(ctx) {
+      const now = new Date();
+      const text = JSON.stringify(exportBackup(ctx.state, now), null, 2);
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: backupFileName(now) });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      ctx.change((s) => { s.settings.lastBackupAt = now.toISOString(); }, { now: true });
+      ctx.toast('backup.done');
+    }
+    
+    function setupSettings(ctx) {
+      const { t, config } = ctx;
+      const panel = $('#panel-settings');
+      const word = t('reset.word');
+      $('[data-slot="reset-type-label"]').textContent = interpolate(t('reset.typeLabel'), { word });
+    
+      // 1.1.4: "New trip". A name only; the trip is added on this phone (core/schema.js addTrip), empty and shown. No other
+      // trip is touched, and nothing is sent: with no sync entry it is "on this device only" until "Move to my account".
+      const dlgTrip = $('#dlg-new-trip');
+      const tripForm = $('[data-form="new-trip"]');
+      const tripErr = $('[data-slot="new-trip-error"]');
+      let tripOpener = null;
+      wireDialog(dlgTrip, () => { tripForm.reset(); tripErr.textContent = ''; tripForm.name.setAttribute('aria-invalid', 'false'); if (tripOpener?.isConnected) tripOpener.focus(); });
+      $('[data-action="trip-new"]').addEventListener('click', (e) => {
+        tripOpener = e.currentTarget;
+        tripForm.reset();
+        tripErr.textContent = '';
+        dlgTrip.showModal();
+        tripForm.name.focus();
+      });
+      tripForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = tripForm.name.value;
+        const clean = name.trim();
+        if (!clean || clean.length > TRIP_NAME_LIMIT) { tripErr.textContent = t('trip.new.err'); tripForm.name.setAttribute('aria-invalid', 'true'); tripForm.name.focus(); return; }
+        let made = null;
+        const result = ctx.change((s) => { made = addTrip(s, { name, makeId: () => makeId(), countryCode: ctx.country.id.toUpperCase() }); }, { now: true });
+        if (!made?.ok) { tripErr.textContent = t('trip.new.err'); return; }
+        dlgTrip.close();
+        ctx.toast(result?.ok === false ? 'form.saveFailed' : 'trip.new.done');
+      });
+    
+      // Dates
+      const datesForm = $('[data-form="settings-dates"]');
+      datesForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); renderSettings(ctx); return; } // Stage 14: only the trip owner
+        const dates = { start: datesForm.start.value, end: datesForm.end.value };
+        const errors = validateDates(dates);
+        if (errors.length) { showFormErrors(t, datesForm, errors); return; }
+        showFormErrors(t, datesForm, []);
+        if (ctx.needsReplan?.(dates)) {
+          ctx.openReplan(dates, datesForm.querySelector('[type="submit"]'), () => {
+            datesForm.start.value = ctx.trip().startDate ?? '';
+            datesForm.end.value = ctx.trip().endDate ?? '';
+          });
+          return;
+        }
+        let built = 0; // PR B: a trip with no stops gets the suggested route at once
+        const result = ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.startDate = dates.start; trip.endDate = dates.end; built = fillRoute(trip, ctx.pack, ctx.locale, () => makeId()).added; }, { now: true });
+        ctx.toast(!result?.ok ? 'form.saveFailed' : built ? 'itin.route.built' : 'toast.saved');
+      });
+    
+      // Theme
+      for (const r of $$('input[name="theme"]', panel)) {
+        r.addEventListener('change', () => ctx.change((s) => { s.settings.theme = r.value === 'system' ? null : r.value; }));
+      }
+    
+      // Import: check the file, show what it holds, and replace only after an explicit yes.
+      const fileInput = $('#import-file');
+      const importError = $('[data-slot="import-error"]');
+      const dlgImport = $('#dlg-import');
+      let pending = null;
+      let opener = null;
+      wireDialog(dlgImport, () => { pending = null; fileInput.value = ''; if (opener?.isConnected) opener.focus(); });
+      const pickFile = () => { importError.textContent = ''; fileInput.click(); };
+      $('[data-action="import-pick"]').addEventListener('click', pickFile);
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        let text;
+        try { text = await file.text(); } catch { importError.textContent = t('import.err.read'); return; }
+        const opts = { now: () => new Date(), appVersion: config.appVersion, makeId: () => makeId(), countryCode: ctx.country.id.toUpperCase(), tripName: ctx.trip().name };
+        const result = parseBackup(text, opts);
+        if (!result.ok) {
+          importError.textContent = interpolate(t(`import.err.${result.error}`), { app: config.appName });
+          fileInput.value = '';
+          return;
+        }
+        pending = result;
+        const s = result.summary;
+        $('[data-slot="import-trip"]').textContent = s.tripName;
+        $('[data-slot="import-dates"]').textContent = s.startDate && s.endDate
+          ? `${formatDay(s.startDate, ctx.fmtLocale, { day: 'numeric', month: 'short', year: 'numeric' })} – ${formatDay(s.endDate, ctx.fmtLocale, { day: 'numeric', month: 'short', year: 'numeric' })}`
+          : t('import.noDates');
+        $('[data-slot="import-updated"]').textContent = formatStamp(s.updatedAt, ctx.fmtLocale);
+        opener = $('[data-action="import-pick"]');
+        dlgImport.showModal();
+        $('[data-action="import-confirm"]').focus();
+      });
+      $('[data-action="import-confirm"]').addEventListener('click', () => {
+        if (!pending) return;
+        ctx.state = pending.state;
+        ctx.status = 'ok';
+        ctx.lastSave = ctx.storage.replace(ctx.state);
+        ctx.afterImport?.(); // Stage 14: a restore while signed in waits for "this phone only" or "the cloud too"
+        dlgImport.close();
+        ctx.render();
+        ctx.toast(ctx.lastSave.ok ? 'import.done' : 'form.saveFailed');
+      });
+    
+      // Reset: typed confirmation, with a backup offered first.
+      const dlgReset = $('#dlg-reset');
+      const resetInput = $('[data-slot="reset-input"]');
+      const resetConfirm = $('[data-action="reset-confirm"]');
+      let resetOpener = null;
+      wireDialog(dlgReset, () => { resetInput.value = ''; resetConfirm.disabled = true; if (resetOpener?.isConnected) resetOpener.focus(); });
+      const openReset = (from) => { resetOpener = from; resetConfirm.disabled = true; dlgReset.showModal(); resetInput.focus(); };
+      $('[data-action="reset-open"]').addEventListener('click', (e) => openReset(e.currentTarget));
+      resetInput.addEventListener('input', () => { resetConfirm.disabled = resetInput.value.trim() !== word; });
+      $('[data-action="reset-backup"]').addEventListener('click', () => downloadBackup(ctx));
+      dlgReset.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (resetInput.value.trim() !== word) return;
+        const { state } = ctx.storage.reset();
+        readyTrip(state.trips[state.activeTripId], ctx.pack, ctx.locale, () => makeId());
+        startOnboarding(state); // 1.4.2 (owner, 2026-12-07): a fresh start shows the first-run setup again
+        const result = ctx.storage.save(state);
+        ctx.state = state;
+        ctx.status = 'ok';
+        ctx.lastSave = result;
+        dlgReset.close();
+        ctx.render();
+        ctx.toast('reset.done');
+      });
+    
+      // Scoped to the settings panel: the backup banner (rendered earlier, on home) has its own export button.
+      $('[data-action="export"]', panel).addEventListener('click', () => downloadBackup(ctx));
+    
+      // Banner buttons (rendered later) use one delegated handler.
+      $('[data-slot="banners"]').addEventListener('click', (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        if (action === 'export') downloadBackup(ctx);
+        if (action === 'import') { ctx.go('settings'); pickFile(); }
+        if (action === 'reset') openReset(e.target);
+        if (action === 'update' && ctx.waitingWorker) {
+          ctx.autosave.flush();
+          ctx.updating = true;
+          ctx.waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        }
+      });
+    
+      // Install (Android / desktop Chrome offer a prompt; iPhone uses Safari's Share menu).
+      addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        ctx.installPrompt = e;
+        renderSettings(ctx);
+      });
+      addEventListener('appinstalled', () => { ctx.installPrompt = null; renderSettings(ctx); });
+      $('[data-slot="install-btn"]').addEventListener('click', async () => {
+        const prompt = ctx.installPrompt;
+        if (!prompt) return;
+        ctx.installPrompt = null;
+        await prompt.prompt();
+        renderSettings(ctx);
+      });
+    }
+    
+    // ---------- Offline: service worker with a precached copy; a new version waits until the user agrees ----------
+    function setupServiceWorker(ctx) {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (ctx.updating) location.reload(); // only after "Update"; the first install must not reload the page
+      });
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        const offer = (worker) => { ctx.waitingWorker = worker; renderBanners(ctx); };
+        if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          worker?.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) offer(worker);
+          });
+        });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      }).catch((error) => console.warn('[TISA] offline mode unavailable:', error.message));
+    }
+    
+    boot().catch((error) => {
+      // Static Hebrew fallback stays on screen; log for developers only.
+      console.warn('[TISA] boot skipped:', error.message);
+    });
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/onboarding-entry-142.test.js:146:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 1
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.81005

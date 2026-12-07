@@ -8,6 +8,7 @@ const { blankTrip } = require('./lib/blank-trip.cjs');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage5/transfers-0.5.3');
@@ -36,6 +37,7 @@ async function fill(page, o) {
 
   for (const [w, h, tag] of [[375, 812, 'mobile'], [1280, 900, 'desktop']]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: true });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
@@ -171,6 +173,7 @@ async function fill(page, o) {
   // TB-8 offline: the new files are cached
   {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, locale: 'he-IL' });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
     const page = await ctx.newPage();
     await page.goto(`${BASE}#/transfers`);

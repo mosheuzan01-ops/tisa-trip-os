@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage10/qa-gate/contrast');
@@ -63,6 +64,7 @@ function measure() {
       const page = await ctx.newPage();
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(BASE);
+      await skipOnboarding(page);
       await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0);
       const routes = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-route], [data-go]')].map((e) => e.dataset.route || e.dataset.go))]);
       const low = [];

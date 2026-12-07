@@ -4,6 +4,7 @@
 // (backup file, then "move now"), so the card shows a linked trip of their own.
 const { spawn } = require('node:child_process');
 const path = require('node:path');
+const { skipOnboarding, autoSkipOnboarding } = require('./onboarding-done.cjs');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const PASS = 'Sample-Passw0rd!';
@@ -18,6 +19,7 @@ async function startServer(port) {
 async function newContext(browser, sb, { seed = null, viewport = { width: 390, height: 844 }, scheme = 'light' } = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, serviceWorkers: 'block', acceptDownloads: true });
   await sb.install(ctx, { configured: true });
+  await autoSkipOnboarding(ctx); // 1.4.2: a fresh phone opens the setup flow first; skip it like a user can
   if (seed) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('qa-seeded') && !localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); sessionStorage.setItem('qa-seeded', '1'); }, JSON.stringify(seed));
   return ctx;
 }
@@ -26,6 +28,7 @@ async function openSettings(ctx, base, watch) {
   const page = await ctx.newPage();
   if (watch) watch(page);
   await page.goto(`${base}#/settings`);
+  await skipOnboarding(page, 'settings'); // 1.4.2: a fresh phone opens the setup flow first
   await page.waitForSelector('#panel-settings:not([hidden])');
   return page;
 }

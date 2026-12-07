@@ -7,6 +7,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { blankTrip } = require('./lib/blank-trip.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage3'); // rule 10: reruns write elsewhere
@@ -49,6 +50,7 @@ async function addStop(page, { name, start, end, note = '' }) {
   // ---------- S3-1, S3-3, S3-4, S3-2 on screen ----------
   {
     const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block' });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
     const page = await ctx.newPage();
     watch(page, bag);
@@ -129,6 +131,7 @@ async function addStop(page, { name, start, end, note = '' }) {
       ['after', '2027-01-05T09:00:00+07:00', { phase: 'after', place: '', today: null }],
     ]) {
       const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block', timezoneId: 'Asia/Jerusalem' });
+      await autoSkipOnboarding(ctx);
       await blankTrip(ctx); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
       const page = await ctx.newPage();
       watch(page, bag);
@@ -159,6 +162,7 @@ async function addStop(page, { name, start, end, note = '' }) {
   // ---------- S3-11 replan + S3-7 backup round trip + S3-9 layout ----------
   {
     const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block', acceptDownloads: true });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
     const page = await ctx.newPage();
     watch(page, bag);
@@ -245,6 +249,7 @@ async function addStop(page, { name, start, end, note = '' }) {
   // ---------- S3-6: offline. Service worker installs v-cache, then the itinerary works with the network off ----------
   {
     const ctx = await browser.newContext({ ...VIEW });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
     const page = await ctx.newPage();
     watch(page, bag);

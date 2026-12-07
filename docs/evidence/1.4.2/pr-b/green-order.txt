@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+ok 1 - E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+  ---
+  duration_ms: 1.859298
+  type: 'test'
+  ...
+# Subtest: E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+ok 2 - E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+  ---
+  duration_ms: 0.283363
+  type: 'test'
+  ...
+# Subtest: E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+ok 3 - E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+  ---
+  duration_ms: 0.158459
+  type: 'test'
+  ...
+# Subtest: E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+ok 4 - E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+  ---
+  duration_ms: 0.40504
+  type: 'test'
+  ...
+# Subtest: E-5: a draft that already created its trip resumes at the budget step
+ok 5 - E-5: a draft that already created its trip resumes at the budget step
+  ---
+  duration_ms: 0.757568
+  type: 'test'
+  ...
+# Subtest: E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+ok 6 - E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+  ---
+  duration_ms: 1.065394
+  type: 'test'
+  ...
+# Subtest: E-7: the owner's words; no home "continue" card texts
+ok 7 - E-7: the owner's words; no home "continue" card texts
+  ---
+  duration_ms: 2.741914
+  type: 'test'
+  ...
+# Subtest: E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+ok 8 - E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+  ---
+  duration_ms: 2.645505
+  type: 'test'
+  ...
+# Subtest: E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+ok 9 - E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+  ---
+  duration_ms: 0.953544
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.214436

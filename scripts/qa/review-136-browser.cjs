@@ -1,7 +1,7 @@
 // 1.3.6 browser checks: the five fixes of the 2026-12-02 product review (sample data only, rule 16; no network beyond
 // the local server). Fresh install = the app as a new phone sees it (1.4.2: no dates and no budget yet).
-// SETUP     home "הקמת הטיול": the gold (primary) button is the next step still open. 1.4.2: a new install has no dates
-//           and no budget, so the dates button is gold and the budget one is quiet; after a budget, dates stays gold
+// SETUP     1.4.2 (owner, 2026-12-07): the home "הקמת הטיול" card is gone for everyone; a fresh install's home has no
+//           setup card and no setup step buttons (setup lives in the first-run flow and in Settings)
 // NOBUDGET  home today card without a budget: no "בבית" (we are on home), and a button "להגדרת תקציב" opens the budget
 //           sheet. The budget screen's line points to the card above it, also without "בבית"
 // EXPENSE   a new expense starts with the category and currency of the last expense added (not always "טיסה" and ₪);
@@ -21,6 +21,7 @@ const path = require('node:path');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { richState } = require('./lib/rich-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.3.6/browser');
 fs.mkdirSync(OUT, { recursive: true });
@@ -37,11 +38,11 @@ async function open(browser, base, { seed = null, route = 'home', w = 390, h = 8
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')) outside.push(u); });
   await page.goto(`${base}index.html#/${route}`);
+  await skipOnboarding(page, route);
   await page.waitForSelector(`#panel-${route}:not([hidden])`);
   await page.evaluate(() => document.fonts.ready);
   return { ctx, page };
 }
-const isGold = (page, step) => page.$eval(`[data-step="${step}"]`, (b) => b.classList.contains('metal-btn') && !b.classList.contains('btn-ghost'));
 
 (async () => {
   const { server, base } = await startServer(PORT);
@@ -50,8 +51,7 @@ const isGold = (page, step) => page.$eval(`[data-step="${step}"]`, (b) => b.clas
     // SETUP + NOBUDGET (home), on a fresh install
     {
       const { ctx, page } = await open(browser, base);
-      const budgetGold = await isGold(page, 'budget');
-      const datesGold = await isGold(page, 'dates');
+      const setupLeft = await page.evaluate(() => ({ card: document.querySelectorAll('#panel-home .card.setup').length, steps: document.querySelectorAll('#panel-home [data-step]').length }));
       const homeText = await page.textContent('[data-slot="today-money"]');
       const btn = page.locator('[data-slot="today-set-budget"]');
       const btnShown = await btn.isVisible().catch(() => false);
@@ -62,10 +62,8 @@ const isGold = (page, step) => page.$eval(`[data-step="${step}"]`, (b) => b.clas
         await page.click('#dlg-budget [type="submit"]');
         await page.waitForSelector('#dlg-budget[open]', { state: 'detached' });
       }
-      const afterDatesGold = await isGold(page, 'dates');
       const afterBtnShown = await btn.isVisible().catch(() => false);
-      pass('SETUP', datesGold && !budgetGold && afterDatesGold, // 1.4.2: a new install has no dates, so dates is the first open step
-        { budgetGold, datesGold, afterBothDoneDatesGold: afterDatesGold });
+      pass('SETUP', setupLeft.card === 0 && setupLeft.steps === 0, setupLeft);
       await ctx.close();
       const m = await open(browser, base, { route: 'money' });
       const moneyText = await m.page.textContent('[data-slot="money-today"]');

@@ -400,3 +400,36 @@ html[data-theme='light'] { --veil-money: var(--veil-route); }
 /* 1.3.3 (owner, 2026-11-30): the arrow next to "תקציב הטיול" on the pass is the title's own ink (design-133.css) */
 html[data-theme='light'] { --budget-link-ink: var(--pass-ink); }
 html[data-theme='dark'] { --budget-link-ink: var(--c-eef0f3); }
+/* 1.4.2 first-run setup (onboarding-142.css): the plane mascot (gold wings, platinum body, crystal cockpit), the gem
+   progress and the Thai flag disc. Only here, as every color (rule: tokens.css is the only place for colors). */
+:root {
+  --ob-s1: #FFF7D6; --ob-s2: #F2CF77; --ob-s3: #D9A23A; --ob-s4: #F7D987; --ob-s5: #B8862C;
+  --ob-p1: #9EA6AF; --ob-p2: #F5F7F9; --ob-p3: #FFFFFF; --ob-p4: #C9CDD3; --ob-p5: #8A929B;
+  --ob-c1: #FFFFFF; --ob-c2: #DDEBFF;
+  --ob-wing-line: #8A6214; --ob-body-line: #6F7680; --ob-glass-line: #8FA3BF; --ob-stripe: #C49A45; --ob-glint: #FFFFFF;
+  --ob-gem-gold: conic-gradient(from 45deg, #FFF6D2, #E8BB55, #FFF1C4, #C9952F, #FFF6D2);
+  --ob-gem-plat: conic-gradient(from 45deg, #FFFFFF, #C9CDD3, #F5F7F9, #9EA6AF, #FFFFFF);
+  --ob-spark: radial-gradient(circle, rgba(255, 244, 205, .95), rgba(255, 226, 140, 0) 60%);
+  --ob-flag: linear-gradient(180deg, #A51931 0 16.6%, #F4F5F8 16.6% 33.3%, #2D2A4A 33.3% 66.6%, #F4F5F8 66.6% 83.3%, #A51931 83.3%);
+  --ob-flag-edge: inset 0 0 0 2px rgba(255, 255, 255, .7);
+  --ob-sheen: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  --ob-glint-glow: drop-shadow(0 0 3px rgba(255, 240, 200, .9));
+}
+html[data-theme='light'] {
+  --ob-mascot: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .75), rgba(255, 255, 255, .12) 62%, transparent 63%), conic-gradient(from 210deg, #F4F1EA, #C9CDD3, #FFFFFF, #B9C0C8, #EDE6D6, #F4F1EA);
+  --ob-mascot-edge: inset 0 0 0 6px rgba(255, 255, 255, .55), inset 0 0 0 7px rgba(150, 106, 24, .35), 0 22px 40px -22px rgba(60, 40, 5, .55);
+  --ob-plane-drop: drop-shadow(0 10px 8px rgba(70, 45, 5, .35));
+  --ob-trail: rgba(150, 106, 24, .45);
+  --ob-halo: 0 0 0 4px rgba(196, 154, 69, .25), 0 0 14px rgba(255, 236, 170, .9);
+  --ob-ring: 0 0 0 4px rgba(196, 154, 69, .16);
+  --ob-panel-shadow: 0 18px 40px -26px rgba(0, 0, 0, .45);
+}
+html[data-theme='dark'] {
+  --ob-mascot: radial-gradient(circle at 50% 38%, rgba(40, 40, 46, .9), rgba(10, 10, 12, .85) 62%, transparent 63%), conic-gradient(from 210deg, #3A3B40, #9AA1A9, #E9EDF1, #6D727A, #D7B464, #3A3B40);
+  --ob-mascot-edge: inset 0 0 0 6px rgba(0, 0, 0, .55), inset 0 0 0 7px rgba(214, 170, 80, .55), 0 22px 40px -22px rgba(0, 0, 0, .9);
+  --ob-plane-drop: drop-shadow(0 10px 8px rgba(0, 0, 0, .55));
+  --ob-trail: rgba(224, 185, 92, .45);
+  --ob-halo: 0 0 0 4px rgba(224, 185, 92, .28), 0 0 16px rgba(224, 185, 92, .7);
+  --ob-ring: 0 0 0 4px rgba(224, 185, 92, .18);
+  --ob-panel-shadow: 0 18px 40px -26px rgba(0, 0, 0, .8);
+}

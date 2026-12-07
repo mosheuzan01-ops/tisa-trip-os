@@ -20,6 +20,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { richState } = require('./lib/rich-trip.cjs');
 const { createFakeSupabase, PROJECT } = require('./lib/fake-supabase.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage14/browser');
@@ -50,6 +51,7 @@ function watch(page, name) {
 
 async function context(browser, sb, { seed = null, viewport = { width: 390, height: 844 }, scheme = 'light', configured = true } = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, serviceWorkers: 'block', acceptDownloads: true });
+  await autoSkipOnboarding(ctx);
   await sb.install(ctx, { configured });
   if (seed) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('s14-seeded') && !localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); sessionStorage.setItem('s14-seeded', '1'); }, JSON.stringify(seed));
   await ctx.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`)); });
@@ -507,6 +509,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: pa
     // ---------------- S14-1e: signed in, then no network: opens from the offline copy (service worker on) ----------------
     {
       const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await autoSkipOnboarding(c);
       await sb.install(c);
       await c.addInitScript((x) => { if (!sessionStorage.getItem('s14-seeded') && !localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); sessionStorage.setItem('s14-seeded', '1'); }, JSON.stringify(rich));
       const p = await c.newPage();

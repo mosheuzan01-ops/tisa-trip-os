@@ -17,6 +17,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { richState, putSamplePhoto } = require('./lib/rich-trip.cjs');
 const { openMoneyDetails } = require('./lib/money-details.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage13/browser');
@@ -46,6 +47,7 @@ const go = async (page, screen) => {
 };
 async function context(browser, state, { sw = false, viewport = MOBILE, motion = 'reduce' } = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: motion, timezoneId: 'Asia/Bangkok', acceptDownloads: true, ...(sw ? {} : { serviceWorkers: 'block' }) });
+  await autoSkipOnboarding(ctx);
   if (state) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tisa:v1', x); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(state));
   return ctx;
 }

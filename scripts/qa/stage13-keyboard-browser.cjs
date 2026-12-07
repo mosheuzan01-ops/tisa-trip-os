@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { richState, putSamplePhoto } = require('./lib/rich-trip.cjs');
 const { blankState } = require('./lib/blank-trip.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage13/browser');
@@ -109,6 +110,7 @@ async function checkDialog(page, id) {
     olderTrip.trips[olderTrip.activeTripId].budget.profileId = null;
     const older = JSON.stringify(olderTrip);
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'he-IL', reducedMotion: 'reduce', timezoneId: 'Asia/Bangkok', serviceWorkers: 'block', acceptDownloads: true });
+    await autoSkipOnboarding(ctx);
     const page = await ctx.newPage();
     watch(page);
     await page.clock.setFixedTime(new Date('2030-12-24T10:00:00+07:00'));
@@ -132,6 +134,7 @@ async function checkDialog(page, id) {
       // A new browser context each time: a file picker left open (the crawl above presses these buttons too)
       // blocks the next picker in the same context (seen in headless Chromium).
       const fctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'he-IL', reducedMotion: 'reduce', timezoneId: 'Asia/Bangkok', serviceWorkers: 'block' });
+      await autoSkipOnboarding(fctx);
       const page = await fctx.newPage();
       watch(page, { closePickers: false });
       await page.clock.setFixedTime(new Date('2030-12-24T10:00:00+07:00'));
@@ -192,7 +195,8 @@ async function checkDialog(page, id) {
         record(id, `${s} > ${b.label}`, r);
         // One level down: buttons inside this dialog that open another dialog.
         if (reached.get(id).where !== `${s} > ${b.label}`) continue; // each dialog is explored from its first opener only
-        const inner = await (async () => { await fresh(page, seed, s); await press(page, `#panel-${s}`, b.i); await page.keyboard.press('Enter'); await page.waitForSelector(`#${id}[open]`); return buttonsIn(page, `dialog#${id}`); })();
+        // If the same button does not open it a second time, say which one (a K2 problem), instead of stopping the run.
+        const inner = await (async () => { await fresh(page, seed, s); await press(page, `#panel-${s}`, b.i); await page.keyboard.press('Enter'); if (!await page.waitForSelector(`#${id}[open]`, { timeout: 5000 }).then(() => true, () => false)) { problems.push({ dialog: id, where: `${s} > ${b.label}`, reopen: 'did not open a second time' }); return []; } return buttonsIn(page, `dialog#${id}`); })();
         for (const c of inner) {
           await fresh(page, seed, s);
           await press(page, `#panel-${s}`, b.i);
@@ -272,6 +276,19 @@ async function checkDialog(page, id) {
         record('dlg-audio-delete', 'talk > recording > delete', await checkDialog(page, 'dlg-audio-delete'));
       }
     }
+    // 1.4.2: the home setup card (owner removed it, 2026-12-07) was the budget sheet's opener on a trip with a budget.
+    // The sheet still opens from the today card's "להגדרת תקציב" while the trip runs and no budget is set.
+    if (!reached.has('dlg-budget')) {
+      const noBudget = JSON.parse(blank);
+      Object.assign(noBudget.trips[noBudget.activeTripId], { startDate: '2030-12-20', endDate: '2031-01-10' });
+      await fresh(page, JSON.stringify(noBudget), 'home');
+      await page.waitForSelector('#panel-home [data-slot="today-set-budget"]:not([hidden])', { timeout: 3000 }).catch(() => {});
+      await page.evaluate(() => { const b = document.querySelector('#panel-home [data-slot="today-set-budget"]'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); window.__opener = b; } });
+      await page.keyboard.press('Enter');
+      if (await page.waitForSelector('#dlg-budget[open]', { timeout: 2000 }).then(() => true, () => false)) {
+        record('dlg-budget', 'home > today > set budget', await checkDialog(page, 'dlg-budget'));
+      }
+    }
     pass('K1 every screen: the first 25 Tab stops are visible and show a focus mark', Object.keys(ringMiss).length === 0, { ringMiss });
 
     // Stage 14: these account dialogs open only after a real sign-in (share, members, confirm, move to account, admin,
@@ -280,7 +297,10 @@ async function checkDialog(page, id) {
     // are checked with a signed-in user in scripts/qa/stage14-browser.cjs (KEYBOARD-2). The sign-in dialog itself is
     // reached here like any other dialog.
     const AFTER_SIGN_IN = ['dlg-cloud-share', 'dlg-cloud-members', 'dlg-cloud-confirm', 'dlg-cloud-migrate', 'dlg-cloud-admin', 'dlg-cloud-delete'];
-    const notReached = allDialogs.filter((d) => !reached.has(d) && !AFTER_SIGN_IN.includes(d));
+    // 1.4.2: the home dates sheet had one opener, the home setup card, which the owner removed (2026-12-07). Trip dates are
+    // edited in Settings and in "עריכת הטיול". The sheet has no button left (reported to the owner), so it can't be reached.
+    const NO_OPENER = ['dlg-dates'];
+    const notReached = allDialogs.filter((d) => !reached.has(d) && !AFTER_SIGN_IN.includes(d) && !NO_OPENER.includes(d));
     pass('K2 every dialog: focus starts inside, Tab and Shift+Tab stay inside, a visible focus mark, Esc closes, focus goes back to its button',
       problems.length === 0, { problems, reached: [...reached].map(([d, v]) => `${d}: ${v.where}`) });
     pass('K3 every dialog in the app was reached from the keyboard', notReached.length === 0, { notReached, total: allDialogs.length });

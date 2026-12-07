@@ -4,7 +4,7 @@ import { loadConfig, loadLocale, loadCountry, loadCountryInfo, loadPacking } fro
 import { createTranslator, resolveLocale, interpolate } from './core/i18n.js';
 import { buildTitle, validateCountry } from './core/country.js';
 import {
-  todayIn, tripStatus, validateDates, setupProgress, nextSetupStep,
+  todayIn, tripStatus, validateDates, setupProgress,
 } from './core/trip.js';
 import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
 import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
@@ -34,6 +34,7 @@ import { validateInfo } from './core/info.js';
 import { setupCloud, renderCloud } from './cloud-view.js';
 import { setupTalk, renderTalk, setupTalkScreen } from './talk-view.js';
 import { setupAudio } from './audio-view.js';
+import { setupOnboarding, renderOnboarding } from './onboarding-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -152,6 +153,7 @@ async function boot() {
     renderAssistant(ctx);
     renderBanners(ctx);
     renderCloud(ctx);
+    renderOnboarding(ctx);
   };
   addEventListener('pagehide', () => autosave.flush());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosave.flush(); });
@@ -195,6 +197,7 @@ async function boot() {
   addEventListener('online', () => renderBanners(ctx));
   addEventListener('offline', () => renderBanners(ctx));
   ctx.render();
+  setupOnboarding(ctx); // 1.4.2: a new user meets the welcome screen before home (owner, 2026-12-07)
   setInterval(() => { renderTrip({ t, locale, country, trip: tripView(ctx) }); renderItinerary(ctx); renderMoney(ctx); renderLists(ctx); renderCheckins(ctx); renderCalendar(ctx); renderSummary(ctx); renderAssistant(ctx); }, 60_000); // keeps "today" right across midnight
 }
 
@@ -308,22 +311,8 @@ function formatDay(iso, locale, opts = { day: 'numeric', month: 'long' }) {
 
 function renderTrip({ t, locale, country, trip }) {
   const fmtLocale = country.dateFormatLocale?.[locale] ?? locale;
+  // 1.4.2 (owner, 2026-12-07): the "הקמת הטיול" card is gone from home; data-setup only keeps the old card order rule moot.
   const progress = setupProgress(trip);
-  $('[data-slot="setup-count"]').textContent = interpolate(t('setup.count'), { done: progress.done, total: progress.total });
-  $('[data-slot="setup-fill"]').style.width = `${(progress.done / progress.total) * 100}%`;
-  $('[data-slot="setup-text"]').textContent = t(progress.done === progress.total ? 'setup.textDone' : 'setup.text');
-  // 1.3.6: the gold button is the next open step (a new install has dates and no budget: budget is gold).
-  const next = nextSetupStep(progress);
-  for (const btn of $$('[data-step]')) {
-    const done = progress[btn.dataset.step];
-    const label = btn.querySelector('[data-label-set]');
-    label.textContent = t(done ? label.dataset.labelSet : label.dataset.i18n);
-    btn.classList.toggle('is-done', done);
-    const gold = btn.dataset.step === next;
-    btn.classList.toggle('btn-solid', gold);
-    btn.classList.toggle('metal-btn', gold);
-    btn.classList.toggle('btn-ghost', !gold);
-  }
 
   // Today card + dates on the pass
   const status = tripStatus(trip.dates, todayIn(country.timeZone));
@@ -721,17 +710,21 @@ function setupSettings(ctx) {
     const errors = validateDates(dates);
     if (errors.length) { showFormErrors(t, datesForm, errors); return; }
     showFormErrors(t, datesForm, []);
-    if (ctx.needsReplan?.(dates)) {
-      ctx.openReplan(dates, datesForm.querySelector('[type="submit"]'), () => {
-        datesForm.start.value = ctx.trip().startDate ?? '';
-        datesForm.end.value = ctx.trip().endDate ?? '';
-      });
-      return;
-    }
-    let built = 0; // PR B: a trip with no stops gets the suggested route at once
+    ctx.saveTripDates(dates, datesForm.querySelector('[type="submit"]'), () => {
+      datesForm.start.value = ctx.trip().startDate ?? '';
+      datesForm.end.value = ctx.trip().endDate ?? '';
+    });
+  });
+  /** New trip dates, the same way everywhere (Settings, and 1.4.2 "עריכת הטיול"): a trip with stops gets the replan
+   *  preview and a yes first; a trip with no stops gets the suggested route at once (PR B). Returns false while waiting. */
+  ctx.saveTripDates = (dates, opener, onCancel, onDone) => {
+    if (ctx.needsReplan?.(dates)) { ctx.openReplan(dates, opener, onCancel, onDone); return false; }
+    let built = 0;
     const result = ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.startDate = dates.start; trip.endDate = dates.end; built = fillRoute(trip, ctx.pack, ctx.locale, () => makeId()).added; }, { now: true });
     ctx.toast(!result?.ok ? 'form.saveFailed' : built ? 'itin.route.built' : 'toast.saved');
-  });
+    onDone?.();
+    return true;
+  };
 
   // Theme
   for (const r of $$('input[name="theme"]', panel)) {
@@ -804,6 +797,7 @@ function setupSettings(ctx) {
     dlgReset.close();
     ctx.render();
     ctx.toast('reset.done');
+    ctx.openOnboarding?.('welcome');
   });
 
   // Scoped to the settings panel: the backup banner (rendered earlier, on home) has its own export button.
