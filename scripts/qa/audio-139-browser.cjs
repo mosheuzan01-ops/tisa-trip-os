@@ -103,9 +103,18 @@ async function openFold(page) {
 
     // PLAY
     {
+      // 1.4.4: the clip is short and may end before a single read sees "pause" (failed under load). Watch the label
+      // from before the tap and keep the first change, instead of reading it once after the play call.
+      await page.evaluate(() => { // the row is redrawn (new buttons), so watch the page and read the current button
+        const sel = '[data-rec-key="talk:declaration"]:not(button) [data-action="rec-play"]';
+        window.__firstLabel = null;
+        const start = document.querySelector(sel).getAttribute('aria-label');
+        new MutationObserver((_, o) => { const l = document.querySelector(sel)?.getAttribute('aria-label'); if (l && l !== start) { window.__firstLabel = l; o.disconnect(); } })
+          .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-label'] });
+      });
       await page.click('[data-rec-key="talk:declaration"]:not(button) [data-action="rec-play"]');
-      await page.waitForFunction(() => window.__plays.length >= 1);
-      const label = await page.$eval('[data-rec-key="talk:declaration"]:not(button) [data-action="rec-play"]', (b) => b.getAttribute('aria-label'));
+      await page.waitForFunction(() => window.__plays.length >= 1 && window.__firstLabel !== null, null, { timeout: 10000 });
+      const label = await page.evaluate(() => window.__firstLabel);
       const st = { plays: await page.evaluate(() => window.__plays), label, spoke: await page.evaluate(() => window.__spoke) };
       pass('PLAY', st.plays[0] === 'blob:' && label.startsWith(he['audio.pauseLabel'].split('{')[0]) && st.spoke === 0, st);
       await page.waitForFunction(() => document.querySelector('[data-rec-key="talk:declaration"]:not(button) [data-action="rec-play"] use').getAttribute('href').endsWith('i-play'), null, { timeout: 10000 });

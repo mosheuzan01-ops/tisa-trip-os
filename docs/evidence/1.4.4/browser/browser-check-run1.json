@@ -1,0 +1,53 @@
+{
+  "F1 the 60 s redraw keeps keyboard focus on \"להגדרת תקציב\"": {
+    "result": "PASS",
+    "before": true,
+    "after": true
+  },
+  "F2 three redraws in a row keep focus on the button": {
+    "result": "PASS",
+    "after": true
+  },
+  "F3 Enter on the button still opens the budget sheet": {
+    "result": "PASS"
+  },
+  "F5 after saving a budget the row has no button inside and no button text": {
+    "result": "PASS",
+    "text": "קבעו תאריכי טיול כדי לראות כמה נשאר להיום.",
+    "inRow": false
+  },
+  "F4 with a budget: the row has its text and no visible button": {
+    "result": "PASS",
+    "hasBudget": false,
+    "text": "פנוי היום: ‏468 ‏₪",
+    "btnHidden": true,
+    "btnInRow": false,
+    "kind": "ok"
+  },
+  "D1 the dialog asks about the route: a box, unticked, focus on cancel": {
+    "result": "PASS",
+    "box": true,
+    "ticked": false,
+    "label": "לנקות גם את המסלול (התחנות יעברו לארכיון)",
+    "focus": true
+  },
+  "D2 not ticked: only the dates go, the stops stay": {
+    "result": "PASS",
+    "stops": 7
+  },
+  "D3 ticked: dates and stops go, the stops are in the archive, the calendar and itinerary show none": {
+    "result": "PASS",
+    "stops": 0,
+    "calEmpty": true,
+    "itinStops": 0
+  },
+  "D4 the box starts unticked again; no sideways scroll at 390px": {
+    "result": "PASS",
+    "again": false,
+    "side": false
+  },
+  "no JS errors": {
+    "result": "PASS",
+    "errors": []
+  }
+}

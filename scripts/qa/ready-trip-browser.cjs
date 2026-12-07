@@ -7,6 +7,7 @@
 // Waits for UI state (rule 6). Run 3 times. QA_OUT (default docs/evidence/stage10/pre-b/browser), PORT (default 8132).
 // SHOTS=0 skips screenshots. SHOTS_ONLY=1 with APP_ROOT=<checkout> takes only the "before" screenshots (e.g. main).
 const { chromium } = require('playwright');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -41,6 +42,7 @@ const sum = (o) => Object.entries(o ?? {}).filter(([k]) => k !== 'emergency').re
 
 async function open(browser, seed, route, viewport = MOBILE, extra = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Asia/Jerusalem', ...extra });
+  await autoSkipOnboarding(ctx); // 1.4.4: a fresh install meets the 1.4.2 flow first; pass it the way a user can (skip all)
   if (seed) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tisa:v1', x); sessionStorage.setItem('seeded', '1'); } }, seed);
   const page = await ctx.newPage();
   watch(page);

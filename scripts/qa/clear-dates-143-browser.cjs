@@ -1,4 +1,5 @@
 // 1.4.3 browser checks: "ניקוי התאריכים" in the Settings dates card (owner, 2026-12-07). The home dates sheet is gone.
+// 1.4.4: the dialog text changed with the new "לנקות גם את המסלול" box (owner, 2026-12-07); see qa-144-browser D1-D4.
 // SHOWN    a trip with dates: the clear button is in the Settings dates card, under "שמירה"
 // CANCEL   it asks first; focus starts on "ביטול"; cancel and Esc keep the dates, and focus goes back to the button
 // YES      yes: the dates are gone, and nothing else in the trip changed (stops, budget, expenses...); the inputs are
@@ -76,7 +77,7 @@ const toCard = (page) => page.$eval('[data-form="settings-dates"] [type="submit"
       await page.click(BTN); await page.waitForSelector(`${DLG}[open]`);
       await page.keyboard.press('Escape'); await page.waitForFunction((d) => !document.querySelector(d).open, DLG);
       const v3 = await view(page); const afterEsc = await trip(page);
-      pass('CANCEL', v1.open && v1.focus === 'cancel' && text[0] === 'לנקות את תאריכי הטיול?' && text[1] === 'התאריכים יימחקו מהטיול. התחנות, התקציב ושאר הפרטים נשארים.'
+      pass('CANCEL', v1.open && v1.focus === 'cancel' && text[0] === 'לנקות את תאריכי הטיול?' && text[1] === 'התאריכים יימחקו מהטיול. התקציב, ההוצאות והטיסות נשארים.'
         && JSON.stringify(afterCancel.all) === JSON.stringify(before.all) && JSON.stringify(afterEsc.all) === JSON.stringify(before.all)
         && v2.focus === 'dates-clear-open' && v3.focus === 'dates-clear-open', { v1, text, v2, v3 });
 

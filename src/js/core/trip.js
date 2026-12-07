@@ -55,11 +55,21 @@ export function validateDates({ start, end } = {}) {
 
 /** 1.4.3: "ניקוי התאריכים" in Settings. Removes the active trip's dates and nothing else (stops, budget and other
  *  trips stay). Returns false when the trip had no dates, so nothing is saved. */
-export function clearTripDates(state) {
+export function clearTripDates(state, { route = false, nowIso = null } = {}) {
   const trip = state?.trips?.[state.activeTripId];
   if (!trip || (trip.startDate == null && trip.endDate == null)) return false;
   trip.startDate = null;
   trip.endDate = null;
+  // 1.4.4 (owner): a stop always has dates, so "the route too" moves the stops to the archive, the same way
+  // "a new route from the template" does. Expenses, flights, check-ins and photos are not touched.
+  if (route && (trip.destinations?.length ?? 0) > 0) {
+    const archive = trip.archive ?? { budgets: [], routes: [] };
+    archive.budgets = Array.isArray(archive.budgets) ? archive.budgets : [];
+    archive.routes = Array.isArray(archive.routes) ? archive.routes : [];
+    archive.routes.push({ at: nowIso, destinations: structuredClone(trip.destinations) });
+    trip.archive = archive;
+    trip.destinations = [];
+  }
   return true;
 }
 

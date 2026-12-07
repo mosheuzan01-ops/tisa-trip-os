@@ -1333,7 +1333,9 @@
     <dialog class="sheet dmetal" id="dlg-dates-clear" aria-labelledby="dlg-dates-clear-title" aria-describedby="dlg-dates-clear-text">
       <div class="sheet-form">
         <h2 id="dlg-dates-clear-title" data-i18n="datesClear.title">לנקות את תאריכי הטיול?</h2>
-        <p class="sheet-hint" id="dlg-dates-clear-text" data-i18n="datesClear.text">התאריכים יימחקו מהטיול. התחנות, התקציב ושאר הפרטים נשארים.</p>
+        <p class="sheet-hint" id="dlg-dates-clear-text" data-i18n="datesClear.text">התאריכים יימחקו מהטיול. התקציב, ההוצאות והטיסות נשארים.</p>
+        <!-- 1.4.4: a stop always has dates. Ticked, the stops move to the archive too (like "a new route from the template"). -->
+        <label class="split-check"><input type="checkbox" name="clearRoute"><span data-i18n="datesClear.route">לנקות גם את המסלול (התחנות יעברו לארכיון)</span></label>
         <div class="sheet-actions">
           <button class="btn metal-btn btn-danger-solid" type="button" data-action="dates-clear-yes" data-i18n="form.clearDates">ניקוי התאריכים</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
