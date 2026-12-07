@@ -2,6 +2,7 @@
 // F1 a fresh install (flow skipped, no budget): focus the button, let the 60 s redraw run: focus is still on it
 // F2 three redraws in a row (3 minutes): focus is still on it
 // F3 after both redraws, Enter on the button still opens the budget sheet
+// F5 after a budget is saved there, the row holds its text only (no hidden button inside it)
 // F4 with a budget, the row shows its text and the button is hidden, and the row has the text only once
 // D1 Settings, "ניקוי התאריכים": the dialog has "לנקות גם את המסלול", unticked, focus on cancel
 // D2 not ticked: only the dates go, the stops stay (the 1.4.3 behaviour)
@@ -57,6 +58,13 @@ async function main() {
     await page.keyboard.press('Enter');
     const opened = await page.waitForSelector('#dlg-budget[open]', { timeout: 5000 }).then(() => true).catch(() => false);
     pass('F3 Enter on the button still opens the budget sheet', opened);
+    // F5: once a budget is saved, the row holds its text only (the hidden button is back outside it)
+    await page.fill('#dlg-budget [name="amount"]', '15000');
+    await page.click('#dlg-budget [type="submit"]');
+    await page.waitForSelector('#dlg-budget:not([open])', { state: 'attached' });
+    await page.waitForFunction((b) => document.querySelector(b).hidden, BTN);
+    const r5 = await page.evaluate((b) => { const home = document.querySelector('[data-slot="today-money"]'); return { text: home.textContent.trim(), inRow: home.contains(document.querySelector(b)) }; }, BTN);
+    pass('F5 after saving a budget the row has no button inside and no button text', !r5.inRow && !r5.text.includes('להגדרת תקציב') && r5.text.length > 0, r5);
     await ctx.close();
 
     const st = await sampleState();
@@ -69,10 +77,10 @@ async function main() {
     const row = await p2.evaluate((b) => {
       const home = document.querySelector('[data-slot="today-money"]');
       const btn = document.querySelector(b);
-      return { text: home.textContent.trim(), btnHidden: btn.hidden, kind: home.dataset.kind };
+      return { text: home.textContent.trim(), btnHidden: btn.hidden, btnInRow: home.contains(btn), kind: home.dataset.kind };
     }, BTN);
     const hasBudget = st.trips[st.activeTripId].budget?.totalMinor > 0;
-    pass('F4 with a budget: the row has its text and no visible button', !hasBudget || (row.text.length > 0 && row.btnHidden && !row.text.includes('להגדרת תקציב')), { hasBudget, ...row });
+    pass('F4 with a budget: the row has its text and no visible button', !hasBudget || (row.text.length > 0 && row.btnHidden && !row.btnInRow && !row.text.includes('להגדרת תקציב')), { hasBudget, ...row });
     if (process.env.SHOTS !== '0') await p2.screenshot({ path: path.join(OUT, `home-with-budget-390-run${RUN}.png`) });
     await ctx2.close();
 

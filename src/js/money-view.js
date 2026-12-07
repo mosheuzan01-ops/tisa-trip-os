@@ -122,6 +122,8 @@ export function renderMoney(ctx) {
     if (setBudgetBtn) {
       setBudgetBtn.hidden = s.hasBudget;
       if (!s.hasBudget && setBudgetBtn.parentNode !== home) home.append(setBudgetBtn);
+      // With a budget the hidden button goes back next to the row (as in index.html), so the row holds its text only.
+      if (s.hasBudget && setBudgetBtn.parentNode === home) home.after(setBudgetBtn);
     }
     home.dataset.kind = s.hasBudget ? m.daily.kind : 'none';
     home.closest('.today')?.classList.toggle('is-over', s.hasBudget && m.daily.kind === 'over'); // soft dark red, not a shout
