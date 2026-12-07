@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/stage7/offline');
@@ -20,6 +21,7 @@ const errors = [];
   await new Promise((r) => setTimeout(r, 700));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'he-IL', reducedMotion: 'reduce' });
+  await autoSkipOnboarding(ctx);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   try {

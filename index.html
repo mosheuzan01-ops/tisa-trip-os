@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="./src/css/design-130.css">
   <link rel="stylesheet" href="./src/css/design-133.css">
   <link rel="stylesheet" href="./src/css/design-141.css">
+  <link rel="stylesheet" href="./src/css/onboarding-142.css">
   <script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
@@ -186,24 +187,8 @@
           </div>
 
           <div class="col">
-            <section class="card setup dmetal" aria-labelledby="setup-title">
-              <div class="setup-head">
-                <h2 id="setup-title" data-i18n="setup.title">הקמת הטיול</h2>
-                <span class="setup-count ltr" data-slot="setup-count">0 / 2</span>
-              </div>
-              <span class="progress" aria-hidden="true"><span class="progress-fill" data-slot="setup-fill"></span></span>
-              <p data-i18n="setup.text" data-slot="setup-text">שני צעדים קטנים, והמסך הזה מתחיל לעבוד בשבילכם.</p>
-              <div class="setup-actions">
-                <button class="btn btn-solid metal-btn" type="button" data-open="dates" data-step="dates">
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-calendar"/></svg>
-                  <span data-i18n="setup.dates" data-label-set="setup.datesEdit">קבעו תאריכים</span>
-                </button>
-                <button class="btn btn-ghost" type="button" data-open="budget" data-step="budget">
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-wallet"/></svg>
-                  <span data-i18n="setup.budget" data-label-set="setup.budgetEdit">הגדירו תקציב</span>
-                </button>
-              </div>
-            </section>
+            <!-- 1.4.2 (owner decision): the "הקמת הטיול" card was removed; the trip is set up in the first-run flow
+                 and later from Settings ("המשך הכנת טיול" / "עריכת הטיול"). -->
 
             <section class="tools" aria-labelledby="tools-title">
               <div class="tools-head">
@@ -1112,6 +1097,17 @@
           </div>
         </section>
 
+        <!-- 1.4.2 (owner decision): right after "החשבון והטיולים שלי". A trip setup left in the middle: "המשך הכנת טיול"; afterwards (and for an
+             existing user): "עריכת הטיול", the same four steps with the trip's values. onboarding-view.js fills it. -->
+        <section class="card surface settings-card ob-settings" aria-labelledby="ob-settings-title" data-slot="ob-settings" hidden>
+          <h2 id="ob-settings-title" data-slot="ob-settings-title"></h2>
+          <p data-slot="ob-settings-text"></p>
+          <div class="settings-actions">
+            <button class="btn btn-primary" type="button" data-action="ob-settings-go"><span data-slot="ob-settings-go"></span></button>
+            <button class="btn btn-ghost" type="button" data-action="ob-tour-again" data-i18n="ob.tour.again">הצגת הסיור הקצר שוב</button>
+          </div>
+        </section>
+
         <section class="card surface settings-card" aria-labelledby="set-dates-title">
           <h2 id="set-dates-title" data-i18n="settings.dates.title">תאריכי הטיול</h2>
           <form class="sheet-form" data-form="settings-dates" novalidate>
@@ -1277,6 +1273,31 @@
         </button>
       </div>
     </nav>
+
+    <!-- 1.4.2: the first-run setup (onboarding-view.js), before the home screen for a new user (owner decision, 1.4.2).
+         html[data-onboarding] hides the top bar, <main> and the tab bar; dialogs and the toast stay available. -->
+    <section class="ob" id="onboarding" data-slot="ob" aria-labelledby="ob-title" hidden>
+      <svg class="ob-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ob-g-gold" x1="0" y1="0" x2="1" y2="1"><stop class="ob-s1" offset="0"/><stop class="ob-s2" offset=".3"/><stop class="ob-s3" offset=".55"/><stop class="ob-s4" offset=".8"/><stop class="ob-s5" offset="1"/></linearGradient>
+          <linearGradient id="ob-g-plat" x1="0" y1="0" x2="1" y2="0"><stop class="ob-p1" offset="0"/><stop class="ob-p2" offset=".35"/><stop class="ob-p3" offset=".5"/><stop class="ob-p4" offset=".7"/><stop class="ob-p5" offset="1"/></linearGradient>
+          <linearGradient id="ob-g-cry" x1="0" y1="0" x2="1" y2="1"><stop class="ob-c1" offset="0"/><stop class="ob-c2" offset=".5"/><stop class="ob-c1" offset="1"/></linearGradient>
+          <symbol id="ob-plane" viewBox="0 0 120 120">
+            <path class="ob-wing" d="M54 48 L10 74 L10 82 L54 70 Z M66 48 L110 74 L110 82 L66 70 Z M54 92 L40 102 L40 108 L56 102 Z M66 92 L80 102 L80 108 L64 102 Z"/>
+            <path class="ob-body" d="M60 6 C65 6 67 14 67 22 L67 96 C67 104 63 110 60 112 C57 110 53 104 53 96 L53 22 C53 14 55 6 60 6 Z"/>
+            <path class="ob-glass" d="M60 12 L64 20 L60 27 L56 20 Z"/>
+            <path class="ob-stripe" d="M60 30 L60 92"/>
+            <path class="ob-glint" d="M14 76 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 Z M102 76 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 Z"/>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="ob-wrap" data-slot="ob-wrap"></div>
+    </section>
+    <!-- 1.4.2: after "עריכת המסלול" the route screen opens with this bar, back to the budget step (owner decision 2) -->
+    <div class="ob-return surface" data-slot="ob-return" hidden>
+      <p><span data-i18n="ob.route.created">הטיול נוצר ✓</span> <span data-i18n="ob.route.left">נשאר שלב אחד: תקציב</span></p>
+      <button class="btn btn-primary" type="button" data-action="ob-to-budget" data-i18n="ob.route.toBudget">המשך לתקציב</button>
+    </div>
 
 
     <!-- 1.1.4: a new trip. Only a name; the trip is created on this phone only, empty, and shown. -->

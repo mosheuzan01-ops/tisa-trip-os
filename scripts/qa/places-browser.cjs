@@ -7,6 +7,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { blankState } = require('./lib/blank-trip.cjs');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP = path.resolve(process.env.APP_ROOT ?? ROOT);
@@ -65,6 +66,7 @@ async function open(browser, { seed = null, route = 'places', viewport = MOBILE,
   watch(page);
   await page.clock.setFixedTime(new Date('2030-11-01T10:00:00+07:00'));
   await page.goto(`${BASE}#/${route}`);
+  await skipOnboarding(page, route);
   await ready(page);
   return { ctx, page };
 }
@@ -351,6 +353,7 @@ async function beforeShots(browser) {
       const page = await ctx.newPage();
       watch(page);
       await page.goto(BASE);
+      await skipOnboarding(page);
       await page.evaluate(() => navigator.serviceWorker.ready);
       await page.reload();
       await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });

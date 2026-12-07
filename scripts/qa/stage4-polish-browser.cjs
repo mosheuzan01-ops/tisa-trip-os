@@ -8,6 +8,7 @@ const { blankTrip } = require('./lib/blank-trip.cjs');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage4/polish'); // rule 10: reruns write elsewhere
@@ -26,6 +27,7 @@ const toastGone = (page) => page.waitForFunction(() => !document.querySelector('
 
 async function setup(browser, when, scheme = 'light') {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, locale: 'he-IL', colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: true });
+  await autoSkipOnboarding(ctx);
   await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
@@ -33,11 +35,13 @@ async function setup(browser, when, scheme = 'light') {
   await page.clock.setFixedTime(new Date(when));
   await page.goto(`${BASE}#/home`);
   await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0);
-  await page.click('[data-open="dates"]');
-  await page.fill('#dlg-dates [name="start"]', '2026-12-05');
-  await page.fill('#dlg-dates [name="end"]', '2027-01-03');
-  await page.click('#dlg-dates [type="submit"]');
-  await closed(page, '#dlg-dates');
+  // 1.4.2: the home setup card (and its dates sheet) is gone; the trip dates are set in Settings
+  await page.evaluate(() => { location.hash = '#/settings'; });
+  await page.waitForSelector('#panel-settings:not([hidden])');
+  await page.fill('[data-form="settings-dates"] [name="start"]', '2026-12-05');
+  await page.fill('[data-form="settings-dates"] [name="end"]', '2027-01-03');
+  await page.click('[data-form="settings-dates"] [type="submit"]');
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('tisa:v1')).trips[JSON.parse(localStorage.getItem('tisa:v1')).activeTripId].startDate === '2026-12-05');
   await page.click('[data-tab="budget"]');
   await openMoneyDetails(page); // 1.0.1: inside "details"
   await page.click('[data-slot="money-empty"] [data-action="profile-open"]');

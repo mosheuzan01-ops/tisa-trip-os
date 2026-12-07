@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { richState } = require('./lib/rich-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.4.1/browser');
 fs.mkdirSync(OUT, { recursive: true });
@@ -30,6 +31,7 @@ async function open(browser, base, { seed = null, route = 'home', w = 390, h = 8
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')) outside.push(u); });
   await page.goto(`${base}index.html#/${route}`);
+  await skipOnboarding(page, route);
   await page.waitForSelector(`#panel-${route}:not([hidden])`);
   await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.trim());
   await page.evaluate(() => document.fonts.ready);

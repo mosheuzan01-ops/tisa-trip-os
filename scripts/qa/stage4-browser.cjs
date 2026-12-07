@@ -8,6 +8,7 @@ const { blankTrip } = require('./lib/blank-trip.cjs');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage4'); // rule 10: reruns write elsewhere
@@ -34,6 +35,7 @@ function watch(page) {
 
 async function fresh(browser, when, extra = {}) {
   const ctx = await browser.newContext({ ...VIEW, serviceWorkers: 'block', ...extra });
+  await autoSkipOnboarding(ctx);
   await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
   const page = await ctx.newPage();
   watch(page);
@@ -257,12 +259,13 @@ async function addExpense(page, o) {
     const got = {};
     for (const [label, when, want] of cases) {
       const { ctx, page } = await fresh(browser, when, { timezoneId: 'Asia/Jerusalem' });
-      await page.click('[data-tab="home"]');
-      await page.click('[data-open="dates"]');
-      await page.fill('#dlg-dates [name="start"]', '2026-12-05');
-      await page.fill('#dlg-dates [name="end"]', '2027-01-03');
-      await page.click('#dlg-dates [type="submit"]');
-      await closed(page, '#dlg-dates');
+      // 1.4.2: the home setup card (and its dates sheet) is gone; the trip dates are set in Settings
+      await page.evaluate(() => { location.hash = '#/settings'; });
+      await page.waitForSelector('#panel-settings:not([hidden])');
+      await page.fill('[data-form="settings-dates"] [name="start"]', '2026-12-05');
+      await page.fill('[data-form="settings-dates"] [name="end"]', '2027-01-03');
+      await page.click('[data-form="settings-dates"] [type="submit"]');
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('tisa:v1')).trips[JSON.parse(localStorage.getItem('tisa:v1')).activeTripId].startDate === '2026-12-05');
       await page.click('[data-tab="budget"]');
       await loadProfile(page, 'realistic'); // 15,270 ILS running budget, no expenses
       const money = (await page.locator('[data-slot="money-today"]').textContent()).trim();
@@ -278,6 +281,7 @@ async function addExpense(page, o) {
   // ---------- S4-10: offline ----------
   {
     const ctx = await browser.newContext({ ...VIEW });
+    await autoSkipOnboarding(ctx);
     await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
     const page = await ctx.newPage();
     watch(page);
