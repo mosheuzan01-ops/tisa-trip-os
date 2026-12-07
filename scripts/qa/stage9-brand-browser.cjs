@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP = path.resolve(process.env.APP_ROOT ?? ROOT);
@@ -38,6 +39,7 @@ const setTheme = async (page, theme) => {
 
 async function open(browser, route, viewport = MOBILE, extra = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Asia/Jerusalem', ...extra });
+  await autoSkipOnboarding(ctx);
   await ctx.addInitScript((x) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tisa:v1', x); sessionStorage.setItem('seeded', '1'); } }, v5);
   const page = await ctx.newPage();
   watch(page);
@@ -60,6 +62,7 @@ async function shots(browser, label) {
     }
     await o.ctx.close();
     const ctx = await browser.newContext({ viewport: vp, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', deviceScaleFactor: 1 });
+    await autoSkipOnboarding(ctx);
     const p = await ctx.newPage();
     await p.goto(`${BASE}brand.html`);
     await p.evaluate(() => document.fonts.ready);
@@ -120,6 +123,7 @@ async function shots(browser, label) {
     // ---------- brand.html ----------
     for (const [vp, name] of [[MOBILE, 'mobile'], [DESKTOP, 'desktop']]) {
       const ctx = await browser.newContext({ viewport: vp, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block' });
+      await autoSkipOnboarding(ctx);
       const page = await ctx.newPage(); watch(page);
       await page.goto(`${BASE}brand.html`);
       const okL = await loaded(page, '[data-theme="light"] > img.bk-full');
@@ -161,6 +165,7 @@ async function shots(browser, label) {
     // ---------- offline: service worker on, network off ----------
     {
       const octx = await browser.newContext({ viewport: MOBILE, locale: 'he-IL', reducedMotion: 'reduce' });
+      await autoSkipOnboarding(octx);
       const op = await octx.newPage(); watch(op);
       await op.goto(BASE);
       await op.evaluate(() => navigator.serviceWorker.ready);

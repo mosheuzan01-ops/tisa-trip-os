@@ -8,6 +8,7 @@ const { blankTrip } = require('./lib/blank-trip.cjs');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage4/tools'); // rule 10: reruns write elsewhere
@@ -27,6 +28,7 @@ const shot = async (page, name, full = false) => { if (SHOTS) await page.screens
   await new Promise((r) => setTimeout(r, 700));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: true });
+  await autoSkipOnboarding(ctx);
   await blankTrip(ctx); // pre-stage-10 PR B: start from a 0.8.3-style trip (no budget), see scripts/qa/lib/blank-trip.cjs
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));

@@ -26,6 +26,7 @@ const path = require('node:path');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { createFakeSupabase } = require('./lib/fake-supabase.cjs');
 const { ROOT, PASS, startServer, newContext, signIn, signInAndMove, waitPill } = require('./lib/cloud-owner.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.1.4/browser');
 const SHOTS = process.env.SHOTS !== '0';
@@ -63,6 +64,7 @@ async function run() {
     // ---------------- NT: a new trip, with no account ----------------
     await tryStep('NT1', async () => {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', acceptDownloads: true });
+      await autoSkipOnboarding(ctx);
       await sb.install(ctx, { configured: false });
       await ctx.addInitScript((x) => { if (!sessionStorage.getItem('qa-seeded') && !localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); sessionStorage.setItem('qa-seeded', '1'); }, JSON.stringify(seed));
       const page = await ctx.newPage();

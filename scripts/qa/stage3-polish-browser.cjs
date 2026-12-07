@@ -1,13 +1,15 @@
 // Stage 3 polish checks at 375px (docs/GOALS_STAGE3.md S3-12, S3-13).
 // Stage 9 (owner, 2026-11-21): the old route and the 3 old profiles moved to the archive; this script uses them from there.
 // S3-12: the home "today" card names the stop you are at (by the destination clock) and links to the itinerary.
-// S3-13: changing trip dates from home or settings, when there are stops, opens the replan preview; nothing is saved until yes.
+// S3-13: changing trip dates from settings (the dates card, and 1.4.2 "עריכת הטיול"), when there are stops, opens the
+//        replan preview; nothing is saved until yes.
 // Run from the repo root: PHASE=after node scripts/qa/stage3-polish-browser.cjs   (port 8094)
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { blankTrip } = require('./lib/blank-trip.cjs');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs/evidence/stage3/polish'); // rule 10: reruns write elsewhere
@@ -25,6 +27,7 @@ const isOpen = (page, id) => page.locator(id).evaluate((d) => d.open);
 
 async function seeded(browser, when, bag) {
   const ctx = await browser.newContext(VIEW);
+  await autoSkipOnboarding(ctx);
   await blankTrip(ctx); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
   const page = await ctx.newPage();
   page.on('pageerror', (e) => bag.push(e.message));
@@ -88,13 +91,16 @@ async function seeded(browser, when, bag) {
     await page.waitForSelector('#dlg-replan:not([open])', { state: 'attached' });
     await sleep(150);
     const afterYes = await stored(page);
-    // from the home dates sheet, mode "dates only"
-    await page.click('[data-tab="home"]');
-    await page.click('[data-open="dates"]');
-    await page.fill('#dlg-dates [name="start"]', '2026-12-09');
-    await page.fill('#dlg-dates [name="end"]', '2027-01-06');
-    await page.click('#dlg-dates [type="submit"]');
-    await sleep(200);
+    // 1.4.2: the home setup card and its dates sheet are gone (owner, 2026-12-07). The other place that edits the dates
+    // is Settings > "עריכת הטיול" (the setup steps); it opens the same replan preview. Mode "dates only".
+    await page.click('[data-action="ob-settings-go"]');
+    await page.waitForSelector('#onboarding:not([hidden]) [data-ob="next"]');
+    await page.click('#onboarding [data-ob="next"]');
+    await page.waitForSelector('#onboarding input[name="start"]');
+    await page.fill('#onboarding input[name="start"]', '2026-12-09');
+    await page.fill('#onboarding input[name="end"]', '2027-01-06');
+    await page.click('#onboarding [data-ob="dates-save"]');
+    await page.waitForSelector('#dlg-replan[open]', { timeout: 5000 }).catch(() => {});
     const fromHome = await isOpen(page, '#dlg-replan');
     const datesSheetClosed = !(await isOpen(page, '#dlg-dates'));
     if (fromHome) { await page.check('#dlg-replan input[value="datesOnly"]'); await page.click('#dlg-replan [data-slot="replan-save"]'); }
@@ -104,6 +110,7 @@ async function seeded(browser, when, bag) {
 
     // no stops: dates save straight away, as before
     const c3 = await browser.newContext(VIEW);
+    await autoSkipOnboarding(c3);
     await blankTrip(c3); // stage 13: a new install now has the shared dates and a route; start from a trip with no stops (lib/blank-trip.cjs)
     const p3 = await c3.newPage();
     await p3.goto(`${BASE}#/settings`);

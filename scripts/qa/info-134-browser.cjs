@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.3.4/browser');
@@ -35,6 +36,7 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
   const page = await ctx.newPage();
   watch(page);
   await page.goto(`${BASE}#/${route}`);
+  await skipOnboarding(page, route);
   await ready(page);
   return { ctx, page };
 }

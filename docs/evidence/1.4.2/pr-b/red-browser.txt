@@ -1,0 +1,8 @@
+1.4.2 onboarding-142-browser.cjs, first run (red), 2026-12-07 cloud. Real assertion failures that found 2 bugs:
+PLANE FAIL {"offsets":[190.65625,190.65625,190.6666717529297,286]}
+  -> the gems were placed with :nth-of-type, which also counted the track and fill spans; gems 3-4 sat on top of gem 1.
+     Fix: .ob-gem[data-i="0..3"] in onboarding-142.css. After: offsets [0,0,0.01,0].
+AUTH FAIL {"attr":"open"}
+  -> an account e-mail return link on a fresh phone still opened the flow: the account code clears the hash before setup.
+     Fix: onboarding-view.js keeps the address as the page opened (BOOT_HASH). After: attr null.
+EXISTING FAIL was a test bug (edit mode opens at step 1, the dates are on step 2); the test now moves to step 2.

@@ -12,6 +12,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 const { pathToFileURL } = require('node:url');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -46,6 +47,7 @@ async function open(browser, seed, route, viewport = MOBILE) {
   watch(page);
   await page.clock.setFixedTime(new Date('2026-12-11T10:00:00+07:00'));
   await page.goto(`${BASE}#/${route}`);
+  await skipOnboarding(page, route);
   await ready(page);
   return { ctx, page };
 }
@@ -115,6 +117,7 @@ async function shots(browser, label) {
     await a.page.fill('[data-slot="reset-input"]', typed);
     await a.page.click('[data-action="reset-confirm"]');
     await closed(a.page, '#dlg-reset');
+    await skipOnboarding(a.page, 'settings'); // 1.4.2: a reset opens the first-run flow again (owner, 2026-12-07)
     const t3 = await trip(a.page);
     pass('R6 after a reset the full list is back, nothing ticked',
       t3?.checklist.length === builtin.length && t3.checklist.every((x) => !x.done), { typed, saved: t3?.checklist.length ?? null });
@@ -193,6 +196,7 @@ async function shots(browser, label) {
     const op = await octx.newPage();
     watch(op);
     await op.goto(BASE);
+    await skipOnboarding(op);
     await op.evaluate(() => navigator.serviceWorker.ready);
     await op.reload();
     await op.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });

@@ -8,6 +8,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { sampleState } = require('./lib/sample-trip.cjs');
+const { skipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/v1.0.1/browser');
@@ -28,7 +29,7 @@ function watch(page) {
 }
 const ready = async (page) => { await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0); await page.evaluate(() => document.fonts.ready); };
 const trip = (page) => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('tisa:v1')); return s.trips[s.activeTripId]; });
-const go = async (page, screen) => { await page.goto(`${BASE}#/${screen}`); await page.waitForFunction((s) => !document.querySelector(`#panel-${s}`).hidden, screen); };
+const go = async (page, screen) => { await page.goto(`${BASE}#/${screen}`); await skipOnboarding(page, screen); await page.waitForFunction((s) => !document.querySelector(`#panel-${s}`).hidden, screen); };
 const money = (page) => page.evaluate(() => {
   const n = (slot) => document.querySelector(`[data-slot="${slot}"]`);
   return {
@@ -65,7 +66,7 @@ async function context(browser, state, viewport = { width: 390, height: 844 }, t
     const form = await page.locator('#panel-money [data-form="total"]').count();
     const m1 = await money(page);
     await go(page, 'home');
-    await page.click('#panel-home [data-step="budget"]');
+    await page.click('#panel-home [data-slot="today-set-budget"]'); // 1.4.2: the home setup card is gone; the today card's button opens the same sheet
     const homeDialog = await page.waitForSelector('#dlg-budget[open]', { timeout: 3000 }).then(() => true, () => false);
     const homeField = homeDialog ? await page.locator('#dlg-budget [name="amount"]').count() : 0;
     const currencySelect = await page.locator('#dlg-budget select[name="currency"]').count();
@@ -134,17 +135,18 @@ async function context(browser, state, viewport = { width: 390, height: 844 }, t
     const m6 = await money(page);
     pass('T6 after a reload: the same numbers; "details" closed by default', num(m6.free) === 10250 && num(m6.total) === 15000 && m6.detailsOpen === false, { m6 });
 
-    // ---------- T7: home dialog: prefilled with the total; 16,000 changes only the total ----------
-    await go(page, 'home');
-    await page.click('#panel-home [data-step="budget"]');
-    await page.waitForSelector('#dlg-budget[open]');
-    const pre = await page.inputValue('#dlg-budget [name="amount"]');
-    const homeFx = await page.locator('#dlg-budget [data-slot="budget-fx"]').textContent();
-    await page.fill('#dlg-budget [name="amount"]', '16000');
-    await page.click('#dlg-budget [type="submit"]');
-    await page.waitForFunction(() => !document.querySelector('#dlg-budget[open]'));
+    // ---------- T7: editing a saved total: prefilled with the total; 16,000 changes only the total ----------
+    // 1.4.2 (owner, 2026-12-07): the home setup card, which opened the budget sheet with a saved total, is gone; a saved
+    // total is edited from its pencil on the budget screen (the same check of prefill, $ and ฿, total only).
+    await go(page, 'money');
+    await openTotal(page);
+    const pre = await page.inputValue('#panel-money [data-form="total"] [name="total"]');
+    const homeFx = await page.locator('#panel-money [data-slot="total-fx"]').textContent();
+    await page.fill('#panel-money [data-form="total"] [name="total"]', '16000');
+    await page.click('#panel-money [data-form="total"] [type="submit"]');
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('tisa:v1')).trips[JSON.parse(localStorage.getItem('tisa:v1')).activeTripId].budget.totalMinor === 1600000, null, { timeout: 5000 }).catch(() => {});
     const t7 = await trip(page);
-    pass('T7 home: the field shows 15,000 with $ and ฿ below; 16,000 changes the total only, the categories stay',
+    pass('T7 budget screen: the field shows 15,000 with $ and ฿ below; 16,000 changes the total only, the categories stay',
       /15,?000/.test(pre) && /\$/.test(homeFx) && /฿/.test(homeFx) && t7.budget.totalMinor === 1600000 && JSON.stringify(t7.budget.categoriesMinor) === JSON.stringify(t5.budget.categoriesMinor), { pre, homeFx });
 
     // ---------- T8: whole shekels only ----------

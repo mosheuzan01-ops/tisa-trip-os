@@ -1,0 +1,162 @@
+/* 1.4.2: the first-run setup (onboarding-view.js), owner-approved design v2 and FIX-PLAN (2026-12-07).
+   The flow opens BEFORE the home screen: html[data-onboarding] hides the top bar, <main> and the tab bar (theme-boot.js
+   sets it before the first paint, so home never flashes). Colors only from tokens.css (--ob-* and the app tokens).
+   Motion: transform and opacity only; prefers-reduced-motion turns every transition and loop off. */
+
+html[data-onboarding] :is(.skip, .topbar, #main, .tabbar) { display: none !important; }
+
+.ob { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow-y: auto; color: var(--ink); }
+.ob[hidden] { display: none; }
+.ob-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* The photo behind the flow is the page's own body::before (design-130.css, html[data-ob-bg]). */
+
+.ob-wrap { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 480px; margin-inline: auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+.ob h1, .ob h2, .ob p { margin: 0; }
+.ob-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+.ob-top-end { display: flex; gap: 8px; align-items: center; }
+.ob-brand { font: 500 15px/1 var(--font-mono); letter-spacing: .28em; padding: 10px 14px; border-radius: 999px; background: var(--surface-glass); color: var(--ink); }
+.ob-icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); background: var(--surface-glass); color: var(--ink); cursor: pointer; }
+.ob-text-btn { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-glass); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+.ob-icon-btn:focus-visible, .ob-text-btn:focus-visible, .ob-info:focus-visible, .ob .btn:focus-visible, .ob-quiet:focus-visible { outline: 3px solid var(--focus, var(--gold-line)); outline-offset: 2px; }
+html[data-theme='light'] .ob .only-dark, html[data-theme='dark'] .ob .only-light { display: none; }
+
+.ob-glass { background: var(--surface-glass); border: 1px solid var(--line); border-radius: 24px; padding: 20px; box-shadow: var(--ob-panel-shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ob-title { font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+.ob-lead { font-size: 17px; line-height: 1.6; color: var(--muted); margin-top: 10px !important; }
+.ob-q { font-weight: 700; font-size: 19px; margin-top: 18px !important; }
+.ob-stack { display: grid; gap: 10px; margin-top: 18px; }
+.ob .btn { width: 100%; min-height: 52px; font-size: 17px; }
+.ob-row { display: flex; gap: 10px; }
+.ob-row > .btn { flex: 1; }
+.ob-quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ob-center { text-align: center; margin-top: 6px; }
+.ob-spacer { flex: 1; min-height: 16px; }
+.ob-foot { display: grid; gap: 8px; margin-top: 16px; }
+
+/* Mascot: the plane in a platinum disc (welcome) */
+.ob-mascot { position: relative; width: 168px; height: 168px; margin: 6px auto 0; border-radius: 50%; background: var(--ob-mascot); box-shadow: var(--ob-mascot-edge); perspective: 600px; }
+.ob-mascot .ob-trail { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed var(--ob-trail); transform: scale(.82); }
+.ob-mascot > svg { position: absolute; inset: 18px; width: 132px; height: 132px; filter: var(--ob-plane-drop); transform: rotate(-38deg);
+  animation: ob-enter 900ms cubic-bezier(.16, 1, .3, 1) both, ob-float 6s ease-in-out 900ms infinite; }
+.ob-sheen { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.ob-sheen::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -40%; background: var(--ob-sheen); opacity: 0;
+  transform: skewX(-12deg); animation: ob-sheen 7s ease-in-out 1.6s infinite; }
+.ob-twinkle { position: absolute; width: 14px; height: 14px; opacity: 0; animation: ob-twinkle 4.5s ease-in-out infinite; }
+.ob-twinkle::before { content: ""; position: absolute; inset: 0; background: var(--ob-glint); filter: var(--ob-glint-glow);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.ob-twinkle.t1 { top: 40px; right: 34px; }
+.ob-twinkle.t2 { bottom: 44px; left: 30px; animation-delay: 2.2s; }
+@keyframes ob-enter { from { transform: translate(140px, -40px) rotate(-38deg) scale(.6); opacity: 0; } to { transform: rotate(-38deg); opacity: 1; } }
+@keyframes ob-float { 0%, 100% { transform: translateY(0) rotate(-38deg) rotateX(0deg); } 50% { transform: translateY(-5px) rotate(-36deg) rotateX(14deg); } }
+@keyframes ob-sheen { 0%, 70% { transform: translateX(0) skewX(-12deg); opacity: 0; } 72% { opacity: 1; } 92% { transform: translateX(420%) skewX(-12deg); opacity: 1; } 100% { transform: translateX(420%) skewX(-12deg); opacity: 0; } }
+@keyframes ob-twinkle { 0%, 60%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 70% { opacity: 1; transform: scale(1) rotate(45deg); } 82% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+
+/* The plane's paint (inline SVG symbol in index.html) */
+.ob-s1 { stop-color: var(--ob-s1); } .ob-s2 { stop-color: var(--ob-s2); } .ob-s3 { stop-color: var(--ob-s3); } .ob-s4 { stop-color: var(--ob-s4); } .ob-s5 { stop-color: var(--ob-s5); }
+.ob-p1 { stop-color: var(--ob-p1); } .ob-p2 { stop-color: var(--ob-p2); } .ob-p3 { stop-color: var(--ob-p3); } .ob-p4 { stop-color: var(--ob-p4); } .ob-p5 { stop-color: var(--ob-p5); }
+.ob-c1 { stop-color: var(--ob-c1); } .ob-c2 { stop-color: var(--ob-c2); }
+.ob-wing { fill: url(#ob-g-gold); stroke: var(--ob-wing-line); stroke-width: .8; }
+.ob-body { fill: url(#ob-g-plat); stroke: var(--ob-body-line); stroke-width: .8; }
+.ob-glass { fill: url(#ob-g-cry); stroke: var(--ob-glass-line); stroke-width: .6; }
+.ob-stripe { stroke: var(--ob-stripe); stroke-width: 1.2; opacity: .7; fill: none; }
+.ob-glint { fill: var(--ob-glint); opacity: .95; }
+
+/* Progress: four gems on a line. The plane flies to the matching gem on every step change (owner 2026-12-07). */
+.ob-prog { position: relative; height: 56px; }
+.ob-prog[hidden] { display: none; }
+.ob-track, .ob-fill { position: absolute; top: 30px; right: 11px; left: 11px; height: 3px; border-radius: 3px; }
+.ob-track { background: var(--line-strong); opacity: .7; }
+.ob-fill { background: var(--gold-metal-x); transform-origin: right center; transform: scaleX(var(--ob-fill-s, 0)); transition: transform 520ms cubic-bezier(.16, 1, .3, 1); }
+.ob-gem { position: absolute; top: 20px; width: 22px; height: 22px; }
+.ob-gem[data-i="0"] { right: 0; }
+.ob-gem[data-i="1"] { right: calc((100% - 22px) / 3); }
+.ob-gem[data-i="2"] { right: calc((100% - 22px) * 2 / 3); }
+.ob-gem[data-i="3"] { right: calc(100% - 22px); }
+.ob-gem i { position: absolute; inset: 0; transform: rotate(45deg); border-radius: 4px; transition: opacity 260ms; }
+.ob-gem .g0 { border: 1.5px solid var(--gold-line); background: var(--surface-glass); }
+.ob-gem .g1 { opacity: 0; background: var(--ob-gem-gold); box-shadow: var(--gold-edge); }
+.ob-gem .g2 { opacity: 0; background: var(--ob-gem-plat); box-shadow: var(--ob-halo); }
+.ob-gem.is-done .g1, .ob-gem.is-now .g2 { opacity: 1; }
+.ob-gem .spark { inset: -14px; transform: scale(.2); border-radius: 50%; background: var(--ob-spark); opacity: 0; }
+.ob-gem.burst .spark { animation: ob-spark 520ms cubic-bezier(.16, 1, .3, 1); }
+@keyframes ob-spark { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+.ob-fly { position: absolute; top: -6px; right: -2px; width: 26px; height: 26px; transform: translateX(var(--ob-x-s, 0)); transition: transform 560ms cubic-bezier(.16, 1, .3, 1); }
+.ob-fly svg { width: 26px; height: 26px; transform: rotate(-90deg); transition: transform 560ms cubic-bezier(.16, 1, .3, 1); filter: var(--ob-plane-drop); }
+.ob-fly.flying svg { transform: rotate(-90deg) rotateX(28deg) translateY(-3px); }
+.ob-prog-label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.ob-prog-label [data-slot='ob-count'] { color: var(--muted); }
+
+/* Questions */
+.ob-body { margin-top: 18px; }
+.ob-h { font-weight: 700; font-size: 27px; line-height: 1.25; }
+.ob-sub { color: var(--muted); margin-top: 6px !important; font-size: 16px; }
+.ob-choice { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 18px; border-radius: 20px; border: 2px solid var(--gold-line); background: var(--surface-glass); box-shadow: var(--ob-ring); }
+.ob-flag { width: 54px; height: 54px; flex: none; border-radius: 50%; background: var(--ob-flag); box-shadow: var(--ob-flag-edge), 0 0 0 1.5px var(--gold-line); }
+.ob-name { font-weight: 700; font-size: 21px; }
+.ob-latin { font: 500 13px/1 var(--font-mono); letter-spacing: .3em; color: var(--muted); margin-top: 4px; }
+.ob-choice-end { margin-inline-start: auto; display: flex; gap: 8px; align-items: center; }
+.ob-info { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--gold-line); background: var(--surface); color: var(--accent); font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+.ob-check { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-metal); box-shadow: var(--gold-edge); color: var(--gold-ink); }
+.ob-pop { margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 15.5px; line-height: 1.55; white-space: pre-line; }
+.ob-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.ob [tabindex='-1']:focus { outline: none; }
+.ob-field { min-width: 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.ob-field input, .ob-amount input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 500 17px/1.4 var(--font-mono); padding: 8px 12px; }
+.ob-field input:focus, .ob-amount input:focus { border-color: var(--gold-line); box-shadow: var(--ob-ring); outline: none; }
+.ob-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px !important; font-size: 15px; color: var(--muted); }
+.ob-note .icon { flex: none; margin-top: 2px; }
+.ob-error { color: var(--danger, var(--ink)); font-weight: 600; margin-top: 10px !important; }
+.ob-error:empty { display: none; }
+.ob-tripline { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line-strong); font-weight: 600; }
+.ob-tripline span { display: flex; gap: 8px; align-items: center; }
+.ob-examples { margin-top: 12px; }
+.ob-exlabel { font-size: 14px; font-weight: 700; color: var(--accent); }
+.ob-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ob-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-weight: 700; font-size: 16px; }
+.ob-chip::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; background: var(--ob-gem-gold); box-shadow: var(--gold-edge); }
+.ob-amount { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 14px; border-radius: 20px; border: 2px solid var(--gold-line); background: var(--surface-glass); box-shadow: var(--ob-ring); }
+.ob-amount .cur { font-weight: 700; font-size: 26px; color: var(--muted); }
+.ob-amount input { border: 0; background: none; font-size: 26px; box-shadow: none; }
+.ob-learn { display: grid; gap: 8px; margin-top: 14px; }
+.ob-learn p { display: flex; gap: 10px; align-items: center; font-size: 15.5px; }
+.ob-learn .icon { color: var(--accent); flex: none; }
+
+/* Tour: the real Travel Talk tile (a live copy), then three short cards */
+.ob-tourcard { margin-top: 16px; padding: 0; overflow: hidden; }
+.ob-tourshot { min-height: 200px; display: grid; place-items: center; padding: 24px 16px; }
+.ob-tourshot .talk-tile { width: min(320px, 100%); pointer-events: none; }
+.ob-tour-icon { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--ob-mascot); box-shadow: var(--ob-mascot-edge); color: var(--ink); }
+.ob-tour-icon .icon { width: 40px; height: 40px; }
+.ob-tourtext { padding: 18px 20px 20px; }
+.ob-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.ob-dots i { width: 9px; height: 9px; transform: rotate(45deg); border-radius: 2px; border: 1.5px solid var(--gold-line); }
+.ob-dots i.on { background: var(--gold-metal); }
+
+/* Settings, second row (after the account card): the two buttons one under the other, so the long tour label fits */
+.ob-settings .settings-actions { display: grid; grid-template-columns: 1fr; }
+.ob-settings .settings-actions > [hidden] { display: none; }
+
+/* "עריכת המסלול": the route screen with one bar back to the budget step */
+.ob-return { position: fixed; inset-inline: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 16px; border-radius: 20px; border: 1px solid var(--line-strong); box-shadow: var(--ob-panel-shadow); max-width: 560px; margin-inline: auto; }
+.ob-return[hidden] { display: none; }
+.ob-return p { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.ob-return p > span { display: block; }
+.ob-return p > span:first-child { font-weight: 700; font-size: 15px; }
+.ob-return p > span + span { color: var(--muted); }
+.ob-return .btn { flex: none; min-height: 44px; padding-inline: 16px; white-space: nowrap; }
+/* keep the last stop clear of the bar while it shows */
+body:has(.ob-return:not([hidden])) #main { padding-bottom: 96px; }
+
+@media (min-width: 1024px) {
+  .ob-wrap { padding-top: 40px; }
+  .ob-return { bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-mascot > svg, .ob-sheen::before, .ob-twinkle, .ob-gem.burst .spark { animation: none !important; }
+  .ob-fill, .ob-fly, .ob-fly svg, .ob-gem i { transition: none !important; }
+}

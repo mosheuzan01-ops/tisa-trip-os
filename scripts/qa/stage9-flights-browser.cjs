@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { autoSkipOnboarding } = require('./lib/onboarding-done.cjs'); // 1.4.2: a fresh start opens the setup flow first
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP = path.resolve(process.env.APP_ROOT ?? ROOT);
@@ -45,6 +46,7 @@ const toastGone = (page) => page.waitForSelector('[data-slot="toast"]:not(.show)
 
 async function open(browser, seed, route, viewport = MOBILE, extra = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Asia/Jerusalem', ...extra });
+  await autoSkipOnboarding(ctx);
   if (seed) await ctx.addInitScript((x) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tisa:v1', x); sessionStorage.setItem('seeded', '1'); } }, seed);
   const page = await ctx.newPage();
   watch(page);
@@ -254,6 +256,7 @@ async function shots(browser, label) {
 
     // ---------- offline: service worker on, network off ----------
     const octx = await browser.newContext({ viewport: MOBILE, locale: 'he-IL', reducedMotion: 'reduce' });
+    await autoSkipOnboarding(octx);
     const op = await octx.newPage();
     watch(op);
     await op.goto(BASE);
