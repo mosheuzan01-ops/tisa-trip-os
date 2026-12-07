@@ -1,7 +1,7 @@
 // Stage 10 PR 2: sharing a place (only the fields the user chose), places files (export / import with no overwrite
 // and no duplicates), and the place of a photo for the slideshow. Pure functions, no DOM; tests/stage10-share.test.js.
 // Sharing goes through the phone's own share sheet (WhatsApp is one of its targets) or the clipboard. No server.
-import { isIsoDate } from './trip.js';
+import { isIsoDate, todayIn } from './trip.js';
 import { normalize } from './search.js';
 import { validatePlace, makePlace, cleanPlaces, mapsUrl } from './places.js';
 
@@ -42,7 +42,7 @@ export function exportPlaces(places, now) {
   };
 }
 
-export const placesFileName = (now) => `${PLACES_FORMAT}-${now.toISOString().slice(0, 10)}.json`;
+export const placesFileName = (now, timeZone) => `${PLACES_FORMAT}-${todayIn(timeZone, now)}.json`; // 1.4.4: the device clock, not UTC
 
 const str = (v) => (typeof v === 'string' ? v : '');
 const toInput = (x) => ({

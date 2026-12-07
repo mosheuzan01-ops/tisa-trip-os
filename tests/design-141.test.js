@@ -67,8 +67,8 @@ test('D141-8 budget, nothing yet: the split list hides until there is a budget o
   assert.match(readText('src/js/money-view.js'), /\.money-split'\)\.hidden = /);
 });
 
-test('D141-9 the version rose from 1.4.1 (now 1.4.3, pinned by O-14) in all three places', () => {
-  assert.equal(readJson('package.json').version, '1.4.3');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.3');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.3';/);
+test('D141-9 the version rose from 1.4.1 (now 1.4.4, pinned by O-14) in all three places', () => {
+  assert.equal(readJson('package.json').version, '1.4.4');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.4');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.4';/);
 });

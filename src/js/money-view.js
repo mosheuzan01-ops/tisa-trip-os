@@ -111,11 +111,17 @@ export function renderMoney(ctx) {
     // 1.3.6: on home, "no budget yet" comes with one button to the budget sheet (it used to say "set it on home").
     // The button lives in index.html (so the app's data-open listener is bound to it) and moves into this row.
     setBudgetBtn ??= $('[data-slot="today-set-budget"]');
-    home.textContent = s.hasBudget ? dailyText(ctx, m) : t('money.today.noBudgetHome');
+    // 1.4.4: only the text node changes. Wiping the row (textContent) took the button out of the page on every redraw
+    // (each save and every 60 s), and a button that leaves the page loses keyboard focus.
+    const text = s.hasBudget ? dailyText(ctx, m) : t('money.today.noBudgetHome');
+    let label = [...home.childNodes].find((n) => n.nodeType === Node.TEXT_NODE);
+    if (!label) label = home.insertBefore(document.createTextNode(''), home.firstChild);
+    if (label.data !== text) label.data = text;
+    for (const n of [...home.childNodes]) if (n !== label && n !== setBudgetBtn) n.remove();
     home.hidden = false;
     if (setBudgetBtn) {
       setBudgetBtn.hidden = s.hasBudget;
-      if (!s.hasBudget) home.append(setBudgetBtn);
+      if (!s.hasBudget && setBudgetBtn.parentNode !== home) home.append(setBudgetBtn);
     }
     home.dataset.kind = s.hasBudget ? m.daily.kind : 'none';
     home.closest('.today')?.classList.toggle('is-over', s.hasBudget && m.daily.kind === 'over'); // soft dark red, not a shout

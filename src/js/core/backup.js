@@ -1,5 +1,6 @@
 // Backup file = a contract (docs/BACKUP_FORMAT.md). A file from this version must import into later versions.
 import { SCHEMA_VERSION, migrate, validateState } from './schema.js';
+import { todayIn } from './trip.js';
 
 export const BACKUP_FORMAT = 'tisa-backup';
 
@@ -7,8 +8,9 @@ export function exportBackup(state, now) {
   return { format: BACKUP_FORMAT, schemaVersion: state.schemaVersion, exportedAt: now.toISOString(), data: state };
 }
 
-export function backupFileName(now) {
-  return `tisa-backup-${now.toISOString().slice(0, 10)}.json`;
+/** 1.4.4: the date on the user's clock (timeZone undefined = the device clock), not UTC. */
+export function backupFileName(now, timeZone) {
+  return `tisa-backup-${todayIn(timeZone, now)}.json`;
 }
 
 /** What an import would bring in, for the confirmation step. */

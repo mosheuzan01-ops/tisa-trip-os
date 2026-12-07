@@ -5,6 +5,7 @@
 // Backup: a separate ZIP (audio.json + audio/<key>.<ext>), like the photo backup. Restoring adds, never replaces.
 import { unzipStore } from './zip.js';
 import { declaration, readySentences } from './talk.js';
+import { todayIn } from './trip.js';
 
 export const AUDIO_FORMAT = 'tisa-audio';
 export const AUDIO_FORMAT_VERSION = 1;
@@ -29,7 +30,7 @@ export function audioExt(type) {
   return TYPES[base] ?? null;
 }
 
-export const audioBackupName = (now) => `tisa-audio-${now.toISOString().slice(0, 10)}.zip`;
+export const audioBackupName = (now, timeZone) => `tisa-audio-${todayIn(timeZone, now)}.zip`; // 1.4.4: the device clock, not UTC
 const fileName = (c) => `audio/${c.key.replace(':', '_')}.${audioExt(c.type)}`;
 
 /** A clean clip record, or null. */

@@ -690,18 +690,20 @@ function setupSettings(ctx) {
       datesForm.end.value = ctx.trip().endDate ?? '';
     });
   });
-  // 1.4.3: "ניקוי התאריכים" (the home dates sheet that held it was removed). Asks first; only the dates go.
+  // 1.4.3: "ניקוי התאריכים" (the home dates sheet that held it was removed). Asks first; 1.4.4: the route too only when ticked.
   const dlgDatesClear = $('#dlg-dates-clear');
   const datesClearBtn = $('[data-action="dates-clear-open"]');
   wireDialog(dlgDatesClear, () => (datesClearBtn.hidden ? datesForm.start : datesClearBtn).focus());
   datesClearBtn.addEventListener('click', () => {
     if (ctx.datesLocked?.()) { ctx.toast('cloud.datesOwnerOnly'); return; } // Stage 14: only the trip owner
+    dlgDatesClear.querySelector('[name="clearRoute"]').checked = false; // unticked every time
     dlgDatesClear.showModal();
     dlgDatesClear.querySelector('[data-close]').focus(); // the safe choice first
   });
   $('[data-action="dates-clear-yes"]').addEventListener('click', () => {
     let cleared = false;
-    const result = ctx.change((s) => { cleared = clearTripDates(s); }, { now: true });
+    const route = dlgDatesClear.querySelector('[name="clearRoute"]').checked; // 1.4.4: the route too, only when ticked
+    const result = ctx.change((s) => { cleared = clearTripDates(s, { route, nowIso: new Date().toISOString() }); }, { now: true });
     datesForm.start.value = ctx.trip().startDate ?? '';
     datesForm.end.value = ctx.trip().endDate ?? '';
     showFormErrors(t, datesForm, []);

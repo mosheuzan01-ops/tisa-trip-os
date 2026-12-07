@@ -3,6 +3,7 @@
 // Restoring adds what is missing and never deletes. Pure functions; tested in tests/stage7-core.test.js.
 import { unzipStore } from './zip.js';
 import { cleanPhotos } from './photos.js';
+import { todayIn } from './trip.js';
 
 export const PHOTO_FORMAT = 'tisa-photos';
 export const PHOTO_FORMAT_VERSION = 1;
@@ -11,7 +12,7 @@ export const LARGE_BYTES = 100 * 1024 * 1024; // above this the download size is
 /** 1.4.1: the locale key for the photo backup size line; one photo is "one photo", not "1 photos". */
 export const photoCountKey = (n, bytes) => (!n ? 'photoBackup.sizeNone'
   : bytes > LARGE_BYTES ? (n === 1 ? 'photoBackup.bigOne' : 'photoBackup.big') : (n === 1 ? 'photoBackup.sizeOne' : 'photoBackup.size'));
-export const photoBackupName = (now) => `tisa-photos-${now.toISOString().slice(0, 10)}.zip`;
+export const photoBackupName = (now, timeZone) => `tisa-photos-${todayIn(timeZone, now)}.zip`; // 1.4.4: the device clock, not UTC
 
 export function buildPhotoManifest(trip, now) {
   return { format: PHOTO_FORMAT, version: PHOTO_FORMAT_VERSION, exportedAt: now.toISOString(), tripId: trip.id, photos: cleanPhotos(trip.photos) };
