@@ -213,7 +213,7 @@ test('D139-14 editing a hotel check-in keeps its document', () => {
 test('D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new module is precached for offline', () => {
   assert.match(readText('sw.js'), /'\.\/src\/js\/core\/trip-docs\.js'/);
   assert.match(readText('sw.js'), /'\.\/src\/js\/doc-view\.js'/);
-  assert.equal(JSON.parse(readText('package.json')).version, '1.4.5');
+  assert.equal(JSON.parse(readText('package.json')).version, '1.4.6');
 });
 
 test('D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR #71)', () => {

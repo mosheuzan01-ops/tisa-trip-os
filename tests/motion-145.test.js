@@ -72,8 +72,8 @@ test('M-7: the veil colours are tokens in both themes; no colour is written in t
   assert.match(css(), /body::after\s*\{[^}]*background:\s*var\(--bg-move-wash\)/);
 });
 
-test('M-8: the version is 1.4.5 in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.4.5');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.5');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.5';/);
+test('M-8: the version rose from 1.4.4 (now 1.4.6, pinned by P-6) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.4.6');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.6');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.6';/);
 });

@@ -22,6 +22,8 @@ test('D8-1: no pink, violet or lavender left in the theme colours (the platinum 
   const bad = [...readText('src/css/tokens.css').matchAll(/(--[\w-]+):\s*(#[0-9A-Fa-f]{6})/g)]
     // The one approved exception (owner, 2026-12-05): the Travel Talk tile, variation 2 "Velvet", is purple by design.
     .filter(([, name]) => !name.startsWith('--talk-'))
+    // 1.4.6 (owner, 2026-12-08, design round 3, decision 6): the light prep folder and the light first-stop label, nothing else
+    .filter(([, name]) => !['--prep-folder', '--prep-folder-glow', '--first-stop-ink'].includes(name))
     .filter(([, , hex]) => { const h = hue(hex); return h !== null && h >= 250 && h <= 345; })
     .map(([, name, hex]) => `${name} ${hex}`);
   assert.deepEqual(bad, []);
