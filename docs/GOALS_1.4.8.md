@@ -39,7 +39,7 @@
 | G11 | גרסה 1.4.8 | PASS | W-8 |
 | G12 | npm test 3 פעמים | PASS | `npm-test-run1..3.txt` (781/0 ×3) |
 | G13 | בדיקת הדפדפן החדשה 3 פעמים | PASS | `browser-run1..3.txt`, `browser/results-run1..3.json` |
-| G14 | רגרסיית דפדפן 3 פעמים | בריצה | `regression/run1..3.txt` (יתווספו ל-PR בסיום) |
+| G14 | רגרסיית דפדפן 3 פעמים | PASS | `regression/run1..3.txt`: ‏65/65 ×3 (fonts-135 דולגה: צריכה BEFORE_BASE). הסבב הראשון מצא את הקפיצה: `round1-run1.txt` |
 | G15 | צילומי לפני ואחרי | PASS | `shots/` ("לפני" = עץ PR 3) |
 | G16 | אייפון ו-PWA: חדות העננים, התנועה, הסוללה, הפחתת תנועה | NOT CHECKED | בדיקה ידנית של בעל המוצר |
 
