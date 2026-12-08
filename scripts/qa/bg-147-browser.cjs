@@ -10,6 +10,9 @@
 // CON-IMG text straight on the new backgrounds (design-130 method), 390 and 1440, reduced motion, top and scrolled:
 //         4.5:1 (3:1 large); gradient-filled titles are reported apart (the method cannot judge them); with
 //         BEFORE_DIR (a copy of main) each screen is also measured before, and nothing may get worse past the bar
+// CON-MOVE the dark budget with motion allowed, 390 and 1440, at scroll 0, 300, 450 and 600: the sky drift and the mist
+//         are stopped at 12 moments of their loops and every text straight on the sky is measured (the plane drifts
+//         behind the rows): 4.5:1 (3:1 large); a text partly under the bottom tab bar is left out (it is not meant to be read)
 // RUN     no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.4.7/browser), PORT (default 8147), RUN, BEFORE_DIR (optional).
 const { chromium } = require('playwright');
@@ -151,6 +154,31 @@ async function serve(dir, port) {
     const lowest = {}; for (const [k, s] of Object.entries(con)) { const all = Object.values(s).flatMap((v) => v.now.filter((r) => !r.known && !r.clip)); if (all.length) { const m = all.reduce((p, q) => (q.worst / q.need < p.worst / p.need ? q : p)); lowest[k] = { text: m.text, worst: m.worst, need: m.need }; } }
     pass('CON-IMG', fails.length === 0 && worse.length === 0 && Object.keys(lowest).length === 10, { fails, worse, lowest, gradientTitles: clip, comparedWithBefore: !!before });
     fs.writeFileSync(path.join(OUT, `con-img-run${RUN}.json`), JSON.stringify(con, null, 1));
+
+    // ---------- CON-MOVE ----------
+    {
+      const moving = []; let samples = 0;
+      for (const [w, h] of [[390, 844], [1440, 900]]) {
+        const { ctx, page } = await open(browser, base, { theme: 'dark', w, h, reduce: false });
+        const barTop = await page.evaluate(() => document.querySelector('.tabbar')?.getBoundingClientRect().top ?? innerHeight);
+        for (const y of [0, 300, 450, 600]) {
+          await scrollTo(page, y);
+          for (let i = 0; i < 12; i += 1) {
+            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await frames(page);
+            const tops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel-money *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect().bottom])));
+            for (const r of await measure(page, 'money')) {
+              samples += 1;
+              if (r.known || r.clip || (tops[r.text] ?? 0) > barTop) continue;
+              if (r.worst < r.need) moving.push({ w, scroll: y, moment: `${i}/12`, text: r.text, worst: r.worst, need: r.need });
+            }
+          }
+        }
+        await ctx.close();
+      }
+      const worstBy = {}; for (const m of moving) if (!worstBy[m.text] || m.worst < worstBy[m.text].worst) worstBy[m.text] = m;
+      pass('CON-MOVE', moving.length === 0 && samples > 100, { samples, fails: Object.values(worstBy) });
+    }
 
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });
   } finally {
