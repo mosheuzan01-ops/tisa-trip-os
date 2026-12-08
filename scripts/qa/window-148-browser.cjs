@@ -15,6 +15,8 @@
 // CON-MOVE light home with motion allowed, 390 and 1440, at scroll 0, 300 and 450: both cloud loops are stopped at 12
 //         moments and every text straight on the window is measured: 4.5:1 (3:1 large); hero and gradient titles apart;
 //         a text partly under the bottom tab bar is left out
+// BOOT    a saved trip opened straight on home, route or budget (light, reduced motion and motion): layout shift (CLS)
+//         under 0.1; the static page shows home for a moment while the app boots, and the window must not jump then
 // RUN     no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.4.8/browser), PORT (default 8148), RUN, BEFORE_DIR (optional).
 const { chromium } = require('playwright');
@@ -214,6 +216,25 @@ async function serve(dir, port) {
       }
       const lowBy = (list) => { const o = {}; for (const m of list) if (!o[m.text] || m.worst < o[m.text].worst) o[m.text] = m; return Object.values(o); };
       pass('CON-MOVE', moving.length === 0 && samples > 100, { samples, fails: lowBy(moving), heroLowest: lowBy(heroMoving) });
+    }
+
+    // ---------- BOOT ----------
+    {
+      const cls = {};
+      for (const reduce of [true, false]) for (const panel of ['home', 'itinerary', 'money']) {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'light', serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference', deviceScaleFactor: 1, bypassCSP: true });
+        const st = await sampleState(); await ctx.addInitScript((x) => { if (!localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); }, JSON.stringify({ ...st, settings: { ...st.settings, theme: 'light' } }));
+        const page = await ctx.newPage();
+        await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+        await page.goto(`${base}index.html#/${panel}`);
+        await page.waitForFunction((p) => !document.querySelector(`#panel-${p}`).hidden && !document.querySelector('#panel-home').hasAttribute('data-boot'), panel);
+        await page.waitForFunction(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))));
+        await page.evaluate(() => document.fonts.ready);
+        await frames(page);
+        cls[`${panel}-${reduce ? 'reduce' : 'motion'}`] = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
+        await ctx.close();
+      }
+      pass('BOOT', Object.values(cls).every((v) => v < 0.1), { cls });
     }
 
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });

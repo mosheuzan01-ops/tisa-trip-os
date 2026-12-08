@@ -77,7 +77,7 @@
     "content": "\"\"",
     "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-far.webp\"), none",
     "anim": "win-far-148, win-far-scroll-148",
-    "translate": "0px 6.863px",
+    "translate": "0px",
     "transform": "matrix(1, 0, 0, 1, 0, 0)",
     "top": "-435.84px",
     "height": "1691.67px",
@@ -88,7 +88,7 @@
     "content": "\"\"",
     "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-near.webp\")",
     "anim": "win-near-148, win-near-scroll-148",
-    "translate": "0px 15.3637px",
+    "translate": "0px",
     "transform": "matrix(1, 0, 0, 1, 0, 0)",
     "top": "-730.791px",
     "height": "2225.58px",
@@ -105,18 +105,18 @@
    "vw": 390
   },
   "s1": {
-   "far": "0px 7.26757px",
-   "near": "0px 16.2693px",
-   "t": 767
+   "far": "0px 0.404063px",
+   "near": "0px 0.904546px",
+   "t": 544
   },
   "s2": {
-   "far": "0px 29.4754px",
-   "near": "0px 65.9844px",
-   "t": 1683
+   "far": "0px 22.6095px",
+   "near": "0px 50.6142px",
+   "t": 1454
   },
-  "downFarPx": 22.20783,
-  "downNearPx": 49.71509999999999,
-  "ms": 916,
+  "downFarPx": 22.205437,
+  "downNearPx": 49.70965399999999,
+  "ms": 910,
   "others": {
    "itinerary": {
     "anim": "bg-move-145",
@@ -149,7 +149,7 @@
     "frame": "none"
    }
   },
-  "waitedMs": 1296
+  "waitedMs": 1345
  },
  "REDUCE": {
   "result": "PASS",
@@ -511,6 +511,17 @@
     "worst": 2.07
    }
   ]
+ },
+ "BOOT": {
+  "result": "PASS",
+  "cls": {
+   "home-reduce": 0,
+   "itinerary-reduce": 0,
+   "money-reduce": 0,
+   "home-motion": 0,
+   "itinerary-motion": 0,
+   "money-motion": 0
+  }
  },
  "RUN": {
   "result": "PASS",

@@ -20,7 +20,7 @@ const NEW = {
   'assets/bg/home-light-clouds-near.webp': '53ea1820a56217a0ad887d613eeb34121ce78282be87d6d7cb84c5736865465c',
 };
 const rules = () => [...css().matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
-const HOME = ':not\\(\\[data-onboarding\\]\\):has\\(#panel-home:not\\(\\[hidden\\]\\)\\)';
+const HOME = ':not\\(\\[data-onboarding\\]\\):has\\(#panel-home:not\\(\\[hidden\\]\\):not\\(\\[data-boot\\]\\)\\)';
 const LIGHT = `^html\\[data-theme="light"\\](?:\\[data-theme\\])+${HOME}`;
 const paint = (re) => rules().filter((r) => re.test(r.sel) && /background/.test(r.body));
 
@@ -93,4 +93,12 @@ test('W-8: the version is 1.4.8 in all three places (rule 18)', () => {
   assert.equal(readJson('package.json').version, '1.4.8');
   assert.equal(readJson('config/app.config.json').appVersion, '1.4.8');
   assert.match(readText('sw.js'), /const VERSION = '1\.4\.8';/);
+});
+
+test('W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)', () => {
+  const c = css();
+  for (const r of rules()) if (/^html/.test(r.sel) && /#panel-home/.test(r.sel) && !/content:\s*none/.test(r.body)) assert.match(r.sel, /:has\(#panel-home:not\(\[hidden\]\):not\(\[data-boot\]\)\)/, r.sel);
+  const boot = rules().find((r) => /:has\(#panel-home:not\(\[hidden\]\)\[data-boot\]\) body::before, .*:has\(#panel-home:not\(\[hidden\]\)\[data-boot\]\) body::after$/.test(r.sel));
+  assert.ok(boot, 'boot rule'); assert.match(boot.body, /content:\s*none;/);
+  assert.doesNotMatch(c, /:is\([^)]*::/, 'no pseudo-element inside :is()');
 });

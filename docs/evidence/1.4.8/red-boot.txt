@@ -1,0 +1,3 @@
+not ok 9 - W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)
+# pass 8
+# fail 1

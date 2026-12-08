@@ -1,0 +1,1 @@
+{"result":"FAIL","cls":{"home-reduce":0,"itinerary-reduce":0.563,"money-reduce":0.563,"home-motion":0,"itinerary-motion":0.336,"money-motion":0.336}}
