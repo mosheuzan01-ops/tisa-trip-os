@@ -1,0 +1,30 @@
+Before = origin/main 7a1dac7 (1.4.4), after = this branch (1.4.5). Each image, read right to left: before at the top, after at the top, before scrolled, after scrolled (the actual scroll is listed below; a short screen cannot scroll as far).
+
+home-light-390.jpg: scroll before@0, after@0, before@450, after@450
+itinerary-light-390.jpg: scroll before@0, after@0, before@450, after@450
+money-light-390.jpg: scroll before@0, after@0, before@450, after@450
+checklist-light-390.jpg: scroll before@0, after@0, before@450, after@450
+tools-light-390.jpg: scroll before@0, after@0, before@80, after@80
+settings-light-390.jpg: scroll before@0, after@0, before@450, after@450
+talk-light-390.jpg: scroll before@0, after@0, before@450, after@450
+home-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+itinerary-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+money-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+checklist-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+tools-light-1440.jpg: scroll before@0, after@0, before@0, after@0
+settings-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+talk-light-1440.jpg: scroll before@0, after@0, before@450, after@450
+home-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+itinerary-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+money-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+checklist-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+tools-dark-390.jpg: scroll before@0, after@0, before@80, after@80
+settings-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+talk-dark-390.jpg: scroll before@0, after@0, before@450, after@450
+home-dark-1440.jpg: scroll before@0, after@0, before@450, after@450
+itinerary-dark-1440.jpg: scroll before@0, after@0, before@450, after@450
+money-dark-1440.jpg: scroll before@0, after@0, before@450, after@450
+checklist-dark-1440.jpg: scroll before@0, after@0, before@450, after@450
+tools-dark-1440.jpg: scroll before@0, after@0, before@0, after@0
+settings-dark-1440.jpg: scroll before@0, after@0, before@450, after@450
+talk-dark-1440.jpg: scroll before@0, after@0, before@450, after@450

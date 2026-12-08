@@ -1,0 +1,1423 @@
+{
+ "MOVE": {
+  "result": "PASS",
+  "screens": {
+   "home-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "itinerary-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "money-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "checklist-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "tools-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "settings-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "talk-light": [
+    {
+     "scrollY": 0,
+     "scale": 1.16,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.16,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.08,
+     "ty": -60,
+     "wash": 0.09,
+     "want": {
+      "scale": 1.08,
+      "ty": -60,
+      "wash": 0.09
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -120,
+     "wash": 0.18,
+     "want": {
+      "scale": 1,
+      "ty": -120,
+      "wash": 0.18
+     },
+     "ok": true
+    }
+   ],
+   "home-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "itinerary-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "money-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "checklist-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "tools-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "settings-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ],
+   "talk-dark": [
+    {
+     "scrollY": 0,
+     "scale": 1.09,
+     "ty": 0,
+     "wash": 0,
+     "want": {
+      "scale": 1.09,
+      "ty": 0,
+      "wash": 0
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "scale": 1.045,
+     "ty": -30,
+     "wash": 0.15,
+     "want": {
+      "scale": 1.045,
+      "ty": -30,
+      "wash": 0.15
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "scale": 1,
+     "ty": -60,
+     "wash": 0.3,
+     "want": {
+      "scale": 1,
+      "ty": -60,
+      "wash": 0.3
+     },
+     "ok": true
+    }
+   ]
+  }
+ },
+ "EDGE": {
+  "result": "PASS",
+  "screens": {
+   "home-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "itinerary-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "money-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "checklist-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "tools-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "settings-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "talk-light": [
+    {
+     "scrollY": 0,
+     "top": -244,
+     "bottom": 1088,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -258,
+     "bottom": 982,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -272,
+     "bottom": 876,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "home-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "itinerary-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "money-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "checklist-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "tools-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "settings-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ],
+   "talk-dark": [
+    {
+     "scrollY": 0,
+     "top": -204,
+     "bottom": 1048,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 450,
+     "top": -208,
+     "bottom": 992,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 900,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    },
+    {
+     "scrollY": 1600,
+     "top": -212,
+     "bottom": 936,
+     "vh": 844,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "REDUCE": {
+  "result": "PASS",
+  "screens": {
+   "home-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "itinerary-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "money-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "checklist-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "tools-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "settings-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "talk-light": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "home-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "itinerary-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "money-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "checklist-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "tools-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "settings-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   },
+   "talk-dark": {
+    "transform": "none",
+    "anim": "none",
+    "wash": "none",
+    "top": "0px",
+    "bottom": "0px"
+   }
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "newFails": [],
+  "lowest": {
+   "home-light": {
+    "text": "הסבר מוכן לביקורת הגבולו",
+    "worst": 7.09,
+    "need": 4.5
+   },
+   "itinerary-light": {
+    "text": "אתם כאן היום",
+    "worst": 5.46,
+    "need": 4.5
+   },
+   "money-light": {
+    "text": "תקציב יומי בתכנון: ‏468.",
+    "worst": 4.62,
+    "need": 4.5
+   },
+   "checklist-light": {
+    "text": "LATISA",
+    "worst": 8.23,
+    "need": 4.5
+   },
+   "tools-light": {
+    "text": "מבט על כל הטיול",
+    "worst": 6.06,
+    "need": 4.5
+   },
+   "settings-light": {
+    "text": "הגדרות",
+    "worst": 4.6,
+    "need": 3
+   },
+   "talk-light": {
+    "text": "Travel Talk",
+    "worst": 1.4,
+    "need": 3
+   },
+   "home-dark": {
+    "text": "Travel Talk",
+    "worst": 5.46,
+    "need": 3
+   },
+   "itinerary-dark": {
+    "text": "7 תחנות, 30 לילות",
+    "worst": 7.42,
+    "need": 4.5
+   },
+   "money-dark": {
+    "text": "תקציב",
+    "worst": 3.3,
+    "need": 3
+   },
+   "checklist-dark": {
+    "text": "0 מתוך 20 (0%)",
+    "worst": 5.24,
+    "need": 4.5
+   },
+   "tools-dark": {
+    "text": "ימים, הוצאות ותמונות",
+    "worst": 7.3,
+    "need": 4.5
+   },
+   "settings-dark": {
+    "text": "הגדרות",
+    "worst": 7.92,
+    "need": 3
+   },
+   "talk-dark": {
+    "text": "Travel Talk",
+    "worst": 1,
+    "need": 3
+   }
+  },
+  "knownHero": [
+   {
+    "id": "home-light",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 6.12
+   },
+   {
+    "id": "home-light",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 4.17
+   },
+   {
+    "id": "home-dark",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 2.29
+   },
+   {
+    "id": "home-dark",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 1
+   },
+   {
+    "id": "tools-dark",
+    "scroll": 0,
+    "text": "כלים",
+    "worst": 1.52
+   },
+   {
+    "id": "tools-dark",
+    "scroll": 0,
+    "text": "מבט על כל הטיול",
+    "worst": 2.13
+   }
+  ]
+ },
+ "ONB": {
+  "result": "PASS",
+  "layer": {
+   "transform": "none",
+   "anim": "none",
+   "wash": "none"
+  }
+ },
+ "SCROLL": {
+  "result": "PASS",
+  "overflow": {
+   "home-light-390-0": 0,
+   "home-light-390-900": 0,
+   "itinerary-light-390-0": 0,
+   "itinerary-light-390-900": 0,
+   "money-light-390-0": 0,
+   "money-light-390-900": 0,
+   "checklist-light-390-0": 0,
+   "checklist-light-390-900": 0,
+   "tools-light-390-0": 0,
+   "tools-light-390-900": 0,
+   "settings-light-390-0": 0,
+   "settings-light-390-900": 0,
+   "talk-light-390-0": 0,
+   "talk-light-390-900": 0,
+   "home-light-1440-0": 0,
+   "home-light-1440-900": 0,
+   "itinerary-light-1440-0": 0,
+   "itinerary-light-1440-900": 0,
+   "money-light-1440-0": 0,
+   "money-light-1440-900": 0,
+   "checklist-light-1440-0": 0,
+   "checklist-light-1440-900": 0,
+   "tools-light-1440-0": 0,
+   "tools-light-1440-900": 0,
+   "settings-light-1440-0": 0,
+   "settings-light-1440-900": 0,
+   "talk-light-1440-0": 0,
+   "talk-light-1440-900": 0,
+   "home-dark-390-0": 0,
+   "home-dark-390-900": 0,
+   "itinerary-dark-390-0": 0,
+   "itinerary-dark-390-900": 0,
+   "money-dark-390-0": 0,
+   "money-dark-390-900": 0,
+   "checklist-dark-390-0": 0,
+   "checklist-dark-390-900": 0,
+   "tools-dark-390-0": 0,
+   "tools-dark-390-900": 0,
+   "settings-dark-390-0": 0,
+   "settings-dark-390-900": 0,
+   "talk-dark-390-0": 0,
+   "talk-dark-390-900": 0,
+   "home-dark-1440-0": 0,
+   "home-dark-1440-900": 0,
+   "itinerary-dark-1440-0": 0,
+   "itinerary-dark-1440-900": 0,
+   "money-dark-1440-0": 0,
+   "money-dark-1440-900": 0,
+   "checklist-dark-1440-0": 0,
+   "checklist-dark-1440-900": 0,
+   "tools-dark-1440-0": 0,
+   "tools-dark-1440-900": 0,
+   "settings-dark-1440-0": 0,
+   "settings-dark-1440-900": 0,
+   "talk-dark-1440-0": 0,
+   "talk-dark-1440-900": 0
+  }
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}
