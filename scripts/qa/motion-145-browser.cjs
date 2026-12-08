@@ -134,7 +134,7 @@ async function measure(page, panel) {
   const browser = await chromium.launch();
   try {
     // ---------- MOVE / EDGE / REDUCE / CON-IMG ----------
-    const move = {}; const edge = {}; const reduce = {}; const con = {}; const conFails = [];
+    const move = {}; const edge = {}; const reduce = {}; const con = {}; const conFails = []; const knownMoving = [];
     for (const theme of ['light', 'dark']) for (const panel of PANELS) {
       // 1.4.8 (owner, decision 2): the light home is the plane window, with its own layers and motion (window-148-browser)
       if (theme === 'light' && panel === 'home') continue;
@@ -162,7 +162,11 @@ async function measure(page, panel) {
           for (const row of a) {
             if (row.known || row.worst >= row.need) continue;
             const twin = b.find((x) => x.text === row.text);
-            if (!twin || twin.worst >= twin.need) conFails.push({ id, scroll: y, ...row, still: twin?.worst ?? null });
+            if (!twin || twin.worst >= twin.need) {
+              // 1.4.7 KNOWN (owner, 2026-12-08, RULES.md rule 7): in the dark budget the drifting plane passes behind the money rows
+              const isSplit = id === 'money-dark' && await live.page.evaluate((t) => [...document.querySelectorAll('#panel-money .money-split *')].some((e) => e.children.length === 0 && e.textContent.trim().slice(0, 24) === t), row.text);
+              (isSplit ? knownMoving : conFails).push({ id, scroll: y, ...row, still: twin?.worst ?? null });
+            }
           }
           if (y === 450) await live.page.screenshot({ path: path.join(OUT, `move-${id}-450.png`) });
         }
@@ -183,7 +187,7 @@ async function measure(page, panel) {
     pass('REDUCE', Object.values(reduce).every((v) => v.transform === 'none' && v.anim === 'none' && v.wash === 'none' && v.top === '0px' && v.bottom === '0px'), { screens: reduce });
     const known = []; for (const [id, s] of Object.entries(con)) for (const [y, v] of Object.entries(s)) for (const r of v.moving) if (r.known) known.push({ id, scroll: Number(y), text: r.text, worst: r.worst });
     const lowest = {}; for (const [id, s] of Object.entries(con)) { const all = Object.values(s).flatMap((v) => v.moving.filter((r) => !r.known)); if (all.length) { const m = all.reduce((a, b) => (b.worst / b.need < a.worst / a.need ? b : a)); lowest[id] = { text: m.text, worst: m.worst, need: m.need }; } }
-    pass('CON-IMG', conFails.length === 0 && Object.keys(lowest).length > 0, { newFails: conFails, lowest, knownHero: known });
+    pass('CON-IMG', conFails.length === 0 && Object.keys(lowest).length > 0, { newFails: conFails, lowest, knownHero: known, knownMoving });
     fs.writeFileSync(path.join(OUT, `con-img-run${RUN}.json`), JSON.stringify(con, null, 1));
 
     // ---------- ONB ----------
