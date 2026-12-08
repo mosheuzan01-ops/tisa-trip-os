@@ -1,0 +1,8 @@
+window-148-browser EDGE before the fix (first run, 2026-12-08; copied from that run's output, its json was overwritten by the next run):
+FAIL EDGE
+390x844-bottom-end   far.top 23.98px  near.top 79.95px  (vh 844)  -> a strip at the top of the window is not covered
+1440x900-bottom-end  far.top 14.47px  near.top 48.33px  (vh 900)
+(all "-start" and all "-top-" states were ok)
+Cause: at the end of a loop the layer has moved one full tile, and at the bottom of the page the scroll parallax adds
+24px (far) / 80px (near). The board CSS started the layers exactly one tile above the screen.
+Fix: start each layer one tile plus its parallax above the screen (and make it that much taller). After: PASS x3.
