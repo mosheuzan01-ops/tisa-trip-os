@@ -40,7 +40,9 @@ const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
 // owner decision 2026-11-28: a background on all five screens (mist/gold: home, budget, tools; sea/storm: route, lists)
 const MIST = { light: 'home-light-mist.webp', dark: 'home-dark-gold.webp' }; const BEACH = { light: 'home-light-beach.webp', dark: 'home-dark-sunset.webp' }; const TOOLS = { light: 'home-light-mist.webp', dark: 'tools-dark-lagoon.webp' }; /* 1.3.3 (owner, 2026-11-30) */ const SEA = { light: 'route-light-sea.webp', dark: 'route-dark-storm.webp' };
-const IMG = { home: BEACH, itinerary: SEA, money: MIST, checklist: SEA, tools: TOOLS };
+// 1.4.7 (owner, 2026-12-08, decision 3): the dark budget has the night sky (bg-147.css; checked in bg-147-browser)
+const BUDGET = { light: 'home-light-mist.webp', dark: 'budget-dark-night.webp' };
+const IMG = { home: BEACH, itinerary: SEA, money: BUDGET, checklist: SEA, tools: TOOLS };
 
 async function open(browser, base, { theme, w, h = 900, tab = 'home', sw = false }) {
   const seed = await sampleState();

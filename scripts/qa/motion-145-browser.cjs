@@ -134,7 +134,7 @@ async function measure(page, panel) {
   const browser = await chromium.launch();
   try {
     // ---------- MOVE / EDGE / REDUCE / CON-IMG ----------
-    const move = {}; const edge = {}; const reduce = {}; const con = {}; const conFails = [];
+    const move = {}; const edge = {}; const reduce = {}; const con = {}; const conFails = []; const knownMoving = [];
     for (const theme of ['light', 'dark']) for (const panel of PANELS) {
       const id = `${panel}-${theme}`; const M = MOTION[theme];
       // a tall page, so every screen can reach the 900px end of the range (only for this measure; the CSS is untouched)
@@ -149,7 +149,8 @@ async function measure(page, panel) {
         const L = await layer(live.page); const S = await layer(still.page);
         const p = Math.min(L.scrollY, 900) / 900;
         const want = { scale: M.zoom - (M.zoom - 1) * p, ty: M.y * p, wash: M.veil * p };
-        const ok = L.anim === 'bg-move-145' && near(L.scale, want.scale, 0.006) && near(L.ty, want.ty, 1.5) && near(L.washOpacity, want.wash, 0.01) && L.washAnim === 'bg-wash-145'
+        // 1.4.7 (owner, decision 3): the dark budget sky also drifts (bg-drift-147, checked in bg-147-browser)
+        const ok = (L.anim === 'bg-move-145' || (id === 'money-dark' && L.anim === 'bg-move-145, bg-drift-147')) && near(L.scale, want.scale, 0.006) && near(L.ty, want.ty, 1.5) && near(L.washOpacity, want.wash, 0.01) && L.washAnim === 'bg-wash-145'
           && S.transform === 'none' && S.anim === 'none';
         move[id].push({ scrollY: L.scrollY, scale: Number(L.scale.toFixed(4)), ty: Number(L.ty.toFixed(1)), wash: Number(L.washOpacity.toFixed(3)), want: { scale: Number(want.scale.toFixed(4)), ty: Number(want.ty.toFixed(1)), wash: Number(want.wash.toFixed(3)) }, ok });
         edge[id].push({ scrollY: L.scrollY, ...await cover(live.page, L) });
@@ -159,7 +160,11 @@ async function measure(page, panel) {
           for (const row of a) {
             if (row.known || row.worst >= row.need) continue;
             const twin = b.find((x) => x.text === row.text);
-            if (!twin || twin.worst >= twin.need) conFails.push({ id, scroll: y, ...row, still: twin?.worst ?? null });
+            if (!twin || twin.worst >= twin.need) {
+              // 1.4.7 KNOWN (owner, 2026-12-08, RULES.md rule 7): in the dark budget the drifting plane passes behind the money rows
+              const isSplit = id === 'money-dark' && await live.page.evaluate((t) => [...document.querySelectorAll('#panel-money .money-split *')].some((e) => e.children.length === 0 && e.textContent.trim().slice(0, 24) === t), row.text);
+              (isSplit ? knownMoving : conFails).push({ id, scroll: y, ...row, still: twin?.worst ?? null });
+            }
           }
           if (y === 450) await live.page.screenshot({ path: path.join(OUT, `move-${id}-450.png`) });
         }
@@ -179,7 +184,7 @@ async function measure(page, panel) {
     pass('REDUCE', Object.values(reduce).every((v) => v.transform === 'none' && v.anim === 'none' && v.wash === 'none' && v.top === '0px' && v.bottom === '0px'), { screens: reduce });
     const known = []; for (const [id, s] of Object.entries(con)) for (const [y, v] of Object.entries(s)) for (const r of v.moving) if (r.known) known.push({ id, scroll: Number(y), text: r.text, worst: r.worst });
     const lowest = {}; for (const [id, s] of Object.entries(con)) { const all = Object.values(s).flatMap((v) => v.moving.filter((r) => !r.known)); if (all.length) { const m = all.reduce((a, b) => (b.worst / b.need < a.worst / a.need ? b : a)); lowest[id] = { text: m.text, worst: m.worst, need: m.need }; } }
-    pass('CON-IMG', conFails.length === 0 && Object.keys(lowest).length > 0, { newFails: conFails, lowest, knownHero: known });
+    pass('CON-IMG', conFails.length === 0 && Object.keys(lowest).length > 0, { newFails: conFails, lowest, knownHero: known, knownMoving });
     fs.writeFileSync(path.join(OUT, `con-img-run${RUN}.json`), JSON.stringify(con, null, 1));
 
     // ---------- ONB ----------

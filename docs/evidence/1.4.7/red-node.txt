@@ -1,0 +1,347 @@
+TAP version 13
+# Subtest: B-1: the three new files are the approved ones (pinned), small, precached and credited; the source is kept
+not ok 1 - B-1: the three new files are the approved ones (pinned), small, precached and credited; the source is kept
+  ---
+  duration_ms: 3.045508
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:29:1'
+  failureType: 'testCodeFailure'
+  error: 'assets/bg/budget-dark-night.webp is precached'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Service worker: keeps a full copy of the app on the device so it opens and works with no connection.
+    // Data lives in localStorage and is never touched here. Stage 14: requests to Supabase (another origin) are never
+    // handled or cached here, so no answer or token from the server is ever stored by the worker. A new VERSION means a new cache; the new worker
+    // waits until the user taps "Update" in the app (message SKIP_WAITING), then old caches are deleted.
+    const VERSION = '1.4.6';
+    const CACHE = `tisa-${VERSION}`;
+    const PRECACHE = [
+      './',
+      './index.html',
+      './manifest.webmanifest',
+      './src/css/fonts.css',
+      './src/css/main.css',
+      './src/css/design.css',
+      './src/css/design-130.css',
+      './src/css/design-133.css',
+      './src/css/design-141.css',
+      './src/css/onboarding-142.css',
+      './src/css/motion-145.css', './src/css/purple-146.css',
+      './assets/bg/home-light-mist.webp',
+      './assets/bg/home-light-beach.webp',
+      './assets/bg/home-dark-gold.webp',
+      './assets/bg/route-light-sea.webp',
+      './assets/bg/route-dark-storm.webp',
+      './assets/bg/home-dark-sunset.webp',
+      './assets/bg/tools-dark-lagoon.webp',
+      './src/css/tokens.css',
+      './src/js/app.js',
+      './src/js/talk-view.js',
+      './src/js/core/talk-place.js',
+      './src/js/core/onboarding.js',
+      './src/js/onboarding-view.js',
+      './src/js/core/trip-docs.js',
+      './src/js/core/talk.js',
+      './src/js/core/audio.js',
+      './src/js/audio-store.js',
+      './src/js/audio-view.js',
+      './src/js/doc-view.js',
+      './src/js/itinerary-view.js',
+      './src/js/money-view.js',
+      './src/js/fit-figures.js',
+      './src/js/checklist-view.js',
+      './src/js/search-view.js',
+      './src/js/transfers-view.js',
+      './src/js/assistant-view.js',
+      './src/js/calendar-view.js',
+      './src/js/checkins-view.js',
+      './src/js/luggage-view.js',
+      './src/js/photo-store.js',
+      './src/js/photos-view.js',
+      './src/js/summary-view.js',
+      './src/js/places-view.js',
+      './src/js/info-view.js',
+      './src/js/tip.js',
+      './src/js/smart-bag-view.js',
+      './src/js/cloud-view.js',
+      './src/js/admin-view.js',
+      './src/js/theme-boot.js',
+      './src/js/core/autosave.js',
+      './src/js/core/backup.js',
+      './src/js/core/contrast.js',
+      './src/js/core/country.js',
+      './src/js/core/i18n.js',
+      './src/js/core/checklist.js',
+      './src/js/core/device-data.js',
+      './src/js/core/ids.js',
+      './src/js/core/search.js',
+      './src/js/core/transfers.js',
+      './src/js/core/flights.js',
+      './src/js/core/assistant.js',
+      './src/js/core/calendar.js',
+      './src/js/core/journal.js',
+      './src/js/core/checkins.js',
+      './src/js/core/timezones.js',
+      './src/js/core/luggage.js',
+      './src/js/core/photos.js',
+      './src/js/core/zip.js',
+      './src/js/core/photo-backup.js',
+      './src/js/core/summary.js',
+      './src/js/core/places.js',
+      './src/js/core/geo.js',
+      './src/js/core/place-share.js',
+      './src/js/core/info.js',
+      './src/js/core/tips.js',
+      './src/js/core/smart-bag.js',
+      './src/js/core/route-plan.js',
+      './src/js/core/template.js',
+      './src/js/core/itinerary.js',
+      './src/js/core/load.js',
+      './src/js/core/money.js',
+      './src/js/core/split.js',
+      './src/js/core/schema.js',
+      './src/js/core/admin-users.js',
+      './src/js/core/app-invite.js',
+      './src/js/core/storage.js',
+      './src/js/core/store.js',
+      './src/js/core/cloud-api.js',
+      './src/js/core/sync-map.js',
+      './src/js/core/sync-engine.js',
+      './src/js/core/trip.js',
+      './locales/en.json',
+      './locales/he.json',
+      './config/app.config.json',
+      './data/countries/th.json',
+      './data/info/th.json',
+      './data/packing/th.json',
+      './data/packs/th.js',
+      './vendor/supabase/supabase-js-2.119.2.umd.js',
+      './assets/icons.svg',
+      './assets/brand/latisa-mark.png',
+      './assets/brand/latisa-logo-dark.png',
+      './assets/brand/latisa-logo-light.png',
+      './assets/fonts/Heebo-VF.woff2',
+      './assets/fonts/IBMPlexMono-Medium.woff2',
+      './assets/fonts/FreeSerifBold-subset.woff2',
+      './icons/apple-touch-icon-180.png',
+      './icons/favicon-32.png',
+      './icons/icon-192.png',
+      './icons/icon-512.png',
+      './icons/icon-maskable-512.png',
+      './icons/share-512.png',
+    ];
+    
+    self.addEventListener('install', (event) => {
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' })))));
+    });
+    
+    self.addEventListener('message', (event) => {
+      if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+    });
+    
+    self.addEventListener('activate', (event) => {
+      event.waitUntil((async () => {
+        for (const key of await caches.keys()) if (key.startsWith('tisa-') && key !== CACHE) await caches.delete(key);
+        await self.clients.claim();
+      })());
+    });
+    
+    // Cache first, so every file comes from the same version. Pages fall back to the cached index.html.
+    self.addEventListener('fetch', (event) => {
+      const { request } = event;
+      if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+      event.respondWith((async () => {
+        const cache = await caches.open(CACHE);
+        const hit = await cache.match(request, { ignoreSearch: true });
+        if (hit) return hit;
+        try {
+          return await fetch(request);
+        } catch (error) {
+          if (request.mode === 'navigate') return (await cache.match('./index.html')) ?? Response.error();
+          throw error;
+        }
+      })());
+    });
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:35:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: B-2: the stylesheet loads after purple-146.css, is precached, colours only through tokens, no outside address
+not ok 2 - B-2: the stylesheet loads after purple-146.css, is precached, colours only through tokens, no outside address
+  ---
+  duration_ms: 6.504701
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(at > 0 && html.indexOf('src/css/purple-146.css') < at)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:47:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B-3: tokens: --veil-night in dark only, --bg-contour in light only, with the approved values
+not ok 3 - B-3: tokens: --veil-night in dark only, --bg-contour in light only, with the approved values
+  ---
+  duration_ms: 1.183203
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'linear-gradient(180deg, rgba(7, 7, 8, .5) 0%, rgba(7, 7, 8, .3) 30%, rgba(7, 7, 8, .25) 60%, rgba(7, 7, 8, .45) 100%)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'linear-gradient(180deg, rgba(7, 7, 8, .5) 0%, rgba(7, 7, 8, .3) 30%, rgba(7, 7, 8, .25) 60%, rgba(7, 7, 8, .45) 100%)'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:56:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-4: dark budget: the night sky under the lighter veil, and the mist layer; light budget unchanged
+not ok 4 - B-4: dark budget: the night sky under the lighter veil, and the mist layer; light budget unchanged
+  ---
+  duration_ms: 0.416482
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:63:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-5: settings and Travel Talk: contour (light), gold wood (dark)
+not ok 5 - B-5: settings and Travel Talk: contour (light), gold wood (dark)
+  ---
+  duration_ms: 0.262893
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    light settings
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:75:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-6: the budget sky moves only with motion allowed: drift and mist inside prefers-reduced-motion: no-preference
+not ok 6 - B-6: the budget sky moves only with motion allowed: drift and mist inside prefers-reduced-motion: no-preference
+  ---
+  duration_ms: 0.464456
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:83:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /@keyframes bg-drift-147\s*\{\s*from\s*\{\s*translate: 0 0; scale: 1;\s*\}\s*to\s*\{\s*translate: -3vw 1\.5vh; scale: 1\.07;\s*\}\s*\}/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:87:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-7: images only where allowed; every selector skips onboarding
+ok 7 - B-7: images only where allowed; every selector skips onboarding
+  ---
+  duration_ms: 0.247343
+  type: 'test'
+  ...
+# Subtest: B-8: the version is 1.4.7 in all three places (rule 18)
+not ok 8 - B-8: the version is 1.4.7 in all three places (rule 18)
+  ---
+  duration_ms: 0.247287
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/bg-147.test.js:97:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.6' !== '1.4.7'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.4.7'
+  actual: '1.4.6'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/bg-147.test.js:98:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.559327

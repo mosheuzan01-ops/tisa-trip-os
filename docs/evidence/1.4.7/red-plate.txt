@@ -1,0 +1,3 @@
+not ok 9 - B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)
+# pass 8
+# fail 1
