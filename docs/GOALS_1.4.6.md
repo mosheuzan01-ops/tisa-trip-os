@@ -30,6 +30,6 @@
 | G8 | גרסה 1.4.6 בשלושת המקומות | PASS | P-6 |
 | G9 | npm test 3 פעמים | PASS | `npm-test-run1..3.txt` (763/0 ×3) |
 | G10 | בדיקת הדפדפן החדשה 3 פעמים | PASS | `browser-run1..3.txt` |
-| G11 | רגרסיית דפדפן 3 פעמים | בריצה | `regression/run1..3.txt` (יתווספו ל-PR בסיום) |
+| G11 | רגרסיית דפדפן 3 פעמים | PASS | `regression/run1..3.txt`: ‏63/63 ×3 (fonts-135 דולגה: צריכה BEFORE_BASE) |
 | G12 | צילומי לפני ואחרי, 390 ומחשב, בהיר וכהה | PASS | `shots/` ("לפני" מ-origin/main ‏518121a) |
 | G13 | אייפון ו-PWA | NOT CHECKED | בדיקה ידנית של בעל המוצר |

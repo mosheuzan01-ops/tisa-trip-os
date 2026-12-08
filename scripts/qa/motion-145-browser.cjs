@@ -149,7 +149,8 @@ async function measure(page, panel) {
         const L = await layer(live.page); const S = await layer(still.page);
         const p = Math.min(L.scrollY, 900) / 900;
         const want = { scale: M.zoom - (M.zoom - 1) * p, ty: M.y * p, wash: M.veil * p };
-        const ok = L.anim === 'bg-move-145' && near(L.scale, want.scale, 0.006) && near(L.ty, want.ty, 1.5) && near(L.washOpacity, want.wash, 0.01) && L.washAnim === 'bg-wash-145'
+        // 1.4.7 (owner, decision 3): the dark budget sky also drifts (bg-drift-147, checked in bg-147-browser)
+        const ok = (L.anim === 'bg-move-145' || (id === 'money-dark' && L.anim === 'bg-move-145, bg-drift-147')) && near(L.scale, want.scale, 0.006) && near(L.ty, want.ty, 1.5) && near(L.washOpacity, want.wash, 0.01) && L.washAnim === 'bg-wash-145'
           && S.transform === 'none' && S.anim === 'none';
         move[id].push({ scrollY: L.scrollY, scale: Number(L.scale.toFixed(4)), ty: Number(L.ty.toFixed(1)), wash: Number(L.washOpacity.toFixed(3)), want: { scale: Number(want.scale.toFixed(4)), ty: Number(want.ty.toFixed(1)), wash: Number(want.wash.toFixed(3)) }, ok });
         edge[id].push({ scrollY: L.scrollY, ...await cover(live.page, L) });

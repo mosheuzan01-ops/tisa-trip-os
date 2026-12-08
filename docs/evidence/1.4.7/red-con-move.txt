@@ -1,0 +1,23 @@
+bg-147-browser CON-MOVE before the fix (2026-12-08), dark budget with motion, real page height:
+{
+ "result": "FAIL",
+ "samples": 1836,
+ "fails": [
+  {
+   "w": 390,
+   "scroll": 300,
+   "moment": "6/12",
+   "text": "נשאר להוציא",
+   "worst": 3.5,
+   "need": 4.5
+  },
+  {
+   "w": 390,
+   "scroll": 300,
+   "moment": "8/12",
+   "text": "תקציב שוטף",
+   "worst": 2.07,
+   "need": 4.5
+  }
+ ]
+}
