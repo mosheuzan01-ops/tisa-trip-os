@@ -63,8 +63,8 @@ test('P-5: no other purple token (D8-1 allows the Travel Talk tile and these, no
   assert.deepEqual([...new Set(purple.filter((n) => !n.startsWith('--talk-')))].sort(), ['--first-stop-ink', '--prep-folder']);
 });
 
-test('P-6: the version rose from 1.4.5 (now 1.4.7, pinned by B-8) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.4.7');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.7');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.7';/);
+test('P-6: the version rose from 1.4.5 (now 1.4.8, pinned by W-8) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.4.8');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.8');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.8';/);
 });

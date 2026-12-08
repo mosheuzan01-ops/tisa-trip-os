@@ -1,0 +1,11 @@
+"תאילנד" (gradient-filled hero title, KNOWN by RULES.md rule 7) on light home, reduced motion, sample trip, 2026-12-08.
+Method: screenshot the title box with the title and without it; for every pixel the title changes (sum of |RGB diff| >= 90),
+contrast between the title pixel and the background pixel under it. p5 includes anti-aliased edge pixels.
+Bar for large text: 3:1. before = PR 3 tree (beach image), now = 1.4.8 (plane window).
+now    390  {"n":1488,"p5":1.58,"p50":3.73}
+now   1440  {"n":2744,"p5":1.69,"p50":4.52}
+before 390  {"n":1536,"p5":1.65,"p50":4.92}
+before 1440 {"n":2796,"p5":1.57,"p50":4.98}
+Reading: the median title pixel stays above 3:1 on both widths, but at 390 it is lower than on the beach (3.73 vs 4.92).
+The CON-IMG worst-stop number (lightest gradient stop vs worst background pixel) is 2.19 at 390 (4.03 before).
+This is the look the owner approved on the board; left as is, to be checked on the iPhone.

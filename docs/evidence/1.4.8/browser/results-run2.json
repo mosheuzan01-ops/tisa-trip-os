@@ -1,0 +1,499 @@
+{
+ "WIN": {
+  "result": "PASS",
+  "light": {
+   "far": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-far.webp\"), none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "-435.84px",
+    "height": "1691.67px",
+    "left": "-39px",
+    "width": "468px"
+   },
+   "near": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-near.webp\")",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "-730.791px",
+    "height": "2225.58px",
+    "left": "-175.5px",
+    "width": "741px"
+   },
+   "frame": {
+    "content": "\"\"",
+    "border": "9px rgb(246, 241, 234)",
+    "radius": "150px 190px"
+   },
+   "eyebrow": "rgb(74, 59, 46)",
+   "vh": 844,
+   "vw": 390
+  },
+  "dark": {
+   "far": {
+    "content": "\"\"",
+    "bg": "linear-gradient(rgba(7, 7, 8, 0.42) 0%, rgba(7, 7, 8, 0.14) 40%, rgba(7, 7, 8, 0.06) 70%, rgba(7, 7, 8, 0.36) 100%), url(\"http://127.0.0.1:8148/assets/bg/home-dark-sunset.webp\"), none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "0px",
+    "height": "844px",
+    "left": "0px",
+    "width": "390px"
+   },
+   "near": {
+    "content": "none",
+    "bg": "none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "auto",
+    "height": "auto",
+    "left": "auto",
+    "width": "auto"
+   },
+   "frame": {
+    "content": "none",
+    "border": null,
+    "radius": "0px"
+   },
+   "eyebrow": "rgb(205, 207, 212)",
+   "vh": 844,
+   "vw": 390
+  },
+  "loaded": {
+   "home-light-clouds-far.webp": true,
+   "home-light-clouds-near.webp": true
+  }
+ },
+ "MOVE": {
+  "result": "PASS",
+  "start": {
+   "far": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-far.webp\"), none",
+    "anim": "win-far-148, win-far-scroll-148",
+    "translate": "0px 6.05729px",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "top": "-435.84px",
+    "height": "1691.67px",
+    "left": "-39px",
+    "width": "468px"
+   },
+   "near": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-near.webp\")",
+    "anim": "win-near-148, win-near-scroll-148",
+    "translate": "0px 13.56px",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "top": "-730.791px",
+    "height": "2225.58px",
+    "left": "-175.5px",
+    "width": "741px"
+   },
+   "frame": {
+    "content": "\"\"",
+    "border": "9px rgb(246, 241, 234)",
+    "radius": "150px 190px"
+   },
+   "eyebrow": "rgb(74, 59, 46)",
+   "vh": 844,
+   "vw": 390
+  },
+  "s1": {
+   "far": "0px 6.46104px",
+   "near": "0px 14.4638px",
+   "t": 521
+  },
+  "s2": {
+   "far": "0px 28.6673px",
+   "near": "0px 64.1753px",
+   "t": 1441
+  },
+  "downFarPx": 22.20626,
+  "downNearPx": 49.711499999999994,
+  "ms": 920,
+  "others": {
+   "itinerary": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   },
+   "money": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   },
+   "checklist": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   },
+   "tools": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   },
+   "settings": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   },
+   "talk": {
+    "anim": "bg-move-145",
+    "clouds": false,
+    "frame": "none"
+   }
+  },
+  "waitedMs": 1270
+ },
+ "REDUCE": {
+  "result": "PASS",
+  "layer": {
+   "far": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-far.webp\"), none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "-435.84px",
+    "height": "1691.67px",
+    "left": "-39px",
+    "width": "468px"
+   },
+   "near": {
+    "content": "\"\"",
+    "bg": "url(\"http://127.0.0.1:8148/assets/bg/home-light-clouds-near.webp\")",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "-730.791px",
+    "height": "2225.58px",
+    "left": "-175.5px",
+    "width": "741px"
+   },
+   "frame": {
+    "content": "\"\"",
+    "border": "9px rgb(246, 241, 234)",
+    "radius": "150px 190px"
+   },
+   "eyebrow": "rgb(74, 59, 46)",
+   "vh": 844,
+   "vw": 390
+  }
+ },
+ "ONB": {
+  "result": "PASS",
+  "layer": {
+   "far": {
+    "content": "\"\"",
+    "bg": "linear-gradient(rgba(246, 241, 230, 0.34) 0%, rgba(246, 241, 230, 0.06) 40%, rgba(246, 241, 230, 0) 70%, rgba(246, 241, 230, 0.2) 100%), url(\"http://127.0.0.1:8148/assets/bg/home-light-beach.webp\"), none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "0px",
+    "height": "844px",
+    "left": "0px",
+    "width": "390px"
+   },
+   "near": {
+    "content": "none",
+    "bg": "none",
+    "anim": "none",
+    "translate": "none",
+    "transform": "none",
+    "top": "auto",
+    "height": "auto",
+    "left": "auto",
+    "width": "auto"
+   },
+   "frame": {
+    "content": "none",
+    "border": null,
+    "radius": "0px"
+   },
+   "eyebrow": "rgb(98, 83, 64)",
+   "vh": 844,
+   "vw": 390
+  }
+ },
+ "SHARP": {
+  "result": "PASS",
+  "iphoneUpscale": {
+   "far": 0.94,
+   "near": 0.97
+  },
+  "backgroundSize": {
+   "far": "468px auto, auto",
+   "near": "741px auto"
+  },
+  "note": "device px drawn / file px, iPhone 390 css px at 3x; at or below 1 = no upscaling"
+ },
+ "EDGE": {
+  "result": "PASS",
+  "edge": {
+   "390x844-top-start": {
+    "far": {
+     "top": -435.84,
+     "bottom": 1255.8300000000002
+    },
+    "near": {
+     "top": -730.791,
+     "bottom": 1494.7889999999998
+    },
+    "vh": 844,
+    "ok": true
+   },
+   "390x844-top-end": {
+    "far": {
+     "top": -24.024,
+     "bottom": 1667.6460000000002
+    },
+    "near": {
+     "top": -80.05400000000009,
+     "bottom": 2145.526
+    },
+    "vh": 844,
+    "ok": true
+   },
+   "390x844-bottom-start": {
+    "far": {
+     "top": -411.84,
+     "bottom": 1279.8300000000002
+    },
+    "near": {
+     "top": -650.791,
+     "bottom": 1574.7889999999998
+    },
+    "vh": 844,
+    "ok": true
+   },
+   "390x844-bottom-end": {
+    "far": {
+     "top": -0.02400000000000091,
+     "bottom": 1691.6460000000002
+    },
+    "near": {
+     "top": -0.05400000000008731,
+     "bottom": 2225.526
+    },
+    "vh": 844,
+    "ok": true
+   },
+   "1440x900-top-start": {
+    "far": {
+     "top": -1544.64,
+     "bottom": 2420.63
+    },
+    "near": {
+     "top": -2482.92,
+     "bottom": 3302.91
+    },
+    "vh": 900,
+    "ok": true
+   },
+   "1440x900-top-end": {
+    "far": {
+     "top": -24.090000000000146,
+     "bottom": 3941.18
+    },
+    "near": {
+     "top": -80.20000000000027,
+     "bottom": 5705.629999999999
+    },
+    "vh": 900,
+    "ok": true
+   },
+   "1440x900-bottom-start": {
+    "far": {
+     "top": -1530.0800000000002,
+     "bottom": 2435.1899999999996
+    },
+    "near": {
+     "top": -2434.3867,
+     "bottom": 3351.4433
+    },
+    "vh": 900,
+    "ok": true
+   },
+   "1440x900-bottom-end": {
+    "far": {
+     "top": -9.530000000000145,
+     "bottom": 3955.74
+    },
+    "near": {
+     "top": -31.666700000000276,
+     "bottom": 5754.163299999999
+    },
+    "vh": 900,
+    "ok": true
+   },
+   "844x390-top-start": {
+    "far": {
+     "top": -915.264,
+     "bottom": 1281.2559999999999
+    },
+    "near": {
+     "top": -1488.38,
+     "bottom": 1798.37
+    },
+    "vh": 390,
+    "ok": true
+   },
+   "844x390-top-end": {
+    "far": {
+     "top": -24.05200000000002,
+     "bottom": 2172.468
+    },
+    "near": {
+     "top": -80.12000000000012,
+     "bottom": 3206.63
+    },
+    "vh": 390,
+    "ok": true
+   },
+   "844x390-bottom-start": {
+    "far": {
+     "top": -891.264,
+     "bottom": 1305.2559999999999
+    },
+    "near": {
+     "top": -1408.38,
+     "bottom": 1878.37
+    },
+    "vh": 390,
+    "ok": true
+   },
+   "844x390-bottom-end": {
+    "far": {
+     "top": -0.05200000000002092,
+     "bottom": 2196.468
+    },
+    "near": {
+     "top": -0.12000000000011823,
+     "bottom": 3286.63
+    },
+    "vh": 390,
+    "ok": true
+   }
+  }
+ },
+ "SCROLL": {
+  "result": "PASS",
+  "overflow": {
+   "light-390x844-top": 0,
+   "light-390x844-bottom": 0,
+   "light-1440x900-top": 0,
+   "light-1440x900-bottom": 0,
+   "light-844x390-top": 0,
+   "light-844x390-bottom": 0,
+   "dark-390x844-top": 0,
+   "dark-390x844-bottom": 0,
+   "dark-1440x900-top": 0,
+   "dark-1440x900-bottom": 0,
+   "dark-844x390-top": 0,
+   "dark-844x390-bottom": 0
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "worse": [],
+  "lowest": {
+   "home-light-390": {
+    "text": "הסבר מוכן לביקורת הגבולו",
+    "worst": 7.09,
+    "need": 4.5
+   },
+   "home-light-1440": {
+    "text": "הסבר מוכן לביקורת הגבולו",
+    "worst": 7.02,
+    "need": 4.5
+   },
+   "home-dark-390": {
+    "text": "Travel Talk",
+    "worst": 5.46,
+    "need": 3
+   },
+   "home-dark-1440": {
+    "text": "LATISA",
+    "worst": 9.76,
+    "need": 4.5
+   }
+  },
+  "heroKnown": [
+   {
+    "key": "home-light-390",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 5.09,
+    "need": 4.5,
+    "before": 5.85
+   },
+   {
+    "key": "home-light-1440",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 7.77,
+    "need": 4.5,
+    "before": 6.01
+   },
+   {
+    "key": "home-dark-390",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 1.33,
+    "need": 4.5,
+    "before": 1.33
+   },
+   {
+    "key": "home-dark-1440",
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 1.93,
+    "need": 4.5,
+    "before": 1.93
+   }
+  ],
+  "gradientTitles": [
+   {
+    "key": "home-light-390",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 2.19,
+    "before": 4.03
+   },
+   {
+    "key": "home-light-1440",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 3.38,
+    "before": 4.11
+   },
+   {
+    "key": "home-dark-390",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 1,
+    "before": 1
+   },
+   {
+    "key": "home-dark-1440",
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 1.17,
+    "before": 1.17
+   }
+  ],
+  "comparedWithBefore": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

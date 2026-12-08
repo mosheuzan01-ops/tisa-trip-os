@@ -1,0 +1,358 @@
+{
+ "home-light-390": {
+  "0": {
+   "now": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 5.09,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 2.19,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 7.74,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.89,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.65,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 5.85,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.03,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 10.5,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.89,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.3,
+     "need": 4.5
+    }
+   ]
+  },
+  "450": {
+   "now": [
+    {
+     "text": "קיצורי דרך",
+     "worst": 11.83,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.89,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 7.09,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "קיצורי דרך",
+     "worst": 13.86,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.89,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 7.09,
+     "need": 4.5
+    }
+   ]
+  }
+ },
+ "home-light-1440": {
+  "0": {
+   "now": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 7.77,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 3.38,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 14.37,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.74,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 7.02,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 8.78,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 6.01,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 4.11,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 15.34,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.74,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 7.02,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 9.14,
+     "need": 4.5
+    }
+   ]
+  },
+  "450": {
+   "now": [],
+   "before": []
+  }
+ },
+ "home-dark-390": {
+  "0": {
+   "now": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.33,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 15.91,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 5.46,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.6,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.33,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 15.91,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 5.46,
+     "need": 3
+    },
+    {
+     "text": "LATISA",
+     "worst": 10.6,
+     "need": 4.5
+    }
+   ]
+  },
+  "450": {
+   "now": [
+    {
+     "text": "קיצורי דרך",
+     "worst": 11.81,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.25,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 10.47,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "קיצורי דרך",
+     "worst": 11.81,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.25,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 10.47,
+     "need": 4.5
+    }
+   ]
+  }
+ },
+ "home-dark-1440": {
+  "0": {
+   "now": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.93,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1.17,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 12.13,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.64,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 10.7,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 9.76,
+     "need": 4.5
+    }
+   ],
+   "before": [
+    {
+     "text": "הטיול שלכם:",
+     "worst": 1.93,
+     "need": 4.5,
+     "known": true
+    },
+    {
+     "text": "תאילנד",
+     "worst": 1.17,
+     "need": 3,
+     "known": true,
+     "clip": true
+    },
+    {
+     "text": "קיצורי דרך",
+     "worst": 12.13,
+     "need": 3
+    },
+    {
+     "text": "Travel Talk",
+     "worst": 9.64,
+     "need": 3
+    },
+    {
+     "text": "הסבר מוכן לביקורת הגבולו",
+     "worst": 10.7,
+     "need": 4.5
+    },
+    {
+     "text": "LATISA",
+     "worst": 9.76,
+     "need": 4.5
+    }
+   ]
+  },
+  "450": {
+   "now": [],
+   "before": []
+  }
+ }
+}
