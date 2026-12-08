@@ -94,10 +94,10 @@ test('B-7: images only where allowed; every selector skips onboarding', () => {
   for (const r of rules()) if (/^html/.test(r.sel)) assert.match(r.sel, /:not\(\[data-onboarding\]\)/, r.sel);
 });
 
-test('B-8: the version is 1.4.7 in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.4.7');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.7');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.7';/);
+test('B-8: the version rose from 1.4.6 (now 1.4.8, pinned by W-8) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.4.8');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.8');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.8';/);
 });
 
 test('B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)', () => {

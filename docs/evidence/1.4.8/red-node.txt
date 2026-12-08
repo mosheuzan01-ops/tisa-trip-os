@@ -1,0 +1,10 @@
+not ok 1 - W-1: the two cloud layers are the approved files (pinned), sized for iPhone, precached, credited; generators kept
+not ok 2 - W-2: the stylesheet loads after bg-147.css, is precached, colours only through tokens, no outside address
+not ok 3 - W-3: tokens in light only, with the approved values (eyebrow \#4A3B2E)
+not ok 4 - W-4: light home: far clouds on body::before, near clouds on body::after, both repeat down; window frame on html::after
+not ok 5 - W-5: the eyebrow "הטיול שלכם:" uses --eyebrow-window in light home only
+not ok 6 - W-6: the clouds move only with motion allowed: loop down (far 17s, near 12s) and scroll parallax under @supports
+ok 7 - W-7: every selector skips onboarding; images only from this file and the approved list
+not ok 8 - W-8: the version is 1.4.8 in all three places (rule 18)
+# pass 1
+# fail 7

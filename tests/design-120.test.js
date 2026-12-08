@@ -48,7 +48,8 @@ test('DF5: the design ships as real CSS: design.css after main.css, precached; n
     assert.doesNotMatch(text, /proto\/|data-dir=|data-metal=|data-screens|data-final|latisa-proto/, `${file} has a prototype leftover`);
     // 1.3.0: the owner's four backgrounds are allowed in design-130.css only (checked there: tests/design-130.test.js D13-6)
     // 1.4.7 (owner, 2026-12-08): the new backgrounds are in bg-147.css (checked there: tests/bg-147.test.js B-1)
-    if (file.endsWith('.css') && ![join('src', 'css', 'design-130.css'), join('src', 'css', 'bg-147.css')].includes(file)) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
+    // 1.4.8 (owner, 2026-12-08): the window clouds are in window-148.css (checked there: tests/window-148.test.js W-1)
+    if (file.endsWith('.css') && ![join('src', 'css', 'design-130.css'), join('src', 'css', 'bg-147.css'), join('src', 'css', 'window-148.css')].includes(file)) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
     assert.doesNotMatch(text, /photos\/photo-/, `${file} references a prototype photograph`);
     assert.doesNotMatch(text, /\b(v5|fx)-[a-z]/, `${file} has a prototype class name`);
   }

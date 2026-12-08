@@ -1,0 +1,38 @@
+/* =====================================================================
+   LATISA 1.4.8: the light home is a plane window over a sea of clouds (owner, 2026-12-08, design round 3, decision 2).
+   body::before = far clouds, body::after = near clouds (transparent), html::after = the still window frame with a
+   soft veil at the top of the glass. Both cloud layers are seamless top to bottom and move DOWN in a loop
+   (far one tile in 17s, near one tile in 12s), plus a small scroll parallax where the browser has scroll timelines.
+   The layers start one tile (plus the scroll parallax: 24px far, 80px near) above the screen and are two tiles
+   taller, so their edge never shows, even at the end of a loop at the bottom of the page.
+   Reduced motion: all still. Onboarding: untouched. Dark home: unchanged.
+   These rules win over motion-145.css on light home (more specific), so its zoom and wash do not apply here.
+   ===================================================================== */
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) { --win-tile-far: calc(120vw * 1320 / 1500); --win-tile-near: calc(190vw * 2020 / 2300); }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::before { content: ""; position: fixed; z-index: -1; pointer-events: none; inset: auto; left: -10vw; width: 120vw; top: calc(-1 * var(--win-tile-far) - 24px); height: calc(100vh + 2 * var(--win-tile-far) + 24px); bottom: auto; transform: none; opacity: 1; animation: none;
+  background: url("../../assets/bg/home-light-clouds-far.webp") center top / 120vw auto repeat-y, var(--win-sky); }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; inset: auto; left: -45vw; width: 190vw; top: calc(-1 * var(--win-tile-near) - 80px); height: calc(100vh + 2 * var(--win-tile-near) + 80px); bottom: auto; transform: none; opacity: .92; animation: none;
+  background: url("../../assets/bg/home-light-clouds-near.webp") center top / 190vw auto repeat-y; }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot]))::after { content: ""; position: fixed; z-index: -1; pointer-events: none; inset: 6px; border-radius: 150px / 190px; border: 9px solid var(--win-frame);
+  background: var(--win-veil);
+  box-shadow: var(--win-shade), 0 0 0 2px var(--win-frame-edge), 0 0 0 200vmax var(--win-wall); }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) #panel-home .eyebrow { color: var(--eyebrow-window); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::before { will-change: translate; animation: win-far-148 17s linear infinite; }
+  html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::after { will-change: translate; animation: win-near-148 12s linear infinite; }
+  @supports (animation-timeline: scroll()) {
+    html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::before { will-change: translate, transform; animation: win-far-148 17s linear infinite, win-far-scroll-148 linear both; animation-timeline: auto, scroll(root block); animation-range: normal, 0 900px; }
+    html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) body::after { will-change: translate, transform; animation: win-near-148 12s linear infinite, win-near-scroll-148 linear both; animation-timeline: auto, scroll(root block); animation-range: normal, 0 900px; }
+  }
+}
+@keyframes win-far-148 { from { translate: 0 0; } to { translate: 0 var(--win-tile-far); } }
+@keyframes win-near-148 { from { translate: 0 0; } to { translate: 0 var(--win-tile-near); } }
+@keyframes win-far-scroll-148 { from { transform: translateY(0); } to { transform: translateY(24px); } }
+@keyframes win-near-scroll-148 { from { transform: translateY(0); } to { transform: translateY(80px); } }
+
+/* While the app boots, the static page shows home before the router knows the screen (.home[data-boot]). The window
+   waits for the boot to end (the rules above need :not([data-boot])), and until then light home has no background
+   layer at all: a layer that appears is not a layout shift, but a layer whose box changes is (stage13-release R21,
+   CLS 0.56 when a saved trip opens straight on another screen). */
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden])[data-boot]) body::before, html[data-theme="light"][data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden])[data-boot]) body::after { content: none; }

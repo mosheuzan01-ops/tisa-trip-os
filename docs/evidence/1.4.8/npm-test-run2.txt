@@ -1,0 +1,4700 @@
+
+> tisa-trip-os@1.4.8 test
+> node --test
+
+TAP version 13
+# Subtest: A-1: money advice repeats the real figures and the arithmetic behind them
+ok 1 - A-1: money advice repeats the real figures and the arithmetic behind them
+  ---
+  duration_ms: 1.183255
+  type: 'test'
+  ...
+# Subtest: A-1: over budget, no budget, and no dates are said plainly; nothing is guessed
+ok 2 - A-1: over budget, no budget, and no dates are said plainly; nothing is guessed
+  ---
+  duration_ms: 0.162875
+  type: 'test'
+  ...
+# Subtest: A-2: tasks due: overdue, today, and the next days in a stated window; done and undated are left out
+ok 3 - A-2: tasks due: overdue, today, and the next days in a stated window; done and undated are left out
+  ---
+  duration_ms: 0.347437
+  type: 'test'
+  ...
+# Subtest: A-3: what to do today: the stop, the transfers and the tasks of that day, from real data only
+ok 4 - A-3: what to do today: the stop, the transfers and the tasks of that day, from real data only
+  ---
+  duration_ms: 0.413988
+  type: 'test'
+  ...
+# Subtest: A139-1 keys: one per border sentence and per Thai phrase; nothing else
+ok 5 - A139-1 keys: one per border sentence and per Thai phrase; nothing else
+  ---
+  duration_ms: 6.314114
+  type: 'test'
+  ...
+# Subtest: A139-2 file type: mp4 (iPhone) or webm (others) or ogg; anything else is refused
+ok 6 - A139-2 file type: mp4 (iPhone) or webm (others) or ogg; anything else is refused
+  ---
+  duration_ms: 0.301446
+  type: 'test'
+  ...
+# Subtest: A139-3 backup ZIP: audio.json + audio/<key>.<ext>; read back exactly; name tisa-audio-<date>.zip
+ok 7 - A139-3 backup ZIP: audio.json + audio/<key>.<ext>; read back exactly; name tisa-audio-<date>.zip
+  ---
+  duration_ms: 14.374058
+  type: 'test'
+  ...
+# Subtest: A139-4 reading a backup: bad keys, unknown types and missing files are skipped; not a ZIP, wrong format, future version
+ok 8 - A139-4 reading a backup: bad keys, unknown types and missing files are skipped; not a ZIP, wrong format, future version
+  ---
+  duration_ms: 0.638476
+  type: 'test'
+  ...
+# Subtest: A139-5 restoring adds what is missing and never replaces a recording that is already here
+ok 9 - A139-5 restoring adds what is missing and never replaces a recording that is already here
+  ---
+  duration_ms: 0.290779
+  type: 'test'
+  ...
+# Subtest: A139-6 play in order: the declaration, then the shown ready sentences; never Thai, work, extension or the polite ending
+ok 10 - A139-6 play in order: the declaration, then the shown ready sentences; never Thai, work, extension or the polite ending
+  ---
+  duration_ms: 1.718947
+  type: 'test'
+  ...
+# Subtest: A139-7 the audio store: tisa-audio in IndexedDB, nothing in localStorage, cached for offline; no browser speech anywhere
+ok 11 - A139-7 the audio store: tisa-audio in IndexedDB, nothing in localStorage, cached for offline; no browser speech anywhere
+  ---
+  duration_ms: 0.350781
+  type: 'test'
+  ...
+# Subtest: A139-8 the microphone is asked for only on a tap, and the page allows recorded audio (media-src blob:)
+ok 12 - A139-8 the microphone is asked for only on a tap, and the page allows recorded audio (media-src blob:)
+  ---
+  duration_ms: 0.81544
+  type: 'test'
+  ...
+# Subtest: A139-9 the last PR of 1.3.9 raised the version (now 1.4.8, pinned by W-8) in all three places
+ok 13 - A139-9 the last PR of 1.3.9 raised the version (now 1.4.8, pinned by W-8) in all three places
+  ---
+  duration_ms: 0.501733
+  type: 'test'
+  ...
+# Subtest: B-1: the three new files are the approved ones (pinned), small, precached and credited; the source is kept
+ok 14 - B-1: the three new files are the approved ones (pinned), small, precached and credited; the source is kept
+  ---
+  duration_ms: 2.514529
+  type: 'test'
+  ...
+# Subtest: B-2: the stylesheet loads after purple-146.css, is precached, colours only through tokens, no outside address
+ok 15 - B-2: the stylesheet loads after purple-146.css, is precached, colours only through tokens, no outside address
+  ---
+  duration_ms: 1.410368
+  type: 'test'
+  ...
+# Subtest: B-3: tokens: --veil-night in dark only, --bg-contour in light only, with the approved values
+ok 16 - B-3: tokens: --veil-night in dark only, --bg-contour in light only, with the approved values
+  ---
+  duration_ms: 1.886695
+  type: 'test'
+  ...
+# Subtest: B-4: dark budget: the night sky under the lighter veil, and the mist layer; light budget unchanged
+ok 17 - B-4: dark budget: the night sky under the lighter veil, and the mist layer; light budget unchanged
+  ---
+  duration_ms: 0.745249
+  type: 'test'
+  ...
+# Subtest: B-5: settings and Travel Talk: contour (light), gold wood (dark)
+ok 18 - B-5: settings and Travel Talk: contour (light), gold wood (dark)
+  ---
+  duration_ms: 0.676062
+  type: 'test'
+  ...
+# Subtest: B-6: the budget sky moves only with motion allowed: drift and mist inside prefers-reduced-motion: no-preference
+ok 19 - B-6: the budget sky moves only with motion allowed: drift and mist inside prefers-reduced-motion: no-preference
+  ---
+  duration_ms: 0.930429
+  type: 'test'
+  ...
+# Subtest: B-7: images only where allowed; every selector skips onboarding
+ok 20 - B-7: images only where allowed; every selector skips onboarding
+  ---
+  duration_ms: 0.248873
+  type: 'test'
+  ...
+# Subtest: B-8: the version rose from 1.4.6 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 21 - B-8: the version rose from 1.4.6 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.173871
+  type: 'test'
+  ...
+# Subtest: B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)
+ok 22 - B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)
+  ---
+  duration_ms: 0.494215
+  type: 'test'
+  ...
+# Subtest: BT-1 one total, nothing else: free = total - expenses; no flight or emergency set aside
+ok 23 - BT-1 one total, nothing else: free = total - expenses; no flight or emergency set aside
+  ---
+  duration_ms: 1.169813
+  type: 'test'
+  ...
+# Subtest: BT-2 setTotal changes only the total (and marks it as the anchor): categories, names and emergency stay
+ok 24 - BT-2 setTotal changes only the total (and marks it as the anchor): categories, names and emergency stay
+  ---
+  duration_ms: 0.831637
+  type: 'test'
+  ...
+# Subtest: BT-3 the total is the anchor: categories are a plan; "left to split" or "over" is shown, the total never moves
+ok 25 - BT-3 the total is the anchor: categories are a plan; "left to split" or "over" is shown, the total never moves
+  ---
+  duration_ms: 0.278325
+  type: 'test'
+  ...
+# Subtest: BT-4 the emergency fund is part of the total: set aside in free, counted once (its expenses use it up first)
+ok 26 - BT-4 the emergency fund is part of the total: set aside in free, counted once (its expenses use it up first)
+  ---
+  duration_ms: 0.177023
+  type: 'test'
+  ...
+# Subtest: BT-5 flight reserve as in 1.0.0, only from a saved flight category; with a total only there is none
+ok 27 - BT-5 flight reserve as in 1.0.0, only from a saved flight category; with a total only there is none
+  ---
+  duration_ms: 0.225432
+  type: 'test'
+  ...
+# Subtest: BT-6 existing data (no anchor) gives exactly the 1.0.0 results
+ok 28 - BT-6 existing data (no anchor) gives exactly the 1.0.0 results
+  ---
+  duration_ms: 0.60644
+  type: 'test'
+  ...
+# Subtest: BT-7 the suggested split: the approved template ratios, only existing categories, whole shekels, exactly the total
+ok 29 - BT-7 the suggested split: the approved template ratios, only existing categories, whole shekels, exactly the total
+  ---
+  duration_ms: 0.398387
+  type: 'test'
+  ...
+# Subtest: BT-8 a suggestion changes nothing until it is approved; approving keeps the total, the anchor, emergency and names
+ok 30 - BT-8 a suggestion changes nothing until it is approved; approving keeps the total, the anchor, emergency and names
+  ---
+  duration_ms: 0.308153
+  type: 'test'
+  ...
+# Subtest: BT-9 loading the template on an anchored budget changes only the categories; the total stays
+ok 31 - BT-9 loading the template on an anchored budget changes only the categories; the total stays
+  ---
+  duration_ms: 1.182929
+  type: 'test'
+  ...
+# Subtest: BT-10 the total is typed as whole shekels: "15,000" and "15000" are fine; decimals, 0 and text are refused
+ok 32 - BT-10 the total is typed as whole shekels: "15,000" and "15000" are fine; decimals, 0 and text are refused
+  ---
+  duration_ms: 0.440511
+  type: 'test'
+  ...
+# Subtest: BT-11 the total in dollars and baht, by the trip rates, as whole units
+ok 33 - BT-11 the total in dollars and baht, by the trip rates, as whole units
+  ---
+  duration_ms: 0.306108
+  type: 'test'
+  ...
+# Subtest: BT-12 daily base on an anchored budget: the total less the flight and the emergency fund, over the dates
+ok 34 - BT-12 daily base on an anchored budget: the total less the flight and the emergency fund, over the dates
+  ---
+  duration_ms: 0.259848
+  type: 'test'
+  ...
+# Subtest: BT-13 1.0.1 or later, the same in every place the version is set (docs/FREEZE.md: a fix reaches phones only with a new version)
+ok 35 - BT-13 1.0.1 or later, the same in every place the version is set (docs/FREEZE.md: a fix reaches phones only with a new version)
+  ---
+  duration_ms: 0.799154
+  type: 'test'
+  ...
+# Subtest: S6-3: trip days run from the first date to the last, both included
+ok 36 - S6-3: trip days run from the first date to the last, both included
+  ---
+  duration_ms: 1.870541
+  type: 'test'
+  ...
+# Subtest: S6-3: across a month and a year (31.12 to 1.1), no day missing or twice
+ok 37 - S6-3: across a month and a year (31.12 to 1.1), no day missing or twice
+  ---
+  duration_ms: 0.230622
+  type: 'test'
+  ...
+# Subtest: S6-3: no trip dates, or broken dates, give no days (nothing guessed)
+ok 38 - S6-3: no trip dates, or broken dates, give no days (nothing guessed)
+  ---
+  duration_ms: 1.395978
+  type: 'test'
+  ...
+# Subtest: S6-3: the stop of a day; on a travel day both, the one left first, then the one arrived at
+ok 39 - S6-3: the stop of a day; on a travel day both, the one left first, then the one arrived at
+  ---
+  duration_ms: 2.84985
+  type: 'test'
+  ...
+# Subtest: S6-4: transfers of a day, sorted by time; ones without a time come first, as on the transfers screen
+ok 40 - S6-4: transfers of a day, sorted by time; ones without a time come first, as on the transfers screen
+  ---
+  duration_ms: 0.255808
+  type: 'test'
+  ...
+# Subtest: S6-4: tasks of a day are the ones due that day, with their state by the Bangkok date
+ok 41 - S6-4: tasks of a day are the ones due that day, with their state by the Bangkok date
+  ---
+  duration_ms: 0.252668
+  type: 'test'
+  ...
+# Subtest: S6-4: planned for a day = planned + future commitment of that day; paid is never in it
+ok 42 - S6-4: planned for a day = planned + future commitment of that day; paid is never in it
+  ---
+  duration_ms: 0.14773
+  type: 'test'
+  ...
+# Subtest: S6-4: the days add up to the planned and committed totals of the money screen (same rule, no double count)
+ok 43 - S6-4: the days add up to the planned and committed totals of the money screen (same rule, no double count)
+  ---
+  duration_ms: 0.518103
+  type: 'test'
+  ...
+# Subtest: S6-3/S6-4: buildCalendar puts it together, marks today, and says when there are no dates
+ok 44 - S6-3/S6-4: buildCalendar puts it together, marks today, and says when there are no dates
+  ---
+  duration_ms: 0.6891
+  type: 'test'
+  ...
+# Subtest: 6.0b: the calendar screen uses its own class names, never the itinerary .stop / .stop-* ones
+ok 45 - 6.0b: the calendar screen uses its own class names, never the itinerary .stop / .stop-* ones
+  ---
+  duration_ms: 1.686233
+  type: 'test'
+  ...
+# Subtest: S6-6: kinds are flight or hotel; the two zones come from the data, Thailand and Israel
+ok 46 - S6-6: kinds are flight or hotel; the two zones come from the data, Thailand and Israel
+  ---
+  duration_ms: 1.235457
+  type: 'test'
+  ...
+# Subtest: S6-6: every field is checked; date is required, time is not
+ok 47 - S6-6: every field is checked; date is required, time is not
+  ---
+  duration_ms: 0.780405
+  type: 'test'
+  ...
+# Subtest: S6-6: a link is kept only if it starts with http:// or https://
+ok 48 - S6-6: a link is kept only if it starts with http:// or https://
+  ---
+  duration_ms: 1.881407
+  type: 'test'
+  ...
+# Subtest: S6-6: a flight keeps only a flight link, a hotel only a stop; nothing is worked out (no opening time)
+ok 49 - S6-6: a flight keeps only a flight link, a hotel only a stop; nothing is worked out (no opening time)
+  ---
+  duration_ms: 0.428393
+  type: 'test'
+  ...
+# Subtest: S6-7: the reminder follows the calendar of the zone that was entered
+ok 50 - S6-7: the reminder follows the calendar of the zone that was entered
+  ---
+  duration_ms: 19.238493
+  type: 'test'
+  ...
+# Subtest: S6-7: due check-ins are the open ones, today or past; done ones and later ones are left out
+ok 51 - S6-7: due check-ins are the open ones, today or past; done ones and later ones are left out
+  ---
+  duration_ms: 0.759082
+  type: 'test'
+  ...
+# Subtest: S6-7: no push or system notifications anywhere in the code
+ok 52 - S6-7: no push or system notifications anywhere in the code
+  ---
+  duration_ms: 4.413233
+  type: 'test'
+  ...
+# Subtest: order, the calendar day, and broken entries
+ok 53 - order, the calendar day, and broken entries
+  ---
+  duration_ms: 0.863411
+  type: 'test'
+  ...
+# Subtest: S6-10: deleting a flight unlinks its check-in and never deletes it
+ok 54 - S6-10: deleting a flight unlinks its check-in and never deletes it
+  ---
+  duration_ms: 0.686085
+  type: 'test'
+  ...
+# Subtest: S6-8: the offset of a zone comes from Intl, for a given moment
+ok 55 - S6-8: the offset of a zone comes from Intl, for a given moment
+  ---
+  duration_ms: 1.712239
+  type: 'test'
+  ...
+# Subtest: S6-8: the difference depends on the date: winter and summer in Israel give different answers
+ok 56 - S6-8: the difference depends on the date: winter and summer in Israel give different answers
+  ---
+  duration_ms: 0.700043
+  type: 'test'
+  ...
+# Subtest: S6-8: a time entered in one zone is shown in the other, across midnight too
+ok 57 - S6-8: a time entered in one zone is shown in the other, across midnight too
+  ---
+  duration_ms: 1.47666
+  type: 'test'
+  ...
+# Subtest: S6-8 / S6-11: no fixed time difference in the app code, data or texts
+ok 58 - S6-8 / S6-11: no fixed time difference in the app code, data or texts
+  ---
+  duration_ms: 2.072844
+  type: 'test'
+  ...
+# Subtest: six groups: three for preparation, three for packing
+ok 59 - six groups: three for preparation, three for packing
+  ---
+  duration_ms: 1.556507
+  type: 'test'
+  ...
+# Subtest: validateItem: name, quantity, note and group are checked
+ok 60 - validateItem: name, quantity, note and group are checked
+  ---
+  duration_ms: 0.57941
+  type: 'test'
+  ...
+# Subtest: S5-4: two separate progress bars, including 0 items and 100%
+ok 61 - S5-4: two separate progress bars, including 0 items and 100%
+  ---
+  duration_ms: 0.344315
+  type: 'test'
+  ...
+# Subtest: S5-8: rule-dependent items stay "to check" until a check date is written; source and date are validated
+ok 62 - S5-8: rule-dependent items stay "to check" until a check date is written; source and date are validated
+  ---
+  duration_ms: 0.269218
+  type: 'test'
+  ...
+# Subtest: S5-8: the starter list and tasks hold names only: no numbers, rules, dates or medicine names
+ok 63 - S5-8: the starter list and tasks hold names only: no numbers, rules, dates or medicine names
+  ---
+  duration_ms: 1.857815
+  type: 'test'
+  ...
+# Subtest: S5-3: seeding makes fresh items with new ids; verify items start unchecked
+ok 64 - S5-3: seeding makes fresh items with new ids; verify items start unchecked
+  ---
+  duration_ms: 1.674456
+  type: 'test'
+  ...
+# Subtest: tasks: validation and status
+ok 65 - tasks: validation and status
+  ---
+  duration_ms: 0.455033
+  type: 'test'
+  ...
+# Subtest: S5-6: overdue by the destination calendar; done is never overdue
+ok 66 - S5-6: overdue by the destination calendar; done is never overdue
+  ---
+  duration_ms: 0.424456
+  type: 'test'
+  ...
+# Subtest: S5-7: open tasks and the next task (earliest due date, then list order)
+ok 67 - S5-7: open tasks and the next task (earliest due date, then list order)
+  ---
+  duration_ms: 0.401263
+  type: 'test'
+  ...
+# Subtest: clean helpers skip broken entries without touching the data
+ok 68 - clean helpers skip broken entries without touching the data
+  ---
+  duration_ms: 0.457659
+  type: 'test'
+  ...
+# Subtest: S5-2: real v2 data migrates to v3: nothing lost, tasks added, old checklist items get defaults
+ok 69 - S5-2: real v2 data migrates to v3: nothing lost, tasks added, old checklist items get defaults
+  ---
+  duration_ms: 3.29644
+  type: 'test'
+  ...
+# Subtest: S5-1: an item and a task are saved through storage.js under tisa: and survive a reload; v2 data in storage upgrades
+ok 70 - S5-1: an item and a task are saved through storage.js under tisa: and survive a reload; v2 data in storage upgrades
+  ---
+  duration_ms: 0.794087
+  type: 'test'
+  ...
+# Subtest: S5-9: backup round trip keeps itinerary, money, checklist and tasks; a v2 backup still imports
+ok 71 - S5-9: backup round trip keeps itinerary, money, checklist and tasks; a v2 backup still imports
+  ---
+  duration_ms: 1.769973
+  type: 'test'
+  ...
+# Subtest: C-1: clearing removes only the trip dates; stops, budget and every other field stay
+ok 72 - C-1: clearing removes only the trip dates; stops, budget and every other field stay
+  ---
+  duration_ms: 3.620932
+  type: 'test'
+  ...
+# Subtest: C-2: other trips and the rest of the state are not touched
+ok 73 - C-2: other trips and the rest of the state are not touched
+  ---
+  duration_ms: 0.766544
+  type: 'test'
+  ...
+# Subtest: C-3: a trip with no dates reports no change, and a new user still starts with no dates
+ok 74 - C-3: a trip with no dates reports no change, and a new user still starts with no dates
+  ---
+  duration_ms: 0.257642
+  type: 'test'
+  ...
+# Subtest: C-4: the Settings dates card has "ניקוי התאריכים", and it asks first in its own dialog
+ok 75 - C-4: the Settings dates card has "ניקוי התאריכים", and it asks first in its own dialog
+  ---
+  duration_ms: 4.659737
+  type: 'test'
+  ...
+# Subtest: C-5: the old home dates sheet and its open, save and clear code are gone (no dead code)
+ok 76 - C-5: the old home dates sheet and its open, save and clear code are gone (no dead code)
+  ---
+  duration_ms: 1.429122
+  type: 'test'
+  ...
+# Subtest: C-6: the version rose from 1.4.3 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 77 - C-6: the version rose from 1.4.3 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.187242
+  type: 'test'
+  ...
+# Subtest: translator returns value, and the key itself when missing
+ok 78 - translator returns value, and the key itself when missing
+  ---
+  duration_ms: 2.042798
+  type: 'test'
+  ...
+# Subtest: resolveLocale falls back to the default locale
+ok 79 - resolveLocale falls back to the default locale
+  ---
+  duration_ms: 0.204586
+  type: 'test'
+  ...
+# Subtest: validateCountry reports missing fields and bad currency codes
+ok 80 - validateCountry reports missing fields and bad currency codes
+  ---
+  duration_ms: 0.783431
+  type: 'test'
+  ...
+# Subtest: buildTitle produces the Stage 0 title from config + Thailand data
+ok 81 - buildTitle produces the Stage 0 title from config + Thailand data
+  ---
+  duration_ms: 0.393743
+  type: 'test'
+  ...
+# Subtest: titleParts splits the Latin brand from the localized place name
+ok 82 - titleParts splits the Latin brand from the localized place name
+  ---
+  duration_ms: 0.302067
+  type: 'test'
+  ...
+# Subtest: interpolate fills {placeholders} and leaves unknown ones visible
+ok 83 - interpolate fills {placeholders} and leaves unknown ones visible
+  ---
+  duration_ms: 0.625526
+  type: 'test'
+  ...
+# Subtest: DF1: stopStatuses: before the trip every stop is ahead, after it every stop is done
+ok 84 - DF1: stopStatuses: before the trip every stop is ahead, after it every stop is done
+  ---
+  duration_ms: 3.355688
+  type: 'test'
+  ...
+# Subtest: DF2: stopStatuses: the stop of today is now, the ones before it done, the ones after it ahead
+ok 85 - DF2: stopStatuses: the stop of today is now, the ones before it done, the ones after it ahead
+  ---
+  duration_ms: 0.338222
+  type: 'test'
+  ...
+# Subtest: DF3: stopStatuses: between stops, done up to the next stop; same names do not matter (ids)
+ok 86 - DF3: stopStatuses: between stops, done up to the next stop; same names do not matter (ids)
+  ---
+  duration_ms: 0.315013
+  type: 'test'
+  ...
+# Subtest: DF4: no "booked" or "open" status exists: the data has no booking field
+ok 87 - DF4: no "booked" or "open" status exists: the data has no booking field
+  ---
+  duration_ms: 0.217803
+  type: 'test'
+  ...
+# Subtest: DF5: the design ships as real CSS: design.css after main.css, precached; no prototype layer, no photographs
+ok 88 - DF5: the design ships as real CSS: design.css after main.css, precached; no prototype layer, no photographs
+  ---
+  duration_ms: 9.454521
+  type: 'test'
+  ...
+# Subtest: DF6: route markup: the country line has its own slot, filled with the country name; the caption is drawn by CSS only
+ok 89 - DF6: route markup: the country line has its own slot, filled with the country name; the caption is drawn by CSS only
+  ---
+  duration_ms: 1.059768
+  type: 'test'
+  ...
+# Subtest: DF7: lists markup: the notebook line has a label and a count slot; tools: links to the existing screens
+ok 90 - DF7: lists markup: the notebook line has a label and a count slot; tools: links to the existing screens
+  ---
+  duration_ms: 1.030398
+  type: 'test'
+  ...
+# Subtest: DF8: the new copy is in both locales, without middle-dot strings
+ok 91 - DF8: the new copy is in both locales, without middle-dot strings
+  ---
+  duration_ms: 6.256603
+  type: 'test'
+  ...
+# Subtest: DF9: the views render the new parts from data (statuses, notebook line)
+ok 92 - DF9: the views render the new parts from data (statuses, notebook line)
+  ---
+  duration_ms: 0.531819
+  type: 'test'
+  ...
+# Subtest: DF10: Liquid Gold (light) and Obsidian Luxury (dark) are the theme tokens; the ring is 12.9375 wide
+ok 93 - DF10: Liquid Gold (light) and Obsidian Luxury (dark) are the theme tokens; the ring is 12.9375 wide
+  ---
+  duration_ms: 0.609671
+  type: 'test'
+  ...
+# Subtest: DF11: one version in package.json, config and the service worker (1.2.0 or later; 1.3.0: design-130 D13-9)
+ok 94 - DF11: one version in package.json, config and the service worker (1.2.0 or later; 1.3.0: design-130 D13-9)
+  ---
+  duration_ms: 6.521032
+  type: 'test'
+  ...
+# Subtest: DF12: no text in design.css is smaller than the smallest text token (14px), pseudo-element text included
+ok 95 - DF12: no text in design.css is smaller than the smallest text token (14px), pseudo-element text included
+  ---
+  duration_ms: 1.184413
+  type: 'test'
+  ...
+# Subtest: D13-1: the second colour is a token in both themes, with the owner values
+ok 96 - D13-1: the second colour is a token in both themes, with the owner values
+  ---
+  duration_ms: 3.086181
+  type: 'test'
+  ...
+# Subtest: D13-2: contrast of the second colour: text colour on every page surface, and the ink on the fill (AA)
+ok 97 - D13-2: contrast of the second colour: text colour on every page surface, and the ink on the fill (AA)
+  ---
+  duration_ms: 1.41973
+  type: 'test'
+  ...
+# Subtest: D13-3: every rule that fills with the second colour sets the dark ink, never white
+ok 98 - D13-3: every rule that fills with the second colour sets the dark ink, never white
+  ---
+  duration_ms: 1.471458
+  type: 'test'
+  ...
+# Subtest: D13-4: the pass is out of reach of the new CSS, and its own rules and tokens are byte for byte the base ones
+ok 99 - D13-4: the pass is out of reach of the new CSS, and its own rules and tokens are byte for byte the base ones
+  ---
+  duration_ms: 4.050209
+  type: 'test'
+  ...
+# Subtest: D13-5: "כסף" becomes "תקציב" only in the approved strings; ids, route and keys stay
+ok 100 - D13-5: "כסף" becomes "תקציב" only in the approved strings; ids, route and keys stay
+  ---
+  duration_ms: 3.630651
+  type: 'test'
+  ...
+# Subtest: D13-6: the four backgrounds are local files, byte for byte the owner originals (metadata kept), precached, credited
+ok 101 - D13-6: the four backgrounds are local files, byte for byte the owner originals (metadata kept), precached, credited
+  ---
+  duration_ms: 8.609036
+  type: 'test'
+  ...
+# Subtest: D13-7: route: the Flight Board column heads are Hebrew (English only when the app is in English)
+ok 102 - D13-7: route: the Flight Board column heads are Hebrew (English only when the app is in English)
+  ---
+  duration_ms: 0.28831
+  type: 'test'
+  ...
+# Subtest: D13-8: design-130.css loads last, is precached, and has no text under 14px
+ok 103 - D13-8: design-130.css loads last, is precached, and has no text under 14px
+  ---
+  duration_ms: 1.809931
+  type: 'test'
+  ...
+# Subtest: D13-9: version 1.3.0 or later in package.json, config and the service worker
+ok 104 - D13-9: version 1.3.0 or later in package.json, config and the service worker
+  ---
+  duration_ms: 0.383691
+  type: 'test'
+  ...
+# Subtest: D13-10: storage keys and the data layer are untouched by the redesign
+ok 105 - D13-10: storage keys and the data layer are untouched by the redesign
+  ---
+  duration_ms: 0.488337
+  type: 'test'
+  ...
+# Subtest: D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)
+ok 106 - D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)
+  ---
+  duration_ms: 0.428824
+  type: 'test'
+  ...
+# Subtest: D13-12: the budget total is shown as a card with a round pencil; the form opens from it; label "תקציב לחופשה"
+ok 107 - D13-12: the budget total is shown as a card with a round pencil; the form opens from it; label "תקציב לחופשה"
+  ---
+  duration_ms: 2.553208
+  type: 'test'
+  ...
+# Subtest: D13-13: the total card colours: dark black with a thin gold line, light platinum with dark teal; amount readable
+ok 108 - D13-13: the total card colours: dark black with a thin gold line, light platinum with dark teal; amount readable
+  ---
+  duration_ms: 1.373163
+  type: 'test'
+  ...
+# Subtest: D13-14: the budget screen has no card plates and its title no plate (both themes); the ring is stronger in light only
+ok 109 - D13-14: the budget screen has no card plates and its title no plate (both themes); the ring is stronger in light only
+  ---
+  duration_ms: 0.768148
+  type: 'test'
+  ...
+# Subtest: D13-15: glass only behind screen titles; the brand and the home tools head keep a plate in dark only (bright gold image)
+ok 110 - D13-15: glass only behind screen titles; the brand and the home tools head keep a plate in dark only (bright gold image)
+  ---
+  duration_ms: 0.646161
+  type: 'test'
+  ...
+# Subtest: D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades
+ok 111 - D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades
+  ---
+  duration_ms: 0.914235
+  type: 'test'
+  ...
+# Subtest: D141-1 home: no "documents in a future version" note (document photos exist since 1.3.9)
+ok 112 - D141-1 home: no "documents in a future version" note (document photos exist since 1.3.9)
+  ---
+  duration_ms: 5.261057
+  type: 'test'
+  ...
+# Subtest: D141-2 photo backup: one photo is "one photo", in both languages
+ok 113 - D141-2 photo backup: one photo is "one photo", in both languages
+  ---
+  duration_ms: 2.069387
+  type: 'test'
+  ...
+# Subtest: D141-3 ltrAmount drops the right-to-left marks, so a left-to-right figure keeps its space before the symbol
+ok 114 - D141-3 ltrAmount drops the right-to-left marks, so a left-to-right figure keeps its space before the symbol
+  ---
+  duration_ms: 12.092601
+  type: 'test'
+  ...
+# Subtest: D141-4 budget: every left-to-right figure goes through ltrAmount
+ok 115 - D141-4 budget: every left-to-right figure goes through ltrAmount
+  ---
+  duration_ms: 1.33898
+  type: 'test'
+  ...
+# Subtest: D141-5 lists: the two bag links are paper, not dashed (dashed reads as an empty slot)
+ok 116 - D141-5 lists: the two bag links are paper, not dashed (dashed reads as an empty slot)
+  ---
+  duration_ms: 0.361527
+  type: 'test'
+  ...
+# Subtest: D141-6 budget: the sticky search and filter bar has its own ground (content no longer shows through)
+ok 117 - D141-6 budget: the sticky search and filter bar has its own ground (content no longer shows through)
+  ---
+  duration_ms: 0.718473
+  type: 'test'
+  ...
+# Subtest: D141-7 settings: "share with a friend" is gold only when no other gold button is in that row
+ok 118 - D141-7 settings: "share with a friend" is gold only when no other gold button is in that row
+  ---
+  duration_ms: 0.244992
+  type: 'test'
+  ...
+# Subtest: D141-8 budget, nothing yet: the split list hides until there is a budget or an amount
+ok 119 - D141-8 budget, nothing yet: the split list hides until there is a budget or an amount
+  ---
+  duration_ms: 0.156266
+  type: 'test'
+  ...
+# Subtest: D141-9 the version rose from 1.4.1 (now 1.4.8, pinned by W-8) in all three places
+ok 120 - D141-9 the version rose from 1.4.1 (now 1.4.8, pinned by W-8) in all three places
+  ---
+  duration_ms: 0.275731
+  type: 'test'
+  ...
+# Subtest: contrastRatio follows the WCAG 2 formula
+ok 121 - contrastRatio follows the WCAG 2 formula
+  ---
+  duration_ms: 1.290946
+  type: 'test'
+  ...
+# Subtest: parseThemes reads custom properties per theme block
+ok 122 - parseThemes reads custom properties per theme block
+  ---
+  duration_ms: 0.855979
+  type: 'test'
+  ...
+# Subtest: S1: tokens.css is the only place that defines colors
+ok 123 - S1: tokens.css is the only place that defines colors
+  ---
+  duration_ms: 8.133996
+  type: 'test'
+  ...
+# Subtest: S2: fonts and icons are local; no external URLs anywhere in the view
+ok 124 - S2: fonts and icons are local; no external URLs anywhere in the view
+  ---
+  duration_ms: 6.382506
+  type: 'test'
+  ...
+# Subtest: S6: every text/background token pair passes WCAG AA in light and dark
+ok 125 - S6: every text/background token pair passes WCAG AA in light and dark
+  ---
+  duration_ms: 1.258961
+  type: 'test'
+  ...
+# Subtest: S9: app text comes from the locale files; no placeholder copy
+ok 126 - S9: app text comes from the locale files; no placeholder copy
+  ---
+  duration_ms: 5.547928
+  type: 'test'
+  ...
+# Subtest: S10: no invented dates or prices in the view or the copy
+ok 127 - S10: no invented dates or prices in the view or the copy
+  ---
+  duration_ms: 2.611477
+  type: 'test'
+  ...
+# Subtest: S11: every bundled font has its license and a CREDITS.md entry
+ok 128 - S11: every bundled font has its license and a CREDITS.md entry
+  ---
+  duration_ms: 0.471788
+  type: 'test'
+  ...
+# Subtest: theme-boot uses the same storage key as the app config
+ok 129 - theme-boot uses the same storage key as the app config
+  ---
+  duration_ms: 0.286193
+  type: 'test'
+  ...
+# Subtest: P10: UI copy has no template chrome (middle-dot meta strings, spaced em dashes, arrows on buttons)
+ok 130 - P10: UI copy has no template chrome (middle-dot meta strings, spaced em dashes, arrows on buttons)
+  ---
+  duration_ms: 5.688697
+  type: 'test'
+  ...
+# Subtest: D1: dark metal only on the next-step card and its sheets
+ok 131 - D1: dark metal only on the next-step card and its sheets
+  ---
+  duration_ms: 1.10835
+  type: 'test'
+  ...
+# Subtest: D2: platinum metal only on the trip pass
+ok 132 - D2: platinum metal only on the trip pass
+  ---
+  duration_ms: 0.189179
+  type: 'test'
+  ...
+# Subtest: D3: retired dark-metal tokens are gone
+ok 133 - D3: retired dark-metal tokens are gone
+  ---
+  duration_ms: 0.8942
+  type: 'test'
+  ...
+# Subtest: D5: calm components have hover, focus-visible and active states
+ok 134 - D5: calm components have hover, focus-visible and active states
+  ---
+  duration_ms: 0.217183
+  type: 'test'
+  ...
+# Subtest: D139-1 entry: status pending by default, three statuses, and a trip made today has it
+ok 135 - D139-1 entry: status pending by default, three statuses, and a trip made today has it
+  ---
+  duration_ms: 1.884836
+  type: 'test'
+  ...
+# Subtest: D139-2 validateState: entry must be an object with a known status, ISO dates or null, and a docs list
+ok 136 - D139-2 validateState: entry must be an object with a known status, ISO dates or null, and a docs list
+  ---
+  duration_ms: 0.85715
+  type: 'test'
+  ...
+# Subtest: D139-3 migration 9 -> 10 only adds entry (pending); a valid entry is kept; nothing else changes
+ok 137 - D139-3 migration 9 -> 10 only adds entry (pending); a valid entry is kept; nothing else changes
+  ---
+  duration_ms: 0.842469
+  type: 'test'
+  ...
+# Subtest: D139-4 an old backup (schema 9, and schema 1) loads; the restored data is valid and keeps its photos
+ok 138 - D139-4 an old backup (schema 9, and schema 1) loads; the restored data is valid and keeps its photos
+  ---
+  duration_ms: 0.423374
+  type: 'test'
+  ...
+# Subtest: D139-5 attachDoc: a flight or a hotel gets docPhotoId; the photo is kind "doc"; a bus or a missing item is refused
+ok 139 - D139-5 attachDoc: a flight or a hotel gets docPhotoId; the photo is kind "doc"; a bus or a missing item is refused
+  ---
+  duration_ms: 0.552022
+  type: 'test'
+  ...
+# Subtest: D139-6 replacing a document reports the old photo; the old record leaves trip.photos
+ok 140 - D139-6 replacing a document reports the old photo; the old record leaves trip.photos
+  ---
+  duration_ms: 0.274543
+  type: 'test'
+  ...
+# Subtest: D139-7 detachDoc and removeItemDocs return the photo ids to delete from the device
+ok 141 - D139-7 detachDoc and removeItemDocs return the photo ids to delete from the device
+  ---
+  duration_ms: 0.367354
+  type: 'test'
+  ...
+# Subtest: D139-8 entry documents (TDAC, visa) attach the same way
+ok 142 - D139-8 entry documents (TDAC, visa) attach the same way
+  ---
+  duration_ms: 0.254257
+  type: 'test'
+  ...
+# Subtest: D139-9 updateEntry: checks the input; the visa date is kept only for "visa"; nothing is guessed
+ok 143 - D139-9 updateEntry: checks the input; the visa date is kept only for "visa"; nothing is guessed
+  ---
+  duration_ms: 0.697065
+  type: 'test'
+  ...
+# Subtest: D139-10 document photos stay out of the gallery, the slideshow, the summary count and the place picker
+ok 144 - D139-10 document photos stay out of the gallery, the slideshow, the summary count and the place picker
+  ---
+  duration_ms: 1.841706
+  type: 'test'
+  ...
+# Subtest: D139-11 the photo backup ZIP lists document photos too (so a restore brings them back)
+ok 145 - D139-11 the photo backup ZIP lists document photos too (so a restore brings them back)
+  ---
+  duration_ms: 0.37082
+  type: 'test'
+  ...
+# Subtest: D139-12 the JSON backup round-trips docPhotoId and entry
+ok 146 - D139-12 the JSON backup round-trips docPhotoId and entry
+  ---
+  duration_ms: 0.421998
+  type: 'test'
+  ...
+# Subtest: D139-13 sync: documents and the entry status are personal; nothing goes to the shared trip
+ok 147 - D139-13 sync: documents and the entry status are personal; nothing goes to the shared trip
+  ---
+  duration_ms: 0.899835
+  type: 'test'
+  ...
+# Subtest: D139-14 editing a hotel check-in keeps its document
+ok 148 - D139-14 editing a hotel check-in keeps its document
+  ---
+  duration_ms: 0.153671
+  type: 'test'
+  ...
+# Subtest: D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new module is precached for offline
+ok 149 - D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new module is precached for offline
+  ---
+  duration_ms: 0.175356
+  type: 'test'
+  ...
+# Subtest: D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR \#71)
+ok 150 - D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR \#71)
+  ---
+  duration_ms: 0.1764
+  type: 'test'
+  ...
+# Subtest: E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+ok 151 - E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+  ---
+  duration_ms: 0.880004
+  type: 'test'
+  ...
+# Subtest: E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+ok 152 - E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+  ---
+  duration_ms: 0.292585
+  type: 'test'
+  ...
+# Subtest: E139-3 not verified stays not verified: whether the arrival day counts has no value
+ok 153 - E139-3 not verified stays not verified: whether the arrival day counts has no value
+  ---
+  duration_ms: 0.110269
+  type: 'test'
+  ...
+# Subtest: E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+ok 154 - E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+  ---
+  duration_ms: 8.819467
+  type: 'test'
+  ...
+# Subtest: E139-5 no community or unofficial source is used for entry rules
+ok 155 - E139-5 no community or unofficial source is used for entry rules
+  ---
+  duration_ms: 0.235292
+  type: 'test'
+  ...
+# Subtest: E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+ok 156 - E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+  ---
+  duration_ms: 0.423698
+  type: 'test'
+  ...
+# Subtest: E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+ok 157 - E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+  ---
+  duration_ms: 0.275245
+  type: 'test'
+  ...
+# Subtest: HO-1 phone: shortcuts come right after the pass/setup and before "today" and the tasks card
+ok 158 - HO-1 phone: shortcuts come right after the pass/setup and before "today" and the tasks card
+  ---
+  duration_ms: 1.302751
+  type: 'test'
+  ...
+# Subtest: I1310-1 boxSize returns the stored size of a photo record
+ok 159 - I1310-1 boxSize returns the stored size of a photo record
+  ---
+  duration_ms: 2.724956
+  type: 'test'
+  ...
+# Subtest: I1310-2 boxSize returns null for missing, zero, negative, fractional, huge or non-number sizes
+ok 160 - I1310-2 boxSize returns null for missing, zero, negative, fractional, huge or non-number sizes
+  ---
+  duration_ms: 0.265953
+  type: 'test'
+  ...
+# Subtest: I1310-3 the photo and document sheets reserve the size before opening and clear it on close
+ok 161 - I1310-3 the photo and document sheets reserve the size before opening and clear it on close
+  ---
+  duration_ms: 0.607758
+  type: 'test'
+  ...
+# Subtest: I1310-4 the version rose from 1.3.10 (now 1.4.8, pinned by W-8) in all three places
+ok 162 - I1310-4 the version rose from 1.3.10 (now 1.4.8, pinned by W-8) in all three places
+  ---
+  duration_ms: 0.208862
+  type: 'test'
+  ...
+# Subtest: Q134-1 one version everywhere it appears
+ok 163 - Q134-1 one version everywhere it appears
+  ---
+  duration_ms: 1.220236
+  type: 'test'
+  ...
+# Subtest: Q134-2 the info file still passes every rule, and the guide parts are shown
+ok 164 - Q134-2 the info file still passes every rule, and the guide parts are shown
+  ---
+  duration_ms: 3.348799
+  type: 'test'
+  ...
+# Subtest: Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+ok 165 - Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+  ---
+  duration_ms: 0.55171
+  type: 'test'
+  ...
+# Subtest: Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+ok 166 - Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+  ---
+  duration_ms: 0.413558
+  type: 'test'
+  ...
+# Subtest: Q134-5 the three polite particles: who says them and when
+ok 167 - Q134-5 the three polite particles: who says them and when
+  ---
+  duration_ms: 0.153068
+  type: 'test'
+  ...
+# Subtest: Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+ok 168 - Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+  ---
+  duration_ms: 0.213807
+  type: 'test'
+  ...
+# Subtest: Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+ok 169 - Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+  ---
+  duration_ms: 0.123052
+  type: 'test'
+  ...
+# Subtest: Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+ok 170 - Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+  ---
+  duration_ms: 0.293493
+  type: 'test'
+  ...
+# Subtest: Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+ok 171 - Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+  ---
+  duration_ms: 4.676671
+  type: 'test'
+  ...
+# Subtest: Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+ok 172 - Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+  ---
+  duration_ms: 1.222409
+  type: 'test'
+  ...
+# Subtest: Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+ok 173 - Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+  ---
+  duration_ms: 0.431363
+  type: 'test'
+  ...
+# Subtest: Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+ok 174 - Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+  ---
+  duration_ms: 0.803735
+  type: 'test'
+  ...
+# Subtest: S3-2: addDays and nights cross months, years and leap days
+ok 175 - S3-2: addDays and nights cross months, years and leap days
+  ---
+  duration_ms: 1.379115
+  type: 'test'
+  ...
+# Subtest: S3-2: stops are sorted by arrival date, then by departure, and the total is the sum
+ok 176 - S3-2: stops are sorted by arrival date, then by departure, and the total is the sum
+  ---
+  duration_ms: 0.729532
+  type: 'test'
+  ...
+# Subtest: S3-2: the Thailand pack adds up to 29 nights through the month change
+ok 177 - S3-2: the Thailand pack adds up to 29 nights through the month change
+  ---
+  duration_ms: 0.357429
+  type: 'test'
+  ...
+# Subtest: S3-3: validateStop requires a name and real dates, and departure not before arrival
+ok 178 - S3-3: validateStop requires a name and real dates, and departure not before arrival
+  ---
+  duration_ms: 0.336404
+  type: 'test'
+  ...
+# Subtest: S3-3: overlaps are found; a same-day handover is not an overlap
+ok 179 - S3-3: overlaps are found; a same-day handover is not an overlap
+  ---
+  duration_ms: 0.186979
+  type: 'test'
+  ...
+# Subtest: S3-3: stops outside the trip dates are listed
+ok 180 - S3-3: stops outside the trip dates are listed
+  ---
+  duration_ms: 0.1288
+  type: 'test'
+  ...
+# Subtest: S3-5: where am I today: before, during (incl. handover day), between, after, empty
+ok 181 - S3-5: where am I today: before, during (incl. handover day), between, after, empty
+  ---
+  duration_ms: 0.28808
+  type: 'test'
+  ...
+# Subtest: S3-4: moving a stop swaps it with its neighbour and keeps each stop's nights
+ok 182 - S3-4: moving a stop swaps it with its neighbour and keeps each stop's nights
+  ---
+  duration_ms: 0.37001
+  type: 'test'
+  ...
+# Subtest: S3-11: replan "shift" moves every stop by the start-date change
+ok 183 - S3-11: replan "shift" moves every stop by the start-date change
+  ---
+  duration_ms: 0.490994
+  type: 'test'
+  ...
+# Subtest: S3-11: replan "flex" takes the length change from the flexible stop, within its range
+ok 184 - S3-11: replan "flex" takes the length change from the flexible stop, within its range
+  ---
+  duration_ms: 0.647838
+  type: 'test'
+  ...
+# Subtest: S3-11: replan "datesOnly" keeps the stops and warns about the ones outside
+ok 185 - S3-11: replan "datesOnly" keeps the stops and warns about the ones outside
+  ---
+  duration_ms: 0.975599
+  type: 'test'
+  ...
+# Subtest: S3-8: dates use Intl with he-IL, one format everywhere
+ok 186 - S3-8: dates use Intl with he-IL, one format everywhere
+  ---
+  duration_ms: 12.868574
+  type: 'test'
+  ...
+# Subtest: cleanStops keeps only usable stops for display and never mutates the data
+ok 187 - cleanStops keeps only usable stops for display and never mutates the data
+  ---
+  duration_ms: 0.155912
+  type: 'test'
+  ...
+# Subtest: S3-1: stops are saved under the tisa: key and survive a reload
+ok 188 - S3-1: stops are saved under the tisa: key and survive a reload
+  ---
+  duration_ms: 0.991955
+  type: 'test'
+  ...
+# Subtest: S3-7: the itinerary goes out in a backup and comes back unchanged
+ok 189 - S3-7: the itinerary goes out in a backup and comes back unchanged
+  ---
+  duration_ms: 0.425511
+  type: 'test'
+  ...
+# Subtest: S6-5: a note is checked for length only; an empty note is not an error here
+ok 190 - S6-5: a note is checked for length only; an empty note is not an error here
+  ---
+  duration_ms: 1.195554
+  type: 'test'
+  ...
+# Subtest: S6-5: writing a note keeps the text (trimmed, line breaks kept) and when it was saved
+ok 191 - S6-5: writing a note keeps the text (trimmed, line breaks kept) and when it was saved
+  ---
+  duration_ms: 0.33065
+  type: 'test'
+  ...
+# Subtest: S6-5: editing changes only that day; the journal given is never changed
+ok 192 - S6-5: editing changes only that day; the journal given is never changed
+  ---
+  duration_ms: 0.222827
+  type: 'test'
+  ...
+# Subtest: S6-5: an empty note is never saved as an empty string
+ok 193 - S6-5: an empty note is never saved as an empty string
+  ---
+  duration_ms: 0.148256
+  type: 'test'
+  ...
+# Subtest: S6-5: a bad date or a too long note changes nothing
+ok 194 - S6-5: a bad date or a too long note changes nothing
+  ---
+  duration_ms: 0.199501
+  type: 'test'
+  ...
+# Subtest: S6-10: removing a note removes that day only
+ok 195 - S6-10: removing a note removes that day only
+  ---
+  duration_ms: 0.125058
+  type: 'test'
+  ...
+# Subtest: broken entries are skipped on screen and left in the data
+ok 196 - broken entries are skipped on screen and left in the data
+  ---
+  duration_ms: 0.151774
+  type: 'test'
+  ...
+# Subtest: S6-5: each calendar day carries its note; the destination comes from the itinerary, so moving a stop moves it
+ok 197 - S6-5: each calendar day carries its note; the destination comes from the itinerary, so moving a stop moves it
+  ---
+  duration_ms: 1.890291
+  type: 'test'
+  ...
+# Subtest: S6-9: weights are typed in kg and kept in whole grams, with no rounding error
+ok 198 - S6-9: weights are typed in kg and kept in whole grams, with no rounding error
+  ---
+  duration_ms: 1.838068
+  type: 'test'
+  ...
+# Subtest: S6-9: a bag needs a name; its limit is optional and set by the user
+ok 199 - S6-9: a bag needs a name; its limit is optional and set by the user
+  ---
+  duration_ms: 0.73163
+  type: 'test'
+  ...
+# Subtest: S6-9: an item needs a name, a weight and a bag that exists
+ok 200 - S6-9: an item needs a name, a weight and a bag that exists
+  ---
+  duration_ms: 0.257283
+  type: 'test'
+  ...
+# Subtest: S6-9: total, limit and over: 0 items, under, exactly at the limit (not over), over, and no limit (no warning)
+ok 201 - S6-9: total, limit and over: 0 items, under, exactly at the limit (not over), over, and no limit (no warning)
+  ---
+  duration_ms: 0.249492
+  type: 'test'
+  ...
+# Subtest: add, edit and move between bags; nothing given is changed
+ok 202 - add, edit and move between bags; nothing given is changed
+  ---
+  duration_ms: 0.375524
+  type: 'test'
+  ...
+# Subtest: S6-10: removing an item or a bag removes only that
+ok 203 - S6-10: removing an item or a bag removes only that
+  ---
+  duration_ms: 0.161848
+  type: 'test'
+  ...
+# Subtest: broken bags and items are skipped on screen and left in the data
+ok 204 - broken bags and items are skipped on screen and left in the data
+  ---
+  duration_ms: 0.120586
+  type: 'test'
+  ...
+# Subtest: S6-11: no airline weight limit is written anywhere in the app
+ok 205 - S6-11: no airline weight limit is written anywhere in the app
+  ---
+  duration_ms: 2.197421
+  type: 'test'
+  ...
+# Subtest: S4-18: free before planning (budget - paid) and free after planning (also minus planned and committed)
+ok 206 - S4-18: free before planning (budget - paid) and free after planning (also minus planned and committed)
+  ---
+  duration_ms: 1.172535
+  type: 'test'
+  ...
+# Subtest: S4-19: "is it worth it?" checks a purchase against free money and the daily amount
+ok 207 - S4-19: "is it worth it?" checks a purchase against free money and the daily amount
+  ---
+  duration_ms: 0.824882
+  type: 'test'
+  ...
+# Subtest: S4-20: CSV is Excel-friendly (BOM, CRLF) and escapes commas, quotes and new lines
+ok 208 - S4-20: CSV is Excel-friendly (BOM, CRLF) and escapes commas, quotes and new lines
+  ---
+  duration_ms: 0.517936
+  type: 'test'
+  ...
+# Subtest: S4-21: uneven split by percent or by amount; shares are exact agorot
+ok 209 - S4-21: uneven split by percent or by amount; shares are exact agorot
+  ---
+  duration_ms: 0.780586
+  type: 'test'
+  ...
+# Subtest: S4-21: validateSplit: percents must add up to 100, amounts to the expense amount
+ok 210 - S4-21: validateSplit: percents must add up to 100, amounts to the expense amount
+  ---
+  duration_ms: 0.238433
+  type: 'test'
+  ...
+# Subtest: S4-22: balances with uneven splits and recorded repayments; the debt can be closed
+ok 211 - S4-22: balances with uneven splits and recorded repayments; the debt can be closed
+  ---
+  duration_ms: 0.452714
+  type: 'test'
+  ...
+# Subtest: S4-23: the over-budget alert is a soft dark red: danger text on danger-soft passes 4.5:1 in both themes
+ok 212 - S4-23: the over-budget alert is a soft dark red: danger text on danger-soft passes 4.5:1 in both themes
+  ---
+  duration_ms: 2.11397
+  type: 'test'
+  ...
+# Subtest: S4-24: calculators and split start folded (no open attribute), with a 44px summary
+ok 213 - S4-24: calculators and split start folded (no open attribute), with a 44px summary
+  ---
+  duration_ms: 1.206429
+  type: 'test'
+  ...
+# Subtest: S4-14: the converter shows one amount in every currency, from any currency
+ok 214 - S4-14: the converter shows one amount in every currency, from any currency
+  ---
+  duration_ms: 1.507727
+  type: 'test'
+  ...
+# Subtest: S4-15: ATM cost: fee in baht and shekels, and the fee as a share of the withdrawal
+ok 215 - S4-15: ATM cost: fee in baht and shekels, and the fee as a share of the withdrawal
+  ---
+  duration_ms: 0.270061
+  type: 'test'
+  ...
+# Subtest: S4-17: scenarios are renamed (optimal / average / saving), amounts unchanged, emergency 2,500 by default
+ok 216 - S4-17: scenarios are renamed (optimal / average / saving), amounts unchanged, emergency 2,500 by default
+  ---
+  duration_ms: 0.352271
+  type: 'test'
+  ...
+# Subtest: S4-16: people need a unique, short name
+ok 217 - S4-16: people need a unique, short name
+  ---
+  duration_ms: 0.206134
+  type: 'test'
+  ...
+# Subtest: S4-16: shares split whole agorot; the remainder goes to the first sharers, the sum is exact
+ok 218 - S4-16: shares split whole agorot; the remainder goes to the first sharers, the sum is exact
+  ---
+  duration_ms: 0.251763
+  type: 'test'
+  ...
+# Subtest: S4-16: balances count only paid, split expenses; settle gives the fewest transfers
+ok 219 - S4-16: balances count only paid, split expenses; settle gives the fewest transfers
+  ---
+  duration_ms: 0.334801
+  type: 'test'
+  ...
+# Subtest: S4-2: money is parsed to whole minor units; 0.1 + 0.2 has no rounding error
+ok 220 - S4-2: money is parsed to whole minor units; 0.1 + 0.2 has no rounding error
+  ---
+  duration_ms: 1.602369
+  type: 'test'
+  ...
+# Subtest: rates: planning defaults, overrides, conversion to shekels, validation
+ok 221 - rates: planning defaults, overrides, conversion to shekels, validation
+  ---
+  duration_ms: 0.834531
+  type: 'test'
+  ...
+# Subtest: S4-3: an expense keeps its own rate; changing the rate later does not touch it
+ok 222 - S4-3: an expense keeps its own rate; changing the rate later does not touch it
+  ---
+  duration_ms: 0.277191
+  type: 'test'
+  ...
+# Subtest: validateExpense: every field is checked, with message keys
+ok 223 - validateExpense: every field is checked, with message keys
+  ---
+  duration_ms: 0.409609
+  type: 'test'
+  ...
+# Subtest: nine categories: the pack's eight plus emergency
+ok 224 - nine categories: the pack's eight plus emergency
+  ---
+  duration_ms: 0.09219
+  type: 'test'
+  ...
+# Subtest: S4-7: a profile becomes an editable budget marked as an estimate; emergency 2,500 (owner, 2026-11-19)
+ok 225 - S4-7: a profile becomes an editable budget marked as an estimate; emergency 2,500 (owner, 2026-11-19)
+  ---
+  duration_ms: 0.206513
+  type: 'test'
+  ...
+# Subtest: S4-4 + S4-6: paid / planned / committed / free add up to the budget; categories and overspend
+ok 226 - S4-4 + S4-6: paid / planned / committed / free add up to the budget; categories and overspend
+  ---
+  duration_ms: 0.581194
+  type: 'test'
+  ...
+# Subtest: summarize with only a home total (no categories yet) and with no budget
+ok 227 - summarize with only a home total (no categories yet) and with no budget
+  ---
+  duration_ms: 0.18487
+  type: 'test'
+  ...
+# Subtest: S4-5: days left and daily allowance by the trip clock: before, middle, last day, after
+ok 228 - S4-5: days left and daily allowance by the trip clock: before, middle, last day, after
+  ---
+  duration_ms: 0.28689
+  type: 'test'
+  ...
+# Subtest: S4-8: filters by day, category and stop; pie slices match the sums
+ok 229 - S4-8: filters by day, category and stop; pie slices match the sums
+  ---
+  duration_ms: 1.285241
+  type: 'test'
+  ...
+# Subtest: S4-13: v1 data with a Stage 1 budget migrates to v2 without losing anything
+ok 230 - S4-13: v1 data with a Stage 1 budget migrates to v2 without losing anything
+  ---
+  duration_ms: 1.791982
+  type: 'test'
+  ...
+# Subtest: S4-13: a fresh state has an empty money budget
+ok 231 - S4-13: a fresh state has an empty money budget
+  ---
+  duration_ms: 0.129363
+  type: 'test'
+  ...
+# Subtest: S4-1: an expense is saved through storage.js under the tisa: key and survives a reload
+ok 232 - S4-1: an expense is saved through storage.js under the tisa: key and survives a reload
+  ---
+  duration_ms: 0.513958
+  type: 'test'
+  ...
+# Subtest: S4-9 + S4-13: backup round trip keeps budget, rates and expenses; a v1 backup still imports
+ok 233 - S4-9 + S4-13: backup round trip keeps budget, rates and expenses; a v1 backup still imports
+  ---
+  duration_ms: 0.813233
+  type: 'test'
+  ...
+# Subtest: editExpense keeps the original rate when amount and currency did not change (S4-3 on edit)
+ok 234 - editExpense keeps the original rate when amount and currency did not change (S4-3 on edit)
+  ---
+  duration_ms: 0.296337
+  type: 'test'
+  ...
+# Subtest: M-1: the motion stylesheet loads last in index.html and is precached for offline use
+ok 235 - M-1: the motion stylesheet loads last in index.html and is precached for offline use
+  ---
+  duration_ms: 2.922501
+  type: 'test'
+  ...
+# Subtest: M-2: everything moves only inside @supports (animation-timeline: scroll()) and prefers-reduced-motion: no-preference
+ok 236 - M-2: everything moves only inside @supports (animation-timeline: scroll()) and prefers-reduced-motion: no-preference
+  ---
+  duration_ms: 0.464685
+  type: 'test'
+  ...
+# Subtest: M-3: driven by the page scroll (no script), only transform and opacity animate
+ok 237 - M-3: driven by the page scroll (no script), only transform and opacity animate
+  ---
+  duration_ms: 7.14265
+  type: 'test'
+  ...
+# Subtest: M-4: the approved strength: light 120px from 116%, dark 60px from 109%
+ok 238 - M-4: the approved strength: light 120px from 116%, dark 60px from 109%
+  ---
+  duration_ms: 0.425733
+  type: 'test'
+  ...
+# Subtest: M-5: on the seven main screens, never during onboarding
+ok 239 - M-5: on the seven main screens, never during onboarding
+  ---
+  duration_ms: 1.0136
+  type: 'test'
+  ...
+# Subtest: M-6: the layer is taller than the screen, so its edge never shows while it moves (18vh, at least 140px: short screens too)
+ok 240 - M-6: the layer is taller than the screen, so its edge never shows while it moves (18vh, at least 140px: short screens too)
+  ---
+  duration_ms: 0.217199
+  type: 'test'
+  ...
+# Subtest: M-7: the veil colours are tokens in both themes; no colour is written in the motion file
+ok 241 - M-7: the veil colours are tokens in both themes; no colour is written in the motion file
+  ---
+  duration_ms: 0.761756
+  type: 'test'
+  ...
+# Subtest: M-8: the version rose from 1.4.4 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 242 - M-8: the version rose from 1.4.4 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.17171
+  type: 'test'
+  ...
+# Subtest: M1: no map tab, route or copy
+ok 243 - M1: no map tab, route or copy
+  ---
+  duration_ms: 10.541897
+  type: 'test'
+  ...
+# Subtest: M2: the tab bar has exactly five tabs and a five-column grid
+ok 244 - M2: the tab bar has exactly five tabs and a five-column grid
+  ---
+  duration_ms: 1.319931
+  type: 'test'
+  ...
+# Subtest: M3: an old \#/map link lands on home
+ok 245 - M3: an old \#/map link lands on home
+  ---
+  duration_ms: 0.244286
+  type: 'test'
+  ...
+# Subtest: O-1: a new install starts the flow, and its trip has no preset dates and no route
+ok 246 - O-1: a new install starts the flow, and its trip has no preset dates and no route
+  ---
+  duration_ms: 2.257549
+  type: 'test'
+  ...
+# Subtest: O-2: a saved state without the field is an existing user: done, never shown, trip untouched
+ok 247 - O-2: a saved state without the field is an existing user: done, never shown, trip untouched
+  ---
+  duration_ms: 0.502151
+  type: 'test'
+  ...
+# Subtest: O-3: the draft keeps the step and the dates; the trip does not change until the yes
+ok 248 - O-3: the draft keeps the step and the dates; the trip does not change until the yes
+  ---
+  duration_ms: 0.782307
+  type: 'test'
+  ...
+# Subtest: O-4: the trip is created once: a second yes, an edit tap or a reload never adds a second route
+ok 249 - O-4: the trip is created once: a second yes, an edit tap or a reload never adds a second route
+  ---
+  duration_ms: 1.16296
+  type: 'test'
+  ...
+# Subtest: O-5: skipped dates or a short trip: an honest preview, and a trip with no route
+ok 250 - O-5: skipped dates or a short trip: an honest preview, and a trip with no route
+  ---
+  duration_ms: 0.434089
+  type: 'test'
+  ...
+# Subtest: O-6: the budget is saved as the existing total; skipping leaves the budget; a bad amount is refused
+ok 251 - O-6: the budget is saved as the existing total; skipping leaves the budget; a bad amount is refused
+  ---
+  duration_ms: 1.419123
+  type: 'test'
+  ...
+# Subtest: O-7: progress always counts 4 steps, forward and back, with skips
+ok 252 - O-7: progress always counts 4 steps, forward and back, with skips
+  ---
+  duration_ms: 0.233982
+  type: 'test'
+  ...
+# Subtest: O-8: the tour shows once; "straight to the app" ends the flow with no tour
+ok 253 - O-8: the tour shows once; "straight to the app" ends the flow with no tour
+  ---
+  duration_ms: 0.2909
+  type: 'test'
+  ...
+# Subtest: O-9: backup and restore keep the field; an old backup without it opens as done
+ok 254 - O-9: backup and restore keep the field; an old backup without it opens as done
+  ---
+  duration_ms: 0.685309
+  type: 'test'
+  ...
+# Subtest: O-10: no personal dates in the country pack; a new trip gets none
+ok 255 - O-10: no personal dates in the country pack; a new trip gets none
+  ---
+  duration_ms: 0.507307
+  type: 'test'
+  ...
+# Subtest: O-11: the approved texts, word for word (owner 2026-12-07)
+ok 256 - O-11: the approved texts, word for word (owner 2026-12-07)
+  ---
+  duration_ms: 2.181187
+  type: 'test'
+  ...
+# Subtest: O-12: a return from an account e-mail link never meets the welcome screen
+ok 257 - O-12: a return from an account e-mail link never meets the welcome screen
+  ---
+  duration_ms: 0.281308
+  type: 'test'
+  ...
+# Subtest: O-13: the shape is checked, and the wiring: new install and "delete all data" start the flow
+ok 258 - O-13: the shape is checked, and the wiring: new install and "delete all data" start the flow
+  ---
+  duration_ms: 0.571225
+  type: 'test'
+  ...
+# Subtest: O-14: the version rose from 1.4.2 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 259 - O-14: the version rose from 1.4.2 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.141551
+  type: 'test'
+  ...
+# Subtest: E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+ok 260 - E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+  ---
+  duration_ms: 2.542744
+  type: 'test'
+  ...
+# Subtest: E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+ok 261 - E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+  ---
+  duration_ms: 0.354956
+  type: 'test'
+  ...
+# Subtest: E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+ok 262 - E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+  ---
+  duration_ms: 0.252397
+  type: 'test'
+  ...
+# Subtest: E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+ok 263 - E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+  ---
+  duration_ms: 0.425909
+  type: 'test'
+  ...
+# Subtest: E-5: a draft that already created its trip resumes at the budget step
+ok 264 - E-5: a draft that already created its trip resumes at the budget step
+  ---
+  duration_ms: 1.080751
+  type: 'test'
+  ...
+# Subtest: E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+ok 265 - E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+  ---
+  duration_ms: 1.404015
+  type: 'test'
+  ...
+# Subtest: E-7: the owner's words; no home "continue" card texts
+ok 266 - E-7: the owner's words; no home "continue" card texts
+  ---
+  duration_ms: 3.977582
+  type: 'test'
+  ...
+# Subtest: E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+ok 267 - E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+  ---
+  duration_ms: 3.500919
+  type: 'test'
+  ...
+# Subtest: E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+ok 268 - E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+  ---
+  duration_ms: 1.240738
+  type: 'test'
+  ...
+# Subtest: G5: zero dependencies
+ok 269 - G5: zero dependencies
+  ---
+  duration_ms: 0.649849
+  type: 'test'
+  ...
+# Subtest: G8: page is Hebrew and RTL
+ok 270 - G8: page is Hebrew and RTL
+  ---
+  duration_ms: 3.401217
+  type: 'test'
+  ...
+# Subtest: G9: no external URLs (no CDN) in app code
+ok 271 - G9: no external URLs (no CDN) in app code
+  ---
+  duration_ms: 5.922399
+  type: 'test'
+  ...
+# Subtest: G11: country facts live in data, not in code
+ok 272 - G11: country facts live in data, not in code
+  ---
+  duration_ms: 3.964594
+  type: 'test'
+  ...
+# Subtest: G12: settings and locales are complete
+ok 273 - G12: settings and locales are complete
+  ---
+  duration_ms: 7.654534
+  type: 'test'
+  ...
+# Subtest: G14 + G15: no secrets, cookies or analytics
+ok 274 - G14 + G15: no secrets, cookies or analytics
+  ---
+  duration_ms: 5.260136
+  type: 'test'
+  ...
+# Subtest: G16: no prices or dates in data (Stage 0 must not invent them)
+ok 275 - G16: no prices or dates in data (Stage 0 must not invent them)
+  ---
+  duration_ms: 0.690726
+  type: 'test'
+  ...
+# Subtest: P-1: the approved purples are tokens of the light lists and light route screens, with the values the owner saw
+ok 276 - P-1: the approved purples are tokens of the light lists and light route screens, with the values the owner saw
+  ---
+  duration_ms: 2.228439
+  type: 'test'
+  ...
+# Subtest: P-2: the dark theme gets none of them (the dark route label stays orange)
+ok 277 - P-2: the dark theme gets none of them (the dark route label stays orange)
+  ---
+  duration_ms: 0.537037
+  type: 'test'
+  ...
+# Subtest: P-3: the stylesheet loads after motion-145.css, is precached, and colours only through those tokens
+ok 278 - P-3: the stylesheet loads after motion-145.css, is precached, and colours only through those tokens
+  ---
+  duration_ms: 1.210345
+  type: 'test'
+  ...
+# Subtest: P-4: only the two approved places, and only in light
+ok 279 - P-4: only the two approved places, and only in light
+  ---
+  duration_ms: 1.024225
+  type: 'test'
+  ...
+# Subtest: P-5: no other purple token (D8-1 allows the Travel Talk tile and these, nothing else; the pale glow \#F4EDFC reads as grey)
+ok 280 - P-5: no other purple token (D8-1 allows the Travel Talk tile and these, nothing else; the pale glow \#F4EDFC reads as grey)
+  ---
+  duration_ms: 2.507365
+  type: 'test'
+  ...
+# Subtest: P-6: the version rose from 1.4.5 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 281 - P-6: the version rose from 1.4.5 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.262919
+  type: 'test'
+  ...
+# Subtest: date and time fields show the focus ring while their picker button has focus (:focus-within)
+ok 282 - date and time fields show the focus ring while their picker button has focus (:focus-within)
+  ---
+  duration_ms: 1.09712
+  type: 'test'
+  ...
+# Subtest: 0.6.1 or later is set in all three places, so the fix reaches the phone
+ok 283 - 0.6.1 or later is set in all three places, so the fix reaches the phone
+  ---
+  duration_ms: 0.427528
+  type: 'test'
+  ...
+# Subtest: Q132-1 one version everywhere it appears
+ok 284 - Q132-1 one version everywhere it appears
+  ---
+  duration_ms: 0.777361
+  type: 'test'
+  ...
+# Subtest: Q132-2 the change touches the stylesheet only: no script reads the new image
+ok 285 - Q132-2 the change touches the stylesheet only: no script reads the new image
+  ---
+  duration_ms: 1.60354
+  type: 'test'
+  ...
+# Subtest: Q133-1 one version everywhere it appears
+ok 286 - Q133-1 one version everywhere it appears
+  ---
+  duration_ms: 0.820889
+  type: 'test'
+  ...
+# Subtest: Q133-2 the two new backgrounds are the owner images, credited and precached; the originals are kept
+ok 287 - Q133-2 the two new backgrounds are the owner images, credited and precached; the originals are kept
+  ---
+  duration_ms: 4.223759
+  type: 'test'
+  ...
+# Subtest: Q133-3 dark home and dark tools use the new images; light home, light tools and dark budget do not change
+ok 288 - Q133-3 dark home and dark tools use the new images; light home, light tools and dark budget do not change
+  ---
+  duration_ms: 2.87166
+  type: 'test'
+  ...
+# Subtest: Q133-4 the budget title link: one real button next to the pass, existing data-go="money", named for screen readers
+ok 289 - Q133-4 the budget title link: one real button next to the pass, existing data-go="money", named for screen readers
+  ---
+  duration_ms: 3.319544
+  type: 'test'
+  ...
+# Subtest: Q133-5 no new script and no new route: the link is wired by the existing [data-go] loop
+ok 290 - Q133-5 no new script and no new route: the link is wired by the existing [data-go] loop
+  ---
+  duration_ms: 0.782335
+  type: 'test'
+  ...
+# Subtest: Q133-6 the link is shown only while the budget side is up, and its stylesheet never names the pass
+ok 291 - Q133-6 the link is shown only while the budget side is up, and its stylesheet never names the pass
+  ---
+  duration_ms: 1.800931
+  type: 'test'
+  ...
+# Subtest: Q135 Heebo-VF.ttf loads as WOFF2; the TTF stays only as the source
+ok 292 - Q135 Heebo-VF.ttf loads as WOFF2; the TTF stays only as the source
+  ---
+  duration_ms: 1.246118
+  type: 'test'
+  ...
+# Subtest: Q135 IBMPlexMono-Medium.ttf loads as WOFF2; the TTF stays only as the source
+ok 293 - Q135 IBMPlexMono-Medium.ttf loads as WOFF2; the TTF stays only as the source
+  ---
+  duration_ms: 1.515549
+  type: 'test'
+  ...
+# Subtest: Q135 Heebo is still preloaded, now as WOFF2
+ok 294 - Q135 Heebo is still preloaded, now as WOFF2
+  ---
+  duration_ms: 0.922698
+  type: 'test'
+  ...
+# Subtest: Q135 the local server sends WOFF2 with its font type
+ok 295 - Q135 the local server sends WOFF2 with its font type
+  ---
+  duration_ms: 0.178784
+  type: 'test'
+  ...
+# Subtest: Q135-V one version everywhere it appears
+ok 296 - Q135-V one version everywhere it appears
+  ---
+  duration_ms: 0.263243
+  type: 'test'
+  ...
+# Subtest: Q1 budget figures: a total wider than its card is shrunk to fit, never pushing the screen sideways
+ok 297 - Q1 budget figures: a total wider than its card is shrunk to fit, never pushing the screen sideways
+  ---
+  duration_ms: 2.060761
+  type: 'test'
+  ...
+# Subtest: Q2 the route caption is drawn right to left in Hebrew, so it is not marked .ltr
+ok 298 - Q2 the route caption is drawn right to left in Hebrew, so it is not marked .ltr
+  ---
+  duration_ms: 0.906665
+  type: 'test'
+  ...
+# Subtest: Q3 the headline font is a small woff2 subset (Hebrew, Latin, digits, currency); the full TTF stays only as its GPL source
+ok 299 - Q3 the headline font is a small woff2 subset (Hebrew, Latin, digits, currency); the full TTF stays only as its GPL source
+  ---
+  duration_ms: 1.287162
+  type: 'test'
+  ...
+# Subtest: Q5 reduced motion: the setup card never transitions its place when the home appears (stage13-release R21, CLS 0.355)
+ok 300 - Q5 reduced motion: the setup card never transitions its place when the home appears (stage13-release R21, CLS 0.355)
+  ---
+  duration_ms: 0.385684
+  type: 'test'
+  ...
+# Subtest: Q4 version 1.3.1 or later, the same everywhere it appears
+ok 301 - Q4 version 1.3.1 or later, the same everywhere it appears
+  ---
+  duration_ms: 0.455916
+  type: 'test'
+  ...
+# Subtest: Q6 home hero: "הטיול שלכם:" and the country straight on the background, no plate
+ok 302 - Q6 home hero: "הטיול שלכם:" and the country straight on the background, no plate
+  ---
+  duration_ms: 4.238838
+  type: 'test'
+  ...
+# Subtest: Q-1: every backup file name uses the date on the given clock (the device clock when none is given)
+ok 303 - Q-1: every backup file name uses the date on the given clock (the device clock when none is given)
+  ---
+  duration_ms: 14.563029
+  type: 'test'
+  ...
+# Subtest: Q-2: the home money row never wipes its children (that dropped the button and its keyboard focus)
+ok 304 - Q-2: the home money row never wipes its children (that dropped the button and its keyboard focus)
+  ---
+  duration_ms: 0.452881
+  type: 'test'
+  ...
+# Subtest: Q-3: ready-trip-browser skips the onboarding flow on a fresh install
+ok 305 - Q-3: ready-trip-browser skips the onboarding flow on a fresh install
+  ---
+  duration_ms: 0.227364
+  type: 'test'
+  ...
+# Subtest: Q-4: clearing with "the route too" empties the stops into the archive; budget and expenses stay
+ok 306 - Q-4: clearing with "the route too" empties the stops into the archive; budget and expenses stay
+  ---
+  duration_ms: 4.338971
+  type: 'test'
+  ...
+# Subtest: Q-5: without "the route too" only the dates go (the 1.4.3 behaviour); a trip with no stops archives nothing
+ok 307 - Q-5: without "the route too" only the dates go (the 1.4.3 behaviour); a trip with no stops archives nothing
+  ---
+  duration_ms: 0.962746
+  type: 'test'
+  ...
+# Subtest: Q-6: the clear dialog asks about the route with a checkbox that starts unticked
+ok 308 - Q-6: the clear dialog asks about the route with a checkbox that starts unticked
+  ---
+  duration_ms: 4.418712
+  type: 'test'
+  ...
+# Subtest: Q-7: the version rose from 1.4.4 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+ok 309 - Q-7: the version rose from 1.4.4 (now 1.4.8, pinned by W-8) in all three places (rule 18)
+  ---
+  duration_ms: 0.209567
+  type: 'test'
+  ...
+# Subtest: QP-1a safeLink keeps http and https links as they are
+ok 310 - QP-1a safeLink keeps http and https links as they are
+  ---
+  duration_ms: 0.749427
+  type: 'test'
+  ...
+# Subtest: QP-1b safeLink refuses every other scheme and every malformed value
+ok 311 - QP-1b safeLink refuses every other scheme and every malformed value
+  ---
+  duration_ms: 0.202222
+  type: 'test'
+  ...
+# Subtest: QP-1c the transfer and check-in lists show a link only through safeLink
+ok 312 - QP-1c the transfer and check-in lists show a link only through safeLink
+  ---
+  duration_ms: 0.606383
+  type: 'test'
+  ...
+# Subtest: QP-1d the form rules did not change: what the form accepts, safeLink shows
+ok 313 - QP-1d the form rules did not change: what the form accepts, safeLink shows
+  ---
+  duration_ms: 1.000264
+  type: 'test'
+  ...
+# Subtest: QP-2 CSV neutralises a cell that starts with a tab or a carriage return
+ok 314 - QP-2 CSV neutralises a cell that starts with a tab or a carriage return
+  ---
+  duration_ms: 0.276238
+  type: 'test'
+  ...
+# Subtest: QP-3 only photo-big and slides-img may skip loading=lazy, and only while they have no src in the HTML
+ok 315 - QP-3 only photo-big and slides-img may skip loading=lazy, and only while they have no src in the HTML
+  ---
+  duration_ms: 1.378824
+  type: 'test'
+  ...
+# Subtest: Q1 index.html: title is 10-60 characters
+ok 316 - Q1 index.html: title is 10-60 characters
+  ---
+  duration_ms: 2.301234
+  type: 'test'
+  ...
+# Subtest: Q2 index.html: meta description is 50-160 characters
+ok 317 - Q2 index.html: meta description is 50-160 characters
+  ---
+  duration_ms: 0.322818
+  type: 'test'
+  ...
+# Subtest: Q3 index.html: Open Graph share card (title, description, image)
+ok 318 - Q3 index.html: Open Graph share card (title, description, image)
+  ---
+  duration_ms: 0.174456
+  type: 'test'
+  ...
+# Subtest: Q4 index.html: has a favicon
+ok 319 - Q4 index.html: has a favicon
+  ---
+  duration_ms: 0.212693
+  type: 'test'
+  ...
+# Subtest: Q1 brand.html: title is 10-60 characters
+ok 320 - Q1 brand.html: title is 10-60 characters
+  ---
+  duration_ms: 0.0876
+  type: 'test'
+  ...
+# Subtest: Q2 brand.html: meta description is 50-160 characters
+ok 321 - Q2 brand.html: meta description is 50-160 characters
+  ---
+  duration_ms: 0.068964
+  type: 'test'
+  ...
+# Subtest: Q3 brand.html: Open Graph share card (title, description, image)
+ok 322 - Q3 brand.html: Open Graph share card (title, description, image)
+  ---
+  duration_ms: 0.142722
+  type: 'test'
+  ...
+# Subtest: Q4 brand.html: has a favicon
+ok 323 - Q4 brand.html: has a favicon
+  ---
+  duration_ms: 0.055604
+  type: 'test'
+  ...
+# Subtest: Q5: smallest text token is at least 14px
+ok 324 - Q5: smallest text token is at least 14px
+  ---
+  duration_ms: 0.370766
+  type: 'test'
+  ...
+# Subtest: Q6: theme choice radio covers the full 44px pill, border included
+ok 325 - Q6: theme choice radio covers the full 44px pill, border included
+  ---
+  duration_ms: 0.549833
+  type: 'test'
+  ...
+# Subtest: Q7: og:image is an absolute URL on the project GitHub Pages origin
+ok 326 - Q7: og:image is an absolute URL on the project GitHub Pages origin
+  ---
+  duration_ms: 1.121345
+  type: 'test'
+  ...
+# Subtest: A-1: four sections, every group in exactly one; old groups keep their kind
+ok 327 - A-1: four sections, every group in exactly one; old groups keep their kind
+  ---
+  duration_ms: 1.42477
+  type: 'test'
+  ...
+# Subtest: A-2: progress per section; pack = carry-on + checked bag; after landing counts apart
+ok 328 - A-2: progress per section; pack = carry-on + checked bag; after landing counts apart
+  ---
+  duration_ms: 0.293402
+  type: 'test'
+  ...
+# Subtest: A-3: every group and section has a label in both languages
+ok 329 - A-3: every group and section has a label in both languages
+  ---
+  duration_ms: 4.040158
+  type: 'test'
+  ...
+# Subtest: A-4: built-in entries: unique keys, known groups, names and notes in both languages within limits
+ok 330 - A-4: built-in entries: unique keys, known groups, names and notes in both languages within limits
+  ---
+  duration_ms: 0.657416
+  type: 'test'
+  ...
+# Subtest: A-5: the owner's list is in, in the right groups
+ok 331 - A-5: the owner's list is in, in the right groups
+  ---
+  duration_ms: 0.248138
+  type: 'test'
+  ...
+# Subtest: A-6: rule-dependent items are "to check"; nothing is stated as verified; no fixed weight
+ok 332 - A-6: rule-dependent items are "to check"; nothing is stated as verified; no fixed weight
+  ---
+  duration_ms: 0.500946
+  type: 'test'
+  ...
+# Subtest: A-7: every item of the old starter and flight lists is kept (by its name or an alias)
+ok 333 - A-7: every item of the old starter and flight lists is kept (by its name or an alias)
+  ---
+  duration_ms: 0.381712
+  type: 'test'
+  ...
+# Subtest: A-8: built-in items: key, group, name, note; nothing ticked; rule items open for checking
+ok 334 - A-8: built-in items: key, group, name, note; nothing ticked; rule items open for checking
+  ---
+  duration_ms: 0.50512
+  type: 'test'
+  ...
+# Subtest: A-9: a new trip gets the full list once; a second call adds nothing
+ok 335 - A-9: a new trip gets the full list once; a second call adds nothing
+  ---
+  duration_ms: 0.796983
+  type: 'test'
+  ...
+# Subtest: A-10: a trip that already has items is never filled automatically
+ok 336 - A-10: a trip that already has items is never filled automatically
+  ---
+  duration_ms: 0.283558
+  type: 'test'
+  ...
+# Subtest: A-11: old data: missing items only; every old item and tick stays exactly; twice adds nothing
+ok 337 - A-11: old data: missing items only; every old item and tick stays exactly; twice adds nothing
+  ---
+  duration_ms: 1.619822
+  type: 'test'
+  ...
+# Subtest: A-12: an old item under an alias or in another language counts; an own item with a new name stays apart
+ok 338 - A-12: an old item under an alias or in another language counts; an own item with a new name stays apart
+  ---
+  duration_ms: 0.535691
+  type: 'test'
+  ...
+# Subtest: A-13: a deleted built-in item is not forced back: the offer card stays hidden after "not now"
+ok 339 - A-13: a deleted built-in item is not forced back: the offer card stays hidden after "not now"
+  ---
+  duration_ms: 0.401175
+  type: 'test'
+  ...
+# Subtest: A-14: data summary for the settings screen: created date and counts, nothing else
+ok 340 - A-14: data summary for the settings screen: created date and counts, nothing else
+  ---
+  duration_ms: 0.337866
+  type: 'test'
+  ...
+# Subtest: A-15: the app fills a new trip and a reset trip; the old seed buttons are gone
+ok 341 - A-15: the app fills a new trip and a reset trip; the old seed buttons are gone
+  ---
+  duration_ms: 1.685055
+  type: 'test'
+  ...
+# Subtest: B-1: a new trip gets the full checklist, the template categories at 0 (no budget yet), and no preset dates or route
+ok 342 - B-1: a new trip gets the full checklist, the template categories at 0 (no budget yet), and no preset dates or route
+  ---
+  duration_ms: 1.64304
+  type: 'test'
+  ...
+# Subtest: B-2: a trip with its own budget keeps it; readyTrip twice changes nothing
+ok 343 - B-2: a trip with its own budget keeps it; readyTrip twice changes nothing
+  ---
+  duration_ms: 1.056167
+  type: 'test'
+  ...
+# Subtest: B-3: dates on a trip with no stops build the suggested route; stops that exist are never replaced
+ok 344 - B-3: dates on a trip with no stops build the suggested route; stops that exist are never replaced
+  ---
+  duration_ms: 2.234436
+  type: 'test'
+  ...
+# Subtest: B-4: rebuilding an existing route: the old one goes to the archive exactly; nothing else changes
+ok 345 - B-4: rebuilding an existing route: the old one goes to the archive exactly; nothing else changes
+  ---
+  duration_ms: 1.228167
+  type: 'test'
+  ...
+# Subtest: B-5: a rebuild that cannot make a route changes nothing
+ok 346 - B-5: a rebuild that cannot make a route changes nothing
+  ---
+  duration_ms: 0.227727
+  type: 'test'
+  ...
+# Subtest: B-6: route, calendar and budget agree: every night after the flight has one stop; the flight counts once
+ok 347 - B-6: route, calendar and budget agree: every night after the flight has one stop; the flight counts once
+  ---
+  duration_ms: 2.199251
+  type: 'test'
+  ...
+# Subtest: B-7: wiring: new trip and reset use readyTrip; every place that saves dates fills an empty route
+ok 348 - B-7: wiring: new trip and reset use readyTrip; every place that saves dates fills an empty route
+  ---
+  duration_ms: 1.775174
+  type: 'test'
+  ...
+# Subtest: R1: ringShare is paid / running budget, clamped, null without a budget
+ok 349 - R1: ringShare is paid / running budget, clamped, null without a budget
+  ---
+  duration_ms: 0.893133
+  type: 'test'
+  ...
+# Subtest: R2: the pass metal is about 25% darker than the shared metal, same hue family, both themes
+ok 350 - R2: the pass metal is about 25% darker than the shared metal, same hue family, both themes
+  ---
+  duration_ms: 1.82402
+  type: 'test'
+  ...
+# Subtest: R3: the budget ring stroke is 15% thicker than the prototype (9 -> 10.35), same 200 viewBox
+ok 351 - R3: the budget ring stroke is 15% thicker than the prototype (9 -> 10.35), same 200 viewBox
+  ---
+  duration_ms: 1.092173
+  type: 'test'
+  ...
+# Subtest: R4: FreeSerif Bold is bundled locally with its GPL + font exception notice, and precached
+ok 352 - R4: FreeSerif Bold is bundled locally with its GPL + font exception notice, and precached
+  ---
+  duration_ms: 0.979359
+  type: 'test'
+  ...
+# Subtest: 0.5.5 or later is set in all three places, so the cache on the phone updates
+ok 353 - 0.5.5 or later is set in all three places, so the cache on the phone updates
+  ---
+  duration_ms: 0.973037
+  type: 'test'
+  ...
+# Subtest: the settings export button is wired inside the settings panel, not to the first export button in the page
+ok 354 - the settings export button is wired inside the settings panel, not to the first export button in the page
+  ---
+  duration_ms: 1.499792
+  type: 'test'
+  ...
+# Subtest: 0.6.0 or later is set in all three places
+ok 355 - 0.6.0 or later is set in all three places
+  ---
+  duration_ms: 1.373546
+  type: 'test'
+  ...
+# Subtest: every Stage 6 file is in the offline cache
+ok 356 - every Stage 6 file is in the offline cache
+  ---
+  duration_ms: 0.217575
+  type: 'test'
+  ...
+# Subtest: Stage 6 is recorded in the feature list: the calendar is an item, and Stage 7 keeps photos, the clip and the budget summary
+ok 357 - Stage 6 is recorded in the feature list: the calendar is an item, and Stage 7 keeps photos, the clip and the budget summary
+  ---
+  duration_ms: 1.36702
+  type: 'test'
+  ...
+# Subtest: R136-V one version everywhere it appears
+ok 358 - R136-V one version everywhere it appears
+  ---
+  duration_ms: 0.891683
+  type: 'test'
+  ...
+# Subtest: R136-1 the setup card picks its gold button from the open steps
+ok 359 - R136-1 the setup card picks its gold button from the open steps
+  ---
+  duration_ms: 1.182282
+  type: 'test'
+  ...
+# Subtest: R136-2 no budget: the copy never sends you "home" and home has a button to the budget sheet
+ok 360 - R136-2 no budget: the copy never sends you "home" and home has a button to the budget sheet
+  ---
+  duration_ms: 0.274257
+  type: 'test'
+  ...
+# Subtest: R136-3 a new expense starts from the last one added
+ok 361 - R136-3 a new expense starts from the last one added
+  ---
+  duration_ms: 0.684751
+  type: 'test'
+  ...
+# Subtest: R136-4 the four section notes on lists are buttons that jump to their section
+ok 362 - R136-4 the four section notes on lists are buttons that jump to their section
+  ---
+  duration_ms: 0.265738
+  type: 'test'
+  ...
+# Subtest: R136-5 a missing photo shows a short label; the full sentence is in the tile name
+ok 363 - R136-5 a missing photo shows a short label; the full sentence is in the tile name
+  ---
+  duration_ms: 0.19278
+  type: 'test'
+  ...
+# Subtest: R136-6 route tags: one word, in Hebrew (no DONE / AHEAD / NOW drawn next to it)
+ok 364 - R136-6 route tags: one word, in Hebrew (no DONE / AHEAD / NOW drawn next to it)
+  ---
+  duration_ms: 0.429053
+  type: 'test'
+  ...
+# Subtest: R136-7 budget: one name for what is left, no "free after / free before planning" pair
+ok 365 - R136-7 budget: one name for what is left, no "free after / free before planning" pair
+  ---
+  duration_ms: 3.015759
+  type: 'test'
+  ...
+# Subtest: RF-1: wireDialog closes a sheet only when the tap lands outside the sheet box (not on its grab-handle strip)
+ok 366 - RF-1: wireDialog closes a sheet only when the tap lands outside the sheet box (not on its grab-handle strip)
+  ---
+  duration_ms: 0.908633
+  type: 'test'
+  ...
+# Subtest: RF-2: parseMoney reads a decimal comma (12,50) as agorot, not as 1,250 shekels
+ok 367 - RF-2: parseMoney reads a decimal comma (12,50) as agorot, not as 1,250 shekels
+  ---
+  duration_ms: 0.348604
+  type: 'test'
+  ...
+# Subtest: RF-2: parseMoney keeps thousands commas (groups of three) exactly as before
+ok 368 - RF-2: parseMoney keeps thousands commas (groups of three) exactly as before
+  ---
+  duration_ms: 0.145028
+  type: 'test'
+  ...
+# Subtest: RF-2: parseMoney refuses comma patterns that are neither (no silent guess)
+ok 369 - RF-2: parseMoney refuses comma patterns that are neither (no silent guess)
+  ---
+  duration_ms: 0.185172
+  type: 'test'
+  ...
+# Subtest: RF-2: money and luggage weights agree on the decimal comma
+ok 370 - RF-2: money and luggage weights agree on the decimal comma
+  ---
+  duration_ms: 0.257932
+  type: 'test'
+  ...
+# Subtest: RF-3: every selector built from a record id escapes it with CSS.escape
+ok 371 - RF-3: every selector built from a record id escapes it with CSS.escape
+  ---
+  duration_ms: 4.262149
+  type: 'test'
+  ...
+# Subtest: RF-4: a malformed address gets 400 and the local server keeps running
+ok 372 - RF-4: a malformed address gets 400 and the local server keeps running
+  ---
+  duration_ms: 200.610995
+  type: 'test'
+  ...
+# Subtest: RF-5: the local server never serves a file from a sibling folder that shares its name prefix
+ok 373 - RF-5: the local server never serves a file from a sibling folder that shares its name prefix
+  ---
+  duration_ms: 69.284561
+  type: 'test'
+  ...
+# Subtest: S51-1: normalize: trims, collapses spaces, ignores letter case
+ok 374 - S51-1: normalize: trims, collapses spaces, ignores letter case
+  ---
+  duration_ms: 0.678846
+  type: 'test'
+  ...
+# Subtest: S51-1: partial, case-insensitive match over any of the fields; empty query matches everything
+ok 375 - S51-1: partial, case-insensitive match over any of the fields; empty query matches everything
+  ---
+  duration_ms: 1.224933
+  type: 'test'
+  ...
+# Subtest: S51-1: no fuzzy matching: a typo does not match
+ok 376 - S51-1: no fuzzy matching: a typo does not match
+  ---
+  duration_ms: 0.084802
+  type: 'test'
+  ...
+# Subtest: S51-2: searchList keeps order, does not touch the input, and uses the fields the caller gives
+ok 377 - S51-2: searchList keeps order, does not touch the input, and uses the fields the caller gives
+  ---
+  duration_ms: 0.670998
+  type: 'test'
+  ...
+# Subtest: S51-3: the filtered sum is in whole agorot and only for the shown items
+ok 378 - S51-3: the filtered sum is in whole agorot and only for the shown items
+  ---
+  duration_ms: 0.16002
+  type: 'test'
+  ...
+# Subtest: S51-7: every data-slot in index.html is unique (a shared name once hid the filter bar behind the status bar)
+ok 379 - S51-7: every data-slot in index.html is unique (a shared name once hid the filter bar behind the status bar)
+  ---
+  duration_ms: 1.270037
+  type: 'test'
+  ...
+# Subtest: S137-V one version everywhere it appears (1.3.7 here; since 1.3.9 pinned by A139-9)
+ok 380 - S137-V one version everywhere it appears (1.3.7 here; since 1.3.9 pinned by A139-9)
+  ---
+  duration_ms: 0.874828
+  type: 'test'
+  ...
+# Subtest: S137-1 the invite link is the app's own address, without the screen, query or file name
+ok 381 - S137-1 the invite link is the app's own address, without the screen, query or file name
+  ---
+  duration_ms: 0.728132
+  type: 'test'
+  ...
+# Subtest: S137-2 the invite message: the app name, a short why, the link on its own line, and that the admin approves
+ok 382 - S137-2 the invite message: the app name, a short why, the link on its own line, and that the admin approves
+  ---
+  duration_ms: 0.261161
+  type: 'test'
+  ...
+# Subtest: S137-3 "שיתוף עם חבר" keeps its name and place; its window shares the app and has no email field
+ok 383 - S137-3 "שיתוף עם חבר" keeps its name and place; its window shares the app and has no email field
+  ---
+  duration_ms: 0.493287
+  type: 'test'
+  ...
+# Subtest: S137-4 the add-to-trip email form is in "חברי הטיול", unchanged: same field, hints, error slot and server call
+ok 384 - S137-4 the add-to-trip email form is in "חברי הטיול", unchanged: same field, hints, error slot and server call
+  ---
+  duration_ms: 0.410663
+  type: 'test'
+  ...
+# Subtest: S137-5 the share button shows for everyone (no account needed); add-to-trip stays owner only
+ok 385 - S137-5 the share button shows for everyone (no account needed); add-to-trip stays owner only
+  ---
+  duration_ms: 0.323302
+  type: 'test'
+  ...
+# Subtest: S137-6 WhatsApp preview: a light square share image (the same logo) with its size tags
+ok 386 - S137-6 WhatsApp preview: a light square share image (the same logo) with its size tags
+  ---
+  duration_ms: 0.213542
+  type: 'test'
+  ...
+# Subtest: soon screens carry no stage number in code
+ok 387 - soon screens carry no stage number in code
+  ---
+  duration_ms: 2.744713
+  type: 'test'
+  ...
+# Subtest: soon copy says "a future version", with no stage number, in both languages
+ok 388 - soon copy says "a future version", with no stage number, in both languages
+  ---
+  duration_ms: 6.734482
+  type: 'test'
+  ...
+# Subtest: no user-facing text names a stage, in both languages
+ok 389 - no user-facing text names a stage, in both languages
+  ---
+  duration_ms: 7.922132
+  type: 'test'
+  ...
+# Subtest: P-1: three statuses (want to visit, visited, loved) and a fixed list of categories
+ok 390 - P-1: three statuses (want to visit, visited, loved) and a fixed list of categories
+  ---
+  duration_ms: 1.296077
+  type: 'test'
+  ...
+# Subtest: P-2: coordinates are read from "lat, lng" exactly as typed (no rounding, nothing filled in)
+ok 391 - P-2: coordinates are read from "lat, lng" exactly as typed (no rounding, nothing filled in)
+  ---
+  duration_ms: 0.480378
+  type: 'test'
+  ...
+# Subtest: P-3: validation: name, category, status, coordinates, dates and the stop, as message keys
+ok 392 - P-3: validation: name, category, status, coordinates, dates and the stop, as message keys
+  ---
+  duration_ms: 0.704148
+  type: 'test'
+  ...
+# Subtest: P-4 (L2): every typed field is saved exactly; empty ones stay empty; nothing is completed for the user
+ok 393 - P-4 (L2): every typed field is saved exactly; empty ones stay empty; nothing is completed for the user
+  ---
+  duration_ms: 0.322154
+  type: 'test'
+  ...
+# Subtest: P-5 (L5): marking "visited" or "loved" never fills the visit date, and the planned day stays as it was
+ok 394 - P-5 (L5): marking "visited" or "loved" never fills the visit date, and the planned day stays as it was
+  ---
+  duration_ms: 0.308297
+  type: 'test'
+  ...
+# Subtest: P-6 (L1): edit keeps the id, the created time, linked photos and fields this version does not know
+ok 395 - P-6 (L1): edit keeps the id, the created time, linked photos and fields this version does not know
+  ---
+  duration_ms: 0.15269
+  type: 'test'
+  ...
+# Subtest: P-7 (L1): save adds or replaces by id; remove takes out only that one; broken entries are skipped, not deleted
+ok 396 - P-7 (L1): save adds or replaces by id; remove takes out only that one; broken entries are skipped, not deleted
+  ---
+  duration_ms: 0.235279
+  type: 'test'
+  ...
+# Subtest: P-8 (L4): search by text; filter by category, stop and status; "want" and "visited" views (loved counts as visited)
+ok 397 - P-8 (L4): search by text; filter by category, stop and status; "want" and "visited" views (loved counts as visited)
+  ---
+  duration_ms: 0.493474
+  type: 'test'
+  ...
+# Subtest: P-9 (L5): the planned day shows as "day N" of the trip and the stop of that date; no trip dates, no number
+ok 398 - P-9 (L5): the planned day shows as "day N" of the trip and the stop of that date; no trip dates, no number
+  ---
+  duration_ms: 0.485295
+  type: 'test'
+  ...
+# Subtest: P-10: the map link is built from the coordinates only; a place without coordinates has no link
+ok 399 - P-10: the map link is built from the coordinates only; a place without coordinates has no link
+  ---
+  duration_ms: 0.435254
+  type: 'test'
+  ...
+# Subtest: P-11 (rule 5): the maps address lives once, in config; no app file has it or any other outside address
+ok 400 - P-11 (rule 5): the maps address lives once, in config; no app file has it or any other outside address
+  ---
+  duration_ms: 3.862146
+  type: 'test'
+  ...
+# Subtest: P-12: the map opens only from a tap (window.open in the click handler); nothing loads a map in the background
+ok 401 - P-12: the map opens only from a tap (window.open in the click handler); nothing loads a map in the background
+  ---
+  duration_ms: 0.988721
+  type: 'test'
+  ...
+# Subtest: P-13 (L6): one reading per tap, with a time limit; coordinates as 6-decimal text and the accuracy in metres
+ok 402 - P-13 (L6): one reading per tap, with a time limit; coordinates as 6-decimal text and the accuracy in metres
+  ---
+  duration_ms: 0.250291
+  type: 'test'
+  ...
+# Subtest: P-14 (L6): denied, no signal (airplane mode), timeout and no support each give their own calm message key
+ok 403 - P-14 (L6): denied, no signal (airplane mode), timeout and no support each give their own calm message key
+  ---
+  duration_ms: 0.211308
+  type: 'test'
+  ...
+# Subtest: P-15 (L6): the permission state is read when the browser can tell; otherwise "unknown" (never asks by itself)
+ok 404 - P-15 (L6): the permission state is read when the browser can tell; otherwise "unknown" (never asks by itself)
+  ---
+  duration_ms: 0.284428
+  type: 'test'
+  ...
+# Subtest: P-16 (L6): no tracking anywhere: no watchPosition, and only core/geo.js asks for the position
+ok 405 - P-16 (L6): no tracking anywhere: no watchPosition, and only core/geo.js asks for the position
+  ---
+  duration_ms: 2.516431
+  type: 'test'
+  ...
+# Subtest: P-17 (L11): schema 7 adds an empty places list to every trip; nothing else changes
+ok 406 - P-17 (L11): schema 7 adds an empty places list to every trip; nothing else changes
+  ---
+  duration_ms: 1.450534
+  type: 'test'
+  ...
+# Subtest: P-18 (L11): validateState needs places to be a list
+ok 407 - P-18 (L11): validateState needs places to be a list
+  ---
+  duration_ms: 0.11686
+  type: 'test'
+  ...
+# Subtest: P-19 (L11): places go into the backup and come back exactly; a v6 backup imports with an empty list
+ok 408 - P-19 (L11): places go into the backup and come back exactly; a v6 backup imports with an empty list
+  ---
+  duration_ms: 0.557416
+  type: 'test'
+  ...
+# Subtest: P-20 (L11): storage moves saved v6 data to v7 and keeps the exact old text once (same key tisa:v1)
+ok 409 - P-20 (L11): storage moves saved v6 data to v7 and keeps the exact old text once (same key tisa:v1)
+  ---
+  duration_ms: 0.388851
+  type: 'test'
+  ...
+# Subtest: P-21: the places screen has its own address, panel, class names and data attributes (rule 14), and is cached offline
+ok 410 - P-21: the places screen has its own address, panel, class names and data attributes (rule 14), and is cached offline
+  ---
+  duration_ms: 1.067359
+  type: 'test'
+  ...
+# Subtest: P-22: version 0.9.0 or later in package.json, config and sw.js
+ok 411 - P-22: version 0.9.0 or later in package.json, config and sw.js
+  ---
+  duration_ms: 0.189213
+  type: 'test'
+  ...
+# Subtest: S-1 (L8): the share text has only the fields the user chose, in a fixed order; the note is off by default
+ok 412 - S-1 (L8): the share text has only the fields the user chose, in a fixed order; the note is off by default
+  ---
+  duration_ms: 2.664908
+  type: 'test'
+  ...
+# Subtest: S-2 (L8): a chosen field that is empty adds nothing; no coordinates means no map line; nothing invented
+ok 413 - S-2 (L8): a chosen field that is empty adds nothing; no coordinates means no map line; nothing invented
+  ---
+  duration_ms: 1.037274
+  type: 'test'
+  ...
+# Subtest: S-3: sharing my current location: a one-time reading, coordinates and map link only
+ok 414 - S-3: sharing my current location: a one-time reading, coordinates and map link only
+  ---
+  duration_ms: 0.225999
+  type: 'test'
+  ...
+# Subtest: S-4 (L8, L9): share sheet first, then copy; no direct WhatsApp link and no new outside address
+ok 415 - S-4 (L8, L9): share sheet first, then copy; no direct WhatsApp link and no new outside address
+  ---
+  duration_ms: 0.648727
+  type: 'test'
+  ...
+# Subtest: S-5 (L10): export: a "tisa-places" file with the place details only (no personal dates, status or photos)
+ok 416 - S-5 (L10): export: a "tisa-places" file with the place details only (no personal dates, status or photos)
+  ---
+  duration_ms: 15.245251
+  type: 'test'
+  ...
+# Subtest: S-6 (L10): parse: bad files are refused with a code; bad entries are skipped and counted, never fixed up
+ok 417 - S-6 (L10): parse: bad files are refused with a code; bad entries are skipped and counted, never fixed up
+  ---
+  duration_ms: 1.54977
+  type: 'test'
+  ...
+# Subtest: S-7 (L10): import adds only new places, as "want to visit", without dates; nothing existing is changed
+ok 418 - S-7 (L10): import adds only new places, as "want to visit", without dates; nothing existing is changed
+  ---
+  duration_ms: 0.687859
+  type: 'test'
+  ...
+# Subtest: S-8 (L10): importing the same file twice adds nothing the second time; same name and place counts as the same
+ok 419 - S-8 (L10): importing the same file twice adds nothing the second time; same name and place counts as the same
+  ---
+  duration_ms: 0.438193
+  type: 'test'
+  ...
+# Subtest: S-9 (L10): an incoming id I already have is the same place, even if I renamed it since: skipped, never overwritten
+ok 420 - S-9 (L10): an incoming id I already have is the same place, even if I renamed it since: skipped, never overwritten
+  ---
+  duration_ms: 1.068442
+  type: 'test'
+  ...
+# Subtest: S-10 (L7): a photo linked to a place joins the slideshow; starred photos stay as they are
+ok 421 - S-10 (L7): a photo linked to a place joins the slideshow; starred photos stay as they are
+  ---
+  duration_ms: 0.763443
+  type: 'test'
+  ...
+# Subtest: S-11 (L7): at most 12 in all: starred photos first, then place photos, shown in trip order
+ok 422 - S-11 (L7): at most 12 in all: starred photos first, then place photos, shown in trip order
+  ---
+  duration_ms: 0.401978
+  type: 'test'
+  ...
+# Subtest: S-12 (L7): linking does not touch the 12-star limit; a link to a deleted photo is skipped, not shown
+ok 423 - S-12 (L7): linking does not touch the 12-star limit; a link to a deleted photo is skipped, not shown
+  ---
+  duration_ms: 0.265676
+  type: 'test'
+  ...
+# Subtest: S-13 (L7): the slide shows the place name: the first place that links the photo, or none
+ok 424 - S-13 (L7): the slide shows the place name: the first place that links the photo, or none
+  ---
+  duration_ms: 0.164033
+  type: 'test'
+  ...
+# Subtest: S-14 (L7): a place keeps photo ids only (no copy of the image); the dialog can link and unlink
+ok 425 - S-14 (L7): a place keeps photo ids only (no copy of the image); the dialog can link and unlink
+  ---
+  duration_ms: 0.147347
+  type: 'test'
+  ...
+# Subtest: S-15: version 0.9.1 or later; the new file is cached offline
+ok 426 - S-15: version 0.9.1 or later; the new file is cached offline
+  ---
+  duration_ms: 0.198967
+  type: 'test'
+  ...
+# Subtest: I-1: exactly four statuses: verified from an official source, provided by the user, not verified yet, not shown
+ok 427 - I-1: exactly four statuses: verified from an official source, provided by the user, not verified yet, not shown
+  ---
+  duration_ms: 1.225865
+  type: 'test'
+  ...
+# Subtest: I-2: the Thailand info file passes every rule (source, check date not in the future, known status)
+ok 428 - I-2: the Thailand info file passes every rule (source, check date not in the future, known status)
+  ---
+  duration_ms: 2.618565
+  type: 'test'
+  ...
+# Subtest: I-3: verified without a source, without a date or with a future date is refused; so is an unknown status
+ok 429 - I-3: verified without a source, without a date or with a future date is refused; so is an unknown status
+  ---
+  duration_ms: 0.44576
+  type: 'test'
+  ...
+# Subtest: I-4: Thai script only in a verified field (no made-up Thai names, addresses or sentences)
+ok 430 - I-4: Thai script only in a verified field (no made-up Thai names, addresses or sentences)
+  ---
+  duration_ms: 0.299346
+  type: 'test'
+  ...
+# Subtest: I-5: the five emergency numbers, each verified with a source and a date; tourist police is 1155, not 1151
+ok 431 - I-5: the five emergency numbers, each verified with a source and a date; tourist police is 1155, not 1151
+  ---
+  duration_ms: 0.503399
+  type: 'test'
+  ...
+# Subtest: I-6: the emergency button shows verified numbers only
+ok 432 - I-6: the emergency button shows verified numbers only
+  ---
+  duration_ms: 0.218137
+  type: 'test'
+  ...
+# Subtest: I-7: a call link only for a phone with a value that is verified or provided by the user
+ok 433 - I-7: a call link only for a phone with a value that is verified or provided by the user
+  ---
+  duration_ms: 0.136395
+  type: 'test'
+  ...
+# Subtest: I-8: a map link only from a verified address (or verified Thai address); none from an address the user gave
+ok 434 - I-8: a map link only from a verified address (or verified Thai address); none from an address the user gave
+  ---
+  duration_ms: 0.162194
+  type: 'test'
+  ...
+# Subtest: I-9: Chabad Bangkok: the address on the official page, with the link and the check date
+ok 435 - I-9: Chabad Bangkok: the address on the official page, with the link and the check date
+  ---
+  duration_ms: 0.288987
+  type: 'test'
+  ...
+# Subtest: I-10: the embassy: no emergency mobile unless verified on an official site; nothing marked verified without a source
+ok 436 - I-10: the embassy: no emergency mobile unless verified on an official site; nothing marked verified without a source
+  ---
+  duration_ms: 0.261884
+  type: 'test'
+  ...
+# Subtest: I-11: hospitals are a draft until the route is final; Bangkok and Samui high, Chiang Mai low, no Hua Hin
+ok 437 - I-11: hospitals are a draft until the route is final; Bangkok and Samui high, Chiang Mai low, no Hua Hin
+  ---
+  duration_ms: 0.221804
+  type: 'test'
+  ...
+# Subtest: I-12: no travel insurance yet: insurance, pre-approval and payment stay "not verified" for every hospital
+ok 438 - I-12: no travel insurance yet: insurance, pre-approval and payment stay "not verified" for every hospital
+  ---
+  duration_ms: 0.114969
+  type: 'test'
+  ...
+# Subtest: I-13: emergency room hours and English service are shown as verified only with a source
+ok 439 - I-13: emergency room hours and English service are shown as verified only with a source
+  ---
+  duration_ms: 0.170734
+  type: 'test'
+  ...
+# Subtest: I-14: Thai phrases and conduct rules: not shown unless every item has a source
+ok 440 - I-14: Thai phrases and conduct rules: not shown unless every item has a source
+  ---
+  duration_ms: 0.123293
+  type: 'test'
+  ...
+# Subtest: I-15: hidden items are never shown; everything else is
+ok 441 - I-15: hidden items are never shown; everything else is
+  ---
+  duration_ms: 0.055256
+  type: 'test'
+  ...
+# Subtest: I-16: notes: trimmed, capped, empty removes; only text is kept
+ok 442 - I-16: notes: trimmed, capped, empty removes; only text is kept
+  ---
+  duration_ms: 0.354592
+  type: 'test'
+  ...
+# Subtest: I-17: notes live in trip.info and come back from a backup unchanged
+ok 443 - I-17: notes live in trip.info and come back from a backup unchanged
+  ---
+  duration_ms: 0.795237
+  type: 'test'
+  ...
+# Subtest: I-18: offline: the info file, the screen and its logic are in the service worker cache
+ok 444 - I-18: offline: the info file, the screen and its logic are in the service worker cache
+  ---
+  duration_ms: 0.238045
+  type: 'test'
+  ...
+# Subtest: I-19: the info screen is built (not "soon"); home has an emergency button and an info tile
+ok 445 - I-19: the info screen is built (not "soon"); home has an emergency button and an info tile
+  ---
+  duration_ms: 1.341459
+  type: 'test'
+  ...
+# Subtest: I-20: the checklist note on emergency numbers follows the verified data and points to the info screen
+ok 446 - I-20: the checklist note on emergency numbers follows the verified data and points to the info screen
+  ---
+  duration_ms: 0.169919
+  type: 'test'
+  ...
+# Subtest: I-21: every info text key used by the screen exists in Hebrew and English
+ok 447 - I-21: every info text key used by the screen exists in Hebrew and English
+  ---
+  duration_ms: 3.16176
+  type: 'test'
+  ...
+# Subtest: B-1 the rules file: 7 activities, a 7-day clothes cap, every rule well formed, names in he and en
+ok 448 - B-1 the rules file: 7 activities, a 7-day clothes cap, every rule well formed, names in he and en
+  ---
+  duration_ms: 1.67465
+  type: 'test'
+  ...
+# Subtest: B-2 the motorbike licence is a "to check" item: Thailand's legal requirements are not stated as fact (owner, 2026-11-22)
+ok 449 - B-2 the motorbike licence is a "to check" item: Thailand's legal requirements are not stated as fact (owner, 2026-11-22)
+  ---
+  duration_ms: 0.467556
+  type: 'test'
+  ...
+# Subtest: B-3 destination kind by name only (owner: names for now): city, island, beach; unknown names are not classified
+ok 450 - B-3 destination kind by name only (owner: names for now): city, island, beach; unknown names are not classified
+  ---
+  duration_ms: 0.669032
+  type: 'test'
+  ...
+# Subtest: B-4 (S12-3) the number of days changes the suggestions and the quantities (cap 7, laundry on the way)
+ok 451 - B-4 (S12-3) the number of days changes the suggestions and the quantities (cap 7, laundry on the way)
+  ---
+  duration_ms: 2.171217
+  type: 'test'
+  ...
+# Subtest: B-5 (S12-3) the destinations change the suggestions: an island brings swimwear and a hat; an unclassified stop brings nothing
+ok 452 - B-5 (S12-3) the destinations change the suggestions: an island brings swimwear and a hat; an unclassified stop brings nothing
+  ---
+  duration_ms: 0.433724
+  type: 'test'
+  ...
+# Subtest: B-6 (S12-3) the activities change the suggestions; the same item from two rules shows once, at the higher level
+ok 453 - B-6 (S12-3) the activities change the suggestions; the same item from two rules shows once, at the higher level
+  ---
+  duration_ms: 0.363462
+  type: 'test'
+  ...
+# Subtest: B-7 (S12-4) no suggestion for an item already in the checklist (by name, by built-in key) or in a bag
+ok 454 - B-7 (S12-4) no suggestion for an item already in the checklist (by name, by built-in key) or in a bag
+  ---
+  duration_ms: 1.086573
+  type: 'test'
+  ...
+# Subtest: B-8 (S12-4) accepting a suggestion adds one normal item; a second tap adds nothing; nothing else changes
+ok 455 - B-8 (S12-4) accepting a suggestion adds one normal item; a second tap adds nothing; nothing else changes
+  ---
+  duration_ms: 1.380032
+  type: 'test'
+  ...
+# Subtest: B-9 "add all the musts" adds each missing must once; a second time adds nothing; "avoid" is never added
+ok 456 - B-9 "add all the musts" adds each missing must once; a second time adds nothing; "avoid" is never added
+  ---
+  duration_ms: 2.668439
+  type: 'test'
+  ...
+# Subtest: B-10 the suggestions never change the trip (no item added, edited or removed on its own)
+ok 457 - B-10 the suggestions never change the trip (no item added, edited or removed on its own)
+  ---
+  duration_ms: 0.792904
+  type: 'test'
+  ...
+# Subtest: B-11 activities: only known ids, once each, in the file's order; saved on the trip without touching anything else
+ok 458 - B-11 activities: only known ids, once each, in the file's order; saved on the trip without touching anything else
+  ---
+  duration_ms: 0.337874
+  type: 'test'
+  ...
+# Subtest: B-12 weather later: an extension point that takes a forecast; today it gets null and changes nothing
+ok 459 - B-12 weather later: an extension point that takes a forecast; today it gets null and changes nothing
+  ---
+  duration_ms: 0.34958
+  type: 'test'
+  ...
+# Subtest: B-13 (S12-5) migration 7 -> 8 adds an empty smartBag; checklist, bags, places and everything else stay exactly
+ok 460 - B-13 (S12-5) migration 7 -> 8 adds an empty smartBag; checklist, bags, places and everything else stay exactly
+  ---
+  duration_ms: 1.082208
+  type: 'test'
+  ...
+# Subtest: B-14 (S12-6) activities and "packed" ticks on added items are in the backup and come back on restore
+ok 461 - B-14 (S12-6) activities and "packed" ticks on added items are in the backup and come back on restore
+  ---
+  duration_ms: 0.748373
+  type: 'test'
+  ...
+# Subtest: B-15 texts: every screen key in he and en; the screen, the data and the core are precached for offline
+ok 462 - B-15 texts: every screen key in he and en; the screen, the data and the core are precached for offline
+  ---
+  duration_ms: 0.334674
+  type: 'test'
+  ...
+# Subtest: T-1 exactly the 15 approved places, in the approved order
+ok 463 - T-1 exactly the 15 approved places, in the approved order
+  ---
+  duration_ms: 1.846191
+  type: 'test'
+  ...
+# Subtest: T-2 (S12-2) every tip has a name and a text in he and en; the text is at most 2 short sentences
+ok 464 - T-2 (S12-2) every tip has a name and a text in he and en; the text is at most 2 short sentences
+  ---
+  duration_ms: 0.586649
+  type: 'test'
+  ...
+# Subtest: T-3 (S12-2) every tip used in the page or the screens is a known key, and every key is used
+ok 465 - T-3 (S12-2) every tip used in the page or the screens is a known key, and every key is used
+  ---
+  duration_ms: 0.78237
+  type: 'test'
+  ...
+# Subtest: T-4 one shared explanation dialog, with a close button and its title and text wired for screen readers
+ok 466 - T-4 one shared explanation dialog, with a close button and its title and text wired for screen readers
+  ---
+  duration_ms: 0.420463
+  type: 'test'
+  ...
+# Subtest: T-5 no static info button sits inside an element whose text the translator replaces (it would be wiped)
+ok 467 - T-5 no static info button sits inside an element whose text the translator replaces (it would be wiped)
+  ---
+  duration_ms: 2.891239
+  type: 'test'
+  ...
+# Subtest: T-6 the info icon is a local symbol; the component makes no network call (S12-7)
+ok 468 - T-6 the info icon is a local symbol; the component makes no network call (S12-7)
+  ---
+  duration_ms: 0.24499
+  type: 'test'
+  ...
+# Subtest: T-7 the info button styles use design tokens only (no raw colours)
+ok 469 - T-7 the info button styles use design tokens only (no raw colours)
+  ---
+  duration_ms: 0.547244
+  type: 'test'
+  ...
+# Subtest: NB-1 a new trip has no budget of its own: the template category names at 0, emergency 0, not the template, not an estimate
+ok 470 - NB-1 a new trip has no budget of its own: the template category names at 0, emergency 0, not the template, not an estimate
+  ---
+  duration_ms: 2.534394
+  type: 'test'
+  ...
+# Subtest: NB-2 a new trip does not get the "switch to the template" card (it is for older trips); the template stays a manual choice
+ok 471 - NB-2 a new trip does not get the "switch to the template" card (it is for older trips); the template stays a manual choice
+  ---
+  duration_ms: 0.311266
+  type: 'test'
+  ...
+# Subtest: NB-3 a new trip starts with no preset dates and no route, and the built-in checklist
+ok 472 - NB-3 a new trip starts with no preset dates and no route, and the built-in checklist
+  ---
+  duration_ms: 0.183828
+  type: 'test'
+  ...
+# Subtest: NB-4 a trip with dates, stops or a budget of its own is left exactly as it is
+ok 473 - NB-4 a trip with dates, stops or a budget of its own is left exactly as it is
+  ---
+  duration_ms: 0.42683
+  type: 'test'
+  ...
+# Subtest: NB-5 a trip with dates but no stops gets the route for its own dates, not the default dates
+ok 474 - NB-5 a trip with dates but no stops gets the route for its own dates, not the default dates
+  ---
+  duration_ms: 1.000563
+  type: 'test'
+  ...
+# Subtest: NB-6 a budget entered at home counts while the categories are all 0
+ok 475 - NB-6 a budget entered at home counts while the categories are all 0
+  ---
+  duration_ms: 0.290748
+  type: 'test'
+  ...
+# Subtest: FR-1 template budget, no flight expense yet: free 15,000 and free before planning 15,000 (5,000 set aside)
+ok 476 - FR-1 template budget, no flight expense yet: free 15,000 and free before planning 15,000 (5,000 set aside)
+  ---
+  duration_ms: 0.159663
+  type: 'test'
+  ...
+# Subtest: FR-2 a 5,000 flight (planned, committed or paid) is taken once, never twice
+ok 477 - FR-2 a 5,000 flight (planned, committed or paid) is taken once, never twice
+  ---
+  duration_ms: 0.293099
+  type: 'test'
+  ...
+# Subtest: FR-3 a flight above the plan takes the real cost (5,600: free 14,400); below it, the rest stays set aside (4,200: free 15,000)
+ok 478 - FR-3 a flight above the plan takes the real cost (5,600: free 14,400); below it, the rest stays set aside (4,200: free 15,000)
+  ---
+  duration_ms: 0.360631
+  type: 'test'
+  ...
+# Subtest: FR-4 paid + planned + committed + set aside + free = the running budget, exactly
+ok 479 - FR-4 paid + planned + committed + set aside + free = the running budget, exactly
+  ---
+  duration_ms: 0.312245
+  type: 'test'
+  ...
+# Subtest: FR-5 "free today" follows the new free: 15,000 over 32 days is 468 a day, not 625
+ok 480 - FR-5 "free today" follows the new free: 15,000 over 32 days is 468 a day, not 625
+  ---
+  duration_ms: 0.850079
+  type: 'test'
+  ...
+# Subtest: FR-6 no flight category, or only a total entered at home: nothing is set aside (as before)
+ok 481 - FR-6 no flight category, or only a total entered at home: nothing is set aside (as before)
+  ---
+  duration_ms: 0.180382
+  type: 'test'
+  ...
+# Subtest: FR-7 the emergency fund stays apart: a flight paid from emergency does not cover the flight plan
+ok 482 - FR-7 the emergency fund stays apart: a flight paid from emergency does not cover the flight plan
+  ---
+  duration_ms: 0.09496
+  type: 'test'
+  ...
+# Subtest: PR-1 (S13-4) settings has a "privacy" fold: a summary with a heading, and every line is a text key in he and en
+ok 483 - PR-1 (S13-4) settings has a "privacy" fold: a summary with a heading, and every line is a text key in he and en
+  ---
+  duration_ms: 1.100638
+  type: 'test'
+  ...
+# Subtest: PR-2 (S13-4) the privacy text says what 1.0.0 does, and what not to keep in it
+ok 484 - PR-2 (S13-4) the privacy text says what 1.0.0 does, and what not to keep in it
+  ---
+  duration_ms: 0.686908
+  type: 'test'
+  ...
+# Subtest: PR-3 (S13-4) the text names every network part there is: the only outside address in the app is the Maps link in config
+ok 485 - PR-3 (S13-4) the text names every network part there is: the only outside address in the app is the Maps link in config
+  ---
+  duration_ms: 8.274912
+  type: 'test'
+  ...
+# Subtest: PR-4 settings has a short "terms of use" fold next to privacy, for personal use between friends
+ok 486 - PR-4 settings has a short "terms of use" fold next to privacy, for personal use between friends
+  ---
+  duration_ms: 0.343961
+  type: 'test'
+  ...
+# Subtest: PR-5 no feedback button: feedback goes to the WhatsApp group
+ok 487 - PR-5 no feedback button: feedback goes to the WhatsApp group
+  ---
+  duration_ms: 0.411855
+  type: 'test'
+  ...
+# Subtest: S13-2 the backup reminder: 7 days from the last backup (or from install), not one minute before
+ok 488 - S13-2 the backup reminder: 7 days from the last backup (or from install), not one minute before
+  ---
+  duration_ms: 0.244579
+  type: 'test'
+  ...
+# Subtest: S13-3 one version everywhere it is set, and settings reads it from config
+ok 489 - S13-3 one version everywhere it is set, and settings reads it from config
+  ---
+  duration_ms: 0.343043
+  type: 'test'
+  ...
+# Subtest: S13-3 1.0.0 or a later 1.x in every place the version is set (the release of stage 13; 1.0.1 after it)
+ok 490 - S13-3 1.0.0 or a later 1.x in every place the version is set (the release of stage 13; 1.0.1 after it)
+  ---
+  duration_ms: 0.212559
+  type: 'test'
+  ...
+# Subtest: R-22 (rule 22) browser scripts from stage 13 on use the shared sample data (scripts/qa/lib/), not a copy of their own
+ok 491 - R-22 (rule 22) browser scripts from stage 13 on use the shared sample data (scripts/qa/lib/), not a copy of their own
+  ---
+  duration_ms: 2.305157
+  type: 'test'
+  ...
+# Subtest: DL1: the owner deletes a trip: the trip, all its records and members go; the other trip and the phone stay as they were
+ok 492 - DL1: the owner deletes a trip: the trip, all its records and members go; the other trip and the phone stay as they were
+  ---
+  duration_ms: 18.89297
+  type: 'test'
+  ...
+# Subtest: DL2: deleting again after a lost answer is safe: "missing" counts as done
+ok 493 - DL2: deleting again after a lost answer is safe: "missing" counts as done
+  ---
+  duration_ms: 5.925976
+  type: 'test'
+  ...
+# Subtest: DL3: a member cannot delete the trip: the app refuses without calling, and the server refuses too
+ok 494 - DL3: a member cannot delete the trip: the app refuses without calling, and the server refuses too
+  ---
+  duration_ms: 6.436639
+  type: 'test'
+  ...
+# Subtest: DL4: a pending, a blocked and a signed-out user cannot delete; a stranger cannot delete someone else's trip
+ok 495 - DL4: a pending, a blocked and a signed-out user cannot delete; a stranger cannot delete someone else's trip
+  ---
+  duration_ms: 2.659835
+  type: 'test'
+  ...
+# Subtest: DL5: no network or a server error: nothing is deleted, the error kind is kept, the phone stays linked
+ok 496 - DL5: no network or a server error: nothing is deleted, the error kind is kept, the phone stays linked
+  ---
+  duration_ms: 10.067064
+  type: 'test'
+  ...
+# Subtest: DL6: the owner's other phone keeps its copy, unlinked, with a "deleted" notice; a friend's phone keeps its copy too
+ok 497 - DL6: the owner's other phone keeps its copy, unlinked, with a "deleted" notice; a friend's phone keeps its copy too
+  ---
+  duration_ms: 12.316799
+  type: 'test'
+  ...
+# Subtest: MG1: success = the trip is created first, then its records go up; only then it is linked, and nothing on the phone changes
+ok 498 - MG1: success = the trip is created first, then its records go up; only then it is linked, and nothing on the phone changes
+  ---
+  duration_ms: 14.202609
+  type: 'test'
+  ...
+# Subtest: MG2: no network when creating: a visible failure (stage create, offline), not linked, nothing sent; a retry then works
+ok 499 - MG2: no network when creating: a visible failure (stage create, offline), not linked, nothing sent; a retry then works
+  ---
+  duration_ms: 3.549471
+  type: 'test'
+  ...
+# Subtest: MG3: the trip already exists in my account (an earlier attempt): no second trip, the records go up, it is linked
+ok 500 - MG3: the trip already exists in my account (an earlier attempt): no second trip, the records go up, it is linked
+  ---
+  duration_ms: 1.006483
+  type: 'test'
+  ...
+# Subtest: MG4: the id belongs to someone else (taken): nothing is linked or sent, and the failure says so
+ok 501 - MG4: the id belongs to someone else (taken): nothing is linked or sent, and the failure says so
+  ---
+  duration_ms: 0.582674
+  type: 'test'
+  ...
+# Subtest: MG5: sending the records fails: no success, not linked, the phone keeps everything; a retry finishes with no duplicate
+ok 502 - MG5: sending the records fails: no success, not linked, the phone keeps everything; a retry finishes with no duplicate
+  ---
+  duration_ms: 9.562542
+  type: 'test'
+  ...
+# Subtest: MG6: records half sent, then edited on the phone, then a retry: the phone's newer version wins in the cloud and on the phone
+ok 503 - MG6: records half sent, then edited on the phone, then a retry: the phone's newer version wins in the cloud and on the phone
+  ---
+  duration_ms: 2.388942
+  type: 'test'
+  ...
+# Subtest: MG7: a double tap runs one move: one create_trip call, one trip
+ok 504 - MG7: a double tap runs one move: one create_trip call, one trip
+  ---
+  duration_ms: 5.806429
+  type: 'test'
+  ...
+# Subtest: MG8: a pending (not approved) user: denied, nothing linked, the failure is kept for the screen
+ok 505 - MG8: a pending (not approved) user: denied, nothing linked, the failure is kept for the screen
+  ---
+  duration_ms: 0.646778
+  type: 'test'
+  ...
+# Subtest: MG9 (M1): records reached the server but the answer was lost, the user deletes one, the retry: it does not come back, on the phone or in the cloud
+ok 506 - MG9 (M1): records reached the server but the answer was lost, the user deletes one, the retry: it does not come back, on the phone or in the cloud
+  ---
+  duration_ms: 13.745845
+  type: 'test'
+  ...
+# Subtest: MG10 (M1): the delete survives a second failed try (offline when creating) and a new backup before the retry
+ok 507 - MG10 (M1): the delete survives a second failed try (offline when creating) and a new backup before the retry
+  ---
+  duration_ms: 1.743252
+  type: 'test'
+  ...
+# Subtest: MG11 (M1): the delete is limited to what this phone sent: a record it never had is still taken from the cloud, and an untouched one stays
+ok 508 - MG11 (M1): the delete is limited to what this phone sent: a record it never had is still taken from the cloud, and an untouched one stays
+  ---
+  duration_ms: 2.939505
+  type: 'test'
+  ...
+# Subtest: MG12 (M1): after the move, normal sync of edits and deletes still works
+ok 509 - MG12 (M1): after the move, normal sync of edits and deletes still works
+  ---
+  duration_ms: 4.927585
+  type: 'test'
+  ...
+# Subtest: MG13 (M2): a stale copy of a trip already in the account: the newer edit and the delete stay, in the cloud and on the other phone
+ok 510 - MG13 (M2): a stale copy of a trip already in the account: the newer edit and the delete stay, in the cloud and on the other phone
+  ---
+  duration_ms: 7.415078
+  type: 'test'
+  ...
+# Subtest: MG14 (M2): the same move keeps the account's trip header (dates), and phone B's older header is kept as a copy
+ok 511 - MG14 (M2): the same move keeps the account's trip header (dates), and phone B's older header is kept as a copy
+  ---
+  duration_ms: 2.676712
+  type: 'test'
+  ...
+# Subtest: MG15 (M2): that move fails half way, then a retry: the stale copy still does not overwrite the account
+ok 512 - MG15 (M2): that move fails half way, then a retry: the stale copy still does not overwrite the account
+  ---
+  duration_ms: 4.471694
+  type: 'test'
+  ...
+# Subtest: MG16 (M2): this phone created the trip, the records failed, a new backup and an edit, then a retry: the phone still wins
+ok 513 - MG16 (M2): this phone created the trip, the records failed, a new backup and an edit, then a retry: the phone still wins
+  ---
+  duration_ms: 3.033882
+  type: 'test'
+  ...
+# Subtest: MG17 (M2): the account does not list the trip after "exists": nothing is sent, the phone header is not replaced, not linked
+ok 514 - MG17 (M2): the account does not list the trip after "exists": nothing is sent, the phone header is not replaced, not linked
+  ---
+  duration_ms: 0.594908
+  type: 'test'
+  ...
+# Subtest: MG18 (M2): a move left unfinished by 1.1.2 (sent records, no flag) is still finished the 1.1.2 way after the update: the phone wins
+ok 515 - MG18 (M2): a move left unfinished by 1.1.2 (sent records, no flag) is still finished the 1.1.2 way after the update: the phone wins
+  ---
+  duration_ms: 1.055925
+  type: 'test'
+  ...
+# Subtest: MG19 (B): trip 1 half sent, then a backup of trip 2, then a delete in trip 1 and its retry: the delete stays, in the cloud and on the phone
+ok 516 - MG19 (B): trip 1 half sent, then a backup of trip 2, then a delete in trip 1 and its retry: the delete stays, in the cloud and on the phone
+  ---
+  duration_ms: 1.533658
+  type: 'test'
+  ...
+# Subtest: MG20 (B): the same, when trip 2 is fully moved in between: trip 1's delete still stays, and trip 2 is untouched
+ok 517 - MG20 (B): the same, when trip 2 is fully moved in between: trip 1's delete still stays, and trip 2 is untouched
+  ---
+  duration_ms: 1.399236
+  type: 'test'
+  ...
+# Subtest: MG21 (B): trip 1 was created by this phone and half sent; trip 2 starts and fails; an edit in trip 1 and its retry: the phone still wins
+ok 518 - MG21 (B): trip 1 was created by this phone and half sent; trip 2 starts and fails; an edit in trip 1 and its retry: the phone still wins
+  ---
+  duration_ms: 1.106828
+  type: 'test'
+  ...
+# Subtest: MG22 (B): a state left by 1.1.2 (progress inside sync.migration) survives a backup of another trip
+ok 519 - MG22 (B): a state left by 1.1.2 (progress inside sync.migration) survives a backup of another trip
+  ---
+  duration_ms: 1.554818
+  type: 'test'
+  ...
+# Subtest: MG23 (B): the move cannot start (library not loaded) for trip 2: trip 1's progress is not copied onto trip 2 and not lost
+ok 520 - MG23 (B): the move cannot start (library not loaded) for trip 2: trip 1's progress is not copied onto trip 2 and not lost
+  ---
+  duration_ms: 0.662939
+  type: 'test'
+  ...
+# Subtest: MG24 (B): deleting a trip from the account drops its move progress only; a later move of it starts clean
+ok 521 - MG24 (B): deleting a trip from the account drops its move progress only; a later move of it starts clean
+  ---
+  duration_ms: 1.443483
+  type: 'test'
+  ...
+# Subtest: S14-8a: no server secret in any file of the repository (service_role key, sb_secret_ key, database password)
+ok 522 - S14-8a: no server secret in any file of the repository (service_role key, sb_secret_ key, database password)
+  ---
+  duration_ms: 211.624082
+  type: 'test'
+  ...
+# Subtest: S14-8b: no server secret was ever committed (git history)
+ok 523 - S14-8b: no server secret was ever committed (git history)
+  ---
+  duration_ms: 7284.079144
+  type: 'test'
+  ...
+# Subtest: S14-8c: the app code never names the server role or a secret key; only the public key may be in config
+ok 524 - S14-8c: the app code never names the server role or a secret key; only the public key may be in config
+  ---
+  duration_ms: 7.083968
+  type: 'test'
+  ...
+# Subtest: CSP: one policy, only this site plus Supabase for data, no inline or eval scripts
+ok 525 - CSP: one policy, only this site plus Supabase for data, no inline or eval scripts
+  ---
+  duration_ms: 1.172579
+  type: 'test'
+  ...
+# Subtest: SW: requests to Supabase (another origin) are never handled or cached; only the app files are cached
+ok 526 - SW: requests to Supabase (another origin) are never handled or cached; only the app files are cached
+  ---
+  duration_ms: 0.307145
+  type: 'test'
+  ...
+# Subtest: V5 (stage 14): the library loads only when needed, only from this site, with the pinned hash
+ok 527 - V5 (stage 14): the library loads only when needed, only from this site, with the pinned hash
+  ---
+  duration_ms: 4.015663
+  type: 'test'
+  ...
+# Subtest: S14-7: admin calls live only in admin-view.js, which is loaded only by import() for an approved admin
+ok 528 - S14-7: admin calls live only in admin-view.js, which is loaded only by import() for an approved admin
+  ---
+  duration_ms: 5.669663
+  type: 'test'
+  ...
+# Subtest: MIG: every table has RLS on and nothing for anon; definer functions pin search_path; no role change function
+ok 529 - MIG: every table has RLS on and nothing for anon; definer functions pin search_path; no role change function
+  ---
+  duration_ms: 0.952618
+  type: 'test'
+  ...
+# Subtest: MIG-2: 0002 hardening keeps the policy helpers out of the API schema; definer functions everywhere pin search_path
+ok 530 - MIG-2: 0002 hardening keeps the policy helpers out of the API schema; definer functions everywhere pin search_path
+  ---
+  duration_ms: 0.828455
+  type: 'test'
+  ...
+# Subtest: PRIV-14: the privacy text says what 1.1.0 does with an account
+ok 531 - PRIV-14: the privacy text says what 1.1.0 does with an account
+  ---
+  duration_ms: 4.174739
+  type: 'test'
+  ...
+# Subtest: VER-14: version 1.2.0 or later in package.json, config and the service worker (the final design)
+ok 532 - VER-14: version 1.2.0 or later in package.json, config and the service worker (the final design)
+  ---
+  duration_ms: 0.386906
+  type: 'test'
+  ...
+# Subtest: MIG-3: 0003 adds delete_trip only: owner and approved checked in the function, search_path pinned, no anon, no table delete
+ok 533 - MIG-3: 0003 adds delete_trip only: owner and approved checked in the function, search_path pinned, no anon, no table delete
+  ---
+  duration_ms: 0.477349
+  type: 'test'
+  ...
+# Subtest: M1: trip -> records -> trip gives back exactly the same trip (every field, unknown and broken ones too)
+ok 534 - M1: trip -> records -> trip gives back exactly the same trip (every field, unknown and broken ones too)
+  ---
+  duration_ms: 3.359109
+  type: 'test'
+  ...
+# Subtest: M2: the owner-approved split between shared and personal
+ok 535 - M2: the owner-approved split between shared and personal
+  ---
+  duration_ms: 1.240601
+  type: 'test'
+  ...
+# Subtest: M3: flight details are shared, the price, status, note, booking, seat and linked expense are personal
+ok 536 - M3: flight details are shared, the price, status, note, booking, seat and linked expense are personal
+  ---
+  duration_ms: 0.312395
+  type: 'test'
+  ...
+# Subtest: M4: isSharedExpense follows the existing split fields only
+ok 537 - M4: isSharedExpense follows the existing split fields only
+  ---
+  duration_ms: 0.288588
+  type: 'test'
+  ...
+# Subtest: E1: first upload, then repeated syncs and a repeated upload create no duplicates and change nothing
+ok 538 - E1: first upload, then repeated syncs and a repeated upload create no duplicates and change nothing
+  ---
+  duration_ms: 24.960776
+  type: 'test'
+  ...
+# Subtest: E2: a friend sees the shared trip without the owner's budget, price or personal expense
+ok 539 - E2: a friend sees the shared trip without the owner's budget, price or personal expense
+  ---
+  duration_ms: 5.110825
+  type: 'test'
+  ...
+# Subtest: E3 (S14-4): edits made offline wait, then sync after the network is back, with no loss or duplicate
+ok 540 - E3 (S14-4): edits made offline wait, then sync after the network is back, with no loss or duplicate
+  ---
+  duration_ms: 7.501958
+  type: 'test'
+  ...
+# Subtest: E4 (S14-5): server failure "network" never changes or deletes local data, and keeps the waiting changes
+ok 541 - E4 (S14-5): server failure "network" never changes or deletes local data, and keeps the waiting changes
+  ---
+  duration_ms: 4.780036
+  type: 'test'
+  ...
+# Subtest: E4 (S14-5): server failure "500" never changes or deletes local data, and keeps the waiting changes
+ok 542 - E4 (S14-5): server failure "500" never changes or deletes local data, and keeps the waiting changes
+  ---
+  duration_ms: 4.478015
+  type: 'test'
+  ...
+# Subtest: E4 (S14-5): server failure "502" never changes or deletes local data, and keeps the waiting changes
+ok 543 - E4 (S14-5): server failure "502" never changes or deletes local data, and keeps the waiting changes
+  ---
+  duration_ms: 4.384532
+  type: 'test'
+  ...
+# Subtest: E4 (S14-5): server failure "402" never changes or deletes local data, and keeps the waiting changes
+ok 544 - E4 (S14-5): server failure "402" never changes or deletes local data, and keeps the waiting changes
+  ---
+  duration_ms: 4.263134
+  type: 'test'
+  ...
+# Subtest: E4 (S14-5): server failure "401" never changes or deletes local data, and keeps the waiting changes
+ok 545 - E4 (S14-5): server failure "401" never changes or deletes local data, and keeps the waiting changes
+  ---
+  duration_ms: 4.021772
+  type: 'test'
+  ...
+# Subtest: E5: edit conflict, last edit wins on both phones, and the losing version is kept as a copy
+ok 546 - E5: edit conflict, last edit wins on both phones, and the losing version is kept as a copy
+  ---
+  duration_ms: 22.887407
+  type: 'test'
+  ...
+# Subtest: E6: a stop deleted by a friend leaves the owner's phone, and a copy is kept there
+ok 547 - E6: a stop deleted by a friend leaves the owner's phone, and a copy is kept there
+  ---
+  duration_ms: 4.427077
+  type: 'test'
+  ...
+# Subtest: E7: only the owner changes the trip dates; a friend's change is not sent and is kept as a copy
+ok 548 - E7: only the owner changes the trip dates; a friend's change is not sent and is kept as a copy
+  ---
+  duration_ms: 8.75688
+  type: 'test'
+  ...
+# Subtest: E8 (S14-2): a pending user sends and reads no trip data
+ok 549 - E8 (S14-2): a pending user sends and reads no trip data
+  ---
+  duration_ms: 0.668796
+  type: 'test'
+  ...
+# Subtest: E8 (S14-2): a blocked user sends and reads no trip data
+ok 550 - E8 (S14-2): a blocked user sends and reads no trip data
+  ---
+  duration_ms: 0.486636
+  type: 'test'
+  ...
+# Subtest: E9 (S14-6 / restore): after a backup import the sync waits for the user's choice and sends nothing
+ok 551 - E9 (S14-6 / restore): after a backup import the sync waits for the user's choice and sends nothing
+  ---
+  duration_ms: 1.055095
+  type: 'test'
+  ...
+# Subtest: E10: an expense that becomes shared moves to the shared list once, and is counted once
+ok 552 - E10: an expense that becomes shared moves to the shared list once, and is counted once
+  ---
+  duration_ms: 7.794531
+  type: 'test'
+  ...
+# Subtest: E11: a trip that is no longer shared with you stays on your phone, unlinked, with a notice
+ok 553 - E11: a trip that is no longer shared with you stays on your phone, unlinked, with a notice
+  ---
+  duration_ms: 1.736534
+  type: 'test'
+  ...
+# Subtest: E12: language and the assistant limit follow the account; theme and backup date stay on the phone
+ok 554 - E12: language and the assistant limit follow the account; theme and backup date stay on the phone
+  ---
+  duration_ms: 0.333252
+  type: 'test'
+  ...
+# Subtest: E13: an approved admin syncing a trip never takes other people's personal records
+ok 555 - E13: an approved admin syncing a trip never takes other people's personal records
+  ---
+  duration_ms: 2.169633
+  type: 'test'
+  ...
+# Subtest: E14: one record too big for the server stays on the phone and does not block the others
+ok 556 - E14: one record too big for the server stays on the phone and does not block the others
+  ---
+  duration_ms: 31.625749
+  type: 'test'
+  ...
+# Subtest: API1: server answers become clear kinds (offline, auth, denied) and never throw anything else
+ok 557 - API1: server answers become clear kinds (offline, auth, denied) and never throw anything else
+  ---
+  duration_ms: 0.539938
+  type: 'test'
+  ...
+# Subtest: ST1: the sign-in session can only use latisa:auth: keys; tisa:v1 is out of its reach
+ok 558 - ST1: the sign-in session can only use latisa:auth: keys; tisa:v1 is out of its reach
+  ---
+  duration_ms: 0.555587
+  type: 'test'
+  ...
+# Subtest: V1: the vendored supabase-js file matches the pinned SHA-256 and size
+ok 559 - V1: the vendored supabase-js file matches the pinned SHA-256 and size
+  ---
+  duration_ms: 1.646348
+  type: 'test'
+  ...
+# Subtest: V2: exactly one library file, and it is the pinned version
+ok 560 - V2: exactly one library file, and it is the pinned version
+  ---
+  duration_ms: 1.52273
+  type: 'test'
+  ...
+# Subtest: V3: license notices travel with the file (MIT needs them)
+ok 561 - V3: license notices travel with the file (MIT needs them)
+  ---
+  duration_ms: 0.343942
+  type: 'test'
+  ...
+# Subtest: V4: CREDITS.md records the file, version, license and hash
+ok 562 - V4: CREDITS.md records the file, version, license and hash
+  ---
+  duration_ms: 0.182273
+  type: 'test'
+  ...
+# Subtest: B2: first load creates valid defaults with exactly one trip
+ok 563 - B2: first load creates valid defaults with exactly one trip
+  ---
+  duration_ms: 2.16158
+  type: 'test'
+  ...
+# Subtest: B2: validateState reports broken structures
+ok 564 - B2: validateState reports broken structures
+  ---
+  duration_ms: 0.488095
+  type: 'test'
+  ...
+# Subtest: B3: v0 data (old tisa:trip + tisa:theme) migrates without losing any field
+ok 565 - B3: v0 data (old tisa:trip + tisa:theme) migrates without losing any field
+  ---
+  duration_ms: 0.693515
+  type: 'test'
+  ...
+# Subtest: B3: migrate() runs the chain from 0 and leaves current data as is
+ok 566 - B3: migrate() runs the chain from 0 and leaves current data as is
+  ---
+  duration_ms: 0.300148
+  type: 'test'
+  ...
+# Subtest: B4: data from a newer schema is never overwritten
+ok 567 - B4: data from a newer schema is never overwritten
+  ---
+  duration_ms: 0.172636
+  type: 'test'
+  ...
+# Subtest: B5: corrupt JSON is copied aside and not deleted or overwritten without consent
+ok 568 - B5: corrupt JSON is copied aside and not deleted or overwritten without consent
+  ---
+  duration_ms: 0.395287
+  type: 'test'
+  ...
+# Subtest: B5: valid JSON with a broken structure is treated as corrupt too
+ok 569 - B5: valid JSON with a broken structure is treated as corrupt too
+  ---
+  duration_ms: 0.310366
+  type: 'test'
+  ...
+# Subtest: B15: blocked or full storage keeps the app working in memory
+ok 570 - B15: blocked or full storage keeps the app working in memory
+  ---
+  duration_ms: 0.258241
+  type: 'test'
+  ...
+# Subtest: save writes one key and updates updatedAt; reload gives the same data
+ok 571 - save writes one key and updates updatedAt; reload gives the same data
+  ---
+  duration_ms: 0.475101
+  type: 'test'
+  ...
+# Subtest: B6: export then import gives identical data
+ok 572 - B6: export then import gives identical data
+  ---
+  duration_ms: 13.054895
+  type: 'test'
+  ...
+# Subtest: B7: broken, empty, foreign or incomplete files are rejected with a reason
+ok 573 - B7: broken, empty, foreign or incomplete files are rejected with a reason
+  ---
+  duration_ms: 0.619198
+  type: 'test'
+  ...
+# Subtest: B7: an older backup is migrated on import
+ok 574 - B7: an older backup is migrated on import
+  ---
+  duration_ms: 0.259839
+  type: 'test'
+  ...
+# Subtest: makeId uses crypto.randomUUID and falls back when it is missing
+ok 575 - makeId uses crypto.randomUUID and falls back when it is missing
+  ---
+  duration_ms: 1.652114
+  type: 'test'
+  ...
+# Subtest: B10: autosave waits for a pause and saves once
+ok 576 - B10: autosave waits for a pause and saves once
+  ---
+  duration_ms: 0.363786
+  type: 'test'
+  ...
+# Subtest: backup reminder shows after 7 days without a backup
+ok 577 - backup reminder shows after 7 days without a backup
+  ---
+  duration_ms: 0.113364
+  type: 'test'
+  ...
+# Subtest: B8: country pack matches the work plan (11 stops, 29 nights, 30 days, totals, rates)
+ok 578 - B8: country pack matches the work plan (11 stops, 29 nights, 30 days, totals, rates)
+  ---
+  duration_ms: 2.721725
+  type: 'test'
+  ...
+# Subtest: B8a: category amounts add up to each profile total, and are marked as unverified planning numbers
+ok 579 - B8a: category amounts add up to each profile total, and are marked as unverified planning numbers
+  ---
+  duration_ms: 0.430644
+  type: 'test'
+  ...
+# Subtest: B9: only the storage layer touches localStorage
+ok 580 - B9: only the storage layer touches localStorage
+  ---
+  duration_ms: 2.115416
+  type: 'test'
+  ...
+# Subtest: B9: no hard-coded Hebrew text in JavaScript (copy lives in locales)
+ok 581 - B9: no hard-coded Hebrew text in JavaScript (copy lives in locales)
+  ---
+  duration_ms: 2.62545
+  type: 'test'
+  ...
+# Subtest: B9 (rule 2): state variables set from JS end in -s and never reuse a token name
+ok 582 - B9 (rule 2): state variables set from JS end in -s and never reuse a token name
+  ---
+  duration_ms: 2.321682
+  type: 'test'
+  ...
+# Subtest: B9: the service worker precaches every file the app needs
+ok 583 - B9: the service worker precaches every file the app needs
+  ---
+  duration_ms: 1.671557
+  type: 'test'
+  ...
+# Subtest: B9: one version number for app, package and cache
+ok 584 - B9: one version number for app, package and cache
+  ---
+  duration_ms: 0.238661
+  type: 'test'
+  ...
+# Subtest: B18: manifest is valid for install under a sub-path
+ok 585 - B18: manifest is valid for install under a sub-path
+  ---
+  duration_ms: 1.054191
+  type: 'test'
+  ...
+# Subtest: B19: no Google Fonts or other outside hosts anywhere the app loads
+ok 586 - B19: no Google Fonts or other outside hosts anywhere the app loads
+  ---
+  duration_ms: 5.315423
+  type: 'test'
+  ...
+# Subtest: S3-9: the itinerary tab opens its own panel, not the "coming soon" placeholder
+ok 587 - S3-9: the itinerary tab opens its own panel, not the "coming soon" placeholder
+  ---
+  duration_ms: 1.937822
+  type: 'test'
+  ...
+# Subtest: S3-4: delete asks first; the suggested route and replanning also wait for a yes
+ok 588 - S3-4: delete asks first; the suggested route and replanning also wait for a yes
+  ---
+  duration_ms: 0.554538
+  type: 'test'
+  ...
+# Subtest: S3-6: new files are cached for offline use and the cache version moved on
+ok 589 - S3-6: new files are cached for offline use and the cache version moved on
+  ---
+  duration_ms: 0.326692
+  type: 'test'
+  ...
+# Subtest: S3-8: the itinerary formats dates only through formatDate / formatRange (Intl, he-IL from the country file)
+ok 590 - S3-8: the itinerary formats dates only through formatDate / formatRange (Intl, he-IL from the country file)
+  ---
+  duration_ms: 0.234596
+  type: 'test'
+  ...
+# Subtest: S3-9: itinerary text is at least 14px and its buttons are at least 44px
+ok 591 - S3-9: itinerary text is at least 14px and its buttons are at least 44px
+  ---
+  duration_ms: 0.685067
+  type: 'test'
+  ...
+# Subtest: S4-11: the budget tab opens the money panel
+ok 592 - S4-11: the budget tab opens the money panel
+  ---
+  duration_ms: 2.077602
+  type: 'test'
+  ...
+# Subtest: S4-8: delete and profile wait for a yes in a native dialog
+ok 593 - S4-8: delete and profile wait for a yes in a native dialog
+  ---
+  duration_ms: 0.737639
+  type: 'test'
+  ...
+# Subtest: S4-2: money code never stores decimals; amounts go through parseMoney / whole minor units
+ok 594 - S4-2: money code never stores decimals; amounts go through parseMoney / whole minor units
+  ---
+  duration_ms: 0.393802
+  type: 'test'
+  ...
+# Subtest: S4-10: new files are cached for offline use and the cache version moved past 0.3.x
+ok 595 - S4-10: new files are cached for offline use and the cache version moved past 0.3.x
+  ---
+  duration_ms: 1.016804
+  type: 'test'
+  ...
+# Subtest: S4-11: chart colors (one per category) have 3:1 contrast on the card surface in both themes
+ok 596 - S4-11: chart colors (one per category) have 3:1 contrast on the card surface in both themes
+  ---
+  duration_ms: 2.075057
+  type: 'test'
+  ...
+# Subtest: S4-11: money text is at least 14px and its buttons at least 44px
+ok 597 - S4-11: money text is at least 14px and its buttons at least 44px
+  ---
+  duration_ms: 0.486941
+  type: 'test'
+  ...
+# Subtest: S5-11: the lists tab opens its own panel; every tab is a real screen now
+ok 598 - S5-11: the lists tab opens its own panel; every tab is a real screen now
+  ---
+  duration_ms: 2.420248
+  type: 'test'
+  ...
+# Subtest: S5-5: deletes and starter lists wait for a yes in a native dialog
+ok 599 - S5-5: deletes and starter lists wait for a yes in a native dialog
+  ---
+  duration_ms: 0.435477
+  type: 'test'
+  ...
+# Subtest: S5-8: no rule, number or date as fact in the checklist copy and data
+ok 600 - S5-8: no rule, number or date as fact in the checklist copy and data
+  ---
+  duration_ms: 6.775002
+  type: 'test'
+  ...
+# Subtest: S5-10: new files are cached for offline use and the version is 0.5.x
+ok 601 - S5-10: new files are cached for offline use and the version is 0.5.x
+  ---
+  duration_ms: 0.444634
+  type: 'test'
+  ...
+# Subtest: S5-11: list text is at least 14px and its controls at least 44px
+ok 602 - S5-11: list text is at least 14px and its controls at least 44px
+  ---
+  duration_ms: 0.597371
+  type: 'test'
+  ...
+# Subtest: S5-13: hideDone keeps the list as is when off, and drops ticked items / done tasks when on
+ok 603 - S5-13: hideDone keeps the list as is when off, and drops ticked items / done tasks when on
+  ---
+  duration_ms: 1.071074
+  type: 'test'
+  ...
+# Subtest: S5-14: edited rates carry the date they were set; planning rates have none
+ok 604 - S5-14: edited rates carry the date they were set; planning rates have none
+  ---
+  duration_ms: 0.238626
+  type: 'test'
+  ...
+# Subtest: S6-2: schema is v4, and a fresh trip starts with an empty journal, no check-ins and no bags
+ok 605 - S6-2: schema is v4, and a fresh trip starts with an empty journal, no check-ins and no bags
+  ---
+  duration_ms: 1.701156
+  type: 'test'
+  ...
+# Subtest: S6-2: real v3 data migrates to v4: nothing lost or changed, the three new fields are added
+ok 606 - S6-2: real v3 data migrates to v4: nothing lost or changed, the three new fields are added
+  ---
+  duration_ms: 0.935424
+  type: 'test'
+  ...
+# Subtest: S6-2: migration keeps fields that already exist and unknown fields
+ok 607 - S6-2: migration keeps fields that already exist and unknown fields
+  ---
+  duration_ms: 0.347692
+  type: 'test'
+  ...
+# Subtest: S6-2: data from every older version reaches v4 (v0 Stage 1, v2)
+ok 608 - S6-2: data from every older version reaches v4 (v0 Stage 1, v2)
+  ---
+  duration_ms: 0.595066
+  type: 'test'
+  ...
+# Subtest: S6-2: validateState rejects a v4 trip whose new fields have the wrong shape
+ok 609 - S6-2: validateState rejects a v4 trip whose new fields have the wrong shape
+  ---
+  duration_ms: 0.313131
+  type: 'test'
+  ...
+# Subtest: S6-1: a note, a check-in and a bag are saved through storage.js under tisa: and survive a reload; v3 data in storage upgrades
+ok 610 - S6-1: a note, a check-in and a bag are saved through storage.js under tisa: and survive a reload; v3 data in storage upgrades
+  ---
+  duration_ms: 0.787273
+  type: 'test'
+  ...
+# Subtest: S6-12: backup round trip keeps journal, check-ins and luggage with all earlier data; a v3 backup still imports
+ok 611 - S6-12: backup round trip keeps journal, check-ins and luggage with all earlier data; a v3 backup still imports
+  ---
+  duration_ms: 0.840796
+  type: 'test'
+  ...
+# Subtest: C4: the JSON backup carries the photo details (no image data) and restores them unchanged
+ok 612 - C4: the JSON backup carries the photo details (no image data) and restores them unchanged
+  ---
+  duration_ms: 3.777467
+  type: 'test'
+  ...
+# Subtest: C4: a JSON backup from before photos (schema 4) restores with an empty photo list
+ok 613 - C4: a JSON backup from before photos (schema 4) restores with an empty photo list
+  ---
+  duration_ms: 0.426466
+  type: 'test'
+  ...
+# Subtest: C3: restoring the same photo file twice adds nothing the second time and deletes nothing
+ok 614 - C3: restoring the same photo file twice adds nothing the second time and deletes nothing
+  ---
+  duration_ms: 0.988375
+  type: 'test'
+  ...
+# Subtest: S7-9: schema is v5 or later and a fresh trip has no photos
+ok 615 - S7-9: schema is v5 or later and a fresh trip has no photos
+  ---
+  duration_ms: 1.833535
+  type: 'test'
+  ...
+# Subtest: S7-9: real v4 data from Stage 6 migrates to v5 with nothing lost
+ok 616 - S7-9: real v4 data from Stage 6 migrates to v5 with nothing lost
+  ---
+  duration_ms: 1.093287
+  type: 'test'
+  ...
+# Subtest: S7-9: migration keeps photos that already exist, and v0 still reaches v5
+ok 617 - S7-9: migration keeps photos that already exist, and v0 still reaches v5
+  ---
+  duration_ms: 0.589649
+  type: 'test'
+  ...
+# Subtest: S7-9: validateState rejects photos that are not an array
+ok 618 - S7-9: validateState rejects photos that are not an array
+  ---
+  duration_ms: 0.313532
+  type: 'test'
+  ...
+# Subtest: S7-2: fitSize brings the long side to 1280 and never enlarges
+ok 619 - S7-2: fitSize brings the long side to 1280 and never enlarges
+  ---
+  duration_ms: 0.163116
+  type: 'test'
+  ...
+# Subtest: exifDate reads the date the photo was taken (both byte orders) and ignores files without one
+ok 620 - exifDate reads the date the photo was taken (both byte orders) and ignores files without one
+  ---
+  duration_ms: 0.704813
+  type: 'test'
+  ...
+# Subtest: dateFromFile: EXIF first, then the file date on the destination calendar, never invented
+ok 621 - dateFromFile: EXIF first, then the file date on the destination calendar, never invented
+  ---
+  duration_ms: 16.024952
+  type: 'test'
+  ...
+# Subtest: S7-4: a photo takes the destination of its date; on a travel day the one arrived at
+ok 622 - S7-4: a photo takes the destination of its date; on a travel day the one arrived at
+  ---
+  duration_ms: 0.68615
+  type: 'test'
+  ...
+# Subtest: S7-4: a date outside the route is "not assigned"; no date is its own state; a manual stop wins
+ok 623 - S7-4: a date outside the route is "not assigned"; no date is its own state; a manual stop wins
+  ---
+  duration_ms: 1.589255
+  type: 'test'
+  ...
+# Subtest: S7-4: groupPhotos puts photos under their day, in trip order, and the rest under "not assigned"
+ok 624 - S7-4: groupPhotos puts photos under their day, in trip order, and the rest under "not assigned"
+  ---
+  duration_ms: 0.933491
+  type: 'test'
+  ...
+# Subtest: makePhoto has every field and no image data
+ok 625 - makePhoto has every field and no image data
+  ---
+  duration_ms: 0.138986
+  type: 'test'
+  ...
+# Subtest: updatePhoto changes date, stop and caption; a bad edit changes nothing
+ok 626 - updatePhoto changes date, stop and caption; a bad edit changes nothing
+  ---
+  duration_ms: 0.182573
+  type: 'test'
+  ...
+# Subtest: removePhoto takes it out of the list only
+ok 627 - removePhoto takes it out of the list only
+  ---
+  duration_ms: 0.061902
+  type: 'test'
+  ...
+# Subtest: toggleFeatured allows up to 12 and says why when full
+ok 628 - toggleFeatured allows up to 12 and says why when full
+  ---
+  duration_ms: 0.288994
+  type: 'test'
+  ...
+# Subtest: slideshow: the chosen photos by date; none chosen gives up to 12 spread over the days, marked auto
+ok 629 - slideshow: the chosen photos by date; none chosen gives up to 12 spread over the days, marked auto
+  ---
+  duration_ms: 0.634794
+  type: 'test'
+  ...
+# Subtest: storageWarning: over 80% used or under 50 MB free warns; unknown says nothing
+ok 630 - storageWarning: over 80% used or under 50 MB free warns; unknown says nothing
+  ---
+  duration_ms: 0.122564
+  type: 'test'
+  ...
+# Subtest: crc32 matches the standard value
+ok 631 - crc32 matches the standard value
+  ---
+  duration_ms: 0.150592
+  type: 'test'
+  ...
+# Subtest: S7-8: zipStore and unzipStore round-trip names (Hebrew too) and bytes
+ok 632 - S7-8: zipStore and unzipStore round-trip names (Hebrew too) and bytes
+  ---
+  duration_ms: 0.432104
+  type: 'test'
+  ...
+# Subtest: S7-8: photo backup round-trip: manifest, files and thumbs come back the same
+ok 633 - S7-8: photo backup round-trip: manifest, files and thumbs come back the same
+  ---
+  duration_ms: 1.278823
+  type: 'test'
+  ...
+# Subtest: S7-8: a bad photo backup is refused with a reason, never throws
+ok 634 - S7-8: a bad photo backup is refused with a reason, never throws
+  ---
+  duration_ms: 0.456034
+  type: 'test'
+  ...
+# Subtest: S7-8: mergePhotos adds what is missing and never deletes or doubles
+ok 635 - S7-8: mergePhotos adds what is missing and never deletes or doubles
+  ---
+  duration_ms: 0.147488
+  type: 'test'
+  ...
+# Subtest: summarize gives each category its paid / planned / future split, adding up to its use
+ok 636 - summarize gives each category its paid / planned / future split, adding up to its use
+  ---
+  duration_ms: 0.614195
+  type: 'test'
+  ...
+# Subtest: S7-6: the summary takes every number from the money summary; nothing is worked out again
+ok 637 - S7-6: the summary takes every number from the money summary; nothing is worked out again
+  ---
+  duration_ms: 0.353507
+  type: 'test'
+  ...
+# Subtest: S7-6: places are only the ones already reached by today; before the trip there are none
+ok 638 - S7-6: places are only the ones already reached by today; before the trip there are none
+  ---
+  duration_ms: 0.313403
+  type: 'test'
+  ...
+# Subtest: S7-7: budget table with a balanced budget: rows add up to the money totals, nothing over
+ok 639 - S7-7: budget table with a balanced budget: rows add up to the money totals, nothing over
+  ---
+  duration_ms: 0.304951
+  type: 'test'
+  ...
+# Subtest: S7-7: budget table when over: the category and the total show the overrun as negative free
+ok 640 - S7-7: budget table when over: the category and the total show the overrun as negative free
+  ---
+  duration_ms: 0.13965
+  type: 'test'
+  ...
+# Subtest: rule 14: no stylesheet rule for a bare ".show" outside the toast (the toast toggles that class)
+ok 641 - rule 14: no stylesheet rule for a bare ".show" outside the toast (the toast toggles that class)
+  ---
+  duration_ms: 2.785141
+  type: 'test'
+  ...
+# Subtest: Stage 7 screens and dialogs exist with their own names (rule 14)
+ok 642 - Stage 7 screens and dialogs exist with their own names (rule 14)
+  ---
+  duration_ms: 1.265099
+  type: 'test'
+  ...
+# Subtest: every Stage 7 file is in the offline cache
+ok 643 - every Stage 7 file is in the offline cache
+  ---
+  duration_ms: 0.208983
+  type: 'test'
+  ...
+# Subtest: every Stage 7 text exists in Hebrew and English
+ok 644 - every Stage 7 text exists in Hebrew and English
+  ---
+  duration_ms: 3.692339
+  type: 'test'
+  ...
+# Subtest: photos never go to a server: no fetch, XHR or upload in the photo code
+ok 645 - photos never go to a server: no fetch, XHR or upload in the photo code
+  ---
+  duration_ms: 0.467812
+  type: 'test'
+  ...
+# Subtest: S7-10: 0.7.0 or later in all three places, so phones on the cache-first worker get Stage 7
+ok 646 - S7-10: 0.7.0 or later in all three places, so phones on the cache-first worker get Stage 7
+  ---
+  duration_ms: 0.244179
+  type: 'test'
+  ...
+# Subtest: docs: the backup format describes schema 5 and the separate photo file
+ok 647 - docs: the backup format describes schema 5 and the separate photo file
+  ---
+  duration_ms: 0.205151
+  type: 'test'
+  ...
+# Subtest: D8: the new design ships as 0.7.1 or later in all three places (cache-first: phones need a new version)
+ok 648 - D8: the new design ships as 0.7.1 or later in all three places (cache-first: phones need a new version)
+  ---
+  duration_ms: 0.997793
+  type: 'test'
+  ...
+# Subtest: D8-1: no pink, violet or lavender left in the theme colours (the platinum pass is gold-silver)
+ok 649 - D8-1: no pink, violet or lavender left in the theme colours (the platinum pass is gold-silver)
+  ---
+  duration_ms: 3.697011
+  type: 'test'
+  ...
+# Subtest: D8-4: the 3D layer is CSS only and turns off with reduced motion
+ok 650 - D8-4: the 3D layer is CSS only and turns off with reduced motion
+  ---
+  duration_ms: 0.621619
+  type: 'test'
+  ...
+# Subtest: L-1: the visible name is LATISA everywhere a person sees it
+ok 651 - L-1: the visible name is LATISA everywhere a person sees it
+  ---
+  duration_ms: 4.511017
+  type: 'test'
+  ...
+# Subtest: L-2: technical identifiers are unchanged (rule 19)
+ok 652 - L-2: technical identifiers are unchanged (rule 19)
+  ---
+  duration_ms: 0.369941
+  type: 'test'
+  ...
+# Subtest: L-3: the top bar shows the LATISA icon next to the word LATISA
+ok 653 - L-3: the top bar shows the LATISA icon next to the word LATISA
+  ---
+  duration_ms: 0.898449
+  type: 'test'
+  ...
+# Subtest: L-4: Settings has an About card with the full logo on a dark card
+ok 654 - L-4: Settings has an About card with the full logo on a dark card
+  ---
+  duration_ms: 3.429335
+  type: 'test'
+  ...
+# Subtest: L-5: brand.html shows the full logo: dark original on dark, the approved light version on light
+ok 655 - L-5: brand.html shows the full logo: dark original on dark, the approved light version on light
+  ---
+  duration_ms: 0.283637
+  type: 'test'
+  ...
+# Subtest: L-6: icon files have the right sizes; home-screen icons are fully opaque (no black corners on iOS)
+ok 656 - L-6: icon files have the right sizes; home-screen icons are fully opaque (no black corners on iOS)
+  ---
+  duration_ms: 44.762025
+  type: 'test'
+  ...
+# Subtest: L-7: the plane and the pin stay inside every mask (maskable 80% circle, iOS rounded square, the icon itself)
+ok 657 - L-7: the plane and the pin stay inside every mask (maskable 80% circle, iOS rounded square, the icon itself)
+  ---
+  duration_ms: 42.198362
+  type: 'test'
+  ...
+# Subtest: L-8: the slogan is readable: dark slogan on the light logo, light slogan on the dark logo (AA 4.5:1)
+ok 658 - L-8: the slogan is readable: dark slogan on the light logo, light slogan on the dark logo (AA 4.5:1)
+  ---
+  duration_ms: 43.51392
+  type: 'test'
+  ...
+# Subtest: L-9: no pink or purple in the app icons (the approved teal and gold stay)
+ok 659 - L-9: no pink or purple in the app icons (the approved teal and gold stay)
+  ---
+  duration_ms: 46.065384
+  type: 'test'
+  ...
+# Subtest: L-10: brand files are cached for offline use and the version moves to 0.8.2 for the update banner
+ok 660 - L-10: brand files are cached for offline use and the version moves to 0.8.2 for the update banner
+  ---
+  duration_ms: 0.570736
+  type: 'test'
+  ...
+# Subtest: S9-1: the template is 15,000 without the flight and 20,000 with it; emergency 2,500 stays outside
+ok 661 - S9-1: the template is 15,000 without the flight and 20,000 with it; emergency 2,500 stays outside
+  ---
+  duration_ms: 1.783968
+  type: 'test'
+  ...
+# Subtest: S9-1: template category names and the hidden "green" category; ids are the pack ids
+ok 662 - S9-1: template category names and the hidden "green" category; ids are the pack ids
+  ---
+  duration_ms: 0.259019
+  type: 'test'
+  ...
+# Subtest: S9-2: daily base = (budget without flight) / trip dates, in agorot: 32 dates -> 46,875
+ok 663 - S9-2: daily base = (budget without flight) / trip dates, in agorot: 32 dates -> 46,875
+  ---
+  duration_ms: 0.400477
+  type: 'test'
+  ...
+# Subtest: S9-2: counts: dates, nights, lodging nights (first night on the plane)
+ok 664 - S9-2: counts: dates, nights, lodging nights (first night on the plane)
+  ---
+  duration_ms: 1.171058
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-12-15..2031-01-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 665 - S9-3: route for 2030-12-15..2031-01-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 1.947115
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-12-20..2031-01-03: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 666 - S9-3: route for 2030-12-20..2031-01-03: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 0.394775
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-12-26..2031-01-20: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 667 - S9-3: route for 2030-12-26..2031-01-20: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 0.284088
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-12-05..2031-01-12: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 668 - S9-3: route for 2030-12-05..2031-01-12: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 1.229727
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-03-01..2030-04-01: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 669 - S9-3: route for 2030-03-01..2030-04-01: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 0.41754
+  type: 'test'
+  ...
+# Subtest: S9-3: route for 2030-02-01..2030-02-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 670 - S9-3: route for 2030-02-01..2030-02-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+  ---
+  duration_ms: 0.414488
+  type: 'test'
+  ...
+# Subtest: S9-3: the flexible stop (Koh Tao) is never the longest island, whatever the dates
+ok 671 - S9-3: the flexible stop (Koh Tao) is never the longest island, whatever the dates
+  ---
+  duration_ms: 3.452145
+  type: 'test'
+  ...
+# Subtest: S9-3: 31.12 on a Bangkok or plane night is a clear warning, never a silent move
+ok 672 - S9-3: 31.12 on a Bangkok or plane night is a clear warning, never a silent move
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: S9-3: too short for the plan gives a warning and no invented stops; short trips drop Koh Tao first
+ok 673 - S9-3: too short for the plan gives a warning and no invented stops; short trips drop Koh Tao first
+  ---
+  duration_ms: 1.347903
+  type: 'test'
+  ...
+# Subtest: S9-4: the old route and the three old templates are in the archive, marked stale, and not active
+ok 674 - S9-4: the old route and the three old templates are in the archive, marked stale, and not active
+  ---
+  duration_ms: 0.23247
+  type: 'test'
+  ...
+# Subtest: v6: real v5 data migrates with nothing lost; archive and category fields are added
+ok 675 - v6: real v5 data migrates with nothing lost; archive and category fields are added
+  ---
+  duration_ms: 1.259367
+  type: 'test'
+  ...
+# Subtest: v6: before migrating, the storage keeps a one-time copy of the old data under its own key
+ok 676 - v6: before migrating, the storage keeps a one-time copy of the old data under its own key
+  ---
+  duration_ms: 0.730962
+  type: 'test'
+  ...
+# Subtest: S9-5: applying keeps every expense, transfer, check-in and photo; the old budget and route go to the archive
+ok 677 - S9-5: applying keeps every expense, transfer, check-in and photo; the old budget and route go to the archive
+  ---
+  duration_ms: 1.063867
+  type: 'test'
+  ...
+# Subtest: S9-5: declining changes nothing but the one-time flag; a new empty trip gets no card
+ok 678 - S9-5: declining changes nothing but the one-time flag; a new empty trip gets no card
+  ---
+  duration_ms: 0.343249
+  type: 'test'
+  ...
+# Subtest: S9-5: with no trip dates the template applies to the budget only; the stops stay
+ok 679 - S9-5: with no trip dates the template applies to the budget only; the stops stay
+  ---
+  duration_ms: 0.441333
+  type: 'test'
+  ...
+# Subtest: S9-6: moving money between categories keeps the total; bad moves change nothing
+ok 680 - S9-6: moving money between categories keeps the total; bad moves change nothing
+  ---
+  duration_ms: 0.143153
+  type: 'test'
+  ...
+# Subtest: S9-6: renaming a category keeps its id, so expenses stay in it; empty name goes back to the default
+ok 681 - S9-6: renaming a category keeps its id, so expenses stay in it; empty name goes back to the default
+  ---
+  duration_ms: 0.163446
+  type: 'test'
+  ...
+# Subtest: S9-6: "green" is hidden only while it is empty; with an expense in it, it shows
+ok 682 - S9-6: "green" is hidden only while it is empty; with an expense in it, it shows
+  ---
+  duration_ms: 0.144072
+  type: 'test'
+  ...
+# Subtest: S9-6: an expense linked to a stop that moved to the archive still shows its stop name
+ok 683 - S9-6: an expense linked to a stop that moved to the archive still shows its stop name
+  ---
+  duration_ms: 1.356764
+  type: 'test'
+  ...
+# Subtest: F-1: flight fields are validated: flight number shape, seat length, seat price, ticket kind
+ok 684 - F-1: flight fields are validated: flight number shape, seat length, seat price, ticket kind
+  ---
+  duration_ms: 1.857086
+  type: 'test'
+  ...
+# Subtest: F-2: makeTransfer keeps the flight details; a non-flight carries none of them
+ok 685 - F-2: makeTransfer keeps the flight details; a non-flight carries none of them
+  ---
+  duration_ms: 0.37272
+  type: 'test'
+  ...
+# Subtest: F-3: a round-trip ticket is ONE expense in the flight category; the return leg adds nothing
+ok 686 - F-3: a round-trip ticket is ONE expense in the flight category; the return leg adds nothing
+  ---
+  duration_ms: 0.672796
+  type: 'test'
+  ...
+# Subtest: F-4: seat payments stay in the flight details and never become a budget expense
+ok 687 - F-4: seat payments stay in the flight details and never become a budget expense
+  ---
+  duration_ms: 0.191017
+  type: 'test'
+  ...
+# Subtest: F-5: the duplicate key is flight number + date, ignoring case and spaces
+ok 688 - F-5: the duplicate key is flight number + date, ignoring case and spaces
+  ---
+  duration_ms: 0.138293
+  type: 'test'
+  ...
+# Subtest: I-1: the file must be latisa-flights version 1 with a flights list
+ok 689 - I-1: the file must be latisa-flights version 1 with a flights list
+  ---
+  duration_ms: 0.208286
+  type: 'test'
+  ...
+# Subtest: I-2: new flights are added; a priced round trip makes one flight expense; seats stay out
+ok 690 - I-2: new flights are added; a priced round trip makes one flight expense; seats stay out
+  ---
+  duration_ms: 0.628077
+  type: 'test'
+  ...
+# Subtest: I-3: a duplicate (same number and date) is skipped; the existing record and its expense are untouched
+ok 691 - I-3: a duplicate (same number and date) is skipped; the existing record and its expense are untouched
+  ---
+  duration_ms: 0.309811
+  type: 'test'
+  ...
+# Subtest: I-4: importing the same file twice changes nothing the second time
+ok 692 - I-4: importing the same file twice changes nothing the second time
+  ---
+  duration_ms: 0.3088
+  type: 'test'
+  ...
+# Subtest: I-5: a flight listed twice in one file is added once
+ok 693 - I-5: a flight listed twice in one file is added once
+  ---
+  duration_ms: 0.357863
+  type: 'test'
+  ...
+# Subtest: I-6: bad entries are skipped with a reason; good ones still come in; every other field of the trip stays
+ok 694 - I-6: bad entries are skipped with a reason; good ones still come in; every other field of the trip stays
+  ---
+  duration_ms: 0.24673
+  type: 'test'
+  ...
+# Subtest: I-7: a hand-entered flight with the same number and date also counts as a duplicate
+ok 695 - I-7: a hand-entered flight with the same number and date also counts as a duplicate
+  ---
+  duration_ms: 0.161642
+  type: 'test'
+  ...
+# Subtest: I-8: flight details survive a backup and restore
+ok 696 - I-8: flight details survive a backup and restore
+  ---
+  duration_ms: 2.243348
+  type: 'test'
+  ...
+# Subtest: C-1: new groups: offline downloads (prep), flight food and flight comfort (pack); old groups stay
+ok 697 - C-1: new groups: offline downloads (prep), flight food and flight comfort (pack); old groups stay
+  ---
+  duration_ms: 1.932682
+  type: 'test'
+  ...
+# Subtest: C-2: the flight items cover the three new groups, in Hebrew and English, with no numbers or dates
+ok 698 - C-2: the flight items cover the three new groups, in Hebrew and English, with no numbers or dates
+  ---
+  duration_ms: 0.309133
+  type: 'test'
+  ...
+# Subtest: C-3: adding flight items twice adds them once; own items, ticks and notes stay
+ok 699 - C-3: adding flight items twice adds them once; own items, ticks and notes stay
+  ---
+  duration_ms: 0.424897
+  type: 'test'
+  ...
+# Subtest: C-4: an item the user already has under the same name (any case or spacing) is not added again
+ok 700 - C-4: an item the user already has under the same name (any case or spacing) is not added again
+  ---
+  duration_ms: 0.217513
+  type: 'test'
+  ...
+# Subtest: R-1: the new core file is cached for offline use, and the version moved past 0.8.0 everywhere
+ok 701 - R-1: the new core file is cached for offline use, and the version moved past 0.8.0 everywhere
+  ---
+  duration_ms: 0.193174
+  type: 'test'
+  ...
+# Subtest: R-2: the flights screen has a working import entry and the lists screen a flight-items button
+ok 702 - R-2: the flights screen has a working import entry and the lists screen a flight-items button
+  ---
+  duration_ms: 0.917523
+  type: 'test'
+  ...
+# Subtest: S9-9: 0.8.0 or later in all three places, so installed phones get the update banner
+ok 703 - S9-9: 0.8.0 or later in all three places, so installed phones get the update banner
+  ---
+  duration_ms: 1.266619
+  type: 'test'
+  ...
+# Subtest: S9-9: the new core files are cached for offline use
+ok 704 - S9-9: the new core files are cached for offline use
+  ---
+  duration_ms: 0.22069
+  type: 'test'
+  ...
+# Subtest: rule 16: the new template and route carry no calendar dates: the trip dates are entered in the app
+ok 705 - rule 16: the new template and route carry no calendar dates: the trip dates are entered in the app
+  ---
+  duration_ms: 0.190211
+  type: 'test'
+  ...
+# Subtest: rule 16: nothing shaped like a flight number, seat or booking reference in code, data or texts
+ok 706 - rule 16: nothing shaped like a flight number, seat or booking reference in code, data or texts
+  ---
+  duration_ms: 9.212622
+  type: 'test'
+  ...
+# Subtest: T139-1 talkPlace: home by default; only "home" or "tools" is ever returned; the pin toggles between them
+ok 707 - T139-1 talkPlace: home by default; only "home" or "tools" is ever returned; the pin toggles between them
+  ---
+  duration_ms: 1.607007
+  type: 'test'
+  ...
+# Subtest: T139-2 a new install keeps Travel Talk on home (settings.travelTalkPlace = "home") at schema 9 and later
+ok 708 - T139-2 a new install keeps Travel Talk on home (settings.travelTalkPlace = "home") at schema 9 and later
+  ---
+  duration_ms: 0.825466
+  type: 'test'
+  ...
+# Subtest: T139-3 validateState refuses a place that is not home or tools; a missing field is refused at schema 9
+ok 709 - T139-3 validateState refuses a place that is not home or tools; a missing field is refused at schema 9
+  ---
+  duration_ms: 0.295691
+  type: 'test'
+  ...
+# Subtest: T139-4 migration 8 -> 9 only adds settings.travelTalkPlace = "home"; every trip and every other setting stays exactly
+ok 710 - T139-4 migration 8 -> 9 only adds settings.travelTalkPlace = "home"; every trip and every other setting stays exactly
+  ---
+  duration_ms: 0.52874
+  type: 'test'
+  ...
+# Subtest: T139-5 migration keeps a valid place that is already there, and repairs an invalid one to home
+ok 711 - T139-5 migration keeps a valid place that is already there, and repairs an invalid one to home
+  ---
+  duration_ms: 0.231971
+  type: 'test'
+  ...
+# Subtest: T139-6 an old backup (schema 8, written by 1.3.8) still imports; a new backup keeps the place
+ok 712 - T139-6 an old backup (schema 8, written by 1.3.8) still imports; a new backup keeps the place
+  ---
+  duration_ms: 0.487123
+  type: 'test'
+  ...
+# Subtest: T139-7 the place is not synced to the account: it belongs to this phone
+ok 713 - T139-7 the place is not synced to the account: it belongs to this phone
+  ---
+  duration_ms: 0.292791
+  type: 'test'
+  ...
+# Subtest: T139-8 index.html: one Travel Talk tile, opening \#/talk, with its own pin button next to it (never nested in it)
+ok 714 - T139-8 index.html: one Travel Talk tile, opening \#/talk, with its own pin button next to it (never nested in it)
+  ---
+  duration_ms: 0.406438
+  type: 'test'
+  ...
+# Subtest: T139-9 index.html: a home slot right under "קיצורי דרך" (above the four tiles), and a tools slot above the tools list
+ok 715 - T139-9 index.html: a home slot right under "קיצורי דרך" (above the four tiles), and a tools slot above the tools list
+  ---
+  duration_ms: 0.275363
+  type: 'test'
+  ...
+# Subtest: T139-10 a microphone icon is added to the icon set; the gear icon is exactly as on main
+ok 716 - T139-10 a microphone icon is added to the icon set; the gear icon is exactly as on main
+  ---
+  duration_ms: 0.379604
+  type: 'test'
+  ...
+# Subtest: T139-11 copy: Hebrew and English keys for the tile, the pin (both directions) and the screen title
+ok 717 - T139-11 copy: Hebrew and English keys for the tile, the pin (both directions) and the screen title
+  ---
+  duration_ms: 4.203501
+  type: 'test'
+  ...
+# Subtest: T139-12 the router knows \#/talk; it lights the tab of the place the tile is in
+ok 718 - T139-12 the router knows \#/talk; it lights the tab of the place the tile is in
+  ---
+  duration_ms: 0.547344
+  type: 'test'
+  ...
+# Subtest: T139-13 Velvet colours are tokens, in both themes, and every text pair passes WCAG AA
+ok 719 - T139-13 Velvet colours are tokens, in both themes, and every text pair passes WCAG AA
+  ---
+  duration_ms: 1.479565
+  type: 'test'
+  ...
+# Subtest: T139-14 the new files work offline: the service worker precaches them
+ok 720 - T139-14 the new files work offline: the service worker precaches them
+  ---
+  duration_ms: 0.148996
+  type: 'test'
+  ...
+# Subtest: T139-15 the version did not change in PR 2; it rose to 1.3.9 in the last PR (pinned by A139-9)
+ok 721 - T139-15 the version did not change in PR 2; it rose to 1.3.9 in the last PR (pinned by A139-9)
+  ---
+  duration_ms: 0.206405
+  type: 'test'
+  ...
+# Subtest: TS139-1 confirmed flights: flights marked booked or paid only, in date and time order
+ok 722 - TS139-1 confirmed flights: flights marked booked or paid only, in date and time order
+  ---
+  duration_ms: 12.161999
+  type: 'test'
+  ...
+# Subtest: TS139-2 entry flights: arrival = first confirmed flight, exit = last; one confirmed flight is not an exit
+ok 723 - TS139-2 entry flights: arrival = first confirmed flight, exit = last; one confirmed flight is not an exit
+  ---
+  duration_ms: 0.342268
+  type: 'test'
+  ...
+# Subtest: TS139-3 the declaration: exact text, exit date "20 January 2031", built only from a confirmed exit flight
+ok 724 - TS139-3 the declaration: exact text, exit date "20 January 2031", built only from a confirmed exit flight
+  ---
+  duration_ms: 0.39474
+  type: 'test'
+  ...
+# Subtest: TS139-4 the declaration never states a length of stay or that the stay is approved
+ok 725 - TS139-4 the declaration never states a length of stay or that the stay is approved
+  ---
+  duration_ms: 0.338524
+  type: 'test'
+  ...
+# Subtest: TS139-5 ready sentences: each only when its document is there; "screen" always; "one moment" always last
+ok 726 - TS139-5 ready sentences: each only when its document is there; "screen" always; "one moment" always last
+  ---
+  duration_ms: 0.681402
+  type: 'test'
+  ...
+# Subtest: TS139-6 nights between the arrival and exit flights (31 for 20.12 to 20.1); null without both
+ok 727 - TS139-6 nights between the arrival and exit flights (31 for 20.12 to 20.1); null without both
+  ---
+  duration_ms: 0.181847
+  type: 'test'
+  ...
+# Subtest: TS139-7 stay warnings: pending, from 30 nights on exemption, after the visa date, after the stamp date, missing flight
+ok 728 - TS139-7 stay warnings: pending, from 30 nights on exemption, after the visa date, after the stamp date, missing flight
+  ---
+  duration_ms: 0.428435
+  type: 'test'
+  ...
+# Subtest: TS139-8 warning texts: Hebrew, as approved, with no promise; the limit is read from the data file
+ok 729 - TS139-8 warning texts: Hebrew, as approved, with no promise; the limit is read from the data file
+  ---
+  duration_ms: 3.685075
+  type: 'test'
+  ...
+# Subtest: TS139-9 work and extension sentences, and the polite ending in both forms (data file, checked by validateInfo)
+ok 730 - TS139-9 work and extension sentences, and the polite ending in both forms (data file, checked by validateInfo)
+  ---
+  duration_ms: 0.552564
+  type: 'test'
+  ...
+# Subtest: TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wiktionary source (community, not official)
+ok 731 - TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wiktionary source (community, not official)
+  ---
+  duration_ms: 1.868948
+  type: 'test'
+  ...
+# Subtest: TS139-11 "מידע וחירום" shows exactly what it showed before (10 phrases, 3 particles)
+ok 732 - TS139-11 "מידע וחירום" shows exactly what it showed before (10 phrases, 3 particles)
+  ---
+  duration_ms: 0.206683
+  type: 'test'
+  ...
+# Subtest: TS139-12 Thai politeness: 4 topics, 13 phrases, existing ones reused (no copy)
+ok 733 - TS139-12 Thai politeness: 4 topics, 13 phrases, existing ones reused (no copy)
+  ---
+  duration_ms: 0.273258
+  type: 'test'
+  ...
+# Subtest: TS139-13 validateInfo: a topic must be known, and a Travel Talk-only phrase needs one
+ok 734 - TS139-13 validateInfo: a topic must be known, and a Travel Talk-only phrase needs one
+  ---
+  duration_ms: 2.993051
+  type: 'test'
+  ...
+# Subtest: TS139-14 nothing Thai or Thai-audio goes into the border sentences
+ok 735 - TS139-14 nothing Thai or Thai-audio goes into the border sentences
+  ---
+  duration_ms: 0.388728
+  type: 'test'
+  ...
+# Subtest: TS139-15 the new phrases are documented in INFO_SOURCES.md
+ok 736 - TS139-15 the new phrases are documented in INFO_SOURCES.md
+  ---
+  duration_ms: 0.323077
+  type: 'test'
+  ...
+# Subtest: TS139-16 the screen: \#/talk is a real screen with two tabs, works offline, no browser speech for Thai
+ok 737 - TS139-16 the screen: \#/talk is a real screen with two tabs, works offline, no browser speech for Thai
+  ---
+  duration_ms: 1.15764
+  type: 'test'
+  ...
+# Subtest: NT-1 a new trip is added next to the old one, the old trip is unchanged byte for byte, the data stays valid
+ok 738 - NT-1 a new trip is added next to the old one, the old trip is unchanged byte for byte, the data stays valid
+  ---
+  duration_ms: 2.082317
+  type: 'test'
+  ...
+# Subtest: NT-2 a new trip becomes the shown trip; the ids never collide with an existing trip
+ok 739 - NT-2 a new trip becomes the shown trip; the ids never collide with an existing trip
+  ---
+  duration_ms: 0.238087
+  type: 'test'
+  ...
+# Subtest: NT-3 an empty or too long name is refused and nothing changes
+ok 740 - NT-3 an empty or too long name is refused and nothing changes
+  ---
+  duration_ms: 0.299484
+  type: 'test'
+  ...
+# Subtest: AB-1 pending = users waiting for approval (not the approved, the blocked or the admin)
+ok 741 - AB-1 pending = users waiting for approval (not the approved, the blocked or the admin)
+  ---
+  duration_ms: 0.099811
+  type: 'test'
+  ...
+# Subtest: AB-2 the cache: asked again only after the time limit, and only for the same admin
+ok 742 - AB-2 the cache: asked again only after the time limit, and only for the same admin
+  ---
+  duration_ms: 0.171435
+  type: 'test'
+  ...
+# Subtest: AB-3 the count shown: only for the same admin, 0 hides it
+ok 743 - AB-3 the count shown: only for the same admin, 0 hides it
+  ---
+  duration_ms: 0.087715
+  type: 'test'
+  ...
+# Subtest: AU-1 blocked users are in their own group; everyone else stays in the main list, in order
+ok 744 - AU-1 blocked users are in their own group; everyone else stays in the main list, in order
+  ---
+  duration_ms: 0.141585
+  type: 'test'
+  ...
+# Subtest: AU-2 add to a trip: only the trips the admin owns, without the ones the user is already on
+ok 745 - AU-2 add to a trip: only the trips the admin owns, without the ones the user is already on
+  ---
+  duration_ms: 0.175584
+  type: 'test'
+  ...
+# Subtest: AU-3 add to a trip is never offered to a pending, blocked or admin user, or with no trip of the admin
+ok 746 - AU-3 add to a trip is never offered to a pending, blocked or admin user, or with no trip of the admin
+  ---
+  duration_ms: 0.282546
+  type: 'test'
+  ...
+# Subtest: TL-1 five tabs, in order: home, itinerary, budget, lists, tools (\#/tools)
+ok 747 - TL-1 five tabs, in order: home, itinerary, budget, lists, tools (\#/tools)
+  ---
+  duration_ms: 0.63844
+  type: 'test'
+  ...
+# Subtest: TL-2 the tools screen: title "כלים", lead "מבט על כל הטיול", and the five global tools that open their own screens
+ok 748 - TL-2 the tools screen: title "כלים", lead "מבט על כל הטיול", and the five global tools that open their own screens
+  ---
+  duration_ms: 0.345142
+  type: 'test'
+  ...
+# Subtest: TL-3 the itinerary no longer repeats the five global tools; their screens still exist
+ok 749 - TL-3 the itinerary no longer repeats the five global tools; their screens still exist
+  ---
+  duration_ms: 0.270019
+  type: 'test'
+  ...
+# Subtest: TL-4 the router: \#/tools is a screen, and the five global screens light the tools tab
+ok 750 - TL-4 the router: \#/tools is a screen, and the five global screens light the tools tab
+  ---
+  duration_ms: 0.22407
+  type: 'test'
+  ...
+# Subtest: TL-5 home: four shortcuts kept, the title is "קיצורי דרך" (not "הכלים שלכם")
+ok 751 - TL-5 home: four shortcuts kept, the title is "קיצורי דרך" (not "הכלים שלכם")
+  ---
+  duration_ms: 3.043399
+  type: 'test'
+  ...
+# Subtest: TL-6 every new text key is in both languages
+ok 752 - TL-6 every new text key is in both languages
+  ---
+  duration_ms: 1.994396
+  type: 'test'
+  ...
+# Subtest: TL-7 the new trip dialog is in the page (works with no account), and the trip choice works with no account
+ok 753 - TL-7 the new trip dialog is in the page (works with no account), and the trip choice works with no account
+  ---
+  duration_ms: 0.448573
+  type: 'test'
+  ...
+# Subtest: TL-8 no push notifications and no new server call or migration
+ok 754 - TL-8 no push notifications and no new server call or migration
+  ---
+  duration_ms: 0.660776
+  type: 'test'
+  ...
+# Subtest: T-1: kinds and statuses; statuses map onto the budget statuses
+ok 755 - T-1: kinds and statuses; statuses map onto the budget statuses
+  ---
+  duration_ms: 1.003569
+  type: 'test'
+  ...
+# Subtest: T-1: validateTransfer checks every field the user can type
+ok 756 - T-1: validateTransfer checks every field the user can type
+  ---
+  duration_ms: 0.876831
+  type: 'test'
+  ...
+# Subtest: T-2: a priced transfer makes a linked expense: flight -> flight, others -> transport; status maps
+ok 757 - T-2: a priced transfer makes a linked expense: flight -> flight, others -> transport; status maps
+  ---
+  duration_ms: 0.373299
+  type: 'test'
+  ...
+# Subtest: T-3: saving keeps transfer and expense in sync; the budget sees it exactly once
+ok 758 - T-3: saving keeps transfer and expense in sync; the budget sees it exactly once
+  ---
+  duration_ms: 0.758915
+  type: 'test'
+  ...
+# Subtest: T-3: clearing the price unlinks but never deletes the expense silently; a deleted expense is re-created on save
+ok 759 - T-3: clearing the price unlinks but never deletes the expense silently; a deleted expense is re-created on save
+  ---
+  duration_ms: 0.389603
+  type: 'test'
+  ...
+# Subtest: T-4: removing a transfer removes its expense only when asked
+ok 760 - T-4: removing a transfer removes its expense only when asked
+  ---
+  duration_ms: 0.246075
+  type: 'test'
+  ...
+# Subtest: T-5: transfers sort by date then time; each stop shows the transfers on its days
+ok 761 - T-5: transfers sort by date then time; each stop shows the transfers on its days
+  ---
+  duration_ms: 0.206025
+  type: 'test'
+  ...
+# Subtest: todayIn returns the calendar date in the destination time zone
+ok 762 - todayIn returns the calendar date in the destination time zone
+  ---
+  duration_ms: 14.912235
+  type: 'test'
+  ...
+# Subtest: daysBetween counts calendar days, across months, years and leap days
+ok 763 - daysBetween counts calendar days, across months, years and leap days
+  ---
+  duration_ms: 0.408026
+  type: 'test'
+  ...
+# Subtest: tripStatus: before, first day, middle, last day, after, and no dates
+ok 764 - tripStatus: before, first day, middle, last day, after, and no dates
+  ---
+  duration_ms: 1.00813
+  type: 'test'
+  ...
+# Subtest: validateDates blocks missing, impossible, reversed and overlong ranges
+ok 765 - validateDates blocks missing, impossible, reversed and overlong ranges
+  ---
+  duration_ms: 0.19285
+  type: 'test'
+  ...
+# Subtest: validateBudget accepts positive amounts in an allowed currency only
+ok 766 - validateBudget accepts positive amounts in an allowed currency only
+  ---
+  duration_ms: 0.405616
+  type: 'test'
+  ...
+# Subtest: budgetSummary: nothing invented; spent is the sum of recorded expenses
+ok 767 - budgetSummary: nothing invented; spent is the sum of recorded expenses
+  ---
+  duration_ms: 0.205832
+  type: 'test'
+  ...
+# Subtest: setupProgress counts the two setup steps
+ok 768 - setupProgress counts the two setup steps
+  ---
+  duration_ms: 0.271694
+  type: 'test'
+  ...
+# Subtest: store saves under the configured prefix and survives a reload
+ok 769 - store saves under the configured prefix and survives a reload
+  ---
+  duration_ms: 0.442056
+  type: 'test'
+  ...
+# Subtest: store ignores corrupt or foreign data instead of crashing
+ok 770 - store ignores corrupt or foreign data instead of crashing
+  ---
+  duration_ms: 0.500315
+  type: 'test'
+  ...
+# Subtest: store works when storage is blocked (private mode)
+ok 771 - store works when storage is blocked (private mode)
+  ---
+  duration_ms: 0.413326
+  type: 'test'
+  ...
+# Subtest: store can clear one part of the trip
+ok 772 - store can clear one part of the trip
+  ---
+  duration_ms: 0.283745
+  type: 'test'
+  ...
+# Subtest: W-1: the two cloud layers are the approved files (pinned), sized for iPhone, precached, credited; generators kept
+ok 773 - W-1: the two cloud layers are the approved files (pinned), sized for iPhone, precached, credited; generators kept
+  ---
+  duration_ms: 2.446
+  type: 'test'
+  ...
+# Subtest: W-2: the stylesheet loads after bg-147.css, is precached, colours only through tokens, no outside address
+ok 774 - W-2: the stylesheet loads after bg-147.css, is precached, colours only through tokens, no outside address
+  ---
+  duration_ms: 1.1181
+  type: 'test'
+  ...
+# Subtest: W-3: tokens in light only, with the approved values (eyebrow \#4A3B2E)
+ok 775 - W-3: tokens in light only, with the approved values (eyebrow \#4A3B2E)
+  ---
+  duration_ms: 1.82201
+  type: 'test'
+  ...
+# Subtest: W-4: light home: far clouds on body::before, near clouds on body::after, both repeat down; window frame on html::after
+ok 776 - W-4: light home: far clouds on body::before, near clouds on body::after, both repeat down; window frame on html::after
+  ---
+  duration_ms: 1.081055
+  type: 'test'
+  ...
+# Subtest: W-5: the eyebrow "הטיול שלכם:" uses --eyebrow-window in light home only
+ok 777 - W-5: the eyebrow "הטיול שלכם:" uses --eyebrow-window in light home only
+  ---
+  duration_ms: 0.290688
+  type: 'test'
+  ...
+# Subtest: W-6: the clouds move only with motion allowed: loop down (far 17s, near 12s) and scroll parallax under @supports
+ok 778 - W-6: the clouds move only with motion allowed: loop down (far 17s, near 12s) and scroll parallax under @supports
+  ---
+  duration_ms: 0.333496
+  type: 'test'
+  ...
+# Subtest: W-7: every selector skips onboarding; images only from this file and the approved list
+ok 779 - W-7: every selector skips onboarding; images only from this file and the approved list
+  ---
+  duration_ms: 0.212916
+  type: 'test'
+  ...
+# Subtest: W-8: the version is 1.4.8 in all three places (rule 18)
+ok 780 - W-8: the version is 1.4.8 in all three places (rule 18)
+  ---
+  duration_ms: 0.160541
+  type: 'test'
+  ...
+# Subtest: W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)
+ok 781 - W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)
+  ---
+  duration_ms: 0.63042
+  type: 'test'
+  ...
+1..781
+# tests 781
+# suites 0
+# pass 781
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9841.0851

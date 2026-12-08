@@ -26,7 +26,7 @@ const RUN = process.env.RUN ?? '1';
 const TIME = '2030-12-26T05:00:00Z';
 const SIZES = [{ n: '390', w: 390, h: 844 }, { n: '430', w: 430, h: 932 }, { n: '1440', w: 1440, h: 900 }];
 const WANT = {
-  light: { home: 'home-light-beach.webp', tools: 'home-light-mist.webp', money: 'home-light-mist.webp' },
+  light: { home: 'home-light-clouds-far.webp', /* 1.4.8: plane window (window-148) */ tools: 'home-light-mist.webp', money: 'home-light-mist.webp' },
   dark: { home: 'home-dark-sunset.webp', tools: 'tools-dark-lagoon.webp', money: 'budget-dark-night.webp' }, // 1.4.7: night sky (bg-147)
 };
 const results = {}; const errors = []; const outside = [];

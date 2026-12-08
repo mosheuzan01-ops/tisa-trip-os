@@ -79,7 +79,8 @@ async function capture(page) {
     return Object.fromEntries([...names].sort().map((n) => [n, cs.getPropertyValue(n).trim()]));
   });
   // the card alone on a flat page: hidden ancestors paint nothing, so only the card and its own shadow remain
-  await page.addStyleTag({ content: 'html{background:#808080 !important}body{visibility:hidden !important}.pass{visibility:visible !important}', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa-isolate', '')));
+  // 1.4.8: the light home window frame lives on html::after; it is page, not card, so it goes too
+  await page.addStyleTag({ content: 'html{background:#808080 !important}html::before,html::after{content:none !important}body{visibility:hidden !important}.pass{visibility:visible !important}', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa-isolate', '')));
   await settle(page);
   const vp = page.viewportSize();
   const sx = Math.max(0, clip.x - PAD); const sy = Math.max(0, clip.y - PAD);

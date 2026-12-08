@@ -136,6 +136,8 @@ async function measure(page, panel) {
     // ---------- MOVE / EDGE / REDUCE / CON-IMG ----------
     const move = {}; const edge = {}; const reduce = {}; const con = {}; const conFails = []; const knownMoving = [];
     for (const theme of ['light', 'dark']) for (const panel of PANELS) {
+      // 1.4.8 (owner, decision 2): the light home is the plane window, with its own layers and motion (window-148-browser)
+      if (theme === 'light' && panel === 'home') continue;
       const id = `${panel}-${theme}`; const M = MOTION[theme];
       // a tall page, so every screen can reach the 900px end of the range (only for this measure; the CSS is untouched)
       const still = await open(browser, base, { theme, panel, reduce: true });
@@ -174,6 +176,7 @@ async function measure(page, panel) {
     pass('MOVE', Object.values(move).every((v) => v.every((x) => x.ok)), { screens: move });
     // short screens: the move is in px, the spare edge in vh
     for (const theme of ['light', 'dark']) for (const [w, h] of [[844, 390], [390, 560]]) for (const panel of ['home', 'money']) {
+      if (theme === 'light' && panel === 'home') continue; // 1.4.8: window-148-browser EDGE
       const id = `${panel}-${theme}-${w}x${h}`; edge[id] = [];
       const { ctx, page } = await open(browser, base, { theme, w, h, panel });
       await page.addStyleTag({ content: `#panel-${panel}{min-height:2600px !important}` });
