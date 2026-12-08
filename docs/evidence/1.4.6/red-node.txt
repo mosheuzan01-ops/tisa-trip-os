@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: P-1: the approved purples are tokens of the light lists and light route screens, with the values the owner saw
+not ok 1 - P-1: the approved purples are tokens of the light lists and light route screens, with the values the owner saw
+  ---
+  duration_ms: 2.92573
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/purple-146.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /--prep-folder:\s*#DCCBF2;/. Input:
+    
+    "html[data-theme='light'][data-theme][data-theme][data-theme] #panel-checklist { --paper: #FAF7EE; --paper-ink: #24302C; --paper-muted: #56645F; --paper-rule: rgba(60, 90, 80, .16); --margin-rule: rgba(110, 150, 140, .45); --tick: #3F6A5E; --box: #5E7A72; --tape: rgba(214, 232, 234, .85); --wc-1: radial-gradient(120% 90% at 20% 10%, #DDEEE7, transparent 60%), radial-gradient(90% 80% at 85% 70%, #A8C3B8, transparent 60%), linear-gradient(#BCD3CA, #BCD3CA); --wc-2: radial-gradient(120% 90% at 20% 10%, #E4F7F5, transparent 60%), radial-gradient(90% 80% at 85% 70%, #A9DCD7, transparent 60%), linear-gradient(#BFEDEA, #BFEDEA); --wc-3: radial-gradient(120% 90% at 20% 10%, #EEF3F1, transparent 60%), radial-gradient(90% 80% at 85% 70%, #C5D1D6, transparent 60%), linear-gradient(#D6E2E0, #D6E2E0); --wc-4: radial-gradient(120% 90% at 20% 10%, #E6EFEC, transparent 60%), radial-gradient(90% 80% at 85% 70%, #AFCBC0, transparent 60%), linear-gradient(#C4D7CF, #C4D7CF); --wc-ink: #1C302A; --fill: #2F4F46; --track: rgba(30, 60, 55, .16); --pg-title: linear-gradient(180deg, #2F4F46 0%, #24423A 55%, #1A322C 100%); --pg-pen: #8FB3A7; --pg-summary: #2E4740; "
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "html[data-theme='light'][data-theme][data-theme][data-theme] #panel-checklist { --paper: #FAF7EE; --paper-ink: #24302C; --paper-muted: #56645F; --paper-rule: rgba(60, 90, 80, .16); --margin-rule: rgba(110, 150, 140, .45); --tick: #3F6A5E; --box: #5E7A72; --tape: rgba(214, 232, 234, .85); --wc-1: radial-gradient(120% 90% at 20% 10%, #DDEEE7, transparent 60%), radial-gradient(90% 80% at 85% 70%, #A8C3B8, transparent 60%), linear-gradient(#BCD3CA, #BCD3CA); --wc-2: radial-gradient(120% 90% at 20% 10%, #E4F7F5, transparent 60%), radial-gradient(90% 80% at 85% 70%, #A9DCD7, transparent 60%), linear-gradient(#BFEDEA, #BFEDEA); --wc-3: radial-gradient(120% 90% at 20% 10%, #EEF3F1, transparent 60%), radial-gradient(90% 80% at 85% 70%, #C5D1D6, transparent 60%), linear-gradient(#D6E2E0, #D6E2E0); --wc-4: radial-gradient(120% 90% at 20% 10%, #E6EFEC, transparent 60%), radial-gradient(90% 80% at 85% 70%, #AFCBC0, transparent 60%), linear-gradient(#C4D7CF, #C4D7CF); --wc-ink: #1C302A; --fill: #2F4F46; --track: rgba(30, 60, 55, .16); --pg-title: linear-gradient(180deg, #2F4F46 0%, #24423A 55%, #1A322C 100%); --pg-pen: #8FB3A7; --pg-summary: #2E4740; "
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/purple-146.test.js:23:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: P-2: the dark theme gets none of them (the dark route label stays orange)
+ok 2 - P-2: the dark theme gets none of them (the dark route label stays orange)
+  ---
+  duration_ms: 0.660966
+  type: 'test'
+  ...
+# Subtest: P-3: the stylesheet loads after motion-145.css, is precached, and colours only through those tokens
+not ok 3 - P-3: the stylesheet loads after motion-145.css, is precached, and colours only through those tokens
+  ---
+  duration_ms: 1.429584
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/purple-146.test.js:34:1'
+  failureType: 'testCodeFailure'
+  error: 'index.html links src/css/purple-146.css'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/purple-146.test.js:37:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P-4: only the two approved places, and only in light
+not ok 4 - P-4: only the two approved places, and only in light
+  ---
+  duration_ms: 9.62379
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/purple-146.test.js:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(sels.length >= 2)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/purple-146.test.js:48:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P-5: no other purple token (D8-1 allows the Travel Talk tile and these four, nothing else)
+not ok 5 - P-5: no other purple token (D8-1 allows the Travel Talk tile and these four, nothing else)
+  ---
+  duration_ms: 3.207652
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/purple-146.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '--first-stop-ink',
+    -   '--prep-folder',
+    -   '--prep-folder-glow'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '--first-stop-ink'
+    1: '--prep-folder'
+    2: '--prep-folder-glow'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/purple-146.test.js:63:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P-6: the version is 1.4.6 in all three places (rule 18)
+not ok 6 - P-6: the version is 1.4.6 in all three places (rule 18)
+  ---
+  duration_ms: 0.391655
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/purple-146.test.js:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.5' !== '1.4.6'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.4.6'
+  actual: '1.4.5'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/purple-146.test.js:67:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.434528

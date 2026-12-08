@@ -1,0 +1,371 @@
+{
+ "FOLDER": {
+  "result": "PASS",
+  "screens": {
+   "light-390": {
+    "prep": {
+     "n": 2,
+     "text": "הכנות0 מתוך 25 (0%)",
+     "color": "rgb(28, 48, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(244, 237, 252), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(220, 203, 242), rgb(220, 203, 242))",
+     "tape": "rgba(214, 196, 240, 0.92) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+    },
+    "others": [
+     {
+      "n": 5,
+      "text": "תיק יד0 מתוך 20 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     },
+     {
+      "n": 8,
+      "text": "מזוודה0 מתוך 12 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     },
+     {
+      "n": 11,
+      "text": "אחרי הנחיתה0 מתוך 4 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     }
+    ],
+    "heads": [
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))"
+    ],
+    "ok": true
+   },
+   "light-1440": {
+    "prep": {
+     "n": 2,
+     "text": "הכנות0 מתוך 25 (0%)",
+     "color": "rgb(28, 48, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(244, 237, 252), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(220, 203, 242), rgb(220, 203, 242))",
+     "tape": "rgba(214, 196, 240, 0.92) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+    },
+    "others": [
+     {
+      "n": 5,
+      "text": "תיק יד0 מתוך 20 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     },
+     {
+      "n": 8,
+      "text": "מזוודה0 מתוך 12 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     },
+     {
+      "n": 11,
+      "text": "אחרי הנחיתה0 מתוך 4 (0%)",
+      "color": "rgb(28, 48, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+      "tape": "rgba(200, 236, 231, 0.85) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+     }
+    ],
+    "heads": [
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(234, 244, 250), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(195, 221, 235), rgb(195, 221, 235))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(241, 242, 236), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(214, 217, 204), rgb(214, 217, 204))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(226, 246, 243), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(185, 230, 223), rgb(185, 230, 223))",
+     "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(251, 244, 230), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(234, 219, 190), rgb(234, 219, 190))"
+    ],
+    "ok": true
+   }
+  }
+ },
+ "LABEL": {
+  "result": "PASS",
+  "screens": {
+   "light-390": {
+    "before": {
+     "text": "התחנה הראשונה",
+     "color": "rgb(90, 42, 158)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "during": {
+     "text": "אתם כאן היום",
+     "color": "rgb(90, 42, 158)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "ok": true
+   },
+   "light-1440": {
+    "before": {
+     "text": "התחנה הראשונה",
+     "color": "rgb(90, 42, 158)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "during": {
+     "text": "אתם כאן היום",
+     "color": "rgb(90, 42, 158)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "ok": true
+   }
+  }
+ },
+ "DARK": {
+  "result": "PASS",
+  "screens": {
+   "dark-390": {
+    "folder": {
+     "n": 2,
+     "text": "הכנות0 מתוך 25 (0%)",
+     "color": "rgb(30, 20, 12)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(242, 154, 92), rgba(0, 0, 0, 0) 60%), radial-gradient(90% 80% at 85% 70%, rgb(217, 103, 42), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(232, 131, 58), rgb(232, 131, 58))",
+     "tape": "rgba(240, 232, 222, 0.6) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+    },
+    "label": {
+     "text": "התחנה הראשונה",
+     "color": "rgb(240, 165, 110)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "labelDuring": {
+     "text": "אתם כאן היום",
+     "color": "rgb(240, 165, 110)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "labelHue": 25,
+    "ok": true
+   },
+   "dark-1440": {
+    "folder": {
+     "n": 2,
+     "text": "הכנות0 מתוך 25 (0%)",
+     "color": "rgb(30, 20, 12)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "url()'/%3E%3C/svg%3E\"), radial-gradient(120% 90% at 20% 10%, rgb(242, 154, 92), rgba(0, 0, 0, 0) 60%), radial-gradient(90% 80% at 85% 70%, rgb(217, 103, 42), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(232, 131, 58), rgb(232, 131, 58))",
+     "tape": "rgba(240, 232, 222, 0.6) repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px), none"
+    },
+    "label": {
+     "text": "התחנה הראשונה",
+     "color": "rgb(240, 165, 110)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "labelDuring": {
+     "text": "אתם כאן היום",
+     "color": "rgb(240, 165, 110)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgimg": "none",
+     "tape": "rgba(0, 0, 0, 0) none"
+    },
+    "labelHue": 25,
+    "ok": true
+   }
+  }
+ },
+ "CON": {
+  "result": "PASS",
+  "rows": {
+   "folder-light-390-name": {
+    "worst": 9.05,
+    "need": 3,
+    "color": "rgb(28, 48, 42)"
+   },
+   "folder-light-390-count": {
+    "worst": 8.81,
+    "need": 4.5,
+    "color": "rgb(28, 48, 42)"
+   },
+   "label-light-390": {
+    "worst": 8.56,
+    "need": 4.5,
+    "color": "rgb(90, 42, 158)"
+   },
+   "folder-light-1440-name": {
+    "worst": 8.91,
+    "need": 3,
+    "color": "rgb(28, 48, 42)"
+   },
+   "folder-light-1440-count": {
+    "worst": 8.82,
+    "need": 4.5,
+    "color": "rgb(28, 48, 42)"
+   },
+   "label-light-1440": {
+    "worst": 8.23,
+    "need": 4.5,
+    "color": "rgb(90, 42, 158)"
+   },
+   "folder-dark-390-name": {
+    "worst": 6.22,
+    "need": 3,
+    "color": "rgb(30, 20, 12)"
+   },
+   "folder-dark-390-count": {
+    "worst": 5.41,
+    "need": 4.5,
+    "color": "rgb(30, 20, 12)"
+   },
+   "label-dark-390": {
+    "worst": 8.97,
+    "need": 4.5,
+    "color": "rgb(240, 165, 110)"
+   },
+   "folder-dark-1440-name": {
+    "worst": 6.1,
+    "need": 3,
+    "color": "rgb(30, 20, 12)"
+   },
+   "folder-dark-1440-count": {
+    "worst": 5.39,
+    "need": 4.5,
+    "color": "rgb(30, 20, 12)"
+   },
+   "label-dark-1440": {
+    "worst": 9.12,
+    "need": 4.5,
+    "color": "rgb(240, 165, 110)"
+   }
+  }
+ },
+ "SCAN": {
+  "result": "PASS",
+  "other": [],
+  "found": {
+   "light-home": [
+    {
+     "where": "talk-tile",
+     "el": "button.talk-open",
+     "parts": "bgimg+border"
+    },
+    {
+     "where": "talk-tile",
+     "el": "span.talk-coin",
+     "parts": "bgimg"
+    },
+    {
+     "where": "talk-tile",
+     "el": "span.talk-name",
+     "parts": "color"
+    },
+    {
+     "where": "talk-tile",
+     "el": "span.talk-desc",
+     "parts": "color"
+    },
+    {
+     "where": "talk-tile",
+     "el": "button.talk-pin",
+     "parts": "border"
+    }
+   ],
+   "light-itinerary": [
+    {
+     "where": "first-stop-label",
+     "el": "h2.itin-now-label",
+     "parts": "color"
+    }
+   ],
+   "light-money": [],
+   "light-checklist": [
+    {
+     "where": "prep-folder",
+     "el": "button.bar-row",
+     "parts": "bgimg+::before"
+    }
+   ],
+   "light-tools": [],
+   "light-settings": [],
+   "light-talk": [],
+   "light-calendar": [],
+   "light-photos": [],
+   "light-places": [],
+   "light-summary": [],
+   "light-luggage": [],
+   "light-info": [],
+   "light-smart-bag": [],
+   "light-transfers": [],
+   "light-assistant": [],
+   "dark-home": [
+    {
+     "where": "talk-tile",
+     "el": "button.talk-open",
+     "parts": "bgimg+border"
+    },
+    {
+     "where": "talk-tile",
+     "el": "span.talk-desc",
+     "parts": "color"
+    },
+    {
+     "where": "talk-tile",
+     "el": "button.talk-pin",
+     "parts": "bg"
+    }
+   ],
+   "dark-itinerary": [],
+   "dark-money": [],
+   "dark-checklist": [],
+   "dark-tools": [],
+   "dark-settings": [],
+   "dark-talk": [],
+   "dark-calendar": [],
+   "dark-photos": [],
+   "dark-places": [],
+   "dark-summary": [],
+   "dark-luggage": [],
+   "dark-info": [],
+   "dark-smart-bag": [],
+   "dark-transfers": [],
+   "dark-assistant": []
+  }
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

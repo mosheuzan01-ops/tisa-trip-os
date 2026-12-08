@@ -1,0 +1,10 @@
+/* =====================================================================
+   LATISA 1.4.6: purple in exactly two places, light theme only (owner, 2026-12-08, design round 3, decision 6).
+   1. The "הכנות" (prep) folder on the lists screen: lilac paper and lilac tape. The other three folders keep their colours.
+   2. The label over the first stop on the route screen ("התחנה הראשונה"): deep purple ink. Dark keeps its orange.
+   No purple anywhere else (the Travel Talk tile keeps its own approved purple). Colours: --prep-* and
+   --first-stop-ink in tokens.css, defined for light only.
+   ===================================================================== */
+html[data-theme='light'][data-theme][data-theme][data-theme][data-theme] #panel-checklist .lists-progress > :nth-child(2) { background-image: var(--grain), radial-gradient(120% 90% at 20% 10%, var(--prep-folder-glow), transparent 60%), linear-gradient(var(--prep-folder), var(--prep-folder)); background-color: transparent; }
+html[data-theme='light'][data-theme][data-theme][data-theme][data-theme] #panel-checklist .lists-progress > :nth-child(2)::before { background: repeating-linear-gradient(90deg, var(--c-ffffff-18) 0 2px, transparent 2px 5px), var(--prep-tape); }
+html[data-theme='light'][data-theme][data-theme][data-theme][data-theme] #panel-itinerary .itin-now-label { color: var(--first-stop-ink); }
