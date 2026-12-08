@@ -25,9 +25,13 @@ async function textOnImage(page, panel) {
       if (!hit || !(el.contains(hit) || hit.contains(el))) continue;
       let p = el; let onImage = true; while (p && p !== document.body) { if (painted(p) && !(p === el && cs.backgroundClip === 'text')) { onImage = false; break; } p = p.parentElement; }
       if (!onImage) continue;
-      const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+      // gradient-filled text: its own background-clip: text, or a transparent fill inside a parent that clips a gradient to its text
+      const clipHost = (cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text') ? el
+        : (/rgba\(0, 0, 0, 0\)|transparent/.test(cs.webkitTextFillColor) ? el.parentElement?.closest('*') : null);
+      const hostCs = clipHost && clipHost !== el ? getComputedStyle(clipHost) : null;
+      const clipText = clipHost === el || !!(hostCs && (hostCs.backgroundClip === 'text' || hostCs.webkitBackgroundClip === 'text'));
       el.setAttribute('data-qa-con', clipText ? 'clip' : 'text');
-      const colors = clipText ? (cs.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []) : [cs.color];
+      const colors = clipText ? ((hostCs ?? cs).backgroundImage.match(/rgba?\([^)]*\)/g) ?? []) : [cs.color];
       const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700;
       out.push({ text: el.textContent.trim().slice(0, 24), clip: clipText, known: !!el.closest('#panel-home .hero') || (document.documentElement.dataset.theme === 'dark' && !!el.closest('#panel-tools > .itin-head')), colors, large: size >= 24 || (bold && size >= 18.66), box: { x: Math.max(0, cb.x), y: cb.y, width: Math.min(cb.w, innerWidth - Math.max(0, cb.x)), height: cb.h } });
     }

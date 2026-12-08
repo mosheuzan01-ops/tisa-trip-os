@@ -99,3 +99,12 @@ test('B-8: the version is 1.4.7 in all three places (rule 18)', () => {
   assert.equal(readJson('config/app.config.json').appVersion, '1.4.7');
   assert.match(readText('sw.js'), /const VERSION = '1\.4\.7';/);
 });
+
+test('B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)', () => {
+  const t = parseThemes(readText('src/css/tokens.css'));
+  assert.equal(t.light['--plate-soft'], 'rgba(247, 242, 233, .86)');
+  assert.equal(t.dark['--plate-soft'], 'rgba(7, 7, 8, .62)');
+  const c = css();
+  assert.match(c, /\[data-theme="dark"\][^{]*#panel-money:not\(\[hidden\]\)\) #panel-money :is\(\.money-base, \.money-counts\)\s*\{[^}]*background:\s*var\(--plate-soft\);/);
+  assert.match(c, /#panel-talk:not\(\[hidden\]\)\) #panel-talk > \.itin-head > p\s*\{[^}]*background:\s*var\(--plate-soft\);/);
+});

@@ -1,0 +1,300 @@
+{
+ "BG": {
+  "result": "PASS",
+  "screens": {
+   "money-dark": {
+    "image": "budget-dark-night.webp",
+    "usesImage": true,
+    "veil": true,
+    "mist": "url(\"http://127.0.0.1:8147/assets/bg/budget-dark-mist.webp\")",
+    "loaded": true,
+    "ok": true
+   },
+   "money-light": {
+    "image": "home-light-mist.webp",
+    "usesImage": true,
+    "veil": null,
+    "mist": null,
+    "loaded": true,
+    "ok": true
+   },
+   "settings-light": {
+    "image": "settings-light-contour.svg",
+    "usesImage": true,
+    "veil": null,
+    "mist": null,
+    "loaded": true,
+    "ok": true
+   },
+   "talk-light": {
+    "image": "settings-light-contour.svg",
+    "usesImage": true,
+    "veil": null,
+    "mist": null,
+    "loaded": true,
+    "ok": true
+   },
+   "settings-dark": {
+    "image": "home-dark-gold.webp",
+    "usesImage": true,
+    "veil": null,
+    "mist": null,
+    "loaded": true,
+    "ok": true
+   },
+   "talk-dark": {
+    "image": "home-dark-gold.webp",
+    "usesImage": true,
+    "veil": null,
+    "mist": null,
+    "loaded": true,
+    "ok": true
+   }
+  }
+ },
+ "MOVE": {
+  "result": "PASS",
+  "start": {
+   "bg": "linear-gradient(rgba(7, 7, 8, 0.5) 0%, rgba(7, 7, 8, 0.3) 30%, rgba(7, 7, 8, 0.25) 60%, rgba(7, 7, 8, 0.45) 100%), url(\"http://127.0.0.1:8147/assets/bg/budget-dark-night.webp\"), none",
+   "bgAnim": "bg-move-145, bg-drift-147",
+   "mist": "url(\"http://127.0.0.1:8147/assets/bg/budget-dark-mist.webp\")",
+   "mistAnim": "bg-mist-147",
+   "mistTranslate": "0px",
+   "mistOpacity": "0.85"
+  },
+  "later": {
+   "bg": "linear-gradient(rgba(7, 7, 8, 0.5) 0%, rgba(7, 7, 8, 0.3) 30%, rgba(7, 7, 8, 0.25) 60%, rgba(7, 7, 8, 0.45) 100%), url(\"http://127.0.0.1:8147/assets/bg/budget-dark-night.webp\"), none",
+   "bgAnim": "bg-move-145, bg-drift-147",
+   "mist": "url(\"http://127.0.0.1:8147/assets/bg/budget-dark-mist.webp\")",
+   "mistAnim": "bg-mist-147",
+   "mistTranslate": "-0.403022px",
+   "mistOpacity": "0.85"
+  },
+  "others": {
+   "home": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   },
+   "itinerary": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   },
+   "checklist": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   },
+   "tools": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   },
+   "settings": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   },
+   "talk": {
+    "bgAnim": "bg-move-145",
+    "mist": null
+   }
+  }
+ },
+ "REDUCE": {
+  "result": "PASS",
+  "layer": {
+   "bg": "linear-gradient(rgba(7, 7, 8, 0.5) 0%, rgba(7, 7, 8, 0.3) 30%, rgba(7, 7, 8, 0.25) 60%, rgba(7, 7, 8, 0.45) 100%), url(\"http://127.0.0.1:8147/assets/bg/budget-dark-night.webp\"), none",
+   "bgAnim": "none",
+   "mist": "url(\"http://127.0.0.1:8147/assets/bg/budget-dark-mist.webp\")",
+   "mistAnim": "none",
+   "mistTranslate": "none",
+   "mistOpacity": "0.85"
+  }
+ },
+ "ONB": {
+  "result": "PASS",
+  "layer": {
+   "bg": "linear-gradient(rgba(7, 7, 8, 0.42) 0%, rgba(7, 7, 8, 0.14) 40%, rgba(7, 7, 8, 0.06) 70%, rgba(7, 7, 8, 0.36) 100%), url(\"http://127.0.0.1:8147/assets/bg/home-dark-sunset.webp\"), none",
+   "bgAnim": "none",
+   "mist": null,
+   "mistAnim": "none",
+   "mistTranslate": "none",
+   "mistOpacity": "1"
+  }
+ },
+ "SCROLL": {
+  "result": "PASS",
+  "overflow": {
+   "money-light-390-0": 0,
+   "money-light-390-900": 0,
+   "settings-light-390-0": 0,
+   "settings-light-390-900": 0,
+   "talk-light-390-0": 0,
+   "talk-light-390-900": 0,
+   "money-light-1440-0": 0,
+   "money-light-1440-900": 0,
+   "settings-light-1440-0": 0,
+   "settings-light-1440-900": 0,
+   "talk-light-1440-0": 0,
+   "talk-light-1440-900": 0,
+   "money-dark-390-0": 0,
+   "money-dark-390-900": 0,
+   "settings-dark-390-0": 0,
+   "settings-dark-390-900": 0,
+   "talk-dark-390-0": 0,
+   "talk-dark-390-900": 0,
+   "money-dark-1440-0": 0,
+   "money-dark-1440-900": 0,
+   "settings-dark-1440-0": 0,
+   "settings-dark-1440-900": 0,
+   "talk-dark-1440-0": 0,
+   "talk-dark-1440-900": 0
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "worse": [],
+  "lowest": {
+   "money-dark-390": {
+    "text": "הערכת תכנון, לא מאומת",
+    "worst": 5.55,
+    "need": 4.5
+   },
+   "money-dark-1440": {
+    "text": "מתוכנן",
+    "worst": 6.17,
+    "need": 4.5
+   },
+   "settings-light-390": {
+    "text": "LATISA",
+    "worst": 8.94,
+    "need": 4.5
+   },
+   "settings-light-1440": {
+    "text": "LATISA",
+    "worst": 4.66,
+    "need": 4.5
+   },
+   "talk-light-390": {
+    "text": "משפטים מוכנים באנגלית לב",
+    "worst": 6.55,
+    "need": 4.5
+   },
+   "talk-light-1440": {
+    "text": "LATISA",
+    "worst": 4.66,
+    "need": 4.5
+   },
+   "settings-dark-390": {
+    "text": "LATISA",
+    "worst": 11.71,
+    "need": 4.5
+   },
+   "settings-dark-1440": {
+    "text": "LATISA",
+    "worst": 12.45,
+    "need": 4.5
+   },
+   "talk-dark-390": {
+    "text": "משפטים מוכנים באנגלית לב",
+    "worst": 8.04,
+    "need": 4.5
+   },
+   "talk-dark-1440": {
+    "text": "משפטים מוכנים באנגלית לב",
+    "worst": 8.01,
+    "need": 4.5
+   }
+  },
+  "gradientTitles": [
+   {
+    "key": "money-dark-390",
+    "scroll": 0,
+    "text": "תקציב",
+    "worst": 6.93,
+    "before": 3.03
+   },
+   {
+    "key": "money-dark-390",
+    "scroll": 0,
+    "text": "20,000 ₪",
+    "worst": 7.32,
+    "before": 7.32
+   },
+   {
+    "key": "money-dark-1440",
+    "scroll": 0,
+    "text": "תקציב",
+    "worst": 4.28,
+    "before": 4.47
+   },
+   {
+    "key": "money-dark-1440",
+    "scroll": 0,
+    "text": "20,000 ₪",
+    "worst": 7.38,
+    "before": 7.38
+   },
+   {
+    "key": "settings-light-390",
+    "scroll": 0,
+    "text": "הגדרות",
+    "worst": 4.53,
+    "before": 4.64
+   },
+   {
+    "key": "settings-light-1440",
+    "scroll": 0,
+    "text": "הגדרות",
+    "worst": 4.38,
+    "before": 4.64
+   },
+   {
+    "key": "talk-light-390",
+    "scroll": 0,
+    "text": "Travel Talk",
+    "worst": 1,
+    "before": 1
+   },
+   {
+    "key": "talk-light-1440",
+    "scroll": 0,
+    "text": "Travel Talk",
+    "worst": 1,
+    "before": 1
+   },
+   {
+    "key": "settings-dark-390",
+    "scroll": 0,
+    "text": "הגדרות",
+    "worst": 3.03,
+    "before": 7.88
+   },
+   {
+    "key": "settings-dark-1440",
+    "scroll": 0,
+    "text": "הגדרות",
+    "worst": 4.47,
+    "before": 7.88
+   },
+   {
+    "key": "talk-dark-390",
+    "scroll": 0,
+    "text": "Travel Talk",
+    "worst": 1,
+    "before": 1
+   },
+   {
+    "key": "talk-dark-1440",
+    "scroll": 0,
+    "text": "Travel Talk",
+    "worst": 1,
+    "before": 1
+   }
+  ],
+  "comparedWithBefore": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

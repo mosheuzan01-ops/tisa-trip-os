@@ -22,3 +22,8 @@ html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([dat
 }
 @keyframes bg-drift-147 { from { translate: 0 0; scale: 1; } to { translate: -3vw 1.5vh; scale: 1.07; } }
 @keyframes bg-mist-147 { from { translate: 0 0; } to { translate: -200vh 0; } }
+/* A soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08 17:04 IL, option A): the
+   daily budget lines of the dark budget, and the line under the Travel Talk title (light and dark). The backgrounds
+   stay as approved; the plate is translucent and slightly blurs the image behind it (--plate-soft in tokens.css). */
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-money:not([hidden])) #panel-money :is(.money-base, .money-counts) { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--plate-soft); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html[data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-talk:not([hidden])) #panel-talk > .itin-head > p { width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--plate-soft); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
