@@ -12,7 +12,8 @@
 //         BEFORE_DIR (a copy of main) each screen is also measured before, and nothing may get worse past the bar
 // CON-MOVE the dark budget with motion allowed, 390 and 1440, at scroll 0, 300, 450 and 600: the sky drift and the mist
 //         are stopped at 12 moments of their loops and every text straight on the sky is measured (the plane drifts
-//         behind the rows): 4.5:1 (3:1 large); a text partly under the bottom tab bar is left out (it is not meant to be read)
+//         behind the rows): 4.5:1 (3:1 large); the budget rows (.money-split) are KNOWN by the owner (RULES.md rule 7)
+//         and reported under knownMoving; a text partly under the bottom tab bar is left out (it is not meant to be read)
 // RUN     no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.4.7/browser), PORT (default 8147), RUN, BEFORE_DIR (optional).
 const { chromium } = require('playwright');
@@ -84,7 +85,7 @@ async function serve(dir, port) {
       const loaded = await page.evaluate(async (f) => { const r = await fetch(`./assets/bg/${f}`); return r.ok && (await r.blob()).size > 10000; }, want.img);
       bg[id] = { image: want.img, usesImage: L.bg.includes(want.img), veil: want.veil ? L.bg.includes(want.veil) : null, mist: L.mist, loaded,
         ok: L.bg.includes(want.img) && loaded && (!want.veil || L.bg.includes(want.veil)) && (want.mist ? !!L.mist && L.mist.includes('budget-dark-mist.webp') : L.mist === null) };
-      await page.screenshot({ path: path.join(OUT, `bg-${id}.png`) });
+      await page.screenshot({ path: path.join(OUT, `bg-${id}.jpg`), quality: 82 });
       await ctx.close();
     }
     pass('BG', Object.values(bg).every((v) => v.ok), { screens: bg });
@@ -147,7 +148,7 @@ async function serve(dir, port) {
           if (r.worst < r.need) fails.push({ key, scroll: y, ...r, before: old?.worst ?? null });
           if (old && old.worst >= old.need && r.worst < old.need) worse.push({ key, scroll: y, ...r, before: old.worst });
         }
-        if (y === 0 && w === 390) await now.page.screenshot({ path: path.join(OUT, `con-${id}.png`) });
+        if (y === 0 && w === 390) await now.page.screenshot({ path: path.join(OUT, `con-${id}.jpg`), quality: 82 });
       }
       await now.ctx.close(); if (was) await was.ctx.close();
     }
@@ -157,10 +158,12 @@ async function serve(dir, port) {
 
     // ---------- CON-MOVE ----------
     {
-      const moving = []; let samples = 0;
+      // KNOWN (owner, 2026-12-08, RULES.md rule 7): the plane passes behind the budget rows while the sky drifts
+      const moving = []; const knownMoving = []; let samples = 0;
       for (const [w, h] of [[390, 844], [1440, 900]]) {
         const { ctx, page } = await open(browser, base, { theme: 'dark', w, h, reduce: false });
         const barTop = await page.evaluate(() => document.querySelector('.tabbar')?.getBoundingClientRect().top ?? innerHeight);
+        const split = await page.evaluate(() => [...document.querySelectorAll('#panel-money .money-split *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => e.textContent.trim().slice(0, 24)));
         for (const y of [0, 300, 450, 600]) {
           await scrollTo(page, y);
           for (let i = 0; i < 12; i += 1) {
@@ -170,14 +173,15 @@ async function serve(dir, port) {
             for (const r of await measure(page, 'money')) {
               samples += 1;
               if (r.known || r.clip || (tops[r.text] ?? 0) > barTop) continue;
-              if (r.worst < r.need) moving.push({ w, scroll: y, moment: `${i}/12`, text: r.text, worst: r.worst, need: r.need });
+              if (r.worst < r.need) (split.includes(r.text) ? knownMoving : moving).push({ w, scroll: y, moment: `${i}/12`, text: r.text, worst: r.worst, need: r.need });
             }
           }
         }
         await ctx.close();
       }
       const worstBy = {}; for (const m of moving) if (!worstBy[m.text] || m.worst < worstBy[m.text].worst) worstBy[m.text] = m;
-      pass('CON-MOVE', moving.length === 0 && samples > 100, { samples, fails: Object.values(worstBy) });
+      const knownBy = {}; for (const m of knownMoving) if (!knownBy[m.text] || m.worst < knownBy[m.text].worst) knownBy[m.text] = m;
+      pass('CON-MOVE', moving.length === 0 && samples > 100, { samples, fails: Object.values(worstBy), knownMoving: Object.values(knownBy) });
     }
 
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });

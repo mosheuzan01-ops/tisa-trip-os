@@ -67,7 +67,7 @@
    "bgAnim": "bg-move-145, bg-drift-147",
    "mist": "url(\"http://127.0.0.1:8147/assets/bg/budget-dark-mist.webp\")",
    "mistAnim": "bg-mist-147",
-   "mistTranslate": "-0.402974px",
+   "mistTranslate": "-0.402998px",
    "mistOpacity": "0.85"
   },
   "others": {
@@ -291,6 +291,29 @@
    }
   ],
   "comparedWithBefore": true
+ },
+ "CON-MOVE": {
+  "result": "PASS",
+  "samples": 1836,
+  "fails": [],
+  "knownMoving": [
+   {
+    "w": 390,
+    "scroll": 300,
+    "moment": "6/12",
+    "text": "נשאר להוציא",
+    "worst": 3.5,
+    "need": 4.5
+   },
+   {
+    "w": 390,
+    "scroll": 300,
+    "moment": "8/12",
+    "text": "תקציב שוטף",
+    "worst": 2.07,
+    "need": 4.5
+   }
+  ]
  },
  "RUN": {
   "result": "PASS",
