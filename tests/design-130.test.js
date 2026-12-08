@@ -110,7 +110,9 @@ test('D13-6: the four backgrounds are local files, byte for byte the owner origi
   // nothing else: no other image file in any stylesheet, no outside address
   for (const file of listFiles('src', ['.css'])) {
     const urls = [...readText(file).matchAll(/url\("?([^")]+\.(?:webp|jpe?g|png|avif))/gi)].map((m) => m[1]);
-    for (const u of urls) assert.ok(Object.keys(BG).some((b) => u === `../../${b}`), `${file}: ${u} is not one of the four backgrounds`);
+    // 1.4.7 (owner, 2026-12-08): plus the night sky and the mist of the dark budget (pinned in tests/bg-147.test.js B-1)
+    const NEW_147 = ['assets/bg/budget-dark-night.webp', 'assets/bg/budget-dark-mist.webp'];
+    for (const u of urls) assert.ok([...Object.keys(BG), ...NEW_147].some((b) => u === `../../${b}`), `${file}: ${u} is not one of the approved backgrounds`);
   }
   assert.doesNotMatch(all, /https?:\/\//);
 });

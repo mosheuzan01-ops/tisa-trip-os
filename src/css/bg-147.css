@@ -1,0 +1,24 @@
+/* =====================================================================
+   LATISA 1.4.7: new backgrounds, as approved on the design board (owner, 2026-12-08, design round 3).
+   Decision 3, dark budget: the owner's night sky (sharpened x2) under a lighter veil (--veil-night); it must move:
+     the sky drifts slowly (36s, there and back) on top of the 1.4.5 scroll motion, and a mist layer crosses the
+     screen (70s a loop, seamless sideways). Light budget is unchanged.
+   Decision 4, light settings and Travel Talk: the contour lines, redrawn as SVG (sharp at any size), on --bg-contour.
+   Decision 5, dark settings and Travel Talk: the gold "wood" texture of the dark budget until now (home-dark-gold.webp).
+   Reduced motion: everything still. Browsers without scroll timelines: no scroll motion, the mist still drifts.
+   Not during onboarding (html[data-onboarding]). The scroll motion itself is motion-145.css.
+   ===================================================================== */
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-money:not([hidden])) body::before { background: var(--veil-night), url("../../assets/bg/budget-dark-night.webp") center 62% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-money:not([hidden]))::after { content: ""; position: fixed; z-index: -1; pointer-events: none; top: 0; left: 0; height: 100vh; width: calc(100vw + 200vh); background: url("../../assets/bg/budget-dark-mist.webp") left top / 200vh 100vh repeat-x; opacity: .85; }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-settings:not([hidden])) body::before { background: url("../../assets/bg/settings-light-contour.svg") center 40% / cover no-repeat, var(--bg-contour); }
+html[data-theme="light"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-talk:not([hidden])) body::before { background: url("../../assets/bg/settings-light-contour.svg") center 40% / cover no-repeat, var(--bg-contour); }
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-settings:not([hidden])) body::before { background: var(--veil-money), url("../../assets/bg/home-dark-gold.webp") center 40% / cover no-repeat, var(--bg); }
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-talk:not([hidden])) body::before { background: var(--veil-money), url("../../assets/bg/home-dark-gold.webp") center 40% / cover no-repeat, var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-money:not([hidden]))::after { will-change: translate; animation: bg-mist-147 70s linear infinite; }
+  @supports (animation-timeline: scroll()) {
+    html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-money:not([hidden])) body::before { will-change: transform, translate, scale; animation: bg-move-145 linear both, bg-drift-147 36s ease-in-out infinite alternate; animation-timeline: scroll(root block), auto; animation-range: 0 900px, normal; }
+  }
+}
+@keyframes bg-drift-147 { from { translate: 0 0; scale: 1; } to { translate: -3vw 1.5vh; scale: 1.07; } }
+@keyframes bg-mist-147 { from { translate: 0 0; } to { translate: -200vh 0; } }

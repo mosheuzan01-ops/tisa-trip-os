@@ -47,7 +47,8 @@ test('DF5: the design ships as real CSS: design.css after main.css, precached; n
     const text = readText(file);
     assert.doesNotMatch(text, /proto\/|data-dir=|data-metal=|data-screens|data-final|latisa-proto/, `${file} has a prototype leftover`);
     // 1.3.0: the owner's four backgrounds are allowed in design-130.css only (checked there: tests/design-130.test.js D13-6)
-    if (file.endsWith('.css') && file !== join('src', 'css', 'design-130.css')) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
+    // 1.4.7 (owner, 2026-12-08): the new backgrounds are in bg-147.css (checked there: tests/bg-147.test.js B-1)
+    if (file.endsWith('.css') && ![join('src', 'css', 'design-130.css'), join('src', 'css', 'bg-147.css')].includes(file)) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
     assert.doesNotMatch(text, /photos\/photo-/, `${file} references a prototype photograph`);
     assert.doesNotMatch(text, /\b(v5|fx)-[a-z]/, `${file} has a prototype class name`);
   }
