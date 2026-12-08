@@ -60,9 +60,9 @@ test('M-5: on the seven main screens, never during onboarding', () => {
   for (const s of sels) assert.match(s, /^html\[data-theme[^\s]*:not\(\[data-onboarding\]\)/, `"${s}" skips onboarding`);
 });
 
-test('M-6: the layer is taller than the screen, so its edge never shows while it moves', () => {
+test('M-6: the layer is taller than the screen, so its edge never shows while it moves (18vh, at least 140px: short screens too)', () => {
   const c = css();
-  assert.match(c, /body::before\s*\{[^}]*top:\s*-18vh;[^}]*bottom:\s*-18vh;/);
+  assert.match(c, /body::before\s*\{[^}]*top:\s*calc\(-1 \* max\(18vh, 140px\)\);[^}]*bottom:\s*calc\(-1 \* max\(18vh, 140px\)\);/);
 });
 
 test('M-7: the veil colours are tokens in both themes; no colour is written in the motion file', () => {

@@ -3,7 +3,8 @@
 // MOVE     7 screens (home, route, budget, lists, tools, settings, Travel Talk), light and dark, 390: at scroll 0, 450
 //          and 900 the background layer is where the keyframes put it: light scale 1.16 -> 1 and up 0 -> 120px,
 //          dark 1.09 -> 1 and up 0 -> 60px; the wash over it 0 -> .18 (light) / .30 (dark); past 900px it stays put
-// EDGE     the layer is 18vh taller at each end, so at every scroll point it still covers the whole screen
+// EDGE     the layer is 18vh (at least 140px) taller at each end, so at every scroll point it still covers the whole screen;
+//          also on short screens (a phone on its side 844x390, a short window 390x560), where 18vh alone is less than the 120px move
 // REDUCE   reduced motion: no animation, no transform, no wash, and the layer is the same box as before 1.4.5
 // ONB      the onboarding flow (a fresh install) does not move its photo
 // SCROLL   no sideways scroll: 7 screens, light and dark, 390 and 1440, at the top and after scrolling
@@ -57,6 +58,12 @@ const layer = (page) => page.evaluate(() => {
     washContent: a.content, washOpacity: Number(a.opacity), washBg: a.backgroundColor, washAnim: a.animationName, vh: innerHeight };
 });
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
+// the painted box (the layer's box, scaled about its centre, then moved) covers the screen, 0..vh
+async function cover(page, L) {
+  const box = await page.evaluate(() => { const b = getComputedStyle(document.body, '::before'); return { top: parseFloat(b.top), bottom: parseFloat(b.bottom), pos: b.position }; });
+  const h = L.vh - box.top - box.bottom; const c = box.top + h / 2; const top = c - (h / 2) * L.scale + L.ty; const bottom = c + (h / 2) * L.scale + L.ty;
+  return { top: Math.round(top), bottom: Math.round(bottom), vh: L.vh, ok: box.pos === 'fixed' && top <= 0 && bottom >= L.vh };
+}
 
 // ---- CON-IMG: the design-130 measure (text on the image, its own letters hidden) ----
 async function textOnImage(page, panel) {
@@ -145,10 +152,7 @@ async function measure(page, panel) {
         const ok = L.anim === 'bg-move-145' && near(L.scale, want.scale, 0.006) && near(L.ty, want.ty, 1.5) && near(L.washOpacity, want.wash, 0.01) && L.washAnim === 'bg-wash-145'
           && S.transform === 'none' && S.anim === 'none';
         move[id].push({ scrollY: L.scrollY, scale: Number(L.scale.toFixed(4)), ty: Number(L.ty.toFixed(1)), wash: Number(L.washOpacity.toFixed(3)), want: { scale: Number(want.scale.toFixed(4)), ty: Number(want.ty.toFixed(1)), wash: Number(want.wash.toFixed(3)) }, ok });
-        // the painted box (layer box from -18vh to 100vh+18vh, scaled about its centre, then moved) covers 0..vh
-        const box = await live.page.evaluate(() => { const b = getComputedStyle(document.body, '::before'); return { top: parseFloat(b.top), bottom: parseFloat(b.bottom), pos: b.position }; });
-        const h = L.vh - box.top - box.bottom; const c = box.top + h / 2; const top = c - (h / 2) * L.scale + L.ty; const bottom = c + (h / 2) * L.scale + L.ty;
-        edge[id].push({ scrollY: L.scrollY, top: Math.round(top), bottom: Math.round(bottom), vh: L.vh, ok: box.pos === 'fixed' && top <= 0 && bottom >= L.vh });
+        edge[id].push({ scrollY: L.scrollY, ...await cover(live.page, L) });
         if (STOPS.includes(y)) {
           const a = await measure(live.page, panel); const b = await measure(still.page, panel);
           con[id][y] = { moving: a, still: b };
@@ -163,6 +167,14 @@ async function measure(page, panel) {
       await still.ctx.close(); await live.ctx.close();
     }
     pass('MOVE', Object.values(move).every((v) => v.every((x) => x.ok)), { screens: move });
+    // short screens: the move is in px, the spare edge in vh
+    for (const theme of ['light', 'dark']) for (const [w, h] of [[844, 390], [390, 560]]) for (const panel of ['home', 'money']) {
+      const id = `${panel}-${theme}-${w}x${h}`; edge[id] = [];
+      const { ctx, page } = await open(browser, base, { theme, w, h, panel });
+      await page.addStyleTag({ content: `#panel-${panel}{min-height:2600px !important}` });
+      for (const y of [0, 450, 900, 1600]) { await scrollTo(page, y); const L = await layer(page); edge[id].push({ scrollY: L.scrollY, ...await cover(page, L) }); }
+      await ctx.close();
+    }
     pass('EDGE', Object.values(edge).every((v) => v.every((x) => x.ok)), { screens: edge });
     pass('REDUCE', Object.values(reduce).every((v) => v.transform === 'none' && v.anim === 'none' && v.wash === 'none' && v.top === '0px' && v.bottom === '0px'), { screens: reduce });
     const known = []; for (const [id, s] of Object.entries(con)) for (const [y, v] of Object.entries(s)) for (const r of v.moving) if (r.known) known.push({ id, scroll: Number(y), text: r.text, worst: r.worst });

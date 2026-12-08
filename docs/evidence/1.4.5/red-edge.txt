@@ -1,0 +1,15 @@
+Red before the fix (Graphify review on PR #82): short screens show the bottom edge
+not ok 6 - M-6: the layer is taller than the screen, so its edge never shows while it moves (18vh, at least 140px: short screens too)
+# pass 7
+# fail 1
+PASS MOVE
+FAIL EDGE
+PASS REDUCE
+PASS CON-IMG
+PASS ONB
+PASS SCROLL
+PASS RUN
+home-light-844x390 [{"scrollY":900,"top":-190,"bottom":340,"vh":390,"ok":false},{"scrollY":1600,"top":-190,"bottom":340,"vh":390,"ok":false}]
+money-light-844x390 [{"scrollY":900,"top":-190,"bottom":340,"vh":390,"ok":false},{"scrollY":1600,"top":-190,"bottom":340,"vh":390,"ok":false}]
+home-light-390x560 [{"scrollY":900,"top":-221,"bottom":541,"vh":560,"ok":false},{"scrollY":1600,"top":-221,"bottom":541,"vh":560,"ok":false}]
+money-light-390x560 [{"scrollY":900,"top":-221,"bottom":541,"vh":560,"ok":false},{"scrollY":1600,"top":-221,"bottom":541,"vh":560,"ok":false}]
