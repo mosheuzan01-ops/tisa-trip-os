@@ -12,6 +12,9 @@
 // CON-IMG text straight on the home background (design-130 method), light and dark, 390 and 1440, top and scrolled,
 //         reduced motion: 4.5:1 (3:1 large); the hero (KNOWN, RULES.md rule 7) and gradient titles reported apart;
 //         with BEFORE_DIR (a copy of the base) nothing may get worse past the bar
+// CON-MOVE light home with motion allowed, 390 and 1440, at scroll 0, 300 and 450: both cloud loops are stopped at 12
+//         moments and every text straight on the window is measured: 4.5:1 (3:1 large); hero and gradient titles apart;
+//         a text partly under the bottom tab bar is left out
 // RUN     no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.4.8/browser), PORT (default 8148), RUN, BEFORE_DIR (optional).
 const { chromium } = require('playwright');
@@ -186,6 +189,32 @@ async function serve(dir, port) {
     const lowest = {}; for (const [k, s] of Object.entries(con)) { const all = Object.values(s).flatMap((v) => v.now.filter((r) => !r.known && !r.clip)); if (all.length) { const m = all.reduce((p, q) => (q.worst / q.need < p.worst / p.need ? q : p)); lowest[k] = { text: m.text, worst: m.worst, need: m.need }; } }
     pass('CON-IMG', fails.length === 0 && worse.length === 0 && Object.keys(lowest).length === 4, { fails, worse, lowest, heroKnown: known, gradientTitles: clip, comparedWithBefore: !!before });
     fs.writeFileSync(path.join(OUT, `con-img-run${RUN}.json`), JSON.stringify(con, null, 1));
+
+    // ---------- CON-MOVE ----------
+    {
+      const moving = []; const heroMoving = []; let samples = 0;
+      for (const [w, h] of [[390, 844], [1440, 900]]) {
+        const { ctx, page } = await open(browser, base, { theme: 'light', w, h, reduce: false });
+        const barTop = await page.evaluate(() => document.querySelector('.tabbar')?.getBoundingClientRect().top ?? innerHeight);
+        for (const y of [0, 300, 450]) {
+          await scrollTo(page, y);
+          for (let i = 0; i < 12; i += 1) {
+            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await frames(page);
+            const tops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel-home *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect().bottom])));
+            for (const r of await measure(page, 'home')) {
+              samples += 1;
+              if ((tops[r.text] ?? 0) > barTop) continue;
+              if (r.known || r.clip) { heroMoving.push({ w, scroll: y, moment: `${i}/12`, text: r.text, worst: r.worst }); continue; }
+              if (r.worst < r.need) moving.push({ w, scroll: y, moment: `${i}/12`, text: r.text, worst: r.worst, need: r.need });
+            }
+          }
+        }
+        await ctx.close();
+      }
+      const lowBy = (list) => { const o = {}; for (const m of list) if (!o[m.text] || m.worst < o[m.text].worst) o[m.text] = m; return Object.values(o); };
+      pass('CON-MOVE', moving.length === 0 && samples > 100, { samples, fails: lowBy(moving), heroLowest: lowBy(heroMoving) });
+    }
 
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });
   } finally {
