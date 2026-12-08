@@ -1,0 +1,20 @@
+/* =====================================================================
+   LATISA 1.4.5: the screen background moves with the page scroll (owner, 2026-12-08, design round 3, decision 1).
+   Light: the image rises 120px and settles from a 116% zoom; dark: 60px from 109%. Over the first 900px of scroll a
+   pale wash (light) or a dark veil (dark) grows a little (--bg-move-wash in tokens.css), so the text keeps its contrast.
+   Only the browser moves the layer (a scroll timeline, transform and opacity): no script, no scroll listener.
+   Reduced motion, and browsers without scroll timelines (Safari before 26), keep today's still background.
+   The layer is 18vh (at least 140px, for short screens such as a phone on its side) taller at each end,
+   so its edge never comes into view while it moves.
+   Not during onboarding (html[data-onboarding]): its photo stays still.
+   ===================================================================== */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-theme]:not([data-onboarding]):has(:is(#panel-home, #panel-itinerary, #panel-money, #panel-checklist, #panel-tools, #panel-settings, #panel-talk):not([hidden])) body::before { top: calc(-1 * max(18vh, 140px)); bottom: calc(-1 * max(18vh, 140px)); will-change: transform; animation: bg-move-145 linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
+    html[data-theme]:not([data-onboarding]):has(:is(#panel-home, #panel-itinerary, #panel-money, #panel-checklist, #panel-tools, #panel-settings, #panel-talk):not([hidden])) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg-move-wash); opacity: 0; animation: bg-wash-145 linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
+    html[data-theme="light"]:not([data-onboarding]) { --bg-move-y: -120px; --bg-move-zoom: 1.16; --bg-move-veil: .18; }
+    html[data-theme="dark"]:not([data-onboarding]) { --bg-move-y: -60px; --bg-move-zoom: 1.09; --bg-move-veil: .3; }
+  }
+}
+@keyframes bg-move-145 { from { transform: translateY(0) scale(var(--bg-move-zoom)); } to { transform: translateY(var(--bg-move-y)) scale(1); } }
+@keyframes bg-wash-145 { from { opacity: 0; } to { opacity: var(--bg-move-veil); } }

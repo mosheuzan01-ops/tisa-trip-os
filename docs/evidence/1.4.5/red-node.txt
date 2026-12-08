@@ -1,0 +1,203 @@
+TAP version 13
+# Subtest: M-1: the motion stylesheet loads last in index.html and is precached for offline use
+not ok 1 - M-1: the motion stylesheet loads last in index.html and is precached for offline use
+  ---
+  duration_ms: 3.820659
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: 'index.html links src/css/motion-145.css'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:20:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: M-2: everything moves only inside @supports (animation-timeline: scroll()) and prefers-reduced-motion: no-preference
+not ok 2 - M-2: everything moves only inside @supports (animation-timeline: scroll()) and prefers-reduced-motion: no-preference
+  ---
+  duration_ms: 1.173066
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /@supports\s*\(animation-timeline:\s*scroll\(\)\)\s*\{\s*@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:29:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M-3: driven by the page scroll (no script), only transform and opacity animate
+not ok 3 - M-3: driven by the page scroll (no script), only transform and opacity animate
+  ---
+  duration_ms: 0.400186
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /animation-timeline:\s*scroll\(root block\)/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:37:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M-4: the approved strength: light 120px from 116%, dark 60px from 109%
+not ok 4 - M-4: the approved strength: light 120px from 116%, dark 60px from 109%
+  ---
+  duration_ms: 0.211269
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /html\[data-theme="light"\][^{]*\{[^}]*--bg-move-y:\s*-120px;[^}]*--bg-move-zoom:\s*1\.16;/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:47:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M-5: on the seven main screens, never during onboarding
+not ok 5 - M-5: on the seven main screens, never during onboarding
+  ---
+  duration_ms: 0.2969
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:52:1'
+  failureType: 'testCodeFailure'
+  error: 'covers home'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:54:35)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M-6: the layer is taller than the screen, so its edge never shows while it moves
+not ok 6 - M-6: the layer is taller than the screen, so its edge never shows while it moves
+  ---
+  duration_ms: 0.223461
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /body::before\s*\{[^}]*top:\s*-18vh;[^}]*bottom:\s*-18vh;/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:65:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M-7: the veil colours are tokens in both themes; no colour is written in the motion file
+not ok 7 - M-7: the veil colours are tokens in both themes; no colour is written in the motion file
+  ---
+  duration_ms: 0.787314
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:68:1'
+  failureType: 'testCodeFailure'
+  error: '--bg-move-wash in light'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:71:49)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M-8: the version is 1.4.5 in all three places (rule 18)
+not ok 8 - M-8: the version is 1.4.5 in all three places (rule 18)
+  ---
+  duration_ms: 0.602766
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/motion-145.test.js:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.4' !== '1.4.5'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.4.5'
+  actual: '1.4.4'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/motion-145.test.js:76:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.193061
