@@ -1,0 +1,114 @@
+TAP version 13
+# Subtest: T150-1 the new file is linked after the 1.4.8 window and precached
+not ok 1 - T150-1 the new file is linked after the 1.4.8 window and precached
+  ---
+  duration_ms: 1.553738
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/tools-150.test.js:26:1'
+  failureType: 'testCodeFailure'
+  error: 'src/css/tools-150.css'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/tools-150.test.js:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T150-2 each tool screen gets its approved background, light and dark, never during onboarding
+not ok 2 - T150-2 each tool screen gets its approved background, light and dark, never during onboarding
+  ---
+  duration_ms: 2.078357
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/tools-150.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    transfers light: one rule
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/tools-150.test.js:36:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: T150-3 dark saved places: the plain page and the gold contour lines at half strength
+not ok 3 - T150-3 dark saved places: the plain page and the gold contour lines at half strength
+  ---
+  duration_ms: 0.577669
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/tools-150.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/tools-150.test.js:45:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T150-4 no time motion, no new colour, and the other screens are untouched
+ok 4 - T150-4 no time motion, no new colour, and the other screens are untouched
+  ---
+  duration_ms: 0.636337
+  type: 'test'
+  ...
+# Subtest: T150-5 the version is 1.5.0 in all three places (rule 18)
+not ok 5 - T150-5 the version is 1.5.0 in all three places (rule 18)
+  ---
+  duration_ms: 0.488013
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/tools-150.test.js:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.10' !== '1.5.0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.5.0'
+  actual: '1.4.10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/tools-150.test.js:62:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.827843

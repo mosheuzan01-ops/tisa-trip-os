@@ -1,0 +1,756 @@
+{
+ "BG": {
+  "result": "PASS",
+  "screens": {
+   "transfers-light": {
+    "image": "home-light-mist.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(244, 248, 247, 0.36) 0%, rgba(244, 248, 247, 0.08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, 0.22) 100%), url(\"http://127.0.0.1:8150/assets/bg/home-light-mist.webp\"), none",
+     "bgColor": "rgb(246, 241, 230)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "transfers-dark": {
+    "image": "tools-dark-lagoon.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.44) 0%, rgba(7, 7, 8, 0.18) 34%, rgba(7, 7, 8, 0.1) 66%, rgba(7, 7, 8, 0.4) 100%), url(\"http://127.0.0.1:8150/assets/bg/tools-dark-lagoon.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "calendar-light": {
+    "image": "settings-light-contour.svg",
+    "layer": {
+     "bg": "url(\"http://127.0.0.1:8150/assets/bg/settings-light-contour.svg\"), none",
+     "bgColor": "rgb(247, 242, 233)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "calendar-dark": {
+    "image": "home-dark-gold.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.76) 0%, rgba(7, 7, 8, 0.62) 24%, rgba(7, 7, 8, 0.6) 50%, rgba(7, 7, 8, 0.66) 100%), url(\"http://127.0.0.1:8150/assets/bg/home-dark-gold.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "photos-light": {
+    "image": "home-light-mist.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(244, 248, 247, 0.36) 0%, rgba(244, 248, 247, 0.08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, 0.22) 100%), url(\"http://127.0.0.1:8150/assets/bg/home-light-mist.webp\"), none",
+     "bgColor": "rgb(246, 241, 230)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "photos-dark": {
+    "image": "tools-dark-lagoon.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.44) 0%, rgba(7, 7, 8, 0.18) 34%, rgba(7, 7, 8, 0.1) 66%, rgba(7, 7, 8, 0.4) 100%), url(\"http://127.0.0.1:8150/assets/bg/tools-dark-lagoon.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "places-light": {
+    "image": "settings-light-contour.svg",
+    "layer": {
+     "bg": "url(\"http://127.0.0.1:8150/assets/bg/settings-light-contour.svg\"), none",
+     "bgColor": "rgb(247, 242, 233)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "places-dark": {
+    "image": null,
+    "layer": {
+     "bg": "none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": {
+      "bg": "rgb(184, 146, 63)",
+      "mask": "url(\"http://127.0.0.1:8150/assets/bg/settings-light-contour.svg\")",
+      "opacity": "0.5",
+      "anim": "none"
+     },
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "luggage-light": {
+    "image": "route-light-sea.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(244, 248, 247, 0.36) 0%, rgba(244, 248, 247, 0.08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, 0.22) 100%), url(\"http://127.0.0.1:8150/assets/bg/route-light-sea.webp\"), none",
+     "bgColor": "rgb(246, 241, 230)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "luggage-dark": {
+    "image": "route-dark-storm.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.44) 0%, rgba(7, 7, 8, 0.18) 34%, rgba(7, 7, 8, 0.1) 66%, rgba(7, 7, 8, 0.4) 100%), url(\"http://127.0.0.1:8150/assets/bg/route-dark-storm.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "smart-bag-light": {
+    "image": "route-light-sea.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(244, 248, 247, 0.36) 0%, rgba(244, 248, 247, 0.08) 34%, rgba(244, 248, 247, 0) 64%, rgba(244, 248, 247, 0.22) 100%), url(\"http://127.0.0.1:8150/assets/bg/route-light-sea.webp\"), none",
+     "bgColor": "rgb(246, 241, 230)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   },
+   "smart-bag-dark": {
+    "image": "route-dark-storm.webp",
+    "layer": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.44) 0%, rgba(7, 7, 8, 0.18) 34%, rgba(7, 7, 8, 0.1) 66%, rgba(7, 7, 8, 0.4) 100%), url(\"http://127.0.0.1:8150/assets/bg/route-dark-storm.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "loaded": true,
+    "ok": true
+   }
+  }
+ },
+ "STILL": {
+  "result": "PASS",
+  "still": {
+   "transfers-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "calendar-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "photos-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "places-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "luggage-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "smart-bag-light": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "transfers-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "calendar-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "photos-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "places-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "luggage-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   },
+   "smart-bag-dark": {
+    "bgAnim": "none",
+    "afterAnim": "none",
+    "htmlAfter": null,
+    "anims": []
+   }
+  }
+ },
+ "SAME": {
+  "result": "PASS",
+  "same": {
+   "home-light": {
+    "now": {
+     "bg": "url(\"/assets/bg/home-light-clouds-far.webp\"), none",
+     "bgColor": "rgb(234, 215, 198)",
+     "bgAnim": "none",
+     "after": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "mask": "none",
+      "opacity": "0.92",
+      "anim": "none"
+     },
+     "htmlAfter": "linear-gradient(rgba(250, 245, 238, 0.72) 0%, rgba(250, 245, 238, 0.55) 24%, rgba(250, 245, 238, 0) 44%)"
+    },
+    "before": {
+     "bg": "url(\"/assets/bg/home-light-clouds-far.webp\"), none",
+     "bgColor": "rgb(234, 215, 198)",
+     "bgAnim": "none",
+     "after": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "mask": "none",
+      "opacity": "0.92",
+      "anim": "none"
+     },
+     "htmlAfter": "linear-gradient(rgba(250, 245, 238, 0.72) 0%, rgba(250, 245, 238, 0.55) 24%, rgba(250, 245, 238, 0) 44%)"
+    },
+    "ok": true
+   },
+   "money-dark": {
+    "now": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.5) 0%, rgba(7, 7, 8, 0.3) 30%, rgba(7, 7, 8, 0.25) 60%, rgba(7, 7, 8, 0.45) 100%), url(\"/assets/bg/budget-dark-night.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": "url(\"/assets/bg/budget-dark-mist.webp\")"
+    },
+    "before": {
+     "bg": "linear-gradient(rgba(7, 7, 8, 0.5) 0%, rgba(7, 7, 8, 0.3) 30%, rgba(7, 7, 8, 0.25) 60%, rgba(7, 7, 8, 0.45) 100%), url(\"/assets/bg/budget-dark-night.webp\"), none",
+     "bgColor": "rgb(7, 7, 8)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": "url(\"/assets/bg/budget-dark-mist.webp\")"
+    },
+    "ok": true
+   },
+   "info-light": {
+    "now": {
+     "bg": "linear-gradient(rgba(255, 252, 244, 0.55) 0%, rgba(255, 252, 244, 0.28) 40%, rgba(255, 252, 244, 0.5) 100%)",
+     "bgColor": "rgba(0, 0, 0, 0)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "before": {
+     "bg": "linear-gradient(rgba(255, 252, 244, 0.55) 0%, rgba(255, 252, 244, 0.28) 40%, rgba(255, 252, 244, 0.5) 100%)",
+     "bgColor": "rgba(0, 0, 0, 0)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "ok": true
+   },
+   "info-dark": {
+    "now": {
+     "bg": "linear-gradient(rgba(5, 5, 6, 0.86) 0%, rgba(5, 5, 6, 0.72) 32%, rgba(5, 5, 6, 0.5) 62%, rgba(5, 5, 6, 0.7) 100%)",
+     "bgColor": "rgba(0, 0, 0, 0)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "before": {
+     "bg": "linear-gradient(rgba(5, 5, 6, 0.86) 0%, rgba(5, 5, 6, 0.72) 32%, rgba(5, 5, 6, 0.5) 62%, rgba(5, 5, 6, 0.7) 100%)",
+     "bgColor": "rgba(0, 0, 0, 0)",
+     "bgAnim": "none",
+     "after": null,
+     "htmlAfter": null
+    },
+    "ok": true
+   }
+  },
+  "comparedWithBefore": true
+ },
+ "ONB": {
+  "result": "PASS",
+  "light": {
+   "layer": {
+    "bg": "linear-gradient(rgba(246, 241, 230, 0.34) 0%, rgba(246, 241, 230, 0.06) 40%, rgba(246, 241, 230, 0) 70%, rgba(246, 241, 230, 0.2) 100%), url(\"http://127.0.0.1:8150/assets/bg/home-light-beach.webp\"), none",
+    "bgColor": "rgb(246, 241, 230)",
+    "bgAnim": "none",
+    "after": null,
+    "htmlAfter": null
+   },
+   "ok": true
+  },
+  "dark": {
+   "layer": {
+    "bg": "linear-gradient(rgba(7, 7, 8, 0.42) 0%, rgba(7, 7, 8, 0.14) 40%, rgba(7, 7, 8, 0.06) 70%, rgba(7, 7, 8, 0.36) 100%), url(\"http://127.0.0.1:8150/assets/bg/home-dark-sunset.webp\"), none",
+    "bgColor": "rgb(7, 7, 8)",
+    "bgAnim": "none",
+    "after": null,
+    "htmlAfter": null
+   },
+   "ok": true
+  }
+ },
+ "SCROLL": {
+  "result": "PASS",
+  "overflow": {
+   "transfers-light-390": 0,
+   "calendar-light-390": 0,
+   "photos-light-390": 0,
+   "places-light-390": 0,
+   "luggage-light-390": 0,
+   "smart-bag-light-390": 0,
+   "transfers-light-1440": 0,
+   "calendar-light-1440": 0,
+   "photos-light-1440": 0,
+   "places-light-1440": 0,
+   "luggage-light-1440": 0,
+   "smart-bag-light-1440": 0,
+   "transfers-dark-390": 0,
+   "calendar-dark-390": 0,
+   "photos-dark-390": 0,
+   "places-dark-390": 0,
+   "luggage-dark-390": 0,
+   "smart-bag-dark-390": 0,
+   "transfers-dark-1440": 0,
+   "calendar-dark-1440": 0,
+   "photos-dark-1440": 0,
+   "places-dark-1440": 0,
+   "luggage-dark-1440": 0,
+   "smart-bag-dark-1440": 0
+  }
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "worse": [],
+  "lowest": {
+   "transfers-light-390": {
+    "text": "מזינים ידנית מתי עושים צ",
+    "worst": 6.05,
+    "need": 4.5
+   },
+   "transfers-light-1440": {
+    "text": "מזינים ידנית מתי עושים צ",
+    "worst": 6.51,
+    "need": 4.5
+   },
+   "transfers-dark-390": {
+    "text": "הטיסות והמעברים שלכם, בה",
+    "worst": 5.26,
+    "need": 4.5
+   },
+   "transfers-dark-1440": {
+    "text": "הטיסות והמעברים שלכם, בה",
+    "worst": 6.1,
+    "need": 4.5
+   },
+   "calendar-light-390": {
+    "text": "כל יום בטיול: איפה תהיו,",
+    "worst": 6.55,
+    "need": 4.5
+   },
+   "calendar-light-1440": {
+    "text": "LATISA",
+    "worst": 4.66,
+    "need": 4.5
+   },
+   "calendar-dark-390": {
+    "text": "כל יום בטיול: איפה תהיו,",
+    "worst": 8.04,
+    "need": 4.5
+   },
+   "calendar-dark-1440": {
+    "text": "כל יום בטיול: איפה תהיו,",
+    "worst": 8.01,
+    "need": 4.5
+   },
+   "photos-light-390": {
+    "text": "התמונות נשמרות רק בטלפון",
+    "worst": 6.59,
+    "need": 4.5
+   },
+   "photos-light-1440": {
+    "text": "התמונות נשמרות רק בטלפון",
+    "worst": 6.34,
+    "need": 4.5
+   },
+   "photos-dark-390": {
+    "text": "התמונות נשמרות רק בטלפון",
+    "worst": 5.26,
+    "need": 4.5
+   },
+   "photos-dark-1440": {
+    "text": "התמונות נשמרות רק בטלפון",
+    "worst": 6.04,
+    "need": 4.5
+   },
+   "places-light-390": {
+    "text": "מקומות שרוצים לבקר בהם, ",
+    "worst": 6.55,
+    "need": 4.5
+   },
+   "places-light-1440": {
+    "text": "מקומות שרוצים לבקר בהם, ",
+    "worst": 6.64,
+    "need": 4.5
+   },
+   "places-dark-390": {
+    "text": "מקומות שרוצים לבקר בהם, ",
+    "worst": 8.39,
+    "need": 4.5
+   },
+   "places-dark-1440": {
+    "text": "מקום חדש",
+    "worst": 8.65,
+    "need": 4.5
+   },
+   "luggage-light-390": {
+    "text": "קובעים לכל תיק את המגבלה",
+    "worst": 6.59,
+    "need": 4.5
+   },
+   "luggage-light-1440": {
+    "text": "קובעים לכל תיק את המגבלה",
+    "worst": 6.44,
+    "need": 4.5
+   },
+   "luggage-dark-390": {
+    "text": "תיק חדש",
+    "worst": 8.65,
+    "need": 4.5
+   },
+   "luggage-dark-1440": {
+    "text": "קובעים לכל תיק את המגבלה",
+    "worst": 7.8,
+    "need": 4.5
+   },
+   "smart-bag-light-390": {
+    "text": "הצעות בלבד, לפי הימים, ה",
+    "worst": 6.59,
+    "need": 4.5
+   },
+   "smart-bag-light-1440": {
+    "text": "הצעות בלבד, לפי הימים, ה",
+    "worst": 6.44,
+    "need": 4.5
+   },
+   "smart-bag-dark-390": {
+    "text": "הצעות בלבד, לפי הימים, ה",
+    "worst": 8.66,
+    "need": 4.5
+   },
+   "smart-bag-dark-1440": {
+    "text": "הצעות בלבד, לפי הימים, ה",
+    "worst": 7.8,
+    "need": 4.5
+   }
+  },
+  "gradientTitles": [
+   {
+    "key": "transfers-light-390",
+    "scroll": 0,
+    "text": "טיסות ומעברים",
+    "worst": 3.87,
+    "before": 4.64
+   },
+   {
+    "key": "transfers-light-1440",
+    "scroll": 0,
+    "text": "טיסות ומעברים",
+    "worst": 4.16,
+    "before": 4.64
+   },
+   {
+    "key": "transfers-dark-390",
+    "scroll": 0,
+    "text": "טיסות ומעברים",
+    "worst": 1.1,
+    "before": 7.88
+   },
+   {
+    "key": "transfers-dark-1440",
+    "scroll": 0,
+    "text": "טיסות ומעברים",
+    "worst": 1.14,
+    "before": 7.88
+   },
+   {
+    "key": "calendar-light-390",
+    "scroll": 0,
+    "text": "לוח שנה",
+    "worst": 4.53,
+    "before": 4.64
+   },
+   {
+    "key": "calendar-light-1440",
+    "scroll": 0,
+    "text": "לוח שנה",
+    "worst": 2.58,
+    "before": 4.64
+   },
+   {
+    "key": "calendar-dark-390",
+    "scroll": 0,
+    "text": "לוח שנה",
+    "worst": 3.03,
+    "before": 7.88
+   },
+   {
+    "key": "calendar-dark-1440",
+    "scroll": 0,
+    "text": "לוח שנה",
+    "worst": 4.47,
+    "before": 7.88
+   },
+   {
+    "key": "photos-light-390",
+    "scroll": 0,
+    "text": "תמונות",
+    "worst": 3.87,
+    "before": 4.64
+   },
+   {
+    "key": "photos-light-390",
+    "scroll": 450,
+    "text": "תמונות",
+    "worst": 3.87,
+    "before": 4.64
+   },
+   {
+    "key": "photos-light-1440",
+    "scroll": 0,
+    "text": "תמונות",
+    "worst": 2.9,
+    "before": 4.64
+   },
+   {
+    "key": "photos-light-1440",
+    "scroll": 450,
+    "text": "תמונות",
+    "worst": 2.9,
+    "before": 4.64
+   },
+   {
+    "key": "photos-dark-390",
+    "scroll": 0,
+    "text": "תמונות",
+    "worst": 1.1,
+    "before": 7.88
+   },
+   {
+    "key": "photos-dark-390",
+    "scroll": 450,
+    "text": "תמונות",
+    "worst": 1.1,
+    "before": 7.88
+   },
+   {
+    "key": "photos-dark-1440",
+    "scroll": 0,
+    "text": "תמונות",
+    "worst": 1.31,
+    "before": 7.88
+   },
+   {
+    "key": "photos-dark-1440",
+    "scroll": 450,
+    "text": "תמונות",
+    "worst": 1.31,
+    "before": 7.88
+   },
+   {
+    "key": "places-light-390",
+    "scroll": 0,
+    "text": "מקומות שמורים",
+    "worst": 4.53,
+    "before": 4.64
+   },
+   {
+    "key": "places-light-390",
+    "scroll": 450,
+    "text": "מקומות שמורים",
+    "worst": 4.53,
+    "before": 4.64
+   },
+   {
+    "key": "places-light-1440",
+    "scroll": 0,
+    "text": "מקומות שמורים",
+    "worst": 2.42,
+    "before": 4.64
+   },
+   {
+    "key": "places-light-1440",
+    "scroll": 450,
+    "text": "מקומות שמורים",
+    "worst": 2.42,
+    "before": 4.64
+   },
+   {
+    "key": "places-dark-390",
+    "scroll": 0,
+    "text": "מקומות שמורים",
+    "worst": 7.83,
+    "before": 7.88
+   },
+   {
+    "key": "places-dark-390",
+    "scroll": 450,
+    "text": "מקומות שמורים",
+    "worst": 7.83,
+    "before": 7.88
+   },
+   {
+    "key": "places-dark-1440",
+    "scroll": 0,
+    "text": "מקומות שמורים",
+    "worst": 5.27,
+    "before": 7.88
+   },
+   {
+    "key": "places-dark-1440",
+    "scroll": 450,
+    "text": "מקומות שמורים",
+    "worst": 5.27,
+    "before": 7.88
+   },
+   {
+    "key": "luggage-light-390",
+    "scroll": 0,
+    "text": "משקל מזוודה",
+    "worst": 4.02,
+    "before": 4.64
+   },
+   {
+    "key": "luggage-light-390",
+    "scroll": 450,
+    "text": "משקל מזוודה",
+    "worst": 4.02,
+    "before": 4.64
+   },
+   {
+    "key": "luggage-light-1440",
+    "scroll": 0,
+    "text": "משקל מזוודה",
+    "worst": 2.94,
+    "before": 4.64
+   },
+   {
+    "key": "luggage-light-1440",
+    "scroll": 450,
+    "text": "משקל מזוודה",
+    "worst": 2.94,
+    "before": 4.64
+   },
+   {
+    "key": "luggage-dark-390",
+    "scroll": 0,
+    "text": "משקל מזוודה",
+    "worst": 6.06,
+    "before": 7.88
+   },
+   {
+    "key": "luggage-dark-390",
+    "scroll": 450,
+    "text": "משקל מזוודה",
+    "worst": 6.06,
+    "before": 7.88
+   },
+   {
+    "key": "luggage-dark-1440",
+    "scroll": 0,
+    "text": "משקל מזוודה",
+    "worst": 3.52,
+    "before": 7.88
+   },
+   {
+    "key": "luggage-dark-1440",
+    "scroll": 450,
+    "text": "משקל מזוודה",
+    "worst": 3.52,
+    "before": 7.88
+   },
+   {
+    "key": "smart-bag-light-390",
+    "scroll": 0,
+    "text": "מזוודה חכמה",
+    "worst": 4.02,
+    "before": 4.64
+   },
+   {
+    "key": "smart-bag-light-1440",
+    "scroll": 0,
+    "text": "מזוודה חכמה",
+    "worst": 2.94,
+    "before": 4.64
+   },
+   {
+    "key": "smart-bag-dark-390",
+    "scroll": 0,
+    "text": "מזוודה חכמה",
+    "worst": 6.06,
+    "before": 7.88
+   },
+   {
+    "key": "smart-bag-dark-1440",
+    "scroll": 0,
+    "text": "מזוודה חכמה",
+    "worst": 3.52,
+    "before": 7.88
+   }
+  ],
+  "comparedWithBefore": true
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}
