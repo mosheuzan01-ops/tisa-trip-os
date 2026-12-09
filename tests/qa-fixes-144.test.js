@@ -102,8 +102,8 @@ test('Q-6: the clear dialog asks about the route with a checkbox that starts unt
   assert.match(readText('src/js/app.js'), /clearTripDates\(s, \{ route[,:]/);
 });
 
-test('Q-7: the version rose from 1.4.4 (now 1.4.9, pinned by T149-12) in all three places (rule 18)', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.4.9');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.4.9');
-  assert.match(readText('sw.js'), /const VERSION = '1\.4\.9';/);
+test('Q-7: the version rose from 1.4.4 (now 1.4.10, pinned by T1410-7) in all three places (rule 18)', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.4.10');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.4.10');
+  assert.match(readText('sw.js'), /const VERSION = '1\.4\.10';/);
 });

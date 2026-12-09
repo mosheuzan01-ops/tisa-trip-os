@@ -84,8 +84,8 @@ test('C-5: the old home dates sheet and its open, save and clear code are gone (
   assert.match(app, /clearTripDates/, 'Settings uses the core clear');
 });
 
-test('C-6: the version rose from 1.4.3 (now 1.4.9, pinned by T149-12) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.4.9');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.4.9');
-  assert.match(readText('sw.js'), /VERSION = '1\.4\.9'/);
+test('C-6: the version rose from 1.4.3 (now 1.4.10, pinned by T1410-7) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.4.10');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.4.10');
+  assert.match(readText('sw.js'), /VERSION = '1\.4\.10'/);
 });

@@ -25,9 +25,9 @@ test('I1310-3 the photo and document sheets reserve the size before opening and 
   }
 });
 
-test('I1310-4 the version rose from 1.3.10 (now 1.4.9, pinned by T149-12) in all three places', () => {
+test('I1310-4 the version rose from 1.3.10 (now 1.4.10, pinned by T1410-7) in all three places', () => {
   const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.4.9');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.4.9');
-  assert.match(read('sw.js'), /const VERSION = '1\.4\.9';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.4.10');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.4.10');
+  assert.match(read('sw.js'), /const VERSION = '1\.4\.10';/);
 });
