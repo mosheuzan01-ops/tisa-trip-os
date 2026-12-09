@@ -1,210 +1,86 @@
 {
-  "run": "3",
-  "all": "PASS",
-  "results": {
-    "FIRST": {
-      "result": "PASS",
-      "open": true,
-      "title": "הטיול שלכם, במקום אחד",
-      "homeSeen": [],
-      "frames": 13
-    },
-    "FLOW": {
-      "result": "PASS",
-      "ob": {
-        "status": "done",
-        "step": 4,
-        "draft": {
-          "start": "2030-02-01",
-          "end": "2030-02-22"
-        },
-        "tripCreatedAt": "2026-12-09T00:20:16.239Z",
-        "tourSeen": true
+  "TOUR5": {
+    "result": "PASS",
+    "cards": [
+      {
+        "title": "Travel Talk",
+        "text": "ביקורת גבולות: משפטים באנגלית והצגת הכרטיס, הזמנת המלון וה-TDAC. נימוס בתאית: ברכות, מסעדה, מונית ומלון, וגם כללי התנהגות. אפשר להקליט כל משפט בקול שלכם ולהשמיע אותו, גם בלי אינטרנט.",
+        "icon": "live-tile",
+        "count": "1 מתוך 5",
+        "dots": 5
       },
-      "trips": 1,
-      "start": "2030-02-01",
-      "end": "2030-02-22",
-      "stops": 7,
-      "budget": 2500000,
-      "chips": 7
-    },
-    "PLANE": {
-      "result": "PASS",
-      "offsets": [
-        0,
-        0.005218505859375,
-        0.0104217529296875,
-        0
-      ]
-    },
-    "HOME": {
-      "result": "PASS",
-      "setupCard": false,
-      "obSlots": 0
-    },
-    "EXIT": {
-      "result": "PASS",
-      "afterExit": {
-        "status": "draft",
-        "step": 2,
-        "draft": {
-          "start": null,
-          "end": null
-        },
-        "tripCreatedAt": null,
-        "tourSeen": false
+      {
+        "title": "רשימות",
+        "text": "צ'ק ליסט לפני הטיסה, מזוודה חכמה ומשקל התיקים, עם סימון של מה שכבר מוכן.",
+        "icon": "./assets/icons.svg#i-list",
+        "count": "2 מתוך 5",
+        "dots": 5
       },
-      "reopened": false,
-      "card": {
-        "shown": true,
-        "afterAccount": true,
-        "title": "המשך הכנת טיול",
-        "go": "להמשיך משלב 2"
+      {
+        "title": "טיסות ומעברים",
+        "text": "טיסות, מעבורות, אוטובוסים ומוניות במקום אחד, עם צילום של הכרטיס או ההזמנה ותזכורת צ'ק-אין בתוך האפליקציה.",
+        "icon": "./assets/icons.svg#i-plane",
+        "count": "3 מתוך 5",
+        "dots": 5
+      },
+      {
+        "title": "סיכום הטיול",
+        "text": "הימים, היעדים שכבר הגעתם אליהם, ההוצאות מול התקציב, ומצגת מהתמונות שבחרתם. נמצא בכלים.",
+        "icon": "./assets/icons.svg#i-summary",
+        "count": "4 מתוך 5",
+        "dots": 5
+      },
+      {
+        "title": "מידע וחירום",
+        "text": "מספרי חירום מאומתים וחיוג בלחיצה, שגרירות, בית חב\"ד ובתי חולים לפי יעד. עובד גם בלי אינטרנט.",
+        "icon": "./assets/icons.svg#i-sos",
+        "count": "5 מתוך 5",
+        "dots": 5
       }
-    },
-    "EDITBAR": {
-      "result": "PASS",
-      "created": {
-        "ob": {
-          "status": "draft",
-          "step": 4,
-          "draft": {
-            "start": "2030-02-01",
-            "end": "2030-02-22"
-          },
-          "tripCreatedAt": "2026-12-09T00:20:19.053Z",
-          "tourSeen": false
-        },
-        "trips": 1,
-        "start": "2030-02-01",
-        "end": "2030-02-22",
-        "stops": 7,
-        "budget": null
-      },
-      "bar": {
-        "h": 66,
-        "inView": true
-      },
-      "end": {
-        "status": "done",
-        "step": 4,
-        "draft": {
-          "start": "2030-02-01",
-          "end": "2030-02-22"
-        },
-        "tripCreatedAt": "2026-12-09T00:20:19.053Z",
-        "tourSeen": true
-      }
-    },
-    "SKIP": {
-      "result": "PASS",
-      "ob": {
-        "status": "done",
-        "step": 0,
-        "draft": {
-          "start": null,
-          "end": null
-        },
-        "tripCreatedAt": null,
-        "tourSeen": false
-      },
-      "card": {
-        "shown": true,
-        "afterAccount": true,
-        "title": "עריכת הטיול",
-        "go": "לעריכת הטיול"
-      }
-    },
-    "TOUR": {
-      "result": "PASS",
-      "talkTile": true,
-      "ob": {
-        "status": "draft",
-        "step": 0,
-        "draft": {
-          "start": null,
-          "end": null
-        },
-        "tripCreatedAt": null,
-        "tourSeen": true
-      },
-      "card": {
-        "shown": true,
-        "afterAccount": true,
-        "title": "המשך הכנת טיול",
-        "go": "להמשיך משלב 1"
-      }
-    },
-    "EXISTING": {
-      "result": "PASS",
-      "shown": false,
-      "sameTrips": true,
-      "card": {
-        "shown": true,
-        "afterAccount": true,
-        "title": "עריכת הטיול",
-        "go": "לעריכת הטיול"
-      },
-      "editTitle": "לאן טסים?",
-      "dates": [
-        "2030-12-20",
-        "2031-01-20"
-      ],
-      "before": {
-        "trips": 1,
-        "stops": 7
-      },
-      "after": {
-        "trips": 1,
-        "stops": 7,
-        "ob": {
-          "status": "done",
-          "step": 2,
-          "draft": {
-            "start": "2030-12-20",
-            "end": "2031-01-20"
-          },
-          "tripCreatedAt": "existing",
-          "tourSeen": false
-        }
-      }
-    },
-    "RESET": {
-      "result": "PASS",
-      "open": true
-    },
-    "AUTH": {
-      "result": "PASS",
-      "attr": null
-    },
-    "OFFLINE": {
-      "result": "PASS",
-      "ok": true,
-      "mainHidden": true
-    },
-    "REDUCED": {
-      "result": "PASS",
-      "tr": [
-        "0s",
-        "0s",
-        "0s"
-      ]
-    },
-    "WIDTH": {
-      "result": "PASS",
-      "widths": {
-        "light-320": [],
-        "light-390": [],
-        "light-1440": [],
-        "dark-320": [],
-        "dark-390": [],
-        "dark-1440": []
-      }
-    },
-    "RUN": {
-      "result": "PASS",
-      "errors": [],
-      "outside": []
+    ]
+  },
+  "OPENING": {
+    "result": "PASS",
+    "opening": [
+      "ob-enter",
+      "ob-float",
+      "ob-sheen",
+      "ob-twinkle"
+    ]
+  },
+  "ARC": {
+    "result": "PASS",
+    "arc": {
+      "y": -4,
+      "duration": 560,
+      "iterations": 1
     }
+  },
+  "HOVER": {
+    "result": "PASS",
+    "hover": {
+      "y": -2,
+      "duration": 6000,
+      "iterations": "Infinity"
+    },
+    "after": [
+      "ob-hover"
+    ]
+  },
+  "REDUCED": {
+    "result": "PASS",
+    "anims": []
+  },
+  "WIDTH": {
+    "result": "PASS",
+    "390-light": 0,
+    "390-dark": 0,
+    "1440-light": 0,
+    "1440-dark": 0
+  },
+  "RUN": {
+    "result": "PASS",
+    "errors": [],
+    "outside": []
   }
 }
