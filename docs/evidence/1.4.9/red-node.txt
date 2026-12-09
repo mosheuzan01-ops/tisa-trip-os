@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: T149-1 Travel Talk has two new topics: taxi and hotel
+not ok 1 - T149-1 Travel Talk has two new topics: taxi and hotel
+  ---
+  duration_ms: 1.903163
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'basic',
+        'food',
+        'greet',
+        'travel',
+    -   'taxi',
+    -   'hotel'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'basic'
+    1: 'food'
+    2: 'greet'
+    3: 'travel'
+    4: 'taxi'
+    5: 'hotel'
+  actual:
+    0: 'basic'
+    1: 'food'
+    2: 'greet'
+    3: 'travel'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T149-2 the 8 new phrases: exact Thai, sound, meaning, when, topic, dated, at least two sources
+not ok 2 - T149-2 the 8 new phrases: exact Thai, sound, meaning, when, topic, dated, at least two sources
+  ---
+  duration_ms: 0.268288
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: 'chai-mito is in the file'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:34:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: T149-3 only phrases 7 and 8 are marked "word by word"; the screen says so next to them
+not ok 3 - T149-3 only phrases 7 and 8 are marked "word by word"; the screen says so next to them
+  ---
+  duration_ms: 1.566098
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'ra-hat-phan',
+    -   'ro-sak-khru'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ra-hat-phan'
+    1: 'ro-sak-khru'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-4 every phrase and particle is in Travel Talk (25), none is lost
+not ok 4 - T149-4 every phrase and particle is in Travel Talk (25), none is lost
+  ---
+  duration_ms: 0.502308
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'a-roi-mak',
+    -   'ao-an-ni',
+    -   'chai-mai-chai',
+        'chek-bin',
+        'chon-kaeo',
+    -   'chuai-duai',
+        'hong-nam',
+        'karuna',
+        'kha-falling',
+    -   'kha-high',
+        'kho-thot',
+        'khop-khun',
+        'khrap',
+        'la-kon',
+        'mai-pen-rai',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'a-roi-mak'
+    1: 'ao-an-ni'
+    2: 'chai-mai-chai'
+    3: 'chek-bin'
+    4: 'chon-kaeo'
+    5: 'chuai-duai'
+    6: 'hong-nam'
+    7: 'karuna'
+    8: 'kha-falling'
+    9: 'kha-high'
+    10: 'kho-thot'
+    11: 'khop-khun'
+    12: 'khrap'
+    13: 'la-kon'
+    14: 'mai-pen-rai'
+    15: 'sawatdi'
+    16: 'thao-rai'
+  actual:
+    0: 'a-roi-mak'
+    1: 'chek-bin'
+    2: 'chon-kaeo'
+    3: 'hong-nam'
+    4: 'karuna'
+    5: 'kha-falling'
+    6: 'kho-thot'
+    7: 'khop-khun'
+    8: 'khrap'
+    9: 'la-kon'
+    10: 'mai-pen-rai'
+    11: 'sawatdi'
+    12: 'thao-rai'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:61:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-5 "הצילו!" stays in both places: in Travel Talk and next to the emergency numbers
+not ok 5 - T149-5 "הצילו!" stays in both places: in Travel Talk and next to the emergency numbers
+  ---
+  duration_ms: 0.348089
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    info.js exports sosPhrases
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-6 sources: new kinds, and a dictionary with no https page is named as plain text (no link)
+not ok 6 - T149-6 sources: new kinds, and a dictionary with no https page is named as plain text (no link)
+  ---
+  duration_ms: 0.153647
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:76:1'
+  failureType: 'testCodeFailure'
+  error: 'travel-media'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:77:81)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-7 "מידע וחירום" keeps only emergency and essential info, plus a way to Travel Talk
+not ok 7 - T149-7 "מידע וחירום" keeps only emergency and essential info, plus a way to Travel Talk
+  ---
+  duration_ms: 1.284081
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /data-slot="info-more"/. Input:
+    
+    'id="panel-info" role="tabpanel" aria-labelledby="info-title" hidden>\n' +
+      '        <div class="itin-head">\n' +
+      '          <h1 class="display" id="info-title" data-i18n="info.title">מידע וחירום</h1>\n' +
+      '          <p class="muted" data-i18n="info.lead">שמור בטלפון ועובד בלי אינטרנט. ליד כל פרט: מקור ותאריך בדיקה, או "טרם אומת".</p>\n' +
+      '          <p class="muted info-checked" data-slot="info-checked"></p>\n' +
+      '        </div>\n' +
+      `        <p class="card surface info-error" data-slot="info-error" role="alert" data-i18n="info.error" hidden>המידע לא נטען. מספרי חירום: לבדוק בצ'ק-ליסט.</p>\n` +
+      '\n' +
+      '        <section class="card surface info-sos" id="info-emergency" aria-labelledby="info-sos-title">\n' +
+      '          <h2 class="tool-title" id="info-sos-title" data-i18n="info.sos.title">מספרי חירום</h2>\n' +
+      '          <p class="muted info-dial-note" data-i18n="info.dialNote">חיוג דורש קליטה סלולרית. במצב טיסה החיוג לא מובטח. אפשר להעתיק את המספר.</p>\n' +
+      '          <ul class="info-list" data-slot="info-sos"></ul>\n' +
+      '          <div class="info-sos-other" data-slot="info-sos-other" hidden>\n' +
+      '            <h3 class="info-sub-title" data-i18n="info.sos.other">מספרים שעוד לא אומתו</h3>\n' +
+      '            <ul class="info-list"></ul>\n' +
+      '          </div>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <section class="info-section" aria-labelledby="info-contacts-title">\n' +
+      '          <h2 class="section-title" id="info-contacts-title" data-i18n="info.contacts.title">שגרירות ובית חב"ד</h2>\n' +
+      '          <div class="info-cards" data-slot="info-contacts"></div>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <section class="info-section" aria-labelledby="info-hospitals-title">\n' +
+      '          <h2 class="section-title" id="info-hospitals-title" data-i18n="info.hospitals.title">בתי חולים לפי יעד</h2>\n' +
+      '          <p class="info-draft" data-slot="info-draft" hidden></p>\n' +
+      '          <div class="info-cards" data-slot="info-hospitals"></div>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <section class="card surface info-insurance" aria-labelledby="info-insurance-title">\n' +
+      '          <h2 class="tool-title" id="info-insurance-title" data-i18n="info.insurance.title">ביטוח נסיעות</h2>\n' +
+      '          <p class="muted" data-i18n="info.insurance.lead">עוד לא נרכש ביטוח. כיסוי, הסדר, אישור מראש ותשלום ישיר: טרם אומתו. כאן אפשר לרשום את פרטי הפוליסה כשיהיו.</p>\n' +
+      '          <div data-slot="info-insurance"></div>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <section class="info-section info-more" aria-labelledby="info-more-title">\n' +
+      '          <h2 class="section-title" id="info-more-title" data-i18n="info.more.title">תאילנדית וכללי התנהגות</h2>\n' +
+      '          <div data-slot="info-more"></div>\n' +
+      '        </section>\n' +
+      '      </section>\n' +
+      '\n' +
+      '      <!-- 1.3.9 PR 4: Travel Talk (#/talk). Two tabs: border control (English sentences, entry status, warnings for the\n' +
+      '           user only) and Thai politeness (the 1.3.4 phrases by topic). Built by talk-view.js; works offline. -->\n' +
+      '      <section class="panel talk" '
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    id="panel-info" role="tabpanel" aria-labelledby="info-title" hidden>
+            <div class="itin-head">
+              <h1 class="display" id="info-title" data-i18n="info.title">מידע וחירום</h1>
+              <p class="muted" data-i18n="info.lead">שמור בטלפון ועובד בלי אינטרנט. ליד כל פרט: מקור ותאריך בדיקה, או "טרם אומת".</p>
+              <p class="muted info-checked" data-slot="info-checked"></p>
+            </div>
+            <p class="card surface info-error" data-slot="info-error" role="alert" data-i18n="info.error" hidden>המידע לא נטען. מספרי חירום: לבדוק בצ'ק-ליסט.</p>
+    
+            <section class="card surface info-sos" id="info-emergency" aria-labelledby="info-sos-title">
+              <h2 class="tool-title" id="info-sos-title" data-i18n="info.sos.title">מספרי חירום</h2>
+              <p class="muted info-dial-note" data-i18n="info.dialNote">חיוג דורש קליטה סלולרית. במצב טיסה החיוג לא מובטח. אפשר להעתיק את המספר.</p>
+              <ul class="info-list" data-slot="info-sos"></ul>
+              <div class="info-sos-other" data-slot="info-sos-other" hidden>
+                <h3 class="info-sub-title" data-i18n="info.sos.other">מספרים שעוד לא אומתו</h3>
+                <ul class="info-list"></ul>
+              </div>
+            </section>
+    
+            <section class="info-section" aria-labelledby="info-contacts-title">
+              <h2 class="section-title" id="info-contacts-title" data-i18n="info.contacts.title">שגרירות ובית חב"ד</h2>
+              <div class="info-cards" data-slot="info-contacts"></div>
+            </section>
+    
+            <section class="info-section" aria-labelledby="info-hospitals-title">
+              <h2 class="section-title" id="info-hospitals-title" data-i18n="info.hospitals.title">בתי חולים לפי יעד</h2>
+              <p class="info-draft" data-slot="info-draft" hidden></p>
+              <div class="info-cards" data-slot="info-hospitals"></div>
+            </section>
+    
+            <section class="card surface info-insurance" aria-labelledby="info-insurance-title">
+              <h2 class="tool-title" id="info-insurance-title" data-i18n="info.insurance.title">ביטוח נסיעות</h2>
+              <p class="muted" data-i18n="info.insurance.lead">עוד לא נרכש ביטוח. כיסוי, הסדר, אישור מראש ותשלום ישיר: טרם אומתו. כאן אפשר לרשום את פרטי הפוליסה כשיהיו.</p>
+              <div data-slot="info-insurance"></div>
+            </section>
+    
+            <section class="info-section info-more" aria-labelledby="info-more-title">
+              <h2 class="section-title" id="info-more-title" data-i18n="info.more.title">תאילנדית וכללי התנהגות</h2>
+              <div data-slot="info-more"></div>
+            </section>
+          </section>
+    
+          <!-- 1.3.9 PR 4: Travel Talk (#/talk). Two tabs: border control (English sentences, entry status, warnings for the
+               user only) and Thai politeness (the 1.3.4 phrases by topic). Built by talk-view.js; works offline. -->
+          <section class="panel talk" 
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-8 Travel Talk: a third tab with the conduct rules by topic
+not ok 8 - T149-8 Travel Talk: a third tab with the conduct rules by topic
+  ---
+  duration_ms: 1.096353
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:106:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-9 recordings are kept: the Thai phrases keep their recording keys
+ok 9 - T149-9 recordings are kept: the Thai phrases keep their recording keys
+  ---
+  duration_ms: 0.478016
+  type: 'test'
+  ...
+# Subtest: T149-10 texts in both languages
+not ok 10 - T149-10 texts in both languages
+  ---
+  duration_ms: 1.548667
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:120:1'
+  failureType: 'testCodeFailure'
+  error: 'locales/he.json talk.tab.conduct'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:123:221)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-11 the sources are documented in INFO_SOURCES.md
+not ok 11 - T149-11 the sources are documented in INFO_SOURCES.md
+  ---
+  duration_ms: 0.495468
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:129:1'
+  failureType: 'testCodeFailure'
+  error: 'ใช้มิเตอร์'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:131:46)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T149-12 the version is 1.4.9 in all three places (rule 18)
+not ok 12 - T149-12 the version is 1.4.9 in all three places (rule 18)
+  ---
+  duration_ms: 0.189228
+  type: 'test'
+  location: '/home/user/tisa-trip-os/tests/talk-info-149.test.js:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.8' !== '1.4.9'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.4.9'
+  actual: '1.4.8'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/tisa-trip-os/tests/talk-info-149.test.js:136:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 1
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.166377

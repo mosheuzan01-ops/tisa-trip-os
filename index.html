@@ -254,6 +254,8 @@
           <h2 class="tool-title" id="info-sos-title" data-i18n="info.sos.title">מספרי חירום</h2>
           <p class="muted info-dial-note" data-i18n="info.dialNote">חיוג דורש קליטה סלולרית. במצב טיסה החיוג לא מובטח. אפשר להעתיק את המספר.</p>
           <ul class="info-list" data-slot="info-sos"></ul>
+          <!-- 1.4.9 (owner): "הצילו!" stays next to the emergency numbers, and is in Travel Talk too -->
+          <div class="info-sos-phrase" data-slot="info-sos-phrase"></div>
           <div class="info-sos-other" data-slot="info-sos-other" hidden>
             <h3 class="info-sub-title" data-i18n="info.sos.other">מספרים שעוד לא אומתו</h3>
             <ul class="info-list"></ul>
@@ -277,14 +279,15 @@
           <div data-slot="info-insurance"></div>
         </section>
 
-        <section class="info-section info-more" aria-labelledby="info-more-title">
-          <h2 class="section-title" id="info-more-title" data-i18n="info.more.title">תאילנדית וכללי התנהגות</h2>
-          <div data-slot="info-more"></div>
-        </section>
+        <!-- 1.4.9 (owner): the Thai phrases and the conduct rules moved to Travel Talk; this line opens it on the Thai tab -->
+        <p class="card surface info-talk-link">
+          <span data-i18n="info.talkLink.text">ב-Travel Talk יש ביטויים בתאית וכללי התנהגות.</span>
+          <a class="btn btn-ghost info-talk-open" href="#/talk" data-talk-open="thai"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-mic"/></svg><span data-i18n="info.talkLink.open">פתיחת Travel Talk</span></a>
+        </p>
       </section>
 
-      <!-- 1.3.9 PR 4: Travel Talk (#/talk). Two tabs: border control (English sentences, entry status, warnings for the
-           user only) and Thai politeness (the 1.3.4 phrases by topic). Built by talk-view.js; works offline. -->
+      <!-- 1.3.9 PR 4: Travel Talk (#/talk). Tabs: border control (English sentences, entry status, warnings for the
+           user only), Thai politeness (every phrase, by topic) and conduct (1.4.9). Built by talk-view.js; works offline. -->
       <section class="panel talk" id="panel-talk" role="tabpanel" aria-labelledby="talk-title" hidden>
         <div class="itin-head">
           <h1 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span></h1>
@@ -293,6 +296,7 @@
         <div class="talk-tabs" role="tablist" data-i18n-label="talk.tabs" aria-label="Travel Talk">
           <button class="talk-tab" type="button" role="tab" id="talk-tab-border" data-talk-tab="border" aria-selected="true" aria-controls="talk-border" tabindex="0" data-i18n="talk.tab.border">ביקורת גבולות</button>
           <button class="talk-tab" type="button" role="tab" id="talk-tab-thai" data-talk-tab="thai" aria-selected="false" aria-controls="talk-thai" tabindex="-1" data-i18n="talk.tab.thai">נימוס בתאית</button>
+          <button class="talk-tab" type="button" role="tab" id="talk-tab-conduct" data-talk-tab="conduct" aria-selected="false" aria-controls="talk-conduct" tabindex="-1" data-i18n="talk.tab.conduct">כללי התנהגות</button>
         </div>
 
         <div class="talk-pane" id="talk-border" role="tabpanel" aria-labelledby="talk-tab-border">
@@ -346,6 +350,11 @@
         <div class="talk-pane" id="talk-thai" role="tabpanel" aria-labelledby="talk-tab-thai" hidden>
           <p class="muted" data-i18n="talk.thai.lead">ההגייה בעברית היא קירוב ולא מעבירה את הטונים. גבר מסיים ב-ครับ ואישה ב-ค่ะ.</p>
           <div class="talk-topics" data-slot="talk-topics"></div>
+        </div>
+
+        <!-- 1.4.9 (owner): the conduct rules (moved from "מידע וחירום"), by topic, each with its label and source -->
+        <div class="talk-pane" id="talk-conduct" role="tabpanel" aria-labelledby="talk-tab-conduct" hidden>
+          <div class="talk-conduct" data-slot="talk-conduct"></div>
         </div>
 
         <!-- 1.3.9 PR 5: the recordings (both tabs): how many, their own backup ZIP, and delete all -->

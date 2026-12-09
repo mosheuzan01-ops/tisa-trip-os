@@ -11,11 +11,15 @@ const KINDS = ['phone', 'address', 'text', 'url'];
 // 1.3.4: the Thai guide. Topics and labels for conduct rules; source kinds (a community dictionary is never "official").
 export const CONDUCT_GROUPS = ['temple', 'people', 'shopping', 'law'];
 export const CONDUCT_TYPES = ['law', 'site-rule', 'custom', 'advice', 'gov-warning'];
-export const SOURCE_TYPES = ['government', 'tourism-authority', 'organization', 'community-dictionary'];
+export const SOURCE_TYPES = ['government', 'tourism-authority', 'organization', 'community-dictionary',
+  // 1.4.9: a travel guide, a published dictionary, a university language centre. None of them is "official".
+  'travel-media', 'reference-dictionary', 'education'];
+/** 1.4.9: how far a phrase was checked. "words": the whole sentence is in one source, and each word in another. */
+const VERIFY = ['phrase', 'words'];
 // 1.3.9 PR 4: "talk" = a phrase shown only in Travel Talk ("נימוס בתאית"), never in "מידע וחירום".
 const PHRASE_GROUPS = ['phrase', 'particle', 'talk'];
 /** 1.3.9 PR 4: the topics of "נימוס בתאית" in Travel Talk. A phrase joins one with its `topic` field (no copy of it). */
-export const TALK_TOPICS = ['basic', 'food', 'greet', 'travel'];
+export const TALK_TOPICS = ['basic', 'food', 'greet', 'travel', 'taxi', 'hotel']; // 1.4.9: + taxi, hotel
 const THAI_ONLY = /^[\u0E00-\u0E7F\s/]+$/;
 const PRIORITIES = ['high', 'normal', 'low'];
 const THAI = /[฀-๿]/;
@@ -63,7 +67,9 @@ export function validateInfo(data, today) {
   const errs = [];
   const sources = isObj(data.sources) ? data.sources : {};
   for (const [k, s] of Object.entries(sources)) {
-    if (!isObj(s) || !isHttps(s.url)) errs.push(`sources.${k}.url`);
+    // 1.4.9: a source with no https page (thai-language.com) is named as plain text: no link at all, and its site name.
+    const linkless = isObj(s) && s.linkless === true && s.url === undefined && hasValue(s.site);
+    if (!isObj(s) || !(linkless || (s.linkless === undefined && isHttps(s.url)))) errs.push(`sources.${k}.url`);
     if (!datedOk(s?.checkedAt, today)) errs.push(`sources.${k}.checkedAt`);
     if (s?.type !== undefined && !SOURCE_TYPES.includes(s.type)) errs.push(`sources.${k}.type`);
   }
@@ -77,6 +83,9 @@ export function validateInfo(data, today) {
     if (!Array.isArray(x.langSources) || !x.langSources.length || x.langSources.some((k) => !isObj(sources[k]))) errs.push(`phrases.${x.key}.langSources`);
     if (x.topic !== undefined ? !TALK_TOPICS.includes(x.topic) : x.group === 'talk') errs.push(`phrases.${x.key}.topic`);
     if (x.note !== undefined && !hasValue(x.note)) errs.push(`phrases.${x.key}.note`);
+    if (x.verify !== undefined && !VERIFY.includes(x.verify)) errs.push(`phrases.${x.key}.verify`);
+    if (x.useSource !== undefined && !isObj(sources[x.useSource])) errs.push(`phrases.${x.key}.useSource`);
+    if (x.sos !== undefined && x.sos !== true) errs.push(`phrases.${x.key}.sos`);
   }
   for (const x of data.conduct?.items ?? []) {
     if (!CONDUCT_TYPES.includes(x.type)) errs.push(`conduct.${x.key}.type`);
@@ -181,6 +190,9 @@ export function talkPhrasesByTopic(data) {
   return out;
 }
 
+/** 1.4.9: the phrases shown next to the emergency numbers too ("הצילו!"). */
+export const sosPhrases = (data) => shownPart(data, 'phrases').filter((x) => x.sos === true);
+
 /** Conduct rules by topic, in CONDUCT_GROUPS order. */
 export function conductByGroup(data) {
   const out = Object.fromEntries(CONDUCT_GROUPS.map((g) => [g, []]));
@@ -193,4 +205,12 @@ export function conductByGroup(data) {
 export function sourceLinks(data, it) {
   const keys = [it?.source, it?.useSource, ...(Array.isArray(it?.langSources) ? it.langSources : [])].filter(Boolean);
   return [...new Set(keys)].map((k) => ({ key: k, ...data?.sources?.[k] })).filter((s) => isHttps(s.url));
+}
+
+/** 1.4.9: every source of an item, like sourceLinks, plus the ones with no https page, which come as
+ *  { key, title, site, linkless: true } and are shown as plain text, never as a link. */
+export function sourceRefs(data, it) {
+  const keys = [it?.source, it?.useSource, ...(Array.isArray(it?.langSources) ? it.langSources : [])].filter(Boolean);
+  return [...new Set(keys)].map((k) => ({ key: k, ...data?.sources?.[k] }))
+    .filter((s) => (s.linkless === true && typeof s.site === 'string' && s.url === undefined) || isHttps(s.url));
 }
