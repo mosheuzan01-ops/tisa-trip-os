@@ -85,7 +85,11 @@ html[data-theme='light'] .ob .only-dark, html[data-theme='dark'] .ob .only-light
 @keyframes ob-spark { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
 .ob-fly { position: absolute; top: -6px; right: -2px; width: 26px; height: 26px; transform: translateX(var(--ob-x-s, 0)); transition: transform 560ms cubic-bezier(.16, 1, .3, 1); }
 .ob-fly svg { width: 26px; height: 26px; transform: rotate(-90deg); transition: transform 560ms cubic-bezier(.16, 1, .3, 1); filter: var(--ob-plane-drop); }
-.ob-fly.flying svg { transform: rotate(-90deg) rotateX(28deg) translateY(-3px); }
+/* 1.4.10 (owner): a gentle 4px arc during the 560 ms flight between gems, and a 2px hover every 6 s at rest. */
+.ob-fly.flying svg { animation: ob-arc 560ms cubic-bezier(.33, 0, .67, 1); }
+.ob-fly:not(.flying) svg { animation: ob-hover 6s ease-in-out infinite; }
+@keyframes ob-arc { 0% { transform: translateY(0) rotate(-90deg); } 50% { transform: translateY(-4px) rotate(-90deg) rotateX(28deg); } 100% { transform: translateY(0) rotate(-90deg); } }
+@keyframes ob-hover { 0%, 100% { transform: translateY(0) rotate(-90deg); } 50% { transform: translateY(-2px) rotate(-90deg); } }
 .ob-prog-label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 .ob-prog-label [data-slot='ob-count'] { color: var(--muted); }
 
@@ -159,4 +163,5 @@ body:has(.ob-return:not([hidden])) #main { padding-bottom: 96px; }
 @media (prefers-reduced-motion: reduce) {
   .ob-mascot > svg, .ob-sheen::before, .ob-twinkle, .ob-gem.burst .spark { animation: none !important; }
   .ob-fill, .ob-fly, .ob-fly svg, .ob-gem i { transition: none !important; }
+  .ob-fly svg { animation: none !important; } /* 1.4.10: no arc, no hover */
 }

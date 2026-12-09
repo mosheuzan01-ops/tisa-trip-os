@@ -93,7 +93,7 @@ async function planeOnGem(page, step) {
     const fly = document.querySelector('.ob-fly'); const g = document.querySelector('.ob-gem.is-now');
     if (!fly || !g) return false;
     const f = fly.getBoundingClientRect(); const r = g.getBoundingClientRect();
-    return Math.abs((f.left + f.width / 2) - (r.left + r.width / 2)) <= 3 && fly.getAnimations({ subtree: true }).length === 0;
+    return Math.abs((f.left + f.width / 2) - (r.left + r.width / 2)) <= 3 && fly.getAnimations({ subtree: true }).filter((a) => a.animationName !== 'ob-hover').length === 0; // 1.4.10: the rest hover loops
   }, null, { timeout: 4000 }).catch(() => {});
   return gap();
 }
@@ -120,7 +120,7 @@ async function planeOnGem(page, step) {
       await page.fill('#onboarding input[name="amount"]', '25000');
       await ob(page, 'budget-save');
       await page.waitForSelector('#onboarding [data-ob="tour-next"], #onboarding [data-ob="tour-end"]');
-      for (let i = 0; i < 3; i += 1) await ob(page, 'tour-next');
+      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
       await ob(page, 'tour-end'); await waitClosed(page);
       const st = await state(page);
       pass('FLOW', st.ob?.status === 'done' && st.ob.tourSeen === true && st.trips === 1 && st.start === '2030-02-01' && st.end === '2030-02-22' && st.stops === 7 && st.budget === 2500000 && chips === 7 && !(await flowOpen(page)), { ...st, chips });
@@ -155,7 +155,7 @@ async function planeOnGem(page, step) {
       await page.click('[data-action="ob-to-budget"]'); await waitTitle(page, 'כמה תקציב מתכננים להביא?');
       await ob(page, 'budget-later');
       await page.waitForSelector('#onboarding [data-ob="tour-end"], #onboarding [data-ob="tour-next"]');
-      for (let i = 0; i < 3; i += 1) await ob(page, 'tour-next');
+      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
       await ob(page, 'tour-end');
       await waitClosed(page);
       const end = await state(page);
@@ -180,7 +180,7 @@ async function planeOnGem(page, step) {
       await ob(page, 'tour-first');
       await page.waitForSelector('#onboarding .ob-tourcard');
       const talkTile = await page.evaluate(() => Boolean(document.querySelector('#onboarding .ob-tourshot .talk-tile')));
-      for (let i = 0; i < 3; i += 1) await ob(page, 'tour-next');
+      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
       await ob(page, 'tour-end'); await waitClosed(page);
       const st = await state(page);
       await go(page, 'settings');

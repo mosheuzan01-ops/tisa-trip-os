@@ -20,6 +20,7 @@ const TOUR = [
   { key: 'talk', icon: 'i-mic' },
   { key: 'lists', icon: 'i-list' },
   { key: 'transfers', icon: 'i-plane' },
+  { key: 'summary', icon: 'i-summary' }, // 1.4.10 (owner): card 4 of 5
   { key: 'info', icon: 'i-sos' },
 ];
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
