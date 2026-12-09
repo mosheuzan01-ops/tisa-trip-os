@@ -114,6 +114,9 @@
 - **רשות התיירות** (`tourism-authority`): TAT Newsroom ‏(tatnews.org), האתר של רשות התיירות של תאילנד.
 - **ארגון** (`organization`): בתי חולים ובית חב"ד, האתר הרשמי של כל אחד.
 - **מילון קהילתי** (`community-dictionary`): Wiktionary. **לא מקור רשמי ולא מקור ממשלתי.**
+- **מדריך נסיעות** (`travel-media`, 1.4.9): Culture Trip. לא מקור רשמי.
+- **מילון** (`reference-dictionary`, 1.4.9): thai-language.com. לא מקור רשמי. לאתר אין גרסת https, ולכן הוא נשמר בלי כתובת (`linkless: true`, `site`), ומוצג כטקסט בלבד, בלי קישור (כלל 5: קישורי https בלבד).
+- **מרכז שפות אוניברסיטאי** (`education`, 1.4.9): Five College Center for World Languages ‏(langmedia.fivecolleges.edu). לא מקור רשמי.
 
 **הערה על thailand.go.th/issue-focus-detail/009_026:** הדף נמצא באתר של ממשלת תאילנד, אבל בתחתיתו כתוב "Source: Holiday Inn Pattaya". כלומר, האתר הממשלתי מצטט מקור לא ממשלתי (מלון). כללי הנימוס מהדף הזה מסומנים "מנהג", ולא "חוק".
 
@@ -166,6 +169,33 @@
 | la-kon | ลาก่อน | la-kon | לָא-קוֹן | להתראות | אומר אותו רק מי שעוזב | https://en.wiktionary.org/wiki/%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99 |
 
 **בכוונה לא נכללו:** "בתיאבון" (אין מקבילה קבועה מאומתת), "שמח להכיר" (אין ערך לביטוי השלם), "החלמה מהירה" (לא נבדק), "לבריאות" אחרי עיטוש (לא נמצא שימוש מקביל), ובקשות במלון ובמונית (אין מקור למשפט השלם).
+
+## מוניות ומלון ב-Travel Talk (1.4.9, נבדקו ב-2026-12-08)
+
+החל מ-1.4.9 כל הביטויים וכל כללי ההתנהגות מוצגים רק ב-Travel Talk (לשונית "נימוס בתאית" ולשונית חדשה "כללי התנהגות"). מסך "מידע וחירום" שומר רק מידע חיוני, ועוד "הצילו!" (ช่วยด้วย, `sos: true`) ליד מספרי החירום. ההקלטות נשמרות כי מפתח ההקלטה (`phrase:<key>`) לא השתנה.
+
+כל ביטוי חדש נבדק בשני מקורות לפחות. thai-language.com ו-Wiktionary נבדקו ב-2026-12-08 מהדפדפן של המחשב המקושר (מהענן הם חסומים).
+
+| # | מפתח | תאית | תעתיק | הגייה (מקורבת) | משמעות | מקורות | רמת בדיקה |
+|---|---|---|---|---|---|---|---|
+| 1 | chai-mito | ใช้มิเตอร์ | chai mi-toe | צַ'אי מִי-טֶר | להפעיל את המונה | thai-language.com ("[to a taxi driver] Use the meter"); Culture Trip; Wiktionary ใช้, มิเตอร์ (הגייה มิ-เต้อ); Five Colleges (מוניות עם מונה, בטוק-טוק אין מונה) | משפט |
+| 2 | trong-pai | ตรงไป | trong pai | טְרוֹנְג פַּאי | ישר | thai-language.com ("straight ahead"); Culture Trip; Wiktionary ตรง, ไป | משפט |
+| 3 | liao-sai | เลี้ยวซ้าย | liao sai | לִיאוֹ סַאי | שמאלה | thai-language.com; Culture Trip; Wiktionary เลี้ยว, ซ้าย | משפט |
+| 4 | liao-khwa | เลี้ยวขวา | liao khwa | לִיאוֹ קְוָוא | ימינה | thai-language.com; Culture Trip; Wiktionary เลี้ยว, ขวา | משפט |
+| 5 | jot-thi-ni | จอดที่นี่ | jot thi-ni | ג'וֹט תִּי-נִי | לעצור כאן | thai-language.com ("Please stop here"); Culture Trip; Wiktionary จอด, ที่นี่ | משפט |
+| 6 | cha-cha | ช้า ๆ | cha cha | צָ'א צָ'א | לאט | thai-language.com; Culture Trip; Wiktionary ช้า ๆ | משפט |
+| 7 | ro-sak-khru | รอสักครู่ | ro sak-khru | רוֹ סַק-קְרוּ | רגע אחד, בבקשה | thai-language.com (รอสักครู่ครับ); Wiktionary รอ, สักครู่ | מילה במילה (`verify: "words"`) |
+| 8 | ra-hat-phan | รหัสผ่านคืออะไร | ra-hat phan khue a-rai | רַה-הַט פָּאן קְהֶא אַ-רַאי | מה הסיסמה? | thai-language.com (รหัสผ่านคืออะไรคะ, "What is the password?"); Wiktionary รหัสผ่าน, คือ, อะไร | מילה במילה (`verify: "words"`) |
+
+ליד ביטויים 7 ו-8 המסך כותב: "המשפט המלא נמצא במקור אחד; Wiktionary מאמת כל מילה בנפרד." הם לא מוצגים כמאומתים במלואם.
+
+כתובות: Culture Trip ‏https://theculturetrip.com/asia/thailand/articles/thai-words-you-should-know-to-get-a-taxi-in-thailand, ‏Five Colleges ‏https://www.langmedia.fivecolleges.edu/resources/thailand/transportation/taking-taxi. ל-thai-language.com אין כתובת https.
+
+**מילות נימוס:** לפי Wiktionary, אישה אומרת ค่ะ במשפט ובבקשה, ו-คะ בשאלה. כך כתוב גם בפתיח של הלשונית.
+
+**בכוונה לא נכללו** (אין מקור למשפט השלם): "יש לי הזמנה", שעת ארוחת הבוקר, צ'ק-אאוט, מגבת, "המזגן לא עובד", "לשדה התעופה".
+
+**שינויי נושא:** chai-mai-chai, chuai-duai ו-kha-high עברו ל-basic; ao-an-ni ל-travel, ששמו עכשיו "בדרך ובקניות".
 
 **השמעה:** אין הקראה של הדפדפן בתאית. השמעה תהיה רק מהקלטה עצמית (PR 5).
 

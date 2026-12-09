@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readText } from './helpers.js';
 import { validateInfo, phraseItems, particleItems } from '../src/js/core/info.js';
 
-const TODAY = '2026-12-05';
+const TODAY = '2026-12-08'; // 1.4.9: the 8 new phrases were checked on 2026-12-08
 const DATA = JSON.parse(readText('data/info/th.json'));
 const NAMES = ['confirmedFlights', 'entryFlights', 'exitDateText', 'declaration', 'readySentences', 'stayNights', 'stayWarnings'];
 const TEXT = DATA.talk; // the fixed English sentences live with the country facts (G11), not in code
@@ -158,21 +158,23 @@ test('TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wik
   assert.deepEqual(validateInfo(DATA, TODAY), []);
 });
 
-test('TS139-11 "מידע וחירום" shows exactly what it showed before (10 phrases, 3 particles)', () => {
+test('TS139-11 the 1.3.4 groups are unchanged (10 phrases, 3 particles); 1.4.9: both show in Travel Talk, not in "מידע וחירום"', () => {
   assert.deepEqual(phraseItems(DATA).map((x) => x.key).sort(),
     ['a-roi-mak', 'ao-an-ni', 'chai-mai-chai', 'chuai-duai', 'hong-nam', 'kho-thot', 'khop-khun', 'mai-pen-rai', 'sawatdi', 'thao-rai']);
   assert.deepEqual(particleItems(DATA).map((x) => x.key), ['khrap', 'kha-falling', 'kha-high']);
 });
 
-test('TS139-12 Thai politeness: 4 topics, 13 phrases, existing ones reused (no copy)', async () => {
+test('TS139-12 Thai politeness: every phrase by topic, existing ones reused (no copy). 1.4.9: + taxi, hotel; all phrases here', async () => {
   const { TALK_TOPICS, talkPhrasesByTopic } = await info();
-  assert.deepEqual(TALK_TOPICS, ['basic', 'food', 'greet', 'travel']);
+  assert.deepEqual(TALK_TOPICS, ['basic', 'food', 'greet', 'travel', 'taxi', 'hotel']);
   const by = talkPhrasesByTopic(DATA);
   assert.deepEqual(Object.fromEntries(Object.entries(by).map(([k, v]) => [k, v.map((x) => x.key)])), {
-    basic: ['khop-khun', 'mai-pen-rai', 'kho-thot', 'karuna', 'khrap', 'kha-falling'],
+    basic: ['khop-khun', 'mai-pen-rai', 'chai-mai-chai', 'chuai-duai', 'kho-thot', 'karuna', 'khrap', 'kha-falling', 'kha-high'],
     food: ['a-roi-mak', 'chek-bin', 'chon-kaeo'],
     greet: ['sawatdi', 'la-kon'],
-    travel: ['thao-rai', 'hong-nam'],
+    travel: ['thao-rai', 'hong-nam', 'ao-an-ni'],
+    taxi: ['chai-mito', 'trong-pai', 'liao-sai', 'liao-khwa', 'jot-thi-ni', 'cha-cha'],
+    hotel: ['ro-sak-khru', 'ra-hat-phan'],
   });
   const keys = DATA.phrases.items.map((x) => x.key);
   assert.equal(new Set(keys).size, keys.length, 'one record per phrase');
@@ -200,10 +202,10 @@ test('TS139-15 the new phrases are documented in INFO_SOURCES.md', () => {
   for (const th of ['กรุณา', 'เช็กบิล', 'ชนแก้ว', 'ลาก่อน']) assert.ok(md.includes(th), th);
 });
 
-test('TS139-16 the screen: #/talk is a real screen with two tabs, works offline, no browser speech for Thai', () => {
+test('TS139-16 the screen: #/talk is a real screen with three tabs (1.4.9: + conduct), works offline, no browser speech for Thai', () => {
   const html = readText('index.html');
   assert.match(html, /<section class="panel talk" id="panel-talk"/);
-  assert.equal((html.match(/role="tab"[^>]*data-talk-tab=/g) ?? []).length, 2);
+  assert.equal((html.match(/role="tab"[^>]*data-talk-tab=/g) ?? []).length, 3);
   const app = readText('src/js/app.js');
   assert.doesNotMatch(app.split('\n').find((l) => /^\s*talk:/.test(l)) ?? 'talk: soon: true', /soon: true/);
   const sw = readText('sw.js');

@@ -5,7 +5,8 @@ import { talkPlace, otherTalkPlace } from './core/talk-place.js';
 import { interpolate } from './core/i18n.js';
 import { declaration, readySentences, stayWarnings, entryFlights } from './core/talk.js';
 import { updateEntry, isValidEntry, emptyEntry } from './core/trip-docs.js';
-import { talkPhrasesByTopic, TALK_TOPICS, sourceOf } from './core/info.js';
+import { talkPhrasesByTopic, TALK_TOPICS, sourceOf, sourceRefs, conductByGroup, CONDUCT_GROUPS } from './core/info.js';
+import { copyText } from './places-view.js';
 import { docLine, fillDocThumbs } from './doc-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -210,10 +211,61 @@ function renderEntry(ctx, trip) {
   fillDocThumbs(ctx, panel);
 }
 
-function renderThai(ctx) {
+// Source kinds: an official one (government, tourism authority, organization), a community dictionary (Wiktionary), or
+// 1.4.9 a travel guide, published dictionary or university language centre (never shown as official).
+const OFFICIAL = ['government', 'tourism-authority', 'organization'];
+const srcLabel = (type) => (OFFICIAL.includes(type) ? 'talk.src.official' : type === 'community-dictionary' ? 'talk.src.community' : 'talk.src.dict');
+
+/** The source line of a phrase: its kind and date, then every source; one with no https page is plain text (1.4.9). */
+function phraseSources(ctx, x) {
   const { t, info, locale, fmtLocale } = ctx;
+  const src = el('p', 'info-src talk-src');
+  src.append(el('span', null, interpolate(t(srcLabel(info.sources?.[x.source]?.type)), { date: day(x.checkedAt, fmtLocale) })), ' ');
+  // Short link names: the line before already says what kind of source it is.
+  sourceRefs(info, x).forEach((s, i) => {
+    if (i) src.append(', ');
+    if (s.linkless) { const plain = el('bdi', 'talk-src-plain', s.site); src.append(plain); return; }
+    // A Latin name drops its Hebrew gloss in brackets ("Culture Trip (מדריך נסיעות)" -> "Culture Trip"); the line says the kind.
+    const name = pick(s.title, locale).split(':')[0];
+    const a = srcLink(s.url, s.type === 'community-dictionary' ? `Wiktionary: ${decodeURIComponent(s.url.split('/wiki/')[1] ?? '').replace(/_/g, ' ')}`
+      : /^[A-Za-z]/.test(name) ? name.replace(/\s*\([^)]*\)\s*$/, '') : name);
+    a.dir = 'auto';
+    src.append(a);
+  });
+  return src;
+}
+
+/** One phrase: Thai, sound, Latin, meaning, when to use it, its note, copy, the recording, and its sources. */
+function phraseItem(ctx, x) {
+  const { t, locale } = ctx;
+  const li = el('li', 'talk-phrase');
+  li.dataset.phraseKey = x.key;
+  li.append(thai('p', 'talk-thai', x.value.th), el('p', 'talk-sound', x.value.he));
+  const latin = el('p', 'talk-latin', x.value.latin);
+  latin.lang = 'th-Latn';
+  li.append(latin, el('p', 'talk-meaning', pick(x.meaning, locale)));
+  if (x.when) li.append(el('p', 'talk-use', pick(x.when, locale))); // 1.4.9: was shown only in "מידע וחירום"
+  if (x.note) li.append(el('p', 'talk-note', pick(x.note, locale)));
+  if (x.verify === 'words') li.append(el('p', 'talk-verify', t('talk.verify.words')));
+  const acts = el('div', 'talk-phrase-acts');
+  const copy = el('button', 'btn btn-ghost talk-copy');
+  copy.type = 'button';
+  copy.dataset.action = 'talk-copy';
+  copy.dataset.copy = x.value.th;
+  copy.innerHTML = `${ICON('i-copy')}<span></span>`;
+  copy.querySelector('span').textContent = t('talk.copy');
+  copy.setAttribute('aria-label', interpolate(t('talk.copyLabel'), { meaning: pick(x.meaning, locale) }));
+  acts.append(copy);
+  li.append(acts, recSlot(`phrase:${x.key}`, pick(x.meaning, locale), 'phrase'), phraseSources(ctx, x));
+  return li;
+}
+
+function renderThai(ctx) {
+  const { t, info, locale } = ctx;
   const host = $('[data-slot="talk-topics"]');
   if (!host || host.childElementCount || !info) return;
+  // 1.4.9: the note that stood above the phrases in "מידע וחירום" (spelling check). Its particle note is in talk.thai.lead.
+  for (const k of ['lead']) if (info.phrases?.[k]) host.append(el('p', 'muted talk-guide-lead', pick(info.phrases[k], locale)));
   const by = talkPhrasesByTopic(info);
   for (const topic of TALK_TOPICS) {
     if (!by[topic].length) continue;
@@ -222,27 +274,45 @@ function renderThai(ctx) {
     const sum = el('summary', 'fold-head');
     sum.append(el('h2', null, t(`talk.topic.${topic}`)), el('span', 'fold-sub', interpolate(t('talk.topic.count'), { n: by[topic].length })));
     const ul = el('ul', 'talk-phrases');
-    ul.append(...by[topic].map((x) => {
-      const li = el('li', 'talk-phrase');
-      li.dataset.phraseKey = x.key;
-      li.append(thai('p', 'talk-thai', x.value.th), el('p', 'talk-sound', x.value.he));
-      const latin = el('p', 'talk-latin', x.value.latin);
-      latin.lang = 'th-Latn';
-      li.append(latin, el('p', 'talk-meaning', pick(x.meaning, locale)));
-      if (x.note) li.append(el('p', 'talk-note', pick(x.note, locale)));
-      li.append(recSlot(`phrase:${x.key}`, pick(x.meaning, locale), 'phrase'));
-      const src = el('p', 'info-src talk-src');
-      const own = info.sources?.[x.source];
-      const official = own?.type && own.type !== 'community-dictionary';
-      src.append(el('span', null, interpolate(t(official ? 'talk.src.official' : 'talk.src.community'), { date: day(x.checkedAt, fmtLocale) })), ' ');
-      const links = [...new Set([x.source, ...(x.langSources ?? [])])].map((k) => info.sources?.[k]).filter((s) => s?.url);
-      // Short link names: the line before already says what kind of source it is.
-      links.forEach((s, i) => { if (i) src.append(', '); src.append(srcLink(s.url, s.type === 'community-dictionary' ? `Wiktionary: ${decodeURIComponent(s.url.split('/wiki/')[1] ?? '')}` : pick(s.title, locale).split(':')[0])); });
-      li.append(src);
-      return li;
-    }));
+    ul.append(...by[topic].map((x) => phraseItem(ctx, x)));
     d.append(sum, ul);
     host.append(d);
+  }
+}
+
+/** 1.4.9 (owner): the conduct rules, moved from "מידע וחירום": by topic, each with its label (law, site rule, custom,
+ *  advice, foreign government warning) and its source with the date it was checked. */
+function renderConduct(ctx) {
+  const { t, info, locale, fmtLocale } = ctx;
+  const host = $('[data-slot="talk-conduct"]');
+  if (!host || host.childElementCount || !info) return;
+  if (info.conduct?.lead) host.append(el('p', 'muted talk-guide-lead', pick(info.conduct.lead, locale)));
+  const groups = conductByGroup(info);
+  for (const g of CONDUCT_GROUPS) {
+    if (!groups[g].length) continue;
+    const card = el('section', 'card surface talk-conduct-group');
+    card.dataset.conductGroup = g;
+    card.append(el('h2', 'tool-title', t(`info.conduct.group.${g}`)));
+    const ul = el('ul', 'talk-rules');
+    ul.append(...groups[g].map((x) => {
+      const li = el('li', 'talk-rule-row');
+      li.dataset.conductKey = x.key;
+      li.dataset.type = x.type;
+      li.append(el('span', `badge info-type is-${x.type}`, t(`info.type.${x.type}`)), el('p', 'talk-rule-text', pick(x.value, locale)));
+      if (x.note) li.append(el('p', 'talk-rule-note', pick(x.note, locale)));
+      const s = sourceOf(info, x);
+      if (s?.url) {
+        const line = el('p', 'info-src talk-src');
+        line.append(el('span', null, interpolate(t('info.source'), { title: pick(s.title, locale), date: day(s.checkedAt, fmtLocale) })), ' ');
+        const a = srcLink(s.url, s.url); // the address itself, as "מידע וחירום" showed it
+        a.dir = 'auto';
+        line.append(a);
+        li.append(line);
+      }
+      return li;
+    }));
+    card.append(ul);
+    host.append(card);
   }
 }
 
@@ -254,6 +324,7 @@ export function renderTalkScreen(ctx) {
   renderWarns(ctx, trip);
   renderEntry(ctx, trip);
   renderThai(ctx);
+  renderConduct(ctx);
   const work = $('[data-slot="talk-work-text"]');
   work.textContent = ctx.info?.talk?.work ?? '';
   work.hidden = !workOk;
@@ -295,6 +366,8 @@ export function setupTalkScreen(ctx) {
     });
   }
   for (const open of document.querySelectorAll('[data-go="talk"]')) open.addEventListener('click', () => selectTab('border'));
+  // 1.4.9: "מידע וחירום" opens Travel Talk on the Thai tab (data-talk-open names the tab).
+  for (const open of document.querySelectorAll('[data-talk-open]')) open.addEventListener('click', () => selectTab(open.dataset.talkOpen));
 
   const edit = (input) => {
     const result = ctx.change((s) => { s.trips[s.activeTripId] = updateEntry(s.trips[s.activeTripId], input); }, { now: true });
@@ -313,6 +386,7 @@ export function setupTalkScreen(ctx) {
     if (!b) return;
     if (b.dataset.action === 'talk-show-doc') ctx.openDoc?.(JSON.parse(b.dataset.target), b);
     if (b.dataset.action === 'talk-go-flights') ctx.go('transfers');
+    if (b.dataset.action === 'talk-copy') copyText(b.dataset.copy).then((ok) => ctx.toast(ok ? 'info.copied' : 'info.copyFailed'));
   });
   screenReady = true;
   renderTalkScreen(ctx);

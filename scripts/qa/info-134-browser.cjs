@@ -1,5 +1,7 @@
-// 1.3.4 (owner, 2026-11-30): the Thailand guide in "מידע וחירום" (#/info): 10 phrases, 3 polite particles, conduct by topic,
-// "when to use" for every emergency number, clickable source links (tap only), offline. Waits for UI state (rule 6). Run 3 times.
+// 1.3.4 (owner, 2026-11-30): the Thailand guide: phrases, polite particles, conduct by topic, "when to use" for every
+// emergency number, clickable source links (tap only), offline. 1.4.9 (owner, 2026-12-09): the phrases and the conduct rules
+// moved to Travel Talk (#/talk, tabs "נימוס בתאית" and "כללי התנהגות"); "מידע וחירום" keeps the numbers, "הצילו!" and a
+// line that opens Travel Talk. The same facts are checked where they are now, none is dropped. Waits for UI state (rule 6). Run 3 times.
 // QA_OUT (default docs/evidence/1.3.4/browser), PORT (default 8164), SHOTS=0 skips screenshots.
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
@@ -28,7 +30,8 @@ function watch(page) {
   page.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
 }
 const ready = async (page) => { await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.length > 0); await page.evaluate(() => document.fonts.ready); };
-const guideReady = (page) => page.waitForFunction(() => document.querySelectorAll('#panel-info [data-list="phrases"] .info-phrase').length > 0);
+const guideReady = (page) => page.waitForFunction(() => document.querySelectorAll('#panel-talk .talk-phrase').length > 0 && document.querySelectorAll('#panel-talk .talk-rule-row').length > 0);
+const infoReady = (page) => page.waitForFunction(() => document.querySelectorAll('#panel-info [data-slot="info-sos"] .info-row').length > 0);
 const hScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 
 async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw = false } = {}) {
@@ -46,53 +49,55 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
   await new Promise((r) => setTimeout(r, 700));
   const browser = await chromium.launch();
   try {
-    const a = await open(browser, { extra: { permissions: ['clipboard-read', 'clipboard-write'] } });
+    const a = await open(browser, { route: 'talk', extra: { permissions: ['clipboard-read', 'clipboard-write'] } });
     await guideReady(a.page);
+    await a.page.click('#talk-tab-thai');
 
-    // ---------- K1: 10 phrases and 3 particles, Thai script marked lang=th, Latin, Hebrew sound, meaning, when ----------
-    const cards = await a.page.evaluate(() => {
-      const read = (list) => [...document.querySelectorAll(`#panel-info [data-list="${list}"] .info-phrase`)].map((c) => {
-        const th = c.querySelector('.info-thai');
-        return { key: c.dataset.phraseKey, th: th?.textContent, lang: th?.lang, dir: th?.dir, latin: c.querySelector('.info-latin')?.textContent ?? '',
-          sound: c.querySelector('.info-sound')?.textContent ?? '', meaning: c.querySelector('.info-phrase-meaning')?.textContent ?? '',
-          use: c.querySelector('.info-use')?.textContent ?? '', lang2: c.querySelector('.info-lang')?.textContent ?? '' };
-      });
-      return { phrases: read('phrases'), particles: read('particles') };
-    });
-    const phraseData = DATA.phrases.items.filter((x) => (x.group ?? 'phrase') === 'phrase');
-    const full = (c) => c.lang === 'th' && c.dir === 'ltr' && c.latin && /[֐-׿]/.test(c.sound) && c.meaning && c.use && /בדיקה לשונית: Wiktionary/.test(c.lang2);
-    pass('K1 guide: exactly the 10 phrases and 3 polite particles; each with Thai (lang=th), Latin, Hebrew sound, meaning, when to use and "בדיקה לשונית: Wiktionary"',
-      cards.phrases.length === 10 && cards.particles.length === 3 && cards.phrases.every(full) && cards.particles.every(full)
-      && JSON.stringify(cards.phrases.map((c) => c.th)) === JSON.stringify(phraseData.map((x) => x.value.th)), cards);
+    // ---------- K1: every phrase and particle (25) in Travel Talk: Thai (lang=th), Latin, Hebrew sound, meaning, when, source ----------
+    const cards = await a.page.evaluate(() => [...document.querySelectorAll('#panel-talk .talk-phrase')].map((c) => {
+      const th = c.querySelector('.talk-thai');
+      return { key: c.dataset.phraseKey, th: th?.textContent, lang: th?.lang, latin: c.querySelector('.talk-latin')?.textContent ?? '',
+        sound: c.querySelector('.talk-sound')?.textContent ?? '', meaning: c.querySelector('.talk-meaning')?.textContent ?? '',
+        use: c.querySelector('.talk-use')?.textContent ?? '', src: c.querySelector('.talk-src')?.textContent ?? '' };
+    }));
+    const infoPhrases = await a.page.evaluate(() => [...document.querySelectorAll('#panel-info .info-phrase')].map((c) => c.dataset.phraseKey));
+    const full = (c) => c.lang === 'th' && c.latin && /[\u0590-\u05FF]/.test(c.sound) && c.meaning && c.use && /נבדק ב-/.test(c.src);
+    pass('K1 guide (1.4.9: in Travel Talk): all 25 phrases and particles, each with Thai (lang=th), Latin, Hebrew sound, meaning, when to use and a dated source; in "מידע וחירום" only "הצילו!"',
+      cards.length === DATA.phrases.items.length && cards.every(full)
+      && JSON.stringify(cards.map((c) => c.key).sort()) === JSON.stringify(DATA.phrases.items.map((x) => x.key).sort())
+      && JSON.stringify(infoPhrases) === '["chuai-duai"]', { cards, infoPhrases });
     if (SHOTS) {
-      await a.page.locator('#info-phrases-title').scrollIntoViewIfNeeded();
-      await a.page.screenshot({ path: `${OUT}/after-info-mobile-phrases.png` });
+      await a.page.locator('[data-topic="basic"] summary').click();
+      await a.page.locator('[data-topic="basic"]').scrollIntoViewIfNeeded();
+      await a.page.screenshot({ path: `${OUT}/after-talk-mobile-phrases.png` });
     }
 
     // ---------- K2: copy puts the Thai text on the clipboard ----------
-    await a.page.locator('[data-phrase-key="hong-nam"] [data-action="info-copy"]').click();
+    await a.page.locator('[data-topic="travel"] summary').click();
+    await a.page.locator('[data-phrase-key="hong-nam"] [data-action="talk-copy"]').click();
     await a.page.waitForFunction(() => document.querySelector('[data-slot="toast"]').textContent === 'הועתק.');
     const clip = await a.page.evaluate(() => navigator.clipboard.readText());
-    const copyLabels = await a.page.locator('#panel-info .info-phrase [data-action="info-copy"]').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label') ?? ''));
+    const copyLabels = await a.page.locator('#panel-talk .talk-phrase [data-action="talk-copy"]').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label') ?? ''));
     pass('K2 copy: the "where is the toilet" button copies the Thai text; every phrase copy button has its own name',
-      clip === 'ห้องน้ำอยู่ที่ไหน' && copyLabels.length === 13 && copyLabels.every((l) => l.trim()) && new Set(copyLabels).size === 13, { clip, copyLabels });
+      clip === 'ห้องน้ำอยู่ที่ไหน' && copyLabels.length === DATA.phrases.items.length && copyLabels.every((l) => l.trim()) && new Set(copyLabels).size === copyLabels.length, { clip, copyLabels });
 
     // ---------- K3: conduct by topic with type badges; royal "not legal advice"; banknote = foreign government warning ----------
+    await a.page.click('#talk-tab-conduct');
     const conduct = await a.page.evaluate(() => ({
-      groups: [...document.querySelectorAll('#panel-info [data-conduct-group]')].map((g) => ({ g: g.dataset.conductGroup, n: g.querySelectorAll('.info-rule').length })),
-      badgeless: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => !r.querySelector('.info-type')?.textContent.trim()).length,
-      royal: document.querySelector('[data-conduct-key="royal-law"]')?.textContent ?? '',
-      banknote: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => /שטר/.test(r.querySelector('.info-value')?.textContent ?? '')).map((r) => r.dataset.type),
-      bargain: document.querySelector('[data-conduct-key="bargain"]')?.dataset.type,
-      noSource: [...document.querySelectorAll('#panel-info .info-rule')].filter((r) => !/https:\/\//.test(r.querySelector('.info-src')?.textContent ?? '')).length,
+      groups: [...document.querySelectorAll('#panel-talk [data-conduct-group]')].map((g) => ({ g: g.dataset.conductGroup, n: g.querySelectorAll('.talk-rule-row').length })),
+      badgeless: [...document.querySelectorAll('#panel-talk .talk-rule-row')].filter((r) => !r.querySelector('.info-type')?.textContent.trim()).length,
+      royal: document.querySelector('#panel-talk [data-conduct-key="royal-law"]')?.textContent ?? '',
+      banknote: [...document.querySelectorAll('#panel-talk .talk-rule-row')].filter((r) => /שטר/.test(r.querySelector('.talk-rule-text')?.textContent ?? '')).map((r) => r.dataset.type),
+      bargain: document.querySelector('#panel-talk [data-conduct-key="bargain"]')?.dataset.type,
+      noSource: [...document.querySelectorAll('#panel-talk .talk-rule-row')].filter((r) => !/https:\/\//.test(r.querySelector('.info-src')?.textContent ?? '')).length,
+      inInfo: document.querySelectorAll('#panel-info [data-conduct-key]').length,
     }));
-    pass('K3 conduct: temple, people, shopping, law in order; every rule has a type badge and source; royal law says "not legal advice"; banknotes only as a foreign government warning; bargaining is advice',
+    pass('K3 conduct (1.4.9: Travel Talk tab): temple, people, shopping, law in order; every rule has a type badge and source; royal law says "not legal advice"; banknotes only as a foreign government warning; bargaining is advice; none left in "מידע וחירום"',
       conduct.groups.map((x) => x.g).join() === 'temple,people,shopping,law' && conduct.groups.every((x) => x.n > 0) && conduct.badgeless === 0 && conduct.noSource === 0
-      && /אינו ייעוץ משפטי/.test(conduct.royal) && JSON.stringify(conduct.banknote) === '["gov-warning"]' && conduct.bargain === 'advice', conduct);
-    if (SHOTS) {
-      await a.page.locator('#info-conduct-title').scrollIntoViewIfNeeded();
-      await a.page.screenshot({ path: `${OUT}/after-info-mobile-conduct.png` });
-    }
+      && /אינו ייעוץ משפטי/.test(conduct.royal) && JSON.stringify(conduct.banknote) === '["gov-warning"]' && conduct.bargain === 'advice' && conduct.inInfo === 0, conduct);
+    if (SHOTS) await a.page.screenshot({ path: `${OUT}/after-talk-mobile-conduct.png` });
+    await a.page.evaluate(() => { location.hash = '#/info'; });
+    await infoReady(a.page);
 
     // ---------- K4: emergency: same five tel: links, each with a "when to use" line; no 1155 near fire; no 1672 hours ----------
     const sos = await a.page.locator('#panel-info [data-slot="info-sos"] .info-row').evaluateAll((els) => els.map((li) => ({
@@ -105,10 +110,10 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
       && !/1155/.test(fire) && !/\d{1,2}:\d{2}|24\/7|24 שעות/.test(info1672), { sos });
 
     // ---------- K5: source links: <a href=https> target=_blank rel=noopener noreferrer; nothing loaded from them before a tap ----------
-    const links = await a.page.locator('#panel-info a.info-src-url').evaluateAll((as) => as.map((x) => ({ href: x.getAttribute('href'), target: x.target, rel: x.rel })));
+    const links = await a.page.locator('#panel-info a.info-src-url, #panel-talk a.info-src-url').evaluateAll((as) => as.map((x) => ({ href: x.getAttribute('href'), target: x.target, rel: x.rel })));
     const badLinks = links.filter((l) => !/^https:\/\//.test(l.href) || l.target !== '_blank' || l.rel.split(' ').sort().join(' ') !== 'noopener noreferrer');
     const wikiLinks = links.filter((l) => l.href.startsWith('https://en.wiktionary.org/wiki/')).length;
-    pass('K5 source links: every source URL is a link (https, new tab, rel="noopener noreferrer"); Wiktionary links are there; no outside request before a tap',
+    pass('K5 source links (info and Travel Talk): every https source is a link (https, new tab, rel="noopener noreferrer"); Wiktionary links are there; no outside request before a tap',
       links.length >= 30 && badLinks.length === 0 && wikiLinks >= 13 && outside.length === 0, { count: links.length, wikiLinks, badLinks, outside: [...outside] });
     await a.ctx.close();
 
@@ -116,16 +121,20 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
     const layout = {};
     for (const [vp, name] of [[MOBILE, 'mobile'], [DESKTOP, 'desktop']]) {
       for (const scheme of ['light', 'dark']) {
-        const o = await open(browser, { viewport: vp, extra: { colorScheme: scheme } });
+        for (const route of ['info', 'talk']) {
+        const o = await open(browser, { route, viewport: vp, extra: { colorScheme: scheme } });
         await guideReady(o.page);
-        layout[`${name}-${scheme}`] = await o.page.evaluate(() => ({
+        if (route === 'talk') for (const t of ['thai', 'conduct']) { await o.page.click(`#talk-tab-${t}`); }
+        if (route === 'talk') await o.page.evaluate(() => document.querySelectorAll('#panel-talk details.talk-topic').forEach((d) => { d.open = true; }));
+        layout[`${name}-${scheme}-${route}`] = await o.page.evaluate(() => ({
           rtl: document.documentElement.dir === 'rtl',
           noScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
-          overflow: [...document.querySelectorAll('#panel-info .info-phrase, #panel-info .info-rule, #panel-info .info-src-url')]
+          overflow: [...document.querySelectorAll('#panel-info .info-phrase, #panel-info .info-src-url, #panel-talk .talk-phrase, #panel-talk .talk-rule-row, #panel-talk .info-src-url')]
             .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > document.documentElement.clientWidth + 1); }).length,
         }));
-        if (SHOTS) await o.page.screenshot({ path: `${OUT}/after-info-${name}-${scheme}.png`, fullPage: true });
+        if (SHOTS) await o.page.screenshot({ path: `${OUT}/after-${route}-${name}-${scheme}.png`, fullPage: true });
         await o.ctx.close();
+        }
       }
     }
     pass('K6 390px and desktop, light and dark: page is RTL, no sideways scroll, no card or link sticks out of the screen',
@@ -153,7 +162,7 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
       const cached = await o.page.evaluate(async (v) => {
         const c = await caches.open(`tisa-${v}`);
         const out = {};
-        for (const f of ['./data/info/th.json', './src/js/info-view.js', './src/js/core/info.js', './src/css/main.css']) out[f] = !!(await c.match(f));
+        for (const f of ['./data/info/th.json', './src/js/info-view.js', './src/js/talk-view.js', './src/js/core/info.js', './src/css/main.css']) out[f] = !!(await c.match(f));
         return out;
       }, VERSION);
       await o.ctx.setOffline(true);
@@ -163,17 +172,18 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
       await p2.goto(`${BASE}#/info`);
       await ready(p2);
       await guideReady(p2);
+      await infoReady(p2);
       const again = await p2.evaluate(() => ({
-        phrases: document.querySelectorAll('[data-list="phrases"] .info-phrase').length,
-        particles: document.querySelectorAll('[data-list="particles"] .info-phrase').length,
-        rules: document.querySelectorAll('#panel-info .info-rule').length,
+        phrases: document.querySelectorAll('#panel-talk .talk-phrase').length,
+        sosPhrase: document.querySelectorAll('#panel-info [data-list="sos-phrases"] .info-phrase').length,
+        rules: document.querySelectorAll('#panel-talk .talk-rule-row').length,
         sos: document.querySelectorAll('[data-slot="info-sos"] .info-row').length,
         uses: document.querySelectorAll('[data-slot="info-sos"] .info-use').length,
         offline: navigator.onLine === false,
       }));
       if (SHOTS) await p2.screenshot({ path: `${OUT}/after-info-airplane-reopen-mobile.png`, fullPage: true });
       pass('K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the five numbers with "when to use" are all there',
-        Object.values(cached).every(Boolean) && again.phrases === 10 && again.particles === 3 && again.rules === DATA.conduct.items.length && again.sos === 5 && again.uses === 5 && again.offline,
+        Object.values(cached).every(Boolean) && again.phrases === DATA.phrases.items.length && again.sosPhrase === 1 && again.rules === DATA.conduct.items.length && again.sos === 5 && again.uses === 5 && again.offline,
         { cached, version: VERSION, again });
       await o.ctx.close();
     }

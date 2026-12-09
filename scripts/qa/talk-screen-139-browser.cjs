@@ -7,8 +7,8 @@
 // TDAC     "arrival card" shows only after TDAC is ticked AND its photo is attached; its button opens the photo
 // TICKET   a document on the exit flight adds "return ticket" first; its button opens that document
 // WORK     the work sentence shows only after "המשפט נכון עבורי"; the extension sentence sits in its own fold
-// THAI     the second tab: 4 topics, 13 phrases, Thai script and Hebrew sound; a topic opens by keyboard
-// INFO     "מידע וחירום" still lists 10 phrases and 3 particles (nothing new there)
+// THAI     the second tab: 6 topics (1.4.9: + taxi, hotel), all 25 phrases, Thai script and Hebrew sound; a topic opens by keyboard
+// INFO     1.4.9: "מידע וחירום" lists no phrase but "הצילו!" (next to the numbers), and its link opens the Thai tab
 // TABS     arrow keys move between the two tabs; the bottom tab bar is not affected
 // OFFLINE  with the service worker, the screen opens with the network off
 // SHOTS    390 and 1440, light and dark (in QA_OUT)
@@ -174,15 +174,21 @@ async function attach(page, selector) {
       const opened = await page.evaluate(() => document.querySelector('.talk-topic[data-topic="food"]').open);
       const card = await page.evaluate(() => { const c = document.querySelector('[data-phrase-key="chek-bin"]'); return { th: c.querySelector('.talk-thai').textContent, sound: c.querySelector('.talk-sound').textContent, src: c.querySelector('.talk-src').textContent }; });
       const total = topics.reduce((n, [, c]) => n + c, 0);
-      pass('THAI', JSON.stringify(topics.map((x) => x[0])) === '["basic","food","greet","travel"]' && total === 13 && opened && card.th === 'เช็กบิล' && card.sound.length > 0 && /Wiktionary/.test(card.src), { topics, opened, card });
+      pass('THAI', JSON.stringify(topics.map((x) => x[0])) === '["basic","food","greet","travel","taxi","hotel"]' && total === 25 && opened && card.th === 'เช็กบิล' && card.sound.length > 0 && /Wiktionary/.test(card.src), { topics, opened, card });
     }
     // INFO
     {
       await page.evaluate(() => { location.hash = '#/info'; });
       await page.waitForSelector('#panel-info:not([hidden])');
-      const st = await page.evaluate(() => ({ phrases: document.querySelectorAll('[data-list="phrases"] > li').length, particles: document.querySelectorAll('.info-phrase').length - document.querySelectorAll('[data-list="phrases"] > li').length,
-        newOnes: ['karuna', 'chek-bin', 'chon-kaeo', 'la-kon'].filter((k) => document.querySelector(`.info-phrase[data-phrase-key="${k}"]`)) }));
-      pass('INFO', st.phrases === 10 && st.particles === 3 && st.newOnes.length === 0, st);
+      await page.waitForSelector('#panel-info [data-list="sos-phrases"] .info-phrase');
+      const st = await page.evaluate(() => ({ phrases: [...document.querySelectorAll('#panel-info .info-phrase')].map((c) => c.dataset.phraseKey),
+        inSos: !!document.querySelector('#info-emergency [data-phrase-key="chuai-duai"]') }));
+      // the select-tab state is set to border first, so the link has to switch it to the Thai tab
+      await page.evaluate(() => { document.querySelector('#talk-tab-border').click(); });
+      await page.click('#panel-info [data-talk-open="thai"]');
+      await page.waitForFunction(() => location.hash === '#/talk' && !document.querySelector('#panel-talk').hidden);
+      const link = await page.evaluate(() => ({ thai: !document.querySelector('#talk-thai').hidden, border: document.querySelector('#talk-border').hidden }));
+      pass('INFO', JSON.stringify(st.phrases) === '["chuai-duai"]' && st.inSos && link.thai && link.border, { ...st, link });
     }
     const spoke = await page.evaluate(() => window.__spoke);
     await ctx.close();
@@ -196,7 +202,7 @@ async function attach(page, selector) {
       await o.page.reload();
       const ok = await o.page.waitForSelector('#panel-talk:not([hidden]) .talk-declare', { timeout: 8000 }).then(() => true).catch(() => false);
       const thai = await o.page.evaluate(() => document.querySelectorAll('.talk-phrase').length);
-      pass('OFFLINE', ok && thai === 13, { ok, thai });
+      pass('OFFLINE', ok && thai === 25, { ok, thai });
       await o.ctx.close();
     }
 

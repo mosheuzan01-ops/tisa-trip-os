@@ -5,7 +5,7 @@
 // Own class names and data attributes (rule 14). All copy from locales; the facts come only from the data file.
 import { interpolate } from './core/i18n.js';
 import {
-  isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX, CONDUCT_GROUPS, phraseItems, particleItems, conductByGroup,
+  isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX, sosPhrases,
 } from './core/info.js';
 import { copyText } from './places-view.js';
 import { tipButton } from './tip.js';
@@ -176,8 +176,9 @@ function card(ctx, { key, title, sub, fields, badge, fold = false, open = false 
   return c;
 }
 
-/** 1.3.4: one Thai phrase or polite particle: Thai script (copy on tap), Latin, approximate Hebrew sound, meaning, when to
- *  use it, the phrase source (TAT) and the language check (Wiktionary, a community dictionary, never shown as official). */
+/** 1.3.4: one Thai phrase: Thai script (copy on tap), Latin, approximate Hebrew sound, meaning, when to use it, the phrase
+ *  source (TAT) and the language check (Wiktionary, a community dictionary, never shown as official).
+ *  1.4.9: only "הצילו!" is shown here, next to the emergency numbers; every phrase is in Travel Talk. */
 function phraseCard(ctx, x) {
   const { t, locale, fmtLocale, info } = ctx;
   const c = el('li', 'card surface info-phrase');
@@ -219,74 +220,6 @@ function phraseCard(ctx, x) {
   return c;
 }
 
-/** 1.3.4: one conduct rule with its label (law, site rule, custom, advice, foreign government warning) and its source. */
-function ruleRow(ctx, x) {
-  const { t, locale } = ctx;
-  const li = el('li', 'info-row info-rule');
-  li.dataset.conductKey = x.key;
-  li.dataset.type = x.type;
-  li.dataset.status = x.status;
-  li.append(el('span', `badge info-type is-${x.type}`, t(`info.type.${x.type}`)), el('p', 'info-value', pick(x.value, locale)));
-  if (x.note) li.append(el('p', 'info-note-text info-rule-note', pick(x.note, locale)));
-  const src = srcLine(ctx, x.source);
-  if (src) li.append(src);
-  return li;
-}
-
-/** 1.3.4: the guide: polite particles, the 10 phrases, then conduct rules by topic. Only parts that are not hidden. */
-function guide(ctx) {
-  const { t, locale, info } = ctx;
-  const out = [];
-  const phrases = phraseItems(info);
-  const particles = particleItems(info);
-  if (phrases.length || particles.length) {
-    const sec = el('section', 'info-guide info-phrases');
-    sec.setAttribute('aria-labelledby', 'info-phrases-title');
-    const h = el('h3', 'info-guide-title', t('info.phrases.title'));
-    h.id = 'info-phrases-title';
-    sec.append(h);
-    if (info.phrases.lead) sec.append(el('p', 'muted info-guide-lead', pick(info.phrases.lead, locale)));
-    if (particles.length) {
-      const hp = el('h4', 'info-sub-title', t('info.particles.title'));
-      sec.append(hp);
-      if (info.phrases.particlesNote) sec.append(el('p', 'muted info-guide-lead', pick(info.phrases.particlesNote, locale)));
-      const ul = el('ul', 'info-phrase-list');
-      ul.dataset.list = 'particles';
-      ul.append(...particles.map((x) => phraseCard(ctx, x)));
-      sec.append(ul);
-    }
-    if (phrases.length) {
-      sec.append(el('h4', 'info-sub-title', t('info.phrases.list')));
-      const ul = el('ul', 'info-phrase-list');
-      ul.dataset.list = 'phrases';
-      ul.append(...phrases.map((x) => phraseCard(ctx, x)));
-      sec.append(ul);
-    }
-    out.push(sec);
-  }
-  const groups = conductByGroup(info);
-  if (CONDUCT_GROUPS.some((g) => groups[g].length)) {
-    const sec = el('section', 'info-guide info-conduct');
-    sec.setAttribute('aria-labelledby', 'info-conduct-title');
-    const h = el('h3', 'info-guide-title', t('info.conduct.title'));
-    h.id = 'info-conduct-title';
-    sec.append(h);
-    if (info.conduct.lead) sec.append(el('p', 'muted info-guide-lead', pick(info.conduct.lead, locale)));
-    for (const g of CONDUCT_GROUPS) {
-      if (!groups[g].length) continue;
-      const card = el('article', 'card surface info-card info-conduct-group');
-      card.dataset.conductGroup = g;
-      card.append(el('h4', 'info-card-title', t(`info.conduct.group.${g}`)));
-      const ul = el('ul', 'info-list');
-      ul.append(...groups[g].map((x) => ruleRow(ctx, x)));
-      card.append(ul);
-      sec.append(card);
-    }
-    out.push(sec);
-  }
-  return out;
-}
-
 function build(ctx) {
   const { t, locale, info } = ctx;
   const sos = $('[data-slot="info-sos"]');
@@ -313,8 +246,16 @@ function build(ctx) {
   }));
   $('[data-slot="info-insurance"]').replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
   $('[data-slot="info-insurance"] details').open = true;
-  const hiddenNotes = ['phrases', 'conduct'].filter((p) => info[p]?.status === 'hidden').map((p) => el('p', 'muted', pick(info[p].note, locale)));
-  $('[data-slot="info-more"]').replaceChildren(...hiddenNotes, ...guide(ctx));
+  // 1.4.9 (owner): "הצילו!" next to the emergency numbers (it is in Travel Talk too, same recording key there).
+  const sosPh = sosPhrases(info);
+  const sosSlot = $('[data-slot="info-sos-phrase"]');
+  sosSlot.replaceChildren();
+  if (sosPh.length) {
+    const ul = el('ul', 'info-phrase-list');
+    ul.dataset.list = 'sos-phrases';
+    ul.append(...sosPh.map((x) => phraseCard(ctx, x)));
+    sosSlot.append(el('h3', 'info-sub-title', t('info.sos.phrase')), ul);
+  }
   $('[data-slot="info-checked"]').textContent = interpolate(t('info.checkedAll'), { date: day(info.checkedAt, ctx.fmtLocale) });
 }
 

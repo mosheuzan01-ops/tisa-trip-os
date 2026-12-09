@@ -374,6 +374,169 @@
    "url": "https://en.wiktionary.org/wiki/%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99",
    "checkedAt": "2026-12-05",
    "type": "community-dictionary"
+  },
+  "wkt-chai-use": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ใช้",
+    "en": "Wiktionary (community-edited dictionary): ใช้"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%83%E0%B8%8A%E0%B9%89",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-mito": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): มิเตอร์",
+    "en": "Wiktionary (community-edited dictionary): มิเตอร์"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%A1%E0%B8%B4%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-trong": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ตรง",
+    "en": "Wiktionary (community-edited dictionary): ตรง"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%95%E0%B8%A3%E0%B8%87",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-pai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ไป",
+    "en": "Wiktionary (community-edited dictionary): ไป"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%84%E0%B8%9B",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-liao": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): เลี้ยว",
+    "en": "Wiktionary (community-edited dictionary): เลี้ยว"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%A7",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-sai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ซ้าย",
+    "en": "Wiktionary (community-edited dictionary): ซ้าย"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%8B%E0%B9%89%E0%B8%B2%E0%B8%A2",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-khwa": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ขวา",
+    "en": "Wiktionary (community-edited dictionary): ขวา"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%A7%E0%B8%B2",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-jot": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): จอด",
+    "en": "Wiktionary (community-edited dictionary): จอด"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%88%E0%B8%AD%E0%B8%94",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-thi-ni": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ที่นี่",
+    "en": "Wiktionary (community-edited dictionary): ที่นี่"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B5%E0%B9%88",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-cha-cha": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): ช้า ๆ",
+    "en": "Wiktionary (community-edited dictionary): ช้า ๆ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%8A%E0%B9%89%E0%B8%B2_%E0%B9%86",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-ro": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): รอ",
+    "en": "Wiktionary (community-edited dictionary): รอ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%A3%E0%B8%AD",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-sak-khru": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): สักครู่",
+    "en": "Wiktionary (community-edited dictionary): สักครู่"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B9%E0%B9%88",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-rahat-phan": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): รหัสผ่าน",
+    "en": "Wiktionary (community-edited dictionary): รหัสผ่าน"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-khue": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): คือ",
+    "en": "Wiktionary (community-edited dictionary): คือ"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%B7%E0%B8%AD",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "wkt-a-rai": {
+   "title": {
+    "he": "Wiktionary (מילון שנערך בידי קהילה): อะไร",
+    "en": "Wiktionary (community-edited dictionary): อะไร"
+   },
+   "url": "https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3",
+   "checkedAt": "2026-12-08",
+   "type": "community-dictionary"
+  },
+  "ct-taxi": {
+   "title": {
+    "he": "Culture Trip (מדריך נסיעות): מילים בתאית לנסיעה במונית",
+    "en": "Culture Trip (travel guide): Thai words to get a taxi"
+   },
+   "url": "https://theculturetrip.com/asia/thailand/articles/thai-words-you-should-know-to-get-a-taxi-in-thailand",
+   "checkedAt": "2026-12-08",
+   "type": "travel-media"
+  },
+  "fc-taxi": {
+   "title": {
+    "he": "Five College Center for World Languages (מרכז שפות אוניברסיטאי): נסיעה במונית בתאילנד",
+    "en": "Five College Center for World Languages: taking a taxi in Thailand"
+   },
+   "url": "https://www.langmedia.fivecolleges.edu/resources/thailand/transportation/taking-taxi",
+   "checkedAt": "2026-12-08",
+   "type": "education"
+  },
+  "tlc-dict": {
+   "title": {
+    "he": "thai-language.com (מילון תאית-אנגלית; לאתר אין גרסה מאובטחת, ולכן אין כאן קישור)",
+    "en": "thai-language.com (Thai-English dictionary; the site has no secure version, so there is no link here)"
+   },
+   "site": "thai-language.com",
+   "linkless": true,
+   "checkedAt": "2026-12-08",
+   "type": "reference-dictionary"
   }
  },
  "emergency": [
@@ -1442,7 +1605,8 @@
     "when": {
      "he": "כדי לאשר או להכחיש משהו.",
      "en": "To confirm or deny something."
-    }
+    },
+    "topic": "basic"
    },
    {
     "key": "thao-rai",
@@ -1514,7 +1678,9 @@
     "when": {
      "he": "קריאה דחופה לעזרה. במקרה חירום לחייג גם 191 או 1669.",
      "en": "An urgent call for help. In an emergency also dial 191 or 1669."
-    }
+    },
+    "topic": "basic",
+    "sos": true
    },
    {
     "key": "a-roi-mak",
@@ -1619,7 +1785,8 @@
     "when": {
      "he": "בקנייה, או כשבוחרים משהו ומצביעים עליו.",
      "en": "When buying, or choosing something you point at."
-    }
+    },
+    "topic": "travel"
    },
    {
     "key": "kho-thot",
@@ -1742,6 +1909,220 @@
     "when": {
      "he": "אישה מוסיפה אותה בסוף שאלה.",
      "en": "A woman adds it at the end of a question."
+    },
+    "topic": "basic"
+   },
+   {
+    "key": "chai-mito",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "useSource": "fc-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-chai-use",
+     "wkt-mito"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "ใช้มิเตอร์",
+     "latin": "chai mi-toe",
+     "he": "צַ'אי מִי-טֶר"
+    },
+    "meaning": {
+     "he": "להפעיל את המונה, בבקשה",
+     "en": "Use the meter, please"
+    },
+    "when": {
+     "he": "כשנכנסים למונית, לפני שיוצאים לדרך. מוניות אמורות לנסוע לפי מונה; בטוק-טוק אין מונה.",
+     "en": "When getting into a taxi, before setting off. Taxis are meant to run on the meter; a tuk-tuk has none."
+    }
+   },
+   {
+    "key": "trong-pai",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-trong",
+     "wkt-pai"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "ตรงไป",
+     "latin": "trong pai",
+     "he": "טְרוֹנְג פַּאי"
+    },
+    "meaning": {
+     "he": "ישר",
+     "en": "Straight ahead"
+    },
+    "when": {
+     "he": "כשמכוונים את הנהג: להמשיך ישר.",
+     "en": "When directing the driver: keep going straight."
+    }
+   },
+   {
+    "key": "liao-sai",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-liao",
+     "wkt-sai"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "เลี้ยวซ้าย",
+     "latin": "liao sai",
+     "he": "לִיאוֹ סַאי"
+    },
+    "meaning": {
+     "he": "שמאלה (לפנות שמאלה)",
+     "en": "Turn left"
+    },
+    "when": {
+     "he": "כשמכוונים את הנהג.",
+     "en": "When directing the driver."
+    }
+   },
+   {
+    "key": "liao-khwa",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-liao",
+     "wkt-khwa"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "เลี้ยวขวา",
+     "latin": "liao khwa",
+     "he": "לִיאוֹ קְוָוא"
+    },
+    "meaning": {
+     "he": "ימינה (לפנות ימינה)",
+     "en": "Turn right"
+    },
+    "when": {
+     "he": "כשמכוונים את הנהג.",
+     "en": "When directing the driver."
+    }
+   },
+   {
+    "key": "jot-thi-ni",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-jot",
+     "wkt-thi-ni"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "จอดที่นี่",
+     "latin": "jot thi-ni",
+     "he": "ג'וֹט תִּי-נִי"
+    },
+    "meaning": {
+     "he": "לעצור כאן",
+     "en": "Stop here"
+    },
+    "when": {
+     "he": "כשמגיעים ליעד או רוצים לרדת.",
+     "en": "When you have arrived or want to get out."
+    }
+   },
+   {
+    "key": "cha-cha",
+    "group": "talk",
+    "topic": "taxi",
+    "status": "verified-official",
+    "source": "ct-taxi",
+    "langSources": [
+     "tlc-dict",
+     "wkt-cha-cha"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "ช้า ๆ",
+     "latin": "cha cha",
+     "he": "צָ'א צָ'א"
+    },
+    "meaning": {
+     "he": "לאט",
+     "en": "Slowly"
+    },
+    "when": {
+     "he": "כשמבקשים מהנהג לנסוע לאט יותר.",
+     "en": "When asking the driver to go more slowly."
+    }
+   },
+   {
+    "key": "ro-sak-khru",
+    "group": "talk",
+    "topic": "hotel",
+    "status": "verified-official",
+    "source": "tlc-dict",
+    "langSources": [
+     "wkt-ro",
+     "wkt-sak-khru"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "รอสักครู่",
+     "latin": "ro sak-khru",
+     "he": "רוֹ סַק-קְרוּ"
+    },
+    "meaning": {
+     "he": "רגע אחד, בבקשה",
+     "en": "One moment, please"
+    },
+    "when": {
+     "he": "כשצריך רגע: בקבלה במלון, בדלפק או בטלפון.",
+     "en": "When you need a moment: at the hotel desk, a counter or on the phone."
+    },
+    "verify": "words"
+   },
+   {
+    "key": "ra-hat-phan",
+    "group": "talk",
+    "topic": "hotel",
+    "status": "verified-official",
+    "source": "tlc-dict",
+    "langSources": [
+     "wkt-rahat-phan",
+     "wkt-khue",
+     "wkt-a-rai"
+    ],
+    "checkedAt": "2026-12-08",
+    "value": {
+     "th": "รหัสผ่านคืออะไร",
+     "latin": "ra-hat phan khue a-rai",
+     "he": "רַה-הַט פָּאן קְהֶא אַ-רַאי"
+    },
+    "meaning": {
+     "he": "מה הסיסמה? (של ה-Wi-Fi)",
+     "en": "What is the password? (for the Wi-Fi)"
+    },
+    "when": {
+     "he": "במלון או בבית קפה, כששואלים על הסיסמה של ה-Wi-Fi.",
+     "en": "At a hotel or café, when asking for the Wi-Fi password."
+    },
+    "verify": "words",
+    "note": {
+     "he": "זו שאלה: אישה מסיימת ב-คะ (קַה), וגבר ב-ครับ.",
+     "en": "This is a question: a woman ends it with คะ (kha), a man with ครับ."
     }
    }
   ],
