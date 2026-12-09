@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: S151-1 the three sea layers are local, see-through, small, precached and credited; the generator is kept
+not ok 1 - S151-1 the three sea layers are local, see-through, small, precached and credited; the generator is kept
+  ---
+  duration_ms: 2.560279
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:28:1'
+  failureType: 'testCodeFailure'
+  error: 'assets/bg/home-dark-waves-far.webp'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:31:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S151-2 the stylesheet loads after tools-150.css, is precached, colours only through tokens, no outside address
+not ok 2 - S151-2 the stylesheet loads after tools-150.css, is precached, colours only through tokens, no outside address
+  ---
+  duration_ms: 0.318233
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: 'src/css/sea-151.css'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:43:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: S151-3 the layers are one empty, hidden-from-reading element before the app, far to near
+not ok 3 - S151-3 the layers are one empty, hidden-from-reading element before the app, far to near
+  ---
+  duration_ms: 1.104358
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:50:1'
+  failureType: 'testCodeFailure'
+  error: 'div.sea[aria-hidden]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:53:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-4 shown only on the dark home, after boot, outside onboarding; hidden everywhere else
+not ok 4 - S151-4 shown only on the dark home, after boot, outside onboarding; hidden everywhere else
+  ---
+  duration_ms: 0.633603
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:61:1'
+  failureType: 'testCodeFailure'
+  error: 'hidden by default'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:63:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-5 layers at different speeds, toward the shore, only transform and opacity, all still with reduced motion
+not ok 5 - S151-5 layers at different speeds, toward the shore, only transform and opacity, all still with reduced motion
+  ---
+  duration_ms: 6.269855
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(c.indexOf('@media (prefers-reduced-motion: no-preference)') > 0)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:72:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-6 the box follows the background: the same scroll motion and the same box as body::before (motion-145)
+not ok 6 - S151-6 the box follows the background: the same scroll motion and the same box as body::before (motion-145)
+  ---
+  duration_ms: 0.406659
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(c.indexOf('@supports (animation-timeline: scroll())') > c.indexOf('@media (prefers-reduced-motion: no-preference)'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:89:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-7 the photo box: cover at centre 40%, from the real size of the dark home photo
+not ok 7 - S151-7 the photo box: cover at centre 40%, from the real size of the dark home photo
+  ---
+  duration_ms: 0.911924
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:94:1'
+  failureType: 'testCodeFailure'
+  error: '.sea-img'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:98:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-8 the new tokens are in dark only
+not ok 8 - S151-8 the new tokens are in dark only
+  ---
+  duration_ms: 0.680658
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:108:1'
+  failureType: 'testCodeFailure'
+  error: '--sea-sun in dark'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:111:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S151-9 the version is 1.5.1 in all three places (rule 18)
+not ok 9 - S151-9 the version is 1.5.1 in all three places (rule 18)
+  ---
+  duration_ms: 0.917764
+  type: 'test'
+  location: '/tmp/p151/red/tests/sea-151.test.js:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.5.0' !== '1.5.1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.5.1'
+  actual: '1.5.0'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/p151/red/tests/sea-151.test.js:117:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.674186

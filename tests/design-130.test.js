@@ -114,6 +114,8 @@ test('D13-6: the four backgrounds are local files, byte for byte the owner origi
     const NEW_147 = ['assets/bg/budget-dark-night.webp', 'assets/bg/budget-dark-mist.webp'];
     // 1.4.8 (owner, 2026-12-08): plus the two cloud layers of the light home window (pinned in tests/window-148.test.js W-1)
     NEW_147.push('assets/bg/home-light-clouds-far.webp', 'assets/bg/home-light-clouds-near.webp');
+    // 1.5.1 (owner, 2026-12-09): plus the three see-through layers of the dark home sea (pinned in tests/sea-151.test.js S151-1)
+    NEW_147.push('assets/bg/home-dark-waves-far.webp', 'assets/bg/home-dark-waves-near.webp', 'assets/bg/home-dark-glints.webp');
     for (const u of urls) assert.ok([...Object.keys(BG), ...NEW_147].some((b) => u === `../../${b}`), `${file}: ${u} is not one of the approved backgrounds`);
   }
   assert.doesNotMatch(all, /https?:\/\//);

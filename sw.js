@@ -2,7 +2,7 @@
 // Data lives in localStorage and is never touched here. Stage 14: requests to Supabase (another origin) are never
 // handled or cached here, so no answer or token from the server is ever stored by the worker. A new VERSION means a new cache; the new worker
 // waits until the user taps "Update" in the app (message SKIP_WAITING), then old caches are deleted.
-const VERSION = '1.5.0';
+const VERSION = '1.5.1';
 const CACHE = `tisa-${VERSION}`;
 const PRECACHE = [
   './',
@@ -15,7 +15,7 @@ const PRECACHE = [
   './src/css/design-133.css',
   './src/css/design-141.css',
   './src/css/onboarding-142.css',
-  './src/css/motion-145.css', './src/css/purple-146.css', './src/css/bg-147.css', './src/css/window-148.css', './src/css/tools-150.css',
+  './src/css/motion-145.css', './src/css/purple-146.css', './src/css/bg-147.css', './src/css/window-148.css', './src/css/tools-150.css', './src/css/sea-151.css',
   './assets/bg/home-light-mist.webp',
   './assets/bg/home-light-beach.webp',
   './assets/bg/home-dark-gold.webp',
@@ -27,6 +27,9 @@ const PRECACHE = [
   './assets/bg/budget-dark-mist.webp',
   './assets/bg/home-light-clouds-far.webp',
   './assets/bg/home-light-clouds-near.webp',
+  './assets/bg/home-dark-waves-far.webp',
+  './assets/bg/home-dark-waves-near.webp',
+  './assets/bg/home-dark-glints.webp',
   './assets/bg/settings-light-contour.svg',
   './src/css/tokens.css',
   './src/js/app.js',

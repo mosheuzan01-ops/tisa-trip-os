@@ -1,0 +1,47 @@
+/* =====================================================================
+   LATISA 1.5.1: the sea of the dark home moves (owner, 2026-12-09). Built like the clouds of the light home: separate
+   see-through layers that move at their own speed, made in the project by code (docs/brand-source/bg/generators/sea_waves.py).
+   .sea is a copy of the background box (body::before): same size, same scroll motion (bg-move-145), and inside it
+   .sea-img is the photo's own box (cover, centre 40%), so every layer is placed in the photo's coordinates and stays on
+   the water on a phone and on a wide screen. Layers, far to near:
+     far waves  (thin crests near the horizon) roll down one tile in 26s,
+     near waves (bigger crests) roll down one tile in 15s,
+     sun sparkles in the path of the sun, two sets at 9s and 13s,
+     the soft sunlight on the water drifts left and right and breathes, 16s.
+   The crests roll toward the shore and fade in and out at the edge of their band; nothing blinks.
+   Only transform and opacity move (the compositor, no repaint, no script). Reduced motion: all still.
+   Onboarding, boot, every other screen and the light theme: no layer at all.
+   ===================================================================== */
+.sea { display: none; }
+html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) .sea {
+  display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; container-type: size; }
+.sea-img { position: absolute; width: max(100cqw, 100cqh * 1152 / 2048); height: max(100cqh, 100cqw * 2048 / 1152);
+  left: calc((100cqw - max(100cqw, 100cqh * 1152 / 2048)) / 2); top: calc((100cqh - max(100cqh, 100cqw * 2048 / 1152)) * .4); container-type: size; }
+.sea-band { position: absolute; left: 0; width: 100%; overflow: hidden; -webkit-mask-image: var(--sea-band-fade); mask-image: var(--sea-band-fade); }
+.sea-band > i { position: absolute; left: 0; width: 100%; }
+.sea-far { top: 34.3%; height: 8%; }
+.sea-far > i { --sea-tile: 25cqw; top: calc(-1 * var(--sea-tile)); height: calc(100% + var(--sea-tile));
+  background: url("../../assets/bg/home-dark-waves-far.webp") left top / 100% auto repeat-y; }
+.sea-near { top: 39%; height: 13%; }
+.sea-near > i { --sea-tile: 37.5cqw; top: calc(-1 * var(--sea-tile)); height: calc(100% + var(--sea-tile));
+  background: url("../../assets/bg/home-dark-waves-near.webp") left top / 100% auto repeat-y; }
+.sea-glint { top: 34.5%; height: 15%; left: 12%; width: 40%; -webkit-mask-image: var(--sea-glint-fade); mask-image: var(--sea-glint-fade); }
+.sea-glint > i { --sea-tile: 18cqw; top: calc(-1 * var(--sea-tile)); height: calc(100% + var(--sea-tile)); background: url("../../assets/bg/home-dark-glints.webp") left top / var(--sea-tile) var(--sea-tile) repeat; }
+.sea-glint > i + i { --sea-tile: 13cqw; opacity: .8; background-position: 37% 61%; }
+.sea-sun { position: absolute; top: 33%; height: 18%; left: 6%; width: 48%; background: var(--sea-sun); opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sea-band > i { will-change: transform; animation: sea-roll-151 var(--sea-time, 20s) linear infinite; }
+  .sea-far > i { --sea-time: 26s; }
+  .sea-near > i { --sea-time: 15s; }
+  .sea-glint > i { --sea-time: 9s; }
+  .sea-glint > i + i { --sea-time: 13s; }
+  .sea-sun { will-change: transform, opacity; animation: sea-sun-151 16s ease-in-out infinite alternate; }
+  /* the box follows the background's scroll motion (motion-145.css), so the layers stay on the water */
+  @supports (animation-timeline: scroll()) {
+    html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot])) .sea {
+      top: calc(-1 * max(18vh, 140px)); bottom: calc(-1 * max(18vh, 140px)); will-change: transform; animation: bg-move-145 linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
+  }
+}
+@keyframes sea-roll-151 { from { transform: translateY(0); } to { transform: translateY(var(--sea-tile)); } }
+@keyframes sea-sun-151 { from { transform: translateX(-12%); opacity: .45; } to { transform: translateX(14%); opacity: 1; } }

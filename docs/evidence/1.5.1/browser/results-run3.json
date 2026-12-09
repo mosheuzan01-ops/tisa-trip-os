@@ -1,0 +1,526 @@
+{
+ "ON": {
+  "390": {
+   "display": "block",
+   "position": "fixed",
+   "zIndex": "-1",
+   "anims": [
+    {
+     "name": "bg-move-145",
+     "state": "running",
+     "time": false
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-sun-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    }
+   ],
+   "imgs": {
+    "home-dark-waves-far.webp": true,
+    "home-dark-waves-near.webp": true,
+    "home-dark-glints.webp": true
+   },
+   "used": [
+    "home-dark-waves-far.webp",
+    "home-dark-waves-near.webp",
+    "home-dark-glints.webp",
+    "home-dark-glints.webp"
+   ],
+   "ok": true
+  },
+  "1440": {
+   "display": "block",
+   "position": "fixed",
+   "zIndex": "-1",
+   "anims": [
+    {
+     "name": "bg-move-145",
+     "state": "running",
+     "time": false
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-sun-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    },
+    {
+     "name": "sea-roll-151",
+     "state": "running",
+     "time": true
+    }
+   ],
+   "imgs": {
+    "home-dark-waves-far.webp": true,
+    "home-dark-waves-near.webp": true,
+    "home-dark-glints.webp": true
+   },
+   "used": [
+    "home-dark-waves-far.webp",
+    "home-dark-waves-near.webp",
+    "home-dark-glints.webp",
+    "home-dark-glints.webp"
+   ],
+   "ok": true
+  },
+  "result": "PASS"
+ },
+ "ALIGN": {
+  "390": {
+   "rows": [
+    {
+     "scroll": 0,
+     "box": {
+      "before": [
+       "-151.92px",
+       "-151.92px"
+      ],
+      "sea": [
+       "-151.92px",
+       "-151.92px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1.09, 0, 0, 1.09, 0, 0)",
+      "sea": "matrix(1.09, 0, 0, 1.09, 0, 0)"
+     },
+     "photoBoxOff": 0.25
+    },
+    {
+     "scroll": 300,
+     "box": {
+      "before": [
+       "-151.92px",
+       "-151.92px"
+      ],
+      "sea": [
+       "-151.92px",
+       "-151.92px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1.06, 0, 0, 1.06, 0, -20)",
+      "sea": "matrix(1.06, 0, 0, 1.06, 0, -20)"
+     },
+     "photoBoxOff": 0.25
+    },
+    {
+     "scroll": 900,
+     "box": {
+      "before": [
+       "-151.92px",
+       "-151.92px"
+      ],
+      "sea": [
+       "-151.92px",
+       "-151.92px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1, 0, 0, 1, 0, -60)",
+      "sea": "matrix(1, 0, 0, 1, 0, -60)"
+     },
+     "photoBoxOff": 0.25
+    }
+   ],
+   "ok": true
+  },
+  "1440": {
+   "rows": [
+    {
+     "scroll": 0,
+     "box": {
+      "before": [
+       "-162px",
+       "-162px"
+      ],
+      "sea": [
+       "-162px",
+       "-162px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1.09, 0, 0, 1.09, 0, 0)",
+      "sea": "matrix(1.09, 0, 0, 1.09, 0, 0)"
+     },
+     "photoBoxOff": 0.4
+    },
+    {
+     "scroll": 300,
+     "box": {
+      "before": [
+       "-162px",
+       "-162px"
+      ],
+      "sea": [
+       "-162px",
+       "-162px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1.06, 0, 0, 1.06, 0, -20)",
+      "sea": "matrix(1.06, 0, 0, 1.06, 0, -20)"
+     },
+     "photoBoxOff": 0.4
+    },
+    {
+     "scroll": 546,
+     "box": {
+      "before": [
+       "-162px",
+       "-162px"
+      ],
+      "sea": [
+       "-162px",
+       "-162px"
+      ]
+     },
+     "transform": {
+      "before": "matrix(1.0354, 0, 0, 1.0354, 0, -36.4)",
+      "sea": "matrix(1.0354, 0, 0, 1.0354, 0, -36.4)"
+     },
+     "photoBoxOff": 0.4
+    }
+   ],
+   "ok": true
+  },
+  "result": "PASS"
+ },
+ "MOVE": {
+  "result": "PASS",
+  "move": {
+   "390": {
+    "now": {
+     "strip": {
+      "x": 0,
+      "y": 226,
+      "width": 390,
+      "height": 221
+     },
+     "perSecond": 12.7,
+     "worstFrame": 1.12,
+     "worstLightStep": 0.06
+    },
+    "before": {
+     "strip": {
+      "x": 0,
+      "y": 289,
+      "width": 390,
+      "height": 150
+     },
+     "perSecond": 0,
+     "worstFrame": 0,
+     "worstLightStep": 0
+    },
+    "ok": true
+   },
+   "1440": {
+    "now": {
+     "strip": {
+      "x": 0,
+      "y": 158,
+      "width": 1440,
+      "height": 493
+     },
+     "perSecond": 13.04,
+     "worstFrame": 1.18,
+     "worstLightStep": 0.04
+    },
+    "before": {
+     "strip": {
+      "x": 0,
+      "y": 214,
+      "width": 1440,
+      "height": 453
+     },
+     "perSecond": 0,
+     "worstFrame": 0,
+     "worstLightStep": 0
+    },
+    "ok": true
+   }
+  },
+  "comparedWithBefore": true
+ },
+ "STILL": {
+  "390": {
+   "display": "block",
+   "n": 0,
+   "change": 0,
+   "ok": true
+  },
+  "1440": {
+   "display": "block",
+   "n": 0,
+   "change": 0,
+   "ok": true
+  },
+  "result": "PASS"
+ },
+ "ONLY": {
+  "result": "PASS",
+  "home-light": "none",
+  "itinerary-dark": "none",
+  "money-dark": "none",
+  "checklist-dark": "none",
+  "tools-dark": "none",
+  "settings-dark": "none",
+  "talk-dark": "none",
+  "info-dark": "none",
+  "transfers-dark": "none",
+  "calendar-dark": "none",
+  "photos-dark": "none",
+  "places-dark": "none",
+  "luggage-dark": "none",
+  "smart-bag-dark": "none",
+  "home-dark (control)": "block",
+  "home-dark-booting": "none",
+  "onboarding-dark": "none"
+ },
+ "CON-IMG": {
+  "result": "PASS",
+  "fails": [],
+  "worse": [],
+  "lowest": {
+   "text": "Travel Talk",
+   "worst": 5.46,
+   "need": 3
+  },
+  "heroAndGradient": [
+   {
+    "w": 390,
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 1.23,
+    "before": 1.33,
+    "known": true
+   },
+   {
+    "w": 390,
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 1,
+    "before": 1,
+    "known": true
+   },
+   {
+    "w": 1440,
+    "scroll": 0,
+    "text": "הטיול שלכם:",
+    "worst": 1.93,
+    "before": 1.93,
+    "known": true
+   },
+   {
+    "w": 1440,
+    "scroll": 0,
+    "text": "תאילנד",
+    "worst": 1,
+    "before": 1.17,
+    "known": true
+   }
+  ],
+  "comparedWithBefore": true
+ },
+ "CON-MOVE": {
+  "result": "PASS",
+  "samples": 288,
+  "fails": [],
+  "heroAndGradientWorst": [
+   {
+    "w": 1440,
+    "scroll": 0,
+    "moment": "10/12",
+    "text": "הטיול שלכם:",
+    "worst": 1.16
+   },
+   {
+    "w": 390,
+    "scroll": 0,
+    "moment": "0/12",
+    "text": "תאילנד",
+    "worst": 1
+   }
+  ]
+ },
+ "HERO": {
+  "result": "PASS",
+  "bar": "median >= 3:1 (large text) at every moment, or not more than 10% under main",
+  "hero": {
+   "390": {
+    "now": {
+     "lowest": 3.31,
+     "highest": 4.63,
+     "moments": [
+      3.76,
+      3.74,
+      4.63,
+      3.31,
+      3.71,
+      4.14,
+      3.76,
+      3.94,
+      3.69,
+      3.81,
+      3.75,
+      3.92
+     ]
+    },
+    "before": {
+     "lowest": 3.89,
+     "highest": 3.89,
+     "moments": [
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89,
+      3.89
+     ]
+    },
+    "ok": true
+   },
+   "1440": {
+    "now": {
+     "lowest": 3.36,
+     "highest": 5.2,
+     "moments": [
+      4.01,
+      3.76,
+      3.97,
+      4,
+      3.9,
+      5.2,
+      4.15,
+      3.91,
+      4.11,
+      4.04,
+      3.65,
+      3.36
+     ]
+    },
+    "before": {
+     "lowest": 4.01,
+     "highest": 4.01,
+     "moments": [
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01,
+      4.01
+     ]
+    },
+    "ok": true
+   }
+  }
+ },
+ "PERF": {
+  "390": {
+   "now": {
+    "layoutsPerSecond": 16.48,
+    "styleRecalcsPerSecond": 38.45,
+    "taskMsPerSecond": 30,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "noSea": {
+    "layoutsPerSecond": 16.73,
+    "styleRecalcsPerSecond": 37.19,
+    "taskMsPerSecond": 30,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "before": {
+    "layoutsPerSecond": 16.48,
+    "styleRecalcsPerSecond": 36.95,
+    "taskMsPerSecond": 30,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "ok": true
+  },
+  "1440": {
+   "now": {
+    "layoutsPerSecond": 8.99,
+    "styleRecalcsPerSecond": 21.22,
+    "taskMsPerSecond": 20,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "noSea": {
+    "layoutsPerSecond": 15.73,
+    "styleRecalcsPerSecond": 36.2,
+    "taskMsPerSecond": 30,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "before": {
+    "layoutsPerSecond": 16.48,
+    "styleRecalcsPerSecond": 36.96,
+    "taskMsPerSecond": 30,
+    "scriptMsPerSecond": 0,
+    "fps4xSlowerCpu": 63
+   },
+   "ok": true
+  },
+  "result": "PASS"
+ },
+ "SCROLL": {
+  "390": 0,
+  "1440": 0,
+  "result": "PASS"
+ },
+ "RUN": {
+  "result": "PASS",
+  "errors": [],
+  "outside": []
+ }
+}

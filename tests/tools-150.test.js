@@ -66,8 +66,8 @@ test('T150-6 text straight on the photo gets the approved plate (--plate-soft, a
   assert.match(c, /#panel-transfers > \.money-card-head > \.section-title, #panel-transfers > p\.muted\) \{[^}]*background: var\(--plate-soft\)/);
 });
 
-test('T150-5 the version is 1.5.0 in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.5.0');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.5.0');
-  assert.match(readText('sw.js'), /const VERSION = '1\.5\.0';/);
+test('T150-5 the version rose from 1.4.10 (now 1.5.1, pinned by S151-9) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.5.1');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.5.1');
+  assert.match(readText('sw.js'), /const VERSION = '1\.5\.1';/);
 });
