@@ -50,7 +50,8 @@ test('DF5: the design ships as real CSS: design.css after main.css, precached; n
     // 1.4.7 (owner, 2026-12-08): the new backgrounds are in bg-147.css (checked there: tests/bg-147.test.js B-1)
     // 1.4.8 (owner, 2026-12-08): the window clouds are in window-148.css (checked there: tests/window-148.test.js W-1)
     // 1.5.0 (owner, 2026-12-09): the tool screens reuse those images in tools-150.css (checked there: tests/tools-150.test.js T150-2)
-    if (file.endsWith('.css') && ![join('src', 'css', 'design-130.css'), join('src', 'css', 'bg-147.css'), join('src', 'css', 'window-148.css'), join('src', 'css', 'tools-150.css')].includes(file)) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
+    // 1.5.1 (owner, 2026-12-09): the moving sea of the dark home is in sea-151.css (checked there: tests/sea-151.test.js S151-1)
+    if (file.endsWith('.css') && ![join('src', 'css', 'design-130.css'), join('src', 'css', 'bg-147.css'), join('src', 'css', 'window-148.css'), join('src', 'css', 'tools-150.css'), join('src', 'css', 'sea-151.css')].includes(file)) assert.doesNotMatch(text, /url\("?[^")]*\.(webp|jpe?g|png|avif)/i, `${file} loads an image file`);
     assert.doesNotMatch(text, /photos\/photo-/, `${file} references a prototype photograph`);
     assert.doesNotMatch(text, /\b(v5|fx)-[a-z]/, `${file} has a prototype class name`);
   }
