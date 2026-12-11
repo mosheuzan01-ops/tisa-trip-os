@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EX1",
+    "ok": true,
+    "detail": "לא נכלל ביתרות [{\"kind\":\"planned\",\"text\":\"סיור לדוגמה 300 ₪: מתוכנן. הוצאה מתוכננת לא נכנסת לחלוקה.\",\"id\":\"e4\"},{\"kind\":\"committed\",\"text\":\"טיסה לדוגמה 1,500 ₪: התחייבות עתידית. תיכנס ליתרות כשתסמנו אותה \\\"שולם\\\".\",\"id\":\"e5\"}]"
+  },
+  {
+    "id": "EX2",
+    "ok": true,
+    "detail": "the edit form opened on \"טיסה לדוגמה\""
+  },
+  {
+    "id": "EX3",
+    "ok": true,
+    "detail": "list=e4 before=[\"pa:מגיע לו 266.66 ₪\",\"pb:חייב 93.33 ₪\",\"pc:חייב 173.33 ₪\"] after=[\"pa:מגיע לו 1,266.66 ₪\",\"pb:חייב 593.33 ₪\",\"pc:חייב 673.33 ₪\"]"
+  },
+  {
+    "id": "EX4",
+    "ok": true,
+    "detail": "{\"shown\":true,\"text\":\"ההחזרים שנרשמו נשארים, והיתרות ישתנו.\",\"described\":\"dlg-expense-delete-text dlg-expense-delete-warn\"}"
+  },
+  {
+    "id": "EX5",
+    "ok": true,
+    "detail": "warning hidden=true"
+  },
+  {
+    "id": "EX6",
+    "ok": true,
+    "detail": "no console errors"
+  }
+]
