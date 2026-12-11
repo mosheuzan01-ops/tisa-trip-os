@@ -234,3 +234,36 @@ export function splitStatus(expenses = [], people = [], repayments = []) {
   }
   return out;
 }
+
+// ---------------------------------------------------------------- 1.6.1: each participant's account, line by line
+/**
+ * Each participant's account, built only from what balances() counts (splitStatus): what they paid, their share,
+ * repayments they paid and got, the balance, and one line per expense or repayment. balanceMinor === balances()[id].
+ * Returns { perPerson: { [id]: { paidMinor, shareMinor, repaidOutMinor, repaidInMinor, balanceMinor, items[] } } }.
+ */
+export function splitReport(expenses = [], people = [], repayments = []) {
+  const perPerson = {};
+  for (const p of people) perPerson[p.id] = { paidMinor: 0, shareMinor: 0, repaidOutMinor: 0, repaidInMinor: 0, balanceMinor: 0, items: [] };
+  for (const e of expenses) {
+    if (e?.status !== 'paid' || !isSplitExpense(e) || splitIssue(e, people)) continue; // the same rule as balances()
+    const shares = expenseShares(e);
+    for (const id of Object.keys(perPerson)) {
+      const paidMinor = e.paidBy === id ? e.baseMinor : 0;
+      const shareMinor = shares[id] ?? 0;
+      if (!paidMinor && !Object.hasOwn(shares, id)) continue;
+      const p = perPerson[id];
+      p.paidMinor += paidMinor;
+      p.shareMinor += shareMinor;
+      p.items.push({ kind: 'expense', id: e.id, paidMinor, shareMinor });
+    }
+  }
+  for (const r of repayments) {
+    if (repaymentIssue(r, people)) continue;
+    perPerson[r.from].repaidOutMinor += r.minor;
+    perPerson[r.from].items.push({ kind: 'repaidOut', id: r.id, minor: r.minor, with: r.to });
+    perPerson[r.to].repaidInMinor += r.minor;
+    perPerson[r.to].items.push({ kind: 'repaidIn', id: r.id, minor: r.minor, with: r.from });
+  }
+  for (const p of Object.values(perPerson)) p.balanceMinor = p.paidMinor - p.shareMinor + p.repaidOutMinor - p.repaidInMinor;
+  return { perPerson };
+}

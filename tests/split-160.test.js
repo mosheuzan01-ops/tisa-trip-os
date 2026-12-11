@@ -276,7 +276,7 @@ async function twoPhones() {
   await cA.auth.signInWithPassword({ email: 'a@example.com', password: 'Sample-Passw0rd!' });
   await cB.auth.signInWithPassword({ email: 'b@example.com', password: 'Sample-Passw0rd!' });
   const w = { fake, api: { A: createCloudApi(cA), B: createCloudApi(cB) }, st: {}, sync: {} };
-  w.st.A = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.6.0', makeId, countryCode: 'TH', tripName: 'דוגמה' });
+  w.st.A = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.6.1', makeId, countryCode: 'TH', tripName: 'דוגמה' });
   w.id = w.st.A.activeTripId;
   Object.assign(w.st.A.trips[w.id], sample());
   w.sync.A = (await uploadTrip({ api: w.api.A, sync: emptySyncState(), trip: w.st.A.trips[w.id], nowIso: T(1) })).sync;
@@ -284,7 +284,7 @@ async function twoPhones() {
   for (const [id, trip] of Object.entries(up.trips)) w.st.A.trips[id] = trip;
   w.sync.A = up.sync;
   await w.api.A.share(w.id, 'b@example.com');
-  w.st.B = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.6.0', makeId, countryCode: 'TH', tripName: 'B' });
+  w.st.B = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.6.1', makeId, countryCode: 'TH', tripName: 'B' });
   const first = await runSync({ api: w.api.B, sync: emptySyncState(), state: w.st.B, nowIso: T(2) });
   const dl = await downloadTrip({ api: w.api.B, sync: first.sync, serverTrip: first.sync.cloudTrips[0], nowIso: T(3) });
   w.st.B.trips[w.id] = dl.trip; w.sync.B = dl.sync;
@@ -339,7 +339,7 @@ test('P160-18: a soft removal reaches the other phone with the same balances', a
 
 // ---------------------------------------------------------------- backups (written after the code: it pins what already works)
 test('P160-20: a backup keeps the removed mark, and an older backup without it gives the same balances', () => {
-  const state = createDefaultState({ now: () => new Date('2030-11-01T10:00:00Z'), appVersion: '1.6.0', makeId: (() => { let n = 0; return () => `s-${++n}`; })(), countryCode: 'TH', tripName: 'דוגמה', language: 'he' });
+  const state = createDefaultState({ now: () => new Date('2030-11-01T10:00:00Z'), appVersion: '1.6.1', makeId: (() => { let n = 0; return () => `s-${++n}`; })(), countryCode: 'TH', tripName: 'דוגמה', language: 'he' });
   const t = sample();
   Object.assign(state.trips[state.activeTripId], t);
   const before = balances(t.expenses, t.people, t.repayments);
@@ -430,10 +430,10 @@ test('P160-24: one participant has its own words in both languages, not "{n}" wi
 });
 
 // ---------------------------------------------------------------- version (rule 18)
-test('P160-19: the version is 1.6.0 in all three places (rule 18), so installed apps get the fix', async () => {
+test('P160-19: the version rose from 1.5.1 (now 1.6.1, pinned by R161-6) in all three places (rule 18)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.6.0');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.0');
-  assert.match(read('sw.js'), /const VERSION = '1\.6\.0';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.6.1');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.1');
+  assert.match(read('sw.js'), /const VERSION = '1\.6\.1';/);
 });

@@ -694,6 +694,28 @@ body::before {
 .split-checks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .split-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--on-dmetal); cursor: pointer; }
 .split-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--metal-4); }
+/* 1.6.1: balance by participant. The balance is in words on the badge, so colour only adds to it. */
+.acct-list { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.acct { display: grid; gap: var(--space-1); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+.acct-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.acct-name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.acct-bal { color: var(--ink); }
+.acct-bal.is-owes { border-color: var(--danger); }
+.acct-bal.is-owed { border-color: var(--accent); }
+.acct-line { margin: 0; }
+.acct-how > summary { min-height: var(--tap); display: flex; align-items: center; gap: var(--space-2); cursor: pointer; color: var(--ink); font-weight: 600; list-style: none; }
+.acct-how > summary::-webkit-details-marker { display: none; }
+.acct-how > summary::before { content: ''; width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid currentColor; transition: transform .15s; }
+.acct-how[open] > summary::before { transform: rotate(-90deg); }
+html[dir="ltr"] .acct-how[open] > summary::before { transform: rotate(90deg); }
+.acct-how > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.acct-table { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: var(--text-body); color: var(--ink); }
+.acct-table th, .acct-table td { padding: var(--space-1) var(--space-2); text-align: start; border-bottom: 1px solid var(--line); vertical-align: top; }
+.acct-table thead th { color: var(--muted); font-weight: 600; }
+.acct-table tbody th { width: 46%; font-weight: 600; overflow-wrap: anywhere; }
+.acct-table td { white-space: nowrap; }
+.acct-total td { white-space: normal; }
+.acct-total th, .acct-total td { font-weight: 700; border-bottom: 0; }
 /* 1.6.0: removed people stay listed (their history counts); items that don't count say why and how to fix */
 .person.is-removed .person-name { color: var(--muted); font-weight: 600; }
 .person-removed { margin-inline-start: var(--space-2); }

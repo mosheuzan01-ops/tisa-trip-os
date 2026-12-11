@@ -1690,5 +1690,20 @@
   "split.issue.r.personMissing": "deleted participant",
   "split.issue.r.invalid": "invalid repayment",
   "transferErr.currency.splitAmounts": "This trip's expense is split by amounts in the old currency. To change the currency, change the split in the budget first.",
-  "transfer.savedSplitGap": "Saved. The split by amounts no longer matches the price: update it in the budget."
+  "transfer.savedSplitGap": "Saved. The split by amounts no longer matches the price: update it in the budget.",
+  "split.acct.title": "Balance by participant",
+  "split.acct.paid": "paid {amount}",
+  "split.acct.share": "their share {amount}",
+  "split.acct.got": "got back {amount}",
+  "split.acct.gave": "paid back {amount}",
+  "split.acct.how": "How it is worked out",
+  "split.acct.howLabel": "How it is worked out: {name}",
+  "split.acct.caption": "{name}'s account",
+  "split.acct.col.item": "Expense",
+  "split.acct.col.paid": "Paid",
+  "split.acct.col.share": "Their share",
+  "split.acct.repaidIn": "Repayment from {name}",
+  "split.acct.repaidOut": "Repayment to {name}",
+  "split.acct.total": "Balance",
+  "split.acct.sum": "{calc} = {result}"
 }
