@@ -89,10 +89,10 @@ test('W-7: every selector skips onboarding; images only from this file and the a
   for (const r of rules()) if (/^html/.test(r.sel)) assert.match(r.sel, /:not\(\[data-onboarding\]\)/, r.sel);
 });
 
-test('W-8: the version rose from 1.4.7 (now 1.6.4, pinned by R164-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.6.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.6.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.6\.4';/);
+test('W-8: the version rose from 1.4.7 (now 1.6.5, pinned by F165-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.6.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.6.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.6\.5';/);
 });
 
 test('W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)', () => {

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "FP1",
+    "ok": true,
+    "detail": "{\"ob\":true,\"home\":false,\"main\":false,\"title\":\"הטיול שלכם, במקום אחד\",\"lead\":true,\"q\":\"רוצים שנכין יחד את הטיול?\",\"buttons\":[\"מצב כהה\",\"המשך להכנת הטיול\",\"קודם להכיר את האפליקציה\",\"דילוג, ישר לאפליקציה\"],\"bg\":\"home\",\"photo\":\"linear-gradient(rgba(246, 241, 230, 0.34) 0%, rgba(246, 241, 230, 0.06) 40%, rgba(246, 241, 230, 0) 70%, rgba(246, 241, 230, 0.2) 100%), url(\\\"http://127.0.0.1:8363/assets/bg/home-light-beach.webp\\\"), none\",\"marker\":true}"
+  },
+  {
+    "id": "FP2",
+    "ok": true,
+    "detail": "{\"ob\":false,\"main\":true,\"home\":true,\"bg\":null}"
+  },
+  {
+    "id": "FP3",
+    "ok": true,
+    "detail": "{\"mascotKept\":true,\"rebuiltFresh\":true,\"bootEqualsBuild\":true,\"staticEqualsBuild\":true,\"focus\":\"ob-title\"}"
+  },
+  {
+    "id": "FP4",
+    "ok": true,
+    "detail": "{\"theme\":[\"light\",\"dark\"],\"step1\":true,\"home\":true}"
+  },
+  {
+    "id": "FP5",
+    "ok": true,
+    "detail": "{\"lcp\":{\"t\":3184,\"el\":\"ob-lead\"},\"config\":8378}"
+  },
+  {
+    "id": "FP6",
+    "ok": true,
+    "detail": "[{\"w\":390,\"scheme\":\"light\",\"diff\":0,\"max\":0,\"size\":\"390x844x390x844\"},{\"w\":390,\"scheme\":\"dark\",\"diff\":0,\"max\":0,\"size\":\"390x844x390x844\"},{\"w\":1440,\"scheme\":\"light\",\"diff\":0,\"max\":0,\"size\":\"1440x900x1440x900\"},{\"w\":1440,\"scheme\":\"dark\",\"diff\":0,\"max\":2,\"size\":\"1440x900x1440x900\"}]"
+  },
+  {
+    "id": "FP7",
+    "ok": true,
+    "detail": "no console errors"
+  }
+]

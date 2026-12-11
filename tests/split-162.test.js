@@ -43,12 +43,12 @@ test('R162-3: marking a planned or committed expense paid moves it from "not in 
   assert.deepEqual(balances(paid, P, []), { a: -15000, b: 15000, c: 0, d: 0 });
 });
 
-test('R162-4: the version rose to 1.6.2 in all three places (rule 18), so installed apps get the new notes (now 1.6.4, pinned by R164-5)', async () => {
+test('R162-4: the version rose to 1.6.2 in all three places (rule 18), so installed apps get the new notes (now 1.6.5, pinned by F165-5)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.6.4');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.4');
-  assert.match(read('sw.js'), /const VERSION = '1\.6\.4';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.6.5');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.5');
+  assert.match(read('sw.js'), /const VERSION = '1\.6\.5';/);
 });
 
 test('R162-5: the texts exist in Hebrew and English, and the screen has a place for them', async () => {
