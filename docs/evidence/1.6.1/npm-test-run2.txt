@@ -1,0 +1,853 @@
+# tests 845
+# suites 0
+# pass 845
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8407.244687
+ok 1 - A-1: money advice repeats the real figures and the arithmetic behind them
+ok 2 - A-1: over budget, no budget, and no dates are said plainly; nothing is guessed
+ok 3 - A-2: tasks due: overdue, today, and the next days in a stated window; done and undated are left out
+ok 4 - A-3: what to do today: the stop, the transfers and the tasks of that day, from real data only
+ok 5 - A139-1 keys: one per border sentence and per Thai phrase; nothing else
+ok 6 - A139-2 file type: mp4 (iPhone) or webm (others) or ogg; anything else is refused
+ok 7 - A139-3 backup ZIP: audio.json + audio/<key>.<ext>; read back exactly; name tisa-audio-<date>.zip
+ok 8 - A139-4 reading a backup: bad keys, unknown types and missing files are skipped; not a ZIP, wrong format, future version
+ok 9 - A139-5 restoring adds what is missing and never replaces a recording that is already here
+ok 10 - A139-6 play in order: the declaration, then the shown ready sentences; never Thai, work, extension or the polite ending
+ok 11 - A139-7 the audio store: tisa-audio in IndexedDB, nothing in localStorage, cached for offline; no browser speech anywhere
+ok 12 - A139-8 the microphone is asked for only on a tap, and the page allows recorded audio (media-src blob:)
+ok 13 - A139-9 the last PR of 1.3.9 raised the version (now 1.6.1, pinned by R161-6) in all three places
+ok 14 - B-1: the three new files are the approved ones (pinned), small, precached and credited; the source is kept
+ok 15 - B-2: the stylesheet loads after purple-146.css, is precached, colours only through tokens, no outside address
+ok 16 - B-3: tokens: --veil-night in dark only, --bg-contour in light only, with the approved values
+ok 17 - B-4: dark budget: the night sky under the lighter veil, and the mist layer; light budget unchanged
+ok 18 - B-5: settings and Travel Talk: contour (light), gold wood (dark)
+ok 19 - B-6: the budget sky moves only with motion allowed: drift and mist inside prefers-reduced-motion: no-preference
+ok 20 - B-7: images only where allowed; every selector skips onboarding
+ok 21 - B-8: the version rose from 1.4.6 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 22 - B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)
+ok 23 - BT-1 one total, nothing else: free = total - expenses; no flight or emergency set aside
+ok 24 - BT-2 setTotal changes only the total (and marks it as the anchor): categories, names and emergency stay
+ok 25 - BT-3 the total is the anchor: categories are a plan; "left to split" or "over" is shown, the total never moves
+ok 26 - BT-4 the emergency fund is part of the total: set aside in free, counted once (its expenses use it up first)
+ok 27 - BT-5 flight reserve as in 1.0.0, only from a saved flight category; with a total only there is none
+ok 28 - BT-6 existing data (no anchor) gives exactly the 1.0.0 results
+ok 29 - BT-7 the suggested split: the approved template ratios, only existing categories, whole shekels, exactly the total
+ok 30 - BT-8 a suggestion changes nothing until it is approved; approving keeps the total, the anchor, emergency and names
+ok 31 - BT-9 loading the template on an anchored budget changes only the categories; the total stays
+ok 32 - BT-10 the total is typed as whole shekels: "15,000" and "15000" are fine; decimals, 0 and text are refused
+ok 33 - BT-11 the total in dollars and baht, by the trip rates, as whole units
+ok 34 - BT-12 daily base on an anchored budget: the total less the flight and the emergency fund, over the dates
+ok 35 - BT-13 1.0.1 or later, the same in every place the version is set (docs/FREEZE.md: a fix reaches phones only with a new version)
+ok 36 - S6-3: trip days run from the first date to the last, both included
+ok 37 - S6-3: across a month and a year (31.12 to 1.1), no day missing or twice
+ok 38 - S6-3: no trip dates, or broken dates, give no days (nothing guessed)
+ok 39 - S6-3: the stop of a day; on a travel day both, the one left first, then the one arrived at
+ok 40 - S6-4: transfers of a day, sorted by time; ones without a time come first, as on the transfers screen
+ok 41 - S6-4: tasks of a day are the ones due that day, with their state by the Bangkok date
+ok 42 - S6-4: planned for a day = planned + future commitment of that day; paid is never in it
+ok 43 - S6-4: the days add up to the planned and committed totals of the money screen (same rule, no double count)
+ok 44 - S6-3/S6-4: buildCalendar puts it together, marks today, and says when there are no dates
+ok 45 - 6.0b: the calendar screen uses its own class names, never the itinerary .stop / .stop-* ones
+ok 46 - S6-6: kinds are flight or hotel; the two zones come from the data, Thailand and Israel
+ok 47 - S6-6: every field is checked; date is required, time is not
+ok 48 - S6-6: a link is kept only if it starts with http:// or https://
+ok 49 - S6-6: a flight keeps only a flight link, a hotel only a stop; nothing is worked out (no opening time)
+ok 50 - S6-7: the reminder follows the calendar of the zone that was entered
+ok 51 - S6-7: due check-ins are the open ones, today or past; done ones and later ones are left out
+ok 52 - S6-7: no push or system notifications anywhere in the code
+ok 53 - order, the calendar day, and broken entries
+ok 54 - S6-10: deleting a flight unlinks its check-in and never deletes it
+ok 55 - S6-8: the offset of a zone comes from Intl, for a given moment
+ok 56 - S6-8: the difference depends on the date: winter and summer in Israel give different answers
+ok 57 - S6-8: a time entered in one zone is shown in the other, across midnight too
+ok 58 - S6-8 / S6-11: no fixed time difference in the app code, data or texts
+ok 59 - six groups: three for preparation, three for packing
+ok 60 - validateItem: name, quantity, note and group are checked
+ok 61 - S5-4: two separate progress bars, including 0 items and 100%
+ok 62 - S5-8: rule-dependent items stay "to check" until a check date is written; source and date are validated
+ok 63 - S5-8: the starter list and tasks hold names only: no numbers, rules, dates or medicine names
+ok 64 - S5-3: seeding makes fresh items with new ids; verify items start unchecked
+ok 65 - tasks: validation and status
+ok 66 - S5-6: overdue by the destination calendar; done is never overdue
+ok 67 - S5-7: open tasks and the next task (earliest due date, then list order)
+ok 68 - clean helpers skip broken entries without touching the data
+ok 69 - S5-2: real v2 data migrates to v3: nothing lost, tasks added, old checklist items get defaults
+ok 70 - S5-1: an item and a task are saved through storage.js under tisa: and survive a reload; v2 data in storage upgrades
+ok 71 - S5-9: backup round trip keeps itinerary, money, checklist and tasks; a v2 backup still imports
+ok 72 - C-1: clearing removes only the trip dates; stops, budget and every other field stay
+ok 73 - C-2: other trips and the rest of the state are not touched
+ok 74 - C-3: a trip with no dates reports no change, and a new user still starts with no dates
+ok 75 - C-4: the Settings dates card has "ניקוי התאריכים", and it asks first in its own dialog
+ok 76 - C-5: the old home dates sheet and its open, save and clear code are gone (no dead code)
+ok 77 - C-6: the version rose from 1.4.3 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 78 - translator returns value, and the key itself when missing
+ok 79 - resolveLocale falls back to the default locale
+ok 80 - validateCountry reports missing fields and bad currency codes
+ok 81 - buildTitle produces the Stage 0 title from config + Thailand data
+ok 82 - titleParts splits the Latin brand from the localized place name
+ok 83 - interpolate fills {placeholders} and leaves unknown ones visible
+ok 84 - DF1: stopStatuses: before the trip every stop is ahead, after it every stop is done
+ok 85 - DF2: stopStatuses: the stop of today is now, the ones before it done, the ones after it ahead
+ok 86 - DF3: stopStatuses: between stops, done up to the next stop; same names do not matter (ids)
+ok 87 - DF4: no "booked" or "open" status exists: the data has no booking field
+ok 88 - DF5: the design ships as real CSS: design.css after main.css, precached; no prototype layer, no photographs
+ok 89 - DF6: route markup: the country line has its own slot, filled with the country name; the caption is drawn by CSS only
+ok 90 - DF7: lists markup: the notebook line has a label and a count slot; tools: links to the existing screens
+ok 91 - DF8: the new copy is in both locales, without middle-dot strings
+ok 92 - DF9: the views render the new parts from data (statuses, notebook line)
+ok 93 - DF10: Liquid Gold (light) and Obsidian Luxury (dark) are the theme tokens; the ring is 12.9375 wide
+ok 94 - DF11: one version in package.json, config and the service worker (1.2.0 or later; 1.3.0: design-130 D13-9)
+ok 95 - DF12: no text in design.css is smaller than the smallest text token (14px), pseudo-element text included
+ok 96 - D13-1: the second colour is a token in both themes, with the owner values
+ok 97 - D13-2: contrast of the second colour: text colour on every page surface, and the ink on the fill (AA)
+ok 98 - D13-3: every rule that fills with the second colour sets the dark ink, never white
+ok 99 - D13-4: the pass is out of reach of the new CSS, and its own rules and tokens are byte for byte the base ones
+ok 100 - D13-5: "כסף" becomes "תקציב" only in the approved strings; ids, route and keys stay
+ok 101 - D13-6: the four backgrounds are local files, byte for byte the owner originals (metadata kept), precached, credited
+ok 102 - D13-7: route: the Flight Board column heads are Hebrew (English only when the app is in English)
+ok 103 - D13-8: design-130.css loads last, is precached, and has no text under 14px
+ok 104 - D13-9: version 1.3.0 or later in package.json, config and the service worker
+ok 105 - D13-10: storage keys and the data layer are untouched by the redesign
+ok 106 - D13-11: every one of the five screens has its background image (owner decision, 2026-11-28)
+ok 107 - D13-12: the budget total is shown as a card with a round pencil; the form opens from it; label "תקציב לחופשה"
+ok 108 - D13-13: the total card colours: dark black with a thin gold line, light platinum with dark teal; amount readable
+ok 109 - D13-14: the budget screen has no card plates and its title no plate (both themes); the ring is stronger in light only
+ok 110 - D13-15: glass only behind screen titles; the brand and the home tools head keep a plate in dark only (bright gold image)
+ok 111 - D13-16: dark save button on the budget is quiet; labels are not widely tracked; light list cards are four distinct shades
+ok 112 - D141-1 home: no "documents in a future version" note (document photos exist since 1.3.9)
+ok 113 - D141-2 photo backup: one photo is "one photo", in both languages
+ok 114 - D141-3 ltrAmount drops the right-to-left marks, so a left-to-right figure keeps its space before the symbol
+ok 115 - D141-4 budget: every left-to-right figure goes through ltrAmount
+ok 116 - D141-5 lists: the two bag links are paper, not dashed (dashed reads as an empty slot)
+ok 117 - D141-6 budget: the sticky search and filter bar has its own ground (content no longer shows through)
+ok 118 - D141-7 settings: "share with a friend" is gold only when no other gold button is in that row
+ok 119 - D141-8 budget, nothing yet: the split list hides until there is a budget or an amount
+ok 120 - D141-9 the version rose from 1.4.1 (now 1.6.1, pinned by R161-6) in all three places
+ok 121 - contrastRatio follows the WCAG 2 formula
+ok 122 - parseThemes reads custom properties per theme block
+ok 123 - S1: tokens.css is the only place that defines colors
+ok 124 - S2: fonts and icons are local; no external URLs anywhere in the view
+ok 125 - S6: every text/background token pair passes WCAG AA in light and dark
+ok 126 - S9: app text comes from the locale files; no placeholder copy
+ok 127 - S10: no invented dates or prices in the view or the copy
+ok 128 - S11: every bundled font has its license and a CREDITS.md entry
+ok 129 - theme-boot uses the same storage key as the app config
+ok 130 - P10: UI copy has no template chrome (middle-dot meta strings, spaced em dashes, arrows on buttons)
+ok 131 - D1: dark metal only on the next-step card and its sheets
+ok 132 - D2: platinum metal only on the trip pass
+ok 133 - D3: retired dark-metal tokens are gone
+ok 134 - D5: calm components have hover, focus-visible and active states
+ok 135 - D139-1 entry: status pending by default, three statuses, and a trip made today has it
+ok 136 - D139-2 validateState: entry must be an object with a known status, ISO dates or null, and a docs list
+ok 137 - D139-3 migration 9 -> 10 only adds entry (pending); a valid entry is kept; nothing else changes
+ok 138 - D139-4 an old backup (schema 9, and schema 1) loads; the restored data is valid and keeps its photos
+ok 139 - D139-5 attachDoc: a flight or a hotel gets docPhotoId; the photo is kind "doc"; a bus or a missing item is refused
+ok 140 - D139-6 replacing a document reports the old photo; the old record leaves trip.photos
+ok 141 - D139-7 detachDoc and removeItemDocs return the photo ids to delete from the device
+ok 142 - D139-8 entry documents (TDAC, visa) attach the same way
+ok 143 - D139-9 updateEntry: checks the input; the visa date is kept only for "visa"; nothing is guessed
+ok 144 - D139-10 document photos stay out of the gallery, the slideshow, the summary count and the place picker
+ok 145 - D139-11 the photo backup ZIP lists document photos too (so a restore brings them back)
+ok 146 - D139-12 the JSON backup round-trips docPhotoId and entry
+ok 147 - D139-13 sync: documents and the entry status are personal; nothing goes to the shared trip
+ok 148 - D139-14 editing a hotel check-in keeps its document
+ok 149 - D139-15 version: 1.3.7 until the last PR, then 1.3.9 (A139-9); the new module is precached for offline
+ok 150 - D139-16 a slow document upload is saved on the item and trip chosen when it began (Graphify review, PR \#71)
+ok 151 - E139-1 the 30-day visa exemption threshold is data, with an official source and the check date
+ok 152 - E139-2 the entry rules: each verified line has an official source, the check date and Hebrew text
+ok 153 - E139-3 not verified stays not verified: whether the arrival day counts has no value
+ok 154 - E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused
+ok 155 - E139-5 no community or unofficial source is used for entry rules
+ok 156 - E139-6 INFO_SOURCES.md has the entry rules table with source, check date and status
+ok 157 - E139-7 no trip data in the entry rules: the only dates are the rule date and the check date
+ok 158 - HO-1 phone: shortcuts come right after the pass/setup and before "today" and the tasks card
+ok 159 - I1310-1 boxSize returns the stored size of a photo record
+ok 160 - I1310-2 boxSize returns null for missing, zero, negative, fractional, huge or non-number sizes
+ok 161 - I1310-3 the photo and document sheets reserve the size before opening and clear it on close
+ok 162 - I1310-4 the version rose from 1.3.10 (now 1.6.1, pinned by R161-6) in all three places
+ok 163 - Q134-1 one version everywhere it appears
+ok 164 - Q134-2 the info file still passes every rule, and the guide parts are shown
+ok 165 - Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew sound, meaning and when to use it
+ok 166 - Q134-4 every phrase and particle has a language check on Wiktionary, typed as a community dictionary (not official)
+ok 167 - Q134-5 the three polite particles: who says them and when
+ok 168 - Q134-6 conduct: four topics, each rule labelled law, site rule, custom, advice or foreign government warning
+ok 169 - Q134-7 royal family: law with a "not legal advice" note; banknotes only as a foreign government warning; bargaining is advice
+ok 170 - Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours
+ok 171 - Q134-9 validator: a phrase without Thai, an unknown language source or an unknown conduct type is refused
+ok 172 - Q134-10 source links: https only, from the sources table, opened on tap (rule 5 exception written down)
+ok 173 - Q134-11 INFO_SOURCES.md: Wiktionary limits, the fire conflict, and the Thai government page that cites a hotel
+ok 174 - Q134-12 no shortcut was added to the tools screen (owner, 2026-11-30)
+ok 175 - S3-2: addDays and nights cross months, years and leap days
+ok 176 - S3-2: stops are sorted by arrival date, then by departure, and the total is the sum
+ok 177 - S3-2: the Thailand pack adds up to 29 nights through the month change
+ok 178 - S3-3: validateStop requires a name and real dates, and departure not before arrival
+ok 179 - S3-3: overlaps are found; a same-day handover is not an overlap
+ok 180 - S3-3: stops outside the trip dates are listed
+ok 181 - S3-5: where am I today: before, during (incl. handover day), between, after, empty
+ok 182 - S3-4: moving a stop swaps it with its neighbour and keeps each stop's nights
+ok 183 - S3-11: replan "shift" moves every stop by the start-date change
+ok 184 - S3-11: replan "flex" takes the length change from the flexible stop, within its range
+ok 185 - S3-11: replan "datesOnly" keeps the stops and warns about the ones outside
+ok 186 - S3-8: dates use Intl with he-IL, one format everywhere
+ok 187 - cleanStops keeps only usable stops for display and never mutates the data
+ok 188 - S3-1: stops are saved under the tisa: key and survive a reload
+ok 189 - S3-7: the itinerary goes out in a backup and comes back unchanged
+ok 190 - S6-5: a note is checked for length only; an empty note is not an error here
+ok 191 - S6-5: writing a note keeps the text (trimmed, line breaks kept) and when it was saved
+ok 192 - S6-5: editing changes only that day; the journal given is never changed
+ok 193 - S6-5: an empty note is never saved as an empty string
+ok 194 - S6-5: a bad date or a too long note changes nothing
+ok 195 - S6-10: removing a note removes that day only
+ok 196 - broken entries are skipped on screen and left in the data
+ok 197 - S6-5: each calendar day carries its note; the destination comes from the itinerary, so moving a stop moves it
+ok 198 - S6-9: weights are typed in kg and kept in whole grams, with no rounding error
+ok 199 - S6-9: a bag needs a name; its limit is optional and set by the user
+ok 200 - S6-9: an item needs a name, a weight and a bag that exists
+ok 201 - S6-9: total, limit and over: 0 items, under, exactly at the limit (not over), over, and no limit (no warning)
+ok 202 - add, edit and move between bags; nothing given is changed
+ok 203 - S6-10: removing an item or a bag removes only that
+ok 204 - broken bags and items are skipped on screen and left in the data
+ok 205 - S6-11: no airline weight limit is written anywhere in the app
+ok 206 - S4-18: free before planning (budget - paid) and free after planning (also minus planned and committed)
+ok 207 - S4-19: "is it worth it?" checks a purchase against free money and the daily amount
+ok 208 - S4-20: CSV is Excel-friendly (BOM, CRLF) and escapes commas, quotes and new lines
+ok 209 - S4-21: uneven split by percent or by amount; shares are exact agorot
+ok 210 - S4-21: validateSplit: percents must add up to 100, amounts to the expense amount
+ok 211 - S4-22: balances with uneven splits and recorded repayments; the debt can be closed
+ok 212 - S4-23: the over-budget alert is a soft dark red: danger text on danger-soft passes 4.5:1 in both themes
+ok 213 - S4-24: calculators and split start folded (no open attribute), with a 44px summary
+ok 214 - S4-14: the converter shows one amount in every currency, from any currency
+ok 215 - S4-15: ATM cost: fee in baht and shekels, and the fee as a share of the withdrawal
+ok 216 - S4-17: scenarios are renamed (optimal / average / saving), amounts unchanged, emergency 2,500 by default
+ok 217 - S4-16: people need a unique, short name
+ok 218 - S4-16: shares split whole agorot; the remainder goes to the first sharers, the sum is exact
+ok 219 - S4-16: balances count only paid, split expenses; settle gives the fewest transfers
+ok 220 - S4-2: money is parsed to whole minor units; 0.1 + 0.2 has no rounding error
+ok 221 - rates: planning defaults, overrides, conversion to shekels, validation
+ok 222 - S4-3: an expense keeps its own rate; changing the rate later does not touch it
+ok 223 - validateExpense: every field is checked, with message keys
+ok 224 - nine categories: the pack's eight plus emergency
+ok 225 - S4-7: a profile becomes an editable budget marked as an estimate; emergency 2,500 (owner, 2026-11-19)
+ok 226 - S4-4 + S4-6: paid / planned / committed / free add up to the budget; categories and overspend
+ok 227 - summarize with only a home total (no categories yet) and with no budget
+ok 228 - S4-5: days left and daily allowance by the trip clock: before, middle, last day, after
+ok 229 - S4-8: filters by day, category and stop; pie slices match the sums
+ok 230 - S4-13: v1 data with a Stage 1 budget migrates to v2 without losing anything
+ok 231 - S4-13: a fresh state has an empty money budget
+ok 232 - S4-1: an expense is saved through storage.js under the tisa: key and survives a reload
+ok 233 - S4-9 + S4-13: backup round trip keeps budget, rates and expenses; a v1 backup still imports
+ok 234 - editExpense keeps the original rate when amount and currency did not change (S4-3 on edit)
+ok 235 - M-1: the motion stylesheet loads last in index.html and is precached for offline use
+ok 236 - M-2: everything moves only inside @supports (animation-timeline: scroll()) and prefers-reduced-motion: no-preference
+ok 237 - M-3: driven by the page scroll (no script), only transform and opacity animate
+ok 238 - M-4: the approved strength: light 120px from 116%, dark 60px from 109%
+ok 239 - M-5: on the seven main screens, never during onboarding
+ok 240 - M-6: the layer is taller than the screen, so its edge never shows while it moves (18vh, at least 140px: short screens too)
+ok 241 - M-7: the veil colours are tokens in both themes; no colour is written in the motion file
+ok 242 - M-8: the version rose from 1.4.4 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 243 - M1: no map tab, route or copy
+ok 244 - M2: the tab bar has exactly five tabs and a five-column grid
+ok 245 - M3: an old \#/map link lands on home
+ok 246 - O-1: a new install starts the flow, and its trip has no preset dates and no route
+ok 247 - O-2: a saved state without the field is an existing user: done, never shown, trip untouched
+ok 248 - O-3: the draft keeps the step and the dates; the trip does not change until the yes
+ok 249 - O-4: the trip is created once: a second yes, an edit tap or a reload never adds a second route
+ok 250 - O-5: skipped dates or a short trip: an honest preview, and a trip with no route
+ok 251 - O-6: the budget is saved as the existing total; skipping leaves the budget; a bad amount is refused
+ok 252 - O-7: progress always counts 4 steps, forward and back, with skips
+ok 253 - O-8: the tour shows once; "straight to the app" ends the flow with no tour
+ok 254 - O-9: backup and restore keep the field; an old backup without it opens as done
+ok 255 - O-10: no personal dates in the country pack; a new trip gets none
+ok 256 - O-11: the approved texts, word for word (owner 2026-12-07)
+ok 257 - O-12: a return from an account e-mail link never meets the welcome screen
+ok 258 - O-13: the shape is checked, and the wiring: new install and "delete all data" start the flow
+ok 259 - O-14: the version rose from 1.4.2 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 260 - E-1: leaving in the middle keeps the step and the draft, and the next start opens home (not the welcome)
+ok 261 - E-2: Settings offers "continue" for a draft, "edit the trip" once done and for existing users, nothing on the welcome
+ok 262 - E-3: "first get to know the app" shows the tour, then home with a draft that resumes at step 1
+ok 263 - E-4: "edit the trip" opens the same steps with the trip's values, never a second trip, and ends as done
+ok 264 - E-5: a draft that already created its trip resumes at the budget step
+ok 265 - E-6: the home screen has no setup or onboarding card; the flow has its own screen outside <main>
+ok 266 - E-7: the owner's words; no home "continue" card texts
+ok 267 - E-8: before the first paint, a new install or a "new" flow hides the app; nothing else does
+ok 268 - E-9: the flow is wired: one view module, cached offline, its colors from tokens.css only
+ok 269 - G5: zero dependencies
+ok 270 - G8: page is Hebrew and RTL
+ok 271 - G9: no external URLs (no CDN) in app code
+ok 272 - G11: country facts live in data, not in code
+ok 273 - G12: settings and locales are complete
+ok 274 - G14 + G15: no secrets, cookies or analytics
+ok 275 - G16: no prices or dates in data (Stage 0 must not invent them)
+ok 276 - P-1: the approved purples are tokens of the light lists and light route screens, with the values the owner saw
+ok 277 - P-2: the dark theme gets none of them (the dark route label stays orange)
+ok 278 - P-3: the stylesheet loads after motion-145.css, is precached, and colours only through those tokens
+ok 279 - P-4: only the two approved places, and only in light
+ok 280 - P-5: no other purple token (D8-1 allows the Travel Talk tile and these, nothing else; the pale glow \#F4EDFC reads as grey)
+ok 281 - P-6: the version rose from 1.4.5 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 282 - date and time fields show the focus ring while their picker button has focus (:focus-within)
+ok 283 - 0.6.1 or later is set in all three places, so the fix reaches the phone
+ok 284 - Q132-1 one version everywhere it appears
+ok 285 - Q132-2 the change touches the stylesheet only: no script reads the new image
+ok 286 - Q133-1 one version everywhere it appears
+ok 287 - Q133-2 the two new backgrounds are the owner images, credited and precached; the originals are kept
+ok 288 - Q133-3 dark home and dark tools use the new images; light home, light tools and dark budget do not change
+ok 289 - Q133-4 the budget title link: one real button next to the pass, existing data-go="money", named for screen readers
+ok 290 - Q133-5 no new script and no new route: the link is wired by the existing [data-go] loop
+ok 291 - Q133-6 the link is shown only while the budget side is up, and its stylesheet never names the pass
+ok 292 - Q135 Heebo-VF.ttf loads as WOFF2; the TTF stays only as the source
+ok 293 - Q135 IBMPlexMono-Medium.ttf loads as WOFF2; the TTF stays only as the source
+ok 294 - Q135 Heebo is still preloaded, now as WOFF2
+ok 295 - Q135 the local server sends WOFF2 with its font type
+ok 296 - Q135-V one version everywhere it appears
+ok 297 - Q1 budget figures: a total wider than its card is shrunk to fit, never pushing the screen sideways
+ok 298 - Q2 the route caption is drawn right to left in Hebrew, so it is not marked .ltr
+ok 299 - Q3 the headline font is a small woff2 subset (Hebrew, Latin, digits, currency); the full TTF stays only as its GPL source
+ok 300 - Q5 reduced motion: the setup card never transitions its place when the home appears (stage13-release R21, CLS 0.355)
+ok 301 - Q4 version 1.3.1 or later, the same everywhere it appears
+ok 302 - Q6 home hero: "הטיול שלכם:" and the country straight on the background, no plate
+ok 303 - Q-1: every backup file name uses the date on the given clock (the device clock when none is given)
+ok 304 - Q-2: the home money row never wipes its children (that dropped the button and its keyboard focus)
+ok 305 - Q-3: ready-trip-browser skips the onboarding flow on a fresh install
+ok 306 - Q-4: clearing with "the route too" empties the stops into the archive; budget and expenses stay
+ok 307 - Q-5: without "the route too" only the dates go (the 1.4.3 behaviour); a trip with no stops archives nothing
+ok 308 - Q-6: the clear dialog asks about the route with a checkbox that starts unticked
+ok 309 - Q-7: the version rose from 1.4.4 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 310 - QP-1a safeLink keeps http and https links as they are
+ok 311 - QP-1b safeLink refuses every other scheme and every malformed value
+ok 312 - QP-1c the transfer and check-in lists show a link only through safeLink
+ok 313 - QP-1d the form rules did not change: what the form accepts, safeLink shows
+ok 314 - QP-2 CSV neutralises a cell that starts with a tab or a carriage return
+ok 315 - QP-3 only photo-big and slides-img may skip loading=lazy, and only while they have no src in the HTML
+ok 316 - Q1 index.html: title is 10-60 characters
+ok 317 - Q2 index.html: meta description is 50-160 characters
+ok 318 - Q3 index.html: Open Graph share card (title, description, image)
+ok 319 - Q4 index.html: has a favicon
+ok 320 - Q1 brand.html: title is 10-60 characters
+ok 321 - Q2 brand.html: meta description is 50-160 characters
+ok 322 - Q3 brand.html: Open Graph share card (title, description, image)
+ok 323 - Q4 brand.html: has a favicon
+ok 324 - Q5: smallest text token is at least 14px
+ok 325 - Q6: theme choice radio covers the full 44px pill, border included
+ok 326 - Q7: og:image is an absolute URL on the project GitHub Pages origin
+ok 327 - A-1: four sections, every group in exactly one; old groups keep their kind
+ok 328 - A-2: progress per section; pack = carry-on + checked bag; after landing counts apart
+ok 329 - A-3: every group and section has a label in both languages
+ok 330 - A-4: built-in entries: unique keys, known groups, names and notes in both languages within limits
+ok 331 - A-5: the owner's list is in, in the right groups
+ok 332 - A-6: rule-dependent items are "to check"; nothing is stated as verified; no fixed weight
+ok 333 - A-7: every item of the old starter and flight lists is kept (by its name or an alias)
+ok 334 - A-8: built-in items: key, group, name, note; nothing ticked; rule items open for checking
+ok 335 - A-9: a new trip gets the full list once; a second call adds nothing
+ok 336 - A-10: a trip that already has items is never filled automatically
+ok 337 - A-11: old data: missing items only; every old item and tick stays exactly; twice adds nothing
+ok 338 - A-12: an old item under an alias or in another language counts; an own item with a new name stays apart
+ok 339 - A-13: a deleted built-in item is not forced back: the offer card stays hidden after "not now"
+ok 340 - A-14: data summary for the settings screen: created date and counts, nothing else
+ok 341 - A-15: the app fills a new trip and a reset trip; the old seed buttons are gone
+ok 342 - B-1: a new trip gets the full checklist, the template categories at 0 (no budget yet), and no preset dates or route
+ok 343 - B-2: a trip with its own budget keeps it; readyTrip twice changes nothing
+ok 344 - B-3: dates on a trip with no stops build the suggested route; stops that exist are never replaced
+ok 345 - B-4: rebuilding an existing route: the old one goes to the archive exactly; nothing else changes
+ok 346 - B-5: a rebuild that cannot make a route changes nothing
+ok 347 - B-6: route, calendar and budget agree: every night after the flight has one stop; the flight counts once
+ok 348 - B-7: wiring: new trip and reset use readyTrip; every place that saves dates fills an empty route
+ok 349 - R1: ringShare is paid / running budget, clamped, null without a budget
+ok 350 - R2: the pass metal is about 25% darker than the shared metal, same hue family, both themes
+ok 351 - R3: the budget ring stroke is 15% thicker than the prototype (9 -> 10.35), same 200 viewBox
+ok 352 - R4: FreeSerif Bold is bundled locally with its GPL + font exception notice, and precached
+ok 353 - 0.5.5 or later is set in all three places, so the cache on the phone updates
+ok 354 - the settings export button is wired inside the settings panel, not to the first export button in the page
+ok 355 - 0.6.0 or later is set in all three places
+ok 356 - every Stage 6 file is in the offline cache
+ok 357 - Stage 6 is recorded in the feature list: the calendar is an item, and Stage 7 keeps photos, the clip and the budget summary
+ok 358 - R136-V one version everywhere it appears
+ok 359 - R136-1 the setup card picks its gold button from the open steps
+ok 360 - R136-2 no budget: the copy never sends you "home" and home has a button to the budget sheet
+ok 361 - R136-3 a new expense starts from the last one added
+ok 362 - R136-4 the four section notes on lists are buttons that jump to their section
+ok 363 - R136-5 a missing photo shows a short label; the full sentence is in the tile name
+ok 364 - R136-6 route tags: one word, in Hebrew (no DONE / AHEAD / NOW drawn next to it)
+ok 365 - R136-7 budget: one name for what is left, no "free after / free before planning" pair
+ok 366 - RF-1: wireDialog closes a sheet only when the tap lands outside the sheet box (not on its grab-handle strip)
+ok 367 - RF-2: parseMoney reads a decimal comma (12,50) as agorot, not as 1,250 shekels
+ok 368 - RF-2: parseMoney keeps thousands commas (groups of three) exactly as before
+ok 369 - RF-2: parseMoney refuses comma patterns that are neither (no silent guess)
+ok 370 - RF-2: money and luggage weights agree on the decimal comma
+ok 371 - RF-3: every selector built from a record id escapes it with CSS.escape
+ok 372 - RF-4: a malformed address gets 400 and the local server keeps running
+ok 373 - RF-5: the local server never serves a file from a sibling folder that shares its name prefix
+ok 374 - S151-1 the three sea layers are local, see-through, small, precached and credited; the generator is kept
+ok 375 - S151-2 the stylesheet loads after tools-150.css, is precached, colours only through tokens, no outside address
+ok 376 - S151-3 the layers are one empty, hidden-from-reading element before the app, far to near
+ok 377 - S151-4 shown only on the dark home, after boot, outside onboarding; hidden everywhere else
+ok 378 - S151-5 layers at different speeds, toward the shore, only transform and opacity, all still with reduced motion
+ok 379 - S151-6 the box follows the background: the same scroll motion and the same box as body::before (motion-145)
+ok 380 - S151-7 the photo box: cover at centre 40%, from the real size of the dark home photo
+ok 381 - S151-8 the new tokens are in dark only
+ok 382 - S151-9 the version rose from 1.5.0 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 383 - S51-1: normalize: trims, collapses spaces, ignores letter case
+ok 384 - S51-1: partial, case-insensitive match over any of the fields; empty query matches everything
+ok 385 - S51-1: no fuzzy matching: a typo does not match
+ok 386 - S51-2: searchList keeps order, does not touch the input, and uses the fields the caller gives
+ok 387 - S51-3: the filtered sum is in whole agorot and only for the shown items
+ok 388 - S51-7: every data-slot in index.html is unique (a shared name once hid the filter bar behind the status bar)
+ok 389 - S137-V one version everywhere it appears (1.3.7 here; since 1.3.9 pinned by A139-9)
+ok 390 - S137-1 the invite link is the app's own address, without the screen, query or file name
+ok 391 - S137-2 the invite message: the app name, a short why, the link on its own line, and that the admin approves
+ok 392 - S137-3 "שיתוף עם חבר" keeps its name and place; its window shares the app and has no email field
+ok 393 - S137-4 the add-to-trip email form is in "חברי הטיול", unchanged: same field, hints, error slot and server call
+ok 394 - S137-5 the share button shows for everyone (no account needed); add-to-trip stays owner only
+ok 395 - S137-6 WhatsApp preview: a light square share image (the same logo) with its size tags
+ok 396 - soon screens carry no stage number in code
+ok 397 - soon copy says "a future version", with no stage number, in both languages
+ok 398 - no user-facing text names a stage, in both languages
+ok 399 - P160-1: removing a participant with history marks them removed, and balances and moves stay exactly the same
+ok 400 - P160-2: a participant with no history is deleted as before; bringing a removed one back restores the exact data
+ok 401 - P160-3: a repayment alone is history too
+ok 402 - P160-4: missingPeople lists ids used in expenses or repayments that are not in the list, in first-seen order
+ok 403 - P160-5: restorePerson brings a deleted participant back with the SAME id and gives back the old balances
+ok 404 - P160-6: restorePerson never makes a duplicate: already back, removed, or a name in use
+ok 405 - P160-7: adding a name that a removed participant has points to bringing them back
+ok 406 - P160-8: splitIssue names the exact reason for every expense that cannot be counted
+ok 407 - P160-9: repaymentIssue: a missing participant, a sum that is not a positive whole number, or to oneself
+ok 408 - P160-10: splitStatus puts every split expense and every repayment in exactly one group; nothing disappears
+ok 409 - P160-11: balances count only what splitStatus counts; valid data gives exactly the 1.5.1 result
+ok 410 - P160-12: data that is not valid is no longer counted with a wrong number; the sum stays 0
+ok 411 - P160-13: a new flight price keeps a split by amounts as it was and shows the exact gap; percent keeps its ratio
+ok 412 - P160-14: changing the currency of a flight split by amounts is refused (1,000 ILS -> 1,000 THB would count 70 instead of 700)
+ok 413 - P160-15: the removed mark goes through sync records and back unchanged
+ok 414 - P160-16: a participant deleted by an older version comes back once, with the same id, on both phones
+ok 415 - P160-17: two phones bring the same participant back at once: one participant, the other name kept as a copy
+ok 416 - P160-18: a soft removal reaches the other phone with the same balances
+ok 417 - P160-20: a backup keeps the removed mark, and an older backup without it gives the same balances
+ok 418 - P160-21: remove, repay, bring back: ids, expenses, repayments and history kept, balances right, no duplicates
+ok 419 - P160-22: a participant deleted by older data, with a repayment: listed, brought back once, everything counts again
+ok 420 - P160-23: a flight price change on a split by amounts: the gap both ways, the form refuses a wrong sum, a re-split counts again
+ok 421 - P160-24: one participant has its own words in both languages, not "{n}" with 1 (owner, 2026-12-11)
+ok 422 - P160-19: the version rose from 1.5.1 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 423 - R161-1: the worked example (plan section 6) comes out exactly
+ok 424 - R161-2: the lines add up to the balance, and the balance is the one balances() gives, on 200 random datasets
+ok 425 - R161-3: planned, committed, invalid expenses and invalid repayments have no line and no amount
+ok 426 - R161-4: a removed participant keeps their account; one with no history shows zeros; no people, no report
+ok 427 - R161-5: an expense in another currency counts in shekel agorot, its percent split exact to the agora
+ok 428 - R161-6: the version is 1.6.1 in all three places (rule 18), so installed apps get the breakdown
+ok 429 - P-1: three statuses (want to visit, visited, loved) and a fixed list of categories
+ok 430 - P-2: coordinates are read from "lat, lng" exactly as typed (no rounding, nothing filled in)
+ok 431 - P-3: validation: name, category, status, coordinates, dates and the stop, as message keys
+ok 432 - P-4 (L2): every typed field is saved exactly; empty ones stay empty; nothing is completed for the user
+ok 433 - P-5 (L5): marking "visited" or "loved" never fills the visit date, and the planned day stays as it was
+ok 434 - P-6 (L1): edit keeps the id, the created time, linked photos and fields this version does not know
+ok 435 - P-7 (L1): save adds or replaces by id; remove takes out only that one; broken entries are skipped, not deleted
+ok 436 - P-8 (L4): search by text; filter by category, stop and status; "want" and "visited" views (loved counts as visited)
+ok 437 - P-9 (L5): the planned day shows as "day N" of the trip and the stop of that date; no trip dates, no number
+ok 438 - P-10: the map link is built from the coordinates only; a place without coordinates has no link
+ok 439 - P-11 (rule 5): the maps address lives once, in config; no app file has it or any other outside address
+ok 440 - P-12: the map opens only from a tap (window.open in the click handler); nothing loads a map in the background
+ok 441 - P-13 (L6): one reading per tap, with a time limit; coordinates as 6-decimal text and the accuracy in metres
+ok 442 - P-14 (L6): denied, no signal (airplane mode), timeout and no support each give their own calm message key
+ok 443 - P-15 (L6): the permission state is read when the browser can tell; otherwise "unknown" (never asks by itself)
+ok 444 - P-16 (L6): no tracking anywhere: no watchPosition, and only core/geo.js asks for the position
+ok 445 - P-17 (L11): schema 7 adds an empty places list to every trip; nothing else changes
+ok 446 - P-18 (L11): validateState needs places to be a list
+ok 447 - P-19 (L11): places go into the backup and come back exactly; a v6 backup imports with an empty list
+ok 448 - P-20 (L11): storage moves saved v6 data to v7 and keeps the exact old text once (same key tisa:v1)
+ok 449 - P-21: the places screen has its own address, panel, class names and data attributes (rule 14), and is cached offline
+ok 450 - P-22: version 0.9.0 or later in package.json, config and sw.js
+ok 451 - S-1 (L8): the share text has only the fields the user chose, in a fixed order; the note is off by default
+ok 452 - S-2 (L8): a chosen field that is empty adds nothing; no coordinates means no map line; nothing invented
+ok 453 - S-3: sharing my current location: a one-time reading, coordinates and map link only
+ok 454 - S-4 (L8, L9): share sheet first, then copy; no direct WhatsApp link and no new outside address
+ok 455 - S-5 (L10): export: a "tisa-places" file with the place details only (no personal dates, status or photos)
+ok 456 - S-6 (L10): parse: bad files are refused with a code; bad entries are skipped and counted, never fixed up
+ok 457 - S-7 (L10): import adds only new places, as "want to visit", without dates; nothing existing is changed
+ok 458 - S-8 (L10): importing the same file twice adds nothing the second time; same name and place counts as the same
+ok 459 - S-9 (L10): an incoming id I already have is the same place, even if I renamed it since: skipped, never overwritten
+ok 460 - S-10 (L7): a photo linked to a place joins the slideshow; starred photos stay as they are
+ok 461 - S-11 (L7): at most 12 in all: starred photos first, then place photos, shown in trip order
+ok 462 - S-12 (L7): linking does not touch the 12-star limit; a link to a deleted photo is skipped, not shown
+ok 463 - S-13 (L7): the slide shows the place name: the first place that links the photo, or none
+ok 464 - S-14 (L7): a place keeps photo ids only (no copy of the image); the dialog can link and unlink
+ok 465 - S-15: version 0.9.1 or later; the new file is cached offline
+ok 466 - I-1: exactly four statuses: verified from an official source, provided by the user, not verified yet, not shown
+ok 467 - I-2: the Thailand info file passes every rule (source, check date not in the future, known status)
+ok 468 - I-3: verified without a source, without a date or with a future date is refused; so is an unknown status
+ok 469 - I-4: Thai script only in a verified field (no made-up Thai names, addresses or sentences)
+ok 470 - I-5: the five emergency numbers, each verified with a source and a date; tourist police is 1155, not 1151
+ok 471 - I-6: the emergency button shows verified numbers only
+ok 472 - I-7: a call link only for a phone with a value that is verified or provided by the user
+ok 473 - I-8: a map link only from a verified address (or verified Thai address); none from an address the user gave
+ok 474 - I-9: Chabad Bangkok: the address on the official page, with the link and the check date
+ok 475 - I-10: the embassy: no emergency mobile unless verified on an official site; nothing marked verified without a source
+ok 476 - I-11: hospitals are a draft until the route is final; Bangkok and Samui high, Chiang Mai low, no Hua Hin
+ok 477 - I-12: no travel insurance yet: insurance, pre-approval and payment stay "not verified" for every hospital
+ok 478 - I-13: emergency room hours and English service are shown as verified only with a source
+ok 479 - I-14: Thai phrases and conduct rules: not shown unless every item has a source
+ok 480 - I-15: hidden items are never shown; everything else is
+ok 481 - I-16: notes: trimmed, capped, empty removes; only text is kept
+ok 482 - I-17: notes live in trip.info and come back from a backup unchanged
+ok 483 - I-18: offline: the info file, the screen and its logic are in the service worker cache
+ok 484 - I-19: the info screen is built (not "soon"); home has an emergency button and an info tile
+ok 485 - I-20: the checklist note on emergency numbers follows the verified data and points to the info screen
+ok 486 - I-21: every info text key used by the screen exists in Hebrew and English
+ok 487 - B-1 the rules file: 7 activities, a 7-day clothes cap, every rule well formed, names in he and en
+ok 488 - B-2 the motorbike licence is a "to check" item: Thailand's legal requirements are not stated as fact (owner, 2026-11-22)
+ok 489 - B-3 destination kind by name only (owner: names for now): city, island, beach; unknown names are not classified
+ok 490 - B-4 (S12-3) the number of days changes the suggestions and the quantities (cap 7, laundry on the way)
+ok 491 - B-5 (S12-3) the destinations change the suggestions: an island brings swimwear and a hat; an unclassified stop brings nothing
+ok 492 - B-6 (S12-3) the activities change the suggestions; the same item from two rules shows once, at the higher level
+ok 493 - B-7 (S12-4) no suggestion for an item already in the checklist (by name, by built-in key) or in a bag
+ok 494 - B-8 (S12-4) accepting a suggestion adds one normal item; a second tap adds nothing; nothing else changes
+ok 495 - B-9 "add all the musts" adds each missing must once; a second time adds nothing; "avoid" is never added
+ok 496 - B-10 the suggestions never change the trip (no item added, edited or removed on its own)
+ok 497 - B-11 activities: only known ids, once each, in the file's order; saved on the trip without touching anything else
+ok 498 - B-12 weather later: an extension point that takes a forecast; today it gets null and changes nothing
+ok 499 - B-13 (S12-5) migration 7 -> 8 adds an empty smartBag; checklist, bags, places and everything else stay exactly
+ok 500 - B-14 (S12-6) activities and "packed" ticks on added items are in the backup and come back on restore
+ok 501 - B-15 texts: every screen key in he and en; the screen, the data and the core are precached for offline
+ok 502 - T-1 exactly the 15 approved places, in the approved order
+ok 503 - T-2 (S12-2) every tip has a name and a text in he and en; the text is at most 2 short sentences
+ok 504 - T-3 (S12-2) every tip used in the page or the screens is a known key, and every key is used
+ok 505 - T-4 one shared explanation dialog, with a close button and its title and text wired for screen readers
+ok 506 - T-5 no static info button sits inside an element whose text the translator replaces (it would be wiped)
+ok 507 - T-6 the info icon is a local symbol; the component makes no network call (S12-7)
+ok 508 - T-7 the info button styles use design tokens only (no raw colours)
+ok 509 - NB-1 a new trip has no budget of its own: the template category names at 0, emergency 0, not the template, not an estimate
+ok 510 - NB-2 a new trip does not get the "switch to the template" card (it is for older trips); the template stays a manual choice
+ok 511 - NB-3 a new trip starts with no preset dates and no route, and the built-in checklist
+ok 512 - NB-4 a trip with dates, stops or a budget of its own is left exactly as it is
+ok 513 - NB-5 a trip with dates but no stops gets the route for its own dates, not the default dates
+ok 514 - NB-6 a budget entered at home counts while the categories are all 0
+ok 515 - FR-1 template budget, no flight expense yet: free 15,000 and free before planning 15,000 (5,000 set aside)
+ok 516 - FR-2 a 5,000 flight (planned, committed or paid) is taken once, never twice
+ok 517 - FR-3 a flight above the plan takes the real cost (5,600: free 14,400); below it, the rest stays set aside (4,200: free 15,000)
+ok 518 - FR-4 paid + planned + committed + set aside + free = the running budget, exactly
+ok 519 - FR-5 "free today" follows the new free: 15,000 over 32 days is 468 a day, not 625
+ok 520 - FR-6 no flight category, or only a total entered at home: nothing is set aside (as before)
+ok 521 - FR-7 the emergency fund stays apart: a flight paid from emergency does not cover the flight plan
+ok 522 - PR-1 (S13-4) settings has a "privacy" fold: a summary with a heading, and every line is a text key in he and en
+ok 523 - PR-2 (S13-4) the privacy text says what 1.0.0 does, and what not to keep in it
+ok 524 - PR-3 (S13-4) the text names every network part there is: the only outside address in the app is the Maps link in config
+ok 525 - PR-4 settings has a short "terms of use" fold next to privacy, for personal use between friends
+ok 526 - PR-5 no feedback button: feedback goes to the WhatsApp group
+ok 527 - S13-2 the backup reminder: 7 days from the last backup (or from install), not one minute before
+ok 528 - S13-3 one version everywhere it is set, and settings reads it from config
+ok 529 - S13-3 1.0.0 or a later 1.x in every place the version is set (the release of stage 13; 1.0.1 after it)
+ok 530 - R-22 (rule 22) browser scripts from stage 13 on use the shared sample data (scripts/qa/lib/), not a copy of their own
+ok 531 - DL1: the owner deletes a trip: the trip, all its records and members go; the other trip and the phone stay as they were
+ok 532 - DL2: deleting again after a lost answer is safe: "missing" counts as done
+ok 533 - DL3: a member cannot delete the trip: the app refuses without calling, and the server refuses too
+ok 534 - DL4: a pending, a blocked and a signed-out user cannot delete; a stranger cannot delete someone else's trip
+ok 535 - DL5: no network or a server error: nothing is deleted, the error kind is kept, the phone stays linked
+ok 536 - DL6: the owner's other phone keeps its copy, unlinked, with a "deleted" notice; a friend's phone keeps its copy too
+ok 537 - MG1: success = the trip is created first, then its records go up; only then it is linked, and nothing on the phone changes
+ok 538 - MG2: no network when creating: a visible failure (stage create, offline), not linked, nothing sent; a retry then works
+ok 539 - MG3: the trip already exists in my account (an earlier attempt): no second trip, the records go up, it is linked
+ok 540 - MG4: the id belongs to someone else (taken): nothing is linked or sent, and the failure says so
+ok 541 - MG5: sending the records fails: no success, not linked, the phone keeps everything; a retry finishes with no duplicate
+ok 542 - MG6: records half sent, then edited on the phone, then a retry: the phone's newer version wins in the cloud and on the phone
+ok 543 - MG7: a double tap runs one move: one create_trip call, one trip
+ok 544 - MG8: a pending (not approved) user: denied, nothing linked, the failure is kept for the screen
+ok 545 - MG9 (M1): records reached the server but the answer was lost, the user deletes one, the retry: it does not come back, on the phone or in the cloud
+ok 546 - MG10 (M1): the delete survives a second failed try (offline when creating) and a new backup before the retry
+ok 547 - MG11 (M1): the delete is limited to what this phone sent: a record it never had is still taken from the cloud, and an untouched one stays
+ok 548 - MG12 (M1): after the move, normal sync of edits and deletes still works
+ok 549 - MG13 (M2): a stale copy of a trip already in the account: the newer edit and the delete stay, in the cloud and on the other phone
+ok 550 - MG14 (M2): the same move keeps the account's trip header (dates), and phone B's older header is kept as a copy
+ok 551 - MG15 (M2): that move fails half way, then a retry: the stale copy still does not overwrite the account
+ok 552 - MG16 (M2): this phone created the trip, the records failed, a new backup and an edit, then a retry: the phone still wins
+ok 553 - MG17 (M2): the account does not list the trip after "exists": nothing is sent, the phone header is not replaced, not linked
+ok 554 - MG18 (M2): a move left unfinished by 1.1.2 (sent records, no flag) is still finished the 1.1.2 way after the update: the phone wins
+ok 555 - MG19 (B): trip 1 half sent, then a backup of trip 2, then a delete in trip 1 and its retry: the delete stays, in the cloud and on the phone
+ok 556 - MG20 (B): the same, when trip 2 is fully moved in between: trip 1's delete still stays, and trip 2 is untouched
+ok 557 - MG21 (B): trip 1 was created by this phone and half sent; trip 2 starts and fails; an edit in trip 1 and its retry: the phone still wins
+ok 558 - MG22 (B): a state left by 1.1.2 (progress inside sync.migration) survives a backup of another trip
+ok 559 - MG23 (B): the move cannot start (library not loaded) for trip 2: trip 1's progress is not copied onto trip 2 and not lost
+ok 560 - MG24 (B): deleting a trip from the account drops its move progress only; a later move of it starts clean
+ok 561 - S14-8a: no server secret in any file of the repository (service_role key, sb_secret_ key, database password)
+ok 562 - S14-8b: no server secret was ever committed (git history)
+ok 563 - S14-8c: the app code never names the server role or a secret key; only the public key may be in config
+ok 564 - CSP: one policy, only this site plus Supabase for data, no inline or eval scripts
+ok 565 - SW: requests to Supabase (another origin) are never handled or cached; only the app files are cached
+ok 566 - V5 (stage 14): the library loads only when needed, only from this site, with the pinned hash
+ok 567 - S14-7: admin calls live only in admin-view.js, which is loaded only by import() for an approved admin
+ok 568 - MIG: every table has RLS on and nothing for anon; definer functions pin search_path; no role change function
+ok 569 - MIG-2: 0002 hardening keeps the policy helpers out of the API schema; definer functions everywhere pin search_path
+ok 570 - PRIV-14: the privacy text says what 1.1.0 does with an account
+ok 571 - VER-14: version 1.2.0 or later in package.json, config and the service worker (the final design)
+ok 572 - MIG-3: 0003 adds delete_trip only: owner and approved checked in the function, search_path pinned, no anon, no table delete
+ok 573 - M1: trip -> records -> trip gives back exactly the same trip (every field, unknown and broken ones too)
+ok 574 - M2: the owner-approved split between shared and personal
+ok 575 - M3: flight details are shared, the price, status, note, booking, seat and linked expense are personal
+ok 576 - M4: isSharedExpense follows the existing split fields only
+ok 577 - E1: first upload, then repeated syncs and a repeated upload create no duplicates and change nothing
+ok 578 - E2: a friend sees the shared trip without the owner's budget, price or personal expense
+ok 579 - E3 (S14-4): edits made offline wait, then sync after the network is back, with no loss or duplicate
+ok 580 - E4 (S14-5): server failure "network" never changes or deletes local data, and keeps the waiting changes
+ok 581 - E4 (S14-5): server failure "500" never changes or deletes local data, and keeps the waiting changes
+ok 582 - E4 (S14-5): server failure "502" never changes or deletes local data, and keeps the waiting changes
+ok 583 - E4 (S14-5): server failure "402" never changes or deletes local data, and keeps the waiting changes
+ok 584 - E4 (S14-5): server failure "401" never changes or deletes local data, and keeps the waiting changes
+ok 585 - E5: edit conflict, last edit wins on both phones, and the losing version is kept as a copy
+ok 586 - E6: a stop deleted by a friend leaves the owner's phone, and a copy is kept there
+ok 587 - E7: only the owner changes the trip dates; a friend's change is not sent and is kept as a copy
+ok 588 - E8 (S14-2): a pending user sends and reads no trip data
+ok 589 - E8 (S14-2): a blocked user sends and reads no trip data
+ok 590 - E9 (S14-6 / restore): after a backup import the sync waits for the user's choice and sends nothing
+ok 591 - E10: an expense that becomes shared moves to the shared list once, and is counted once
+ok 592 - E11: a trip that is no longer shared with you stays on your phone, unlinked, with a notice
+ok 593 - E12: language and the assistant limit follow the account; theme and backup date stay on the phone
+ok 594 - E13: an approved admin syncing a trip never takes other people's personal records
+ok 595 - E14: one record too big for the server stays on the phone and does not block the others
+ok 596 - API1: server answers become clear kinds (offline, auth, denied) and never throw anything else
+ok 597 - ST1: the sign-in session can only use latisa:auth: keys; tisa:v1 is out of its reach
+ok 598 - V1: the vendored supabase-js file matches the pinned SHA-256 and size
+ok 599 - V2: exactly one library file, and it is the pinned version
+ok 600 - V3: license notices travel with the file (MIT needs them)
+ok 601 - V4: CREDITS.md records the file, version, license and hash
+ok 602 - B2: first load creates valid defaults with exactly one trip
+ok 603 - B2: validateState reports broken structures
+ok 604 - B3: v0 data (old tisa:trip + tisa:theme) migrates without losing any field
+ok 605 - B3: migrate() runs the chain from 0 and leaves current data as is
+ok 606 - B4: data from a newer schema is never overwritten
+ok 607 - B5: corrupt JSON is copied aside and not deleted or overwritten without consent
+ok 608 - B5: valid JSON with a broken structure is treated as corrupt too
+ok 609 - B15: blocked or full storage keeps the app working in memory
+ok 610 - save writes one key and updates updatedAt; reload gives the same data
+ok 611 - B6: export then import gives identical data
+ok 612 - B7: broken, empty, foreign or incomplete files are rejected with a reason
+ok 613 - B7: an older backup is migrated on import
+ok 614 - makeId uses crypto.randomUUID and falls back when it is missing
+ok 615 - B10: autosave waits for a pause and saves once
+ok 616 - backup reminder shows after 7 days without a backup
+ok 617 - B8: country pack matches the work plan (11 stops, 29 nights, 30 days, totals, rates)
+ok 618 - B8a: category amounts add up to each profile total, and are marked as unverified planning numbers
+ok 619 - B9: only the storage layer touches localStorage
+ok 620 - B9: no hard-coded Hebrew text in JavaScript (copy lives in locales)
+ok 621 - B9 (rule 2): state variables set from JS end in -s and never reuse a token name
+ok 622 - B9: the service worker precaches every file the app needs
+ok 623 - B9: one version number for app, package and cache
+ok 624 - B18: manifest is valid for install under a sub-path
+ok 625 - B19: no Google Fonts or other outside hosts anywhere the app loads
+ok 626 - S3-9: the itinerary tab opens its own panel, not the "coming soon" placeholder
+ok 627 - S3-4: delete asks first; the suggested route and replanning also wait for a yes
+ok 628 - S3-6: new files are cached for offline use and the cache version moved on
+ok 629 - S3-8: the itinerary formats dates only through formatDate / formatRange (Intl, he-IL from the country file)
+ok 630 - S3-9: itinerary text is at least 14px and its buttons are at least 44px
+ok 631 - S4-11: the budget tab opens the money panel
+ok 632 - S4-8: delete and profile wait for a yes in a native dialog
+ok 633 - S4-2: money code never stores decimals; amounts go through parseMoney / whole minor units
+ok 634 - S4-10: new files are cached for offline use and the cache version moved past 0.3.x
+ok 635 - S4-11: chart colors (one per category) have 3:1 contrast on the card surface in both themes
+ok 636 - S4-11: money text is at least 14px and its buttons at least 44px
+ok 637 - S5-11: the lists tab opens its own panel; every tab is a real screen now
+ok 638 - S5-5: deletes and starter lists wait for a yes in a native dialog
+ok 639 - S5-8: no rule, number or date as fact in the checklist copy and data
+ok 640 - S5-10: new files are cached for offline use and the version is 0.5.x
+ok 641 - S5-11: list text is at least 14px and its controls at least 44px
+ok 642 - S5-13: hideDone keeps the list as is when off, and drops ticked items / done tasks when on
+ok 643 - S5-14: edited rates carry the date they were set; planning rates have none
+ok 644 - S6-2: schema is v4, and a fresh trip starts with an empty journal, no check-ins and no bags
+ok 645 - S6-2: real v3 data migrates to v4: nothing lost or changed, the three new fields are added
+ok 646 - S6-2: migration keeps fields that already exist and unknown fields
+ok 647 - S6-2: data from every older version reaches v4 (v0 Stage 1, v2)
+ok 648 - S6-2: validateState rejects a v4 trip whose new fields have the wrong shape
+ok 649 - S6-1: a note, a check-in and a bag are saved through storage.js under tisa: and survive a reload; v3 data in storage upgrades
+ok 650 - S6-12: backup round trip keeps journal, check-ins and luggage with all earlier data; a v3 backup still imports
+ok 651 - C4: the JSON backup carries the photo details (no image data) and restores them unchanged
+ok 652 - C4: a JSON backup from before photos (schema 4) restores with an empty photo list
+ok 653 - C3: restoring the same photo file twice adds nothing the second time and deletes nothing
+ok 654 - S7-9: schema is v5 or later and a fresh trip has no photos
+ok 655 - S7-9: real v4 data from Stage 6 migrates to v5 with nothing lost
+ok 656 - S7-9: migration keeps photos that already exist, and v0 still reaches v5
+ok 657 - S7-9: validateState rejects photos that are not an array
+ok 658 - S7-2: fitSize brings the long side to 1280 and never enlarges
+ok 659 - exifDate reads the date the photo was taken (both byte orders) and ignores files without one
+ok 660 - dateFromFile: EXIF first, then the file date on the destination calendar, never invented
+ok 661 - S7-4: a photo takes the destination of its date; on a travel day the one arrived at
+ok 662 - S7-4: a date outside the route is "not assigned"; no date is its own state; a manual stop wins
+ok 663 - S7-4: groupPhotos puts photos under their day, in trip order, and the rest under "not assigned"
+ok 664 - makePhoto has every field and no image data
+ok 665 - updatePhoto changes date, stop and caption; a bad edit changes nothing
+ok 666 - removePhoto takes it out of the list only
+ok 667 - toggleFeatured allows up to 12 and says why when full
+ok 668 - slideshow: the chosen photos by date; none chosen gives up to 12 spread over the days, marked auto
+ok 669 - storageWarning: over 80% used or under 50 MB free warns; unknown says nothing
+ok 670 - crc32 matches the standard value
+ok 671 - S7-8: zipStore and unzipStore round-trip names (Hebrew too) and bytes
+ok 672 - S7-8: photo backup round-trip: manifest, files and thumbs come back the same
+ok 673 - S7-8: a bad photo backup is refused with a reason, never throws
+ok 674 - S7-8: mergePhotos adds what is missing and never deletes or doubles
+ok 675 - summarize gives each category its paid / planned / future split, adding up to its use
+ok 676 - S7-6: the summary takes every number from the money summary; nothing is worked out again
+ok 677 - S7-6: places are only the ones already reached by today; before the trip there are none
+ok 678 - S7-7: budget table with a balanced budget: rows add up to the money totals, nothing over
+ok 679 - S7-7: budget table when over: the category and the total show the overrun as negative free
+ok 680 - rule 14: no stylesheet rule for a bare ".show" outside the toast (the toast toggles that class)
+ok 681 - Stage 7 screens and dialogs exist with their own names (rule 14)
+ok 682 - every Stage 7 file is in the offline cache
+ok 683 - every Stage 7 text exists in Hebrew and English
+ok 684 - photos never go to a server: no fetch, XHR or upload in the photo code
+ok 685 - S7-10: 0.7.0 or later in all three places, so phones on the cache-first worker get Stage 7
+ok 686 - docs: the backup format describes schema 5 and the separate photo file
+ok 687 - D8: the new design ships as 0.7.1 or later in all three places (cache-first: phones need a new version)
+ok 688 - D8-1: no pink, violet or lavender left in the theme colours (the platinum pass is gold-silver)
+ok 689 - D8-4: the 3D layer is CSS only and turns off with reduced motion
+ok 690 - L-1: the visible name is LATISA everywhere a person sees it
+ok 691 - L-2: technical identifiers are unchanged (rule 19)
+ok 692 - L-3: the top bar shows the LATISA icon next to the word LATISA
+ok 693 - L-4: Settings has an About card with the full logo on a dark card
+ok 694 - L-5: brand.html shows the full logo: dark original on dark, the approved light version on light
+ok 695 - L-6: icon files have the right sizes; home-screen icons are fully opaque (no black corners on iOS)
+ok 696 - L-7: the plane and the pin stay inside every mask (maskable 80% circle, iOS rounded square, the icon itself)
+ok 697 - L-8: the slogan is readable: dark slogan on the light logo, light slogan on the dark logo (AA 4.5:1)
+ok 698 - L-9: no pink or purple in the app icons (the approved teal and gold stay)
+ok 699 - L-10: brand files are cached for offline use and the version moves to 0.8.2 for the update banner
+ok 700 - S9-1: the template is 15,000 without the flight and 20,000 with it; emergency 2,500 stays outside
+ok 701 - S9-1: template category names and the hidden "green" category; ids are the pack ids
+ok 702 - S9-2: daily base = (budget without flight) / trip dates, in agorot: 32 dates -> 46,875
+ok 703 - S9-2: counts: dates, nights, lodging nights (first night on the plane)
+ok 704 - S9-3: route for 2030-12-15..2031-01-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 705 - S9-3: route for 2030-12-20..2031-01-03: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 706 - S9-3: route for 2030-12-26..2031-01-20: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 707 - S9-3: route for 2030-12-05..2031-01-12: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 708 - S9-3: route for 2030-03-01..2030-04-01: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 709 - S9-3: route for 2030-02-01..2030-02-15: plane night, Bangkok first, islands in the south, last 3 dates in Bangkok, no gaps or overlaps
+ok 710 - S9-3: the flexible stop (Koh Tao) is never the longest island, whatever the dates
+ok 711 - S9-3: 31.12 on a Bangkok or plane night is a clear warning, never a silent move
+ok 712 - S9-3: too short for the plan gives a warning and no invented stops; short trips drop Koh Tao first
+ok 713 - S9-4: the old route and the three old templates are in the archive, marked stale, and not active
+ok 714 - v6: real v5 data migrates with nothing lost; archive and category fields are added
+ok 715 - v6: before migrating, the storage keeps a one-time copy of the old data under its own key
+ok 716 - S9-5: applying keeps every expense, transfer, check-in and photo; the old budget and route go to the archive
+ok 717 - S9-5: declining changes nothing but the one-time flag; a new empty trip gets no card
+ok 718 - S9-5: with no trip dates the template applies to the budget only; the stops stay
+ok 719 - S9-6: moving money between categories keeps the total; bad moves change nothing
+ok 720 - S9-6: renaming a category keeps its id, so expenses stay in it; empty name goes back to the default
+ok 721 - S9-6: "green" is hidden only while it is empty; with an expense in it, it shows
+ok 722 - S9-6: an expense linked to a stop that moved to the archive still shows its stop name
+ok 723 - F-1: flight fields are validated: flight number shape, seat length, seat price, ticket kind
+ok 724 - F-2: makeTransfer keeps the flight details; a non-flight carries none of them
+ok 725 - F-3: a round-trip ticket is ONE expense in the flight category; the return leg adds nothing
+ok 726 - F-4: seat payments stay in the flight details and never become a budget expense
+ok 727 - F-5: the duplicate key is flight number + date, ignoring case and spaces
+ok 728 - I-1: the file must be latisa-flights version 1 with a flights list
+ok 729 - I-2: new flights are added; a priced round trip makes one flight expense; seats stay out
+ok 730 - I-3: a duplicate (same number and date) is skipped; the existing record and its expense are untouched
+ok 731 - I-4: importing the same file twice changes nothing the second time
+ok 732 - I-5: a flight listed twice in one file is added once
+ok 733 - I-6: bad entries are skipped with a reason; good ones still come in; every other field of the trip stays
+ok 734 - I-7: a hand-entered flight with the same number and date also counts as a duplicate
+ok 735 - I-8: flight details survive a backup and restore
+ok 736 - C-1: new groups: offline downloads (prep), flight food and flight comfort (pack); old groups stay
+ok 737 - C-2: the flight items cover the three new groups, in Hebrew and English, with no numbers or dates
+ok 738 - C-3: adding flight items twice adds them once; own items, ticks and notes stay
+ok 739 - C-4: an item the user already has under the same name (any case or spacing) is not added again
+ok 740 - R-1: the new core file is cached for offline use, and the version moved past 0.8.0 everywhere
+ok 741 - R-2: the flights screen has a working import entry and the lists screen a flight-items button
+ok 742 - S9-9: 0.8.0 or later in all three places, so installed phones get the update banner
+ok 743 - S9-9: the new core files are cached for offline use
+ok 744 - rule 16: the new template and route carry no calendar dates: the trip dates are entered in the app
+ok 745 - rule 16: nothing shaped like a flight number, seat or booking reference in code, data or texts
+ok 746 - T139-1 talkPlace: home by default; only "home" or "tools" is ever returned; the pin toggles between them
+ok 747 - T139-2 a new install keeps Travel Talk on home (settings.travelTalkPlace = "home") at schema 9 and later
+ok 748 - T139-3 validateState refuses a place that is not home or tools; a missing field is refused at schema 9
+ok 749 - T139-4 migration 8 -> 9 only adds settings.travelTalkPlace = "home"; every trip and every other setting stays exactly
+ok 750 - T139-5 migration keeps a valid place that is already there, and repairs an invalid one to home
+ok 751 - T139-6 an old backup (schema 8, written by 1.3.8) still imports; a new backup keeps the place
+ok 752 - T139-7 the place is not synced to the account: it belongs to this phone
+ok 753 - T139-8 index.html: one Travel Talk tile, opening \#/talk, with its own pin button next to it (never nested in it)
+ok 754 - T139-9 index.html: a home slot right under "קיצורי דרך" (above the four tiles), and a tools slot above the tools list
+ok 755 - T139-10 a microphone icon is added to the icon set; the gear icon is exactly as on main
+ok 756 - T139-11 copy: Hebrew and English keys for the tile, the pin (both directions) and the screen title
+ok 757 - T139-12 the router knows \#/talk; it lights the tab of the place the tile is in
+ok 758 - T139-13 Velvet colours are tokens, in both themes, and every text pair passes WCAG AA
+ok 759 - T139-14 the new files work offline: the service worker precaches them
+ok 760 - T139-15 the version did not change in PR 2; it rose to 1.3.9 in the last PR (pinned by A139-9)
+ok 761 - T149-1 Travel Talk has two new topics: taxi and hotel
+ok 762 - T149-2 the 8 new phrases: exact Thai, sound, meaning, when, topic, dated, at least two sources
+ok 763 - T149-3 only phrases 7 and 8 are marked "word by word"; the screen says so next to them
+ok 764 - T149-4 every phrase and particle is in Travel Talk (25), none is lost
+ok 765 - T149-5 "הצילו!" stays in both places: in Travel Talk and next to the emergency numbers
+ok 766 - T149-6 sources: new kinds, and a dictionary with no https page is named as plain text (no link)
+ok 767 - T149-7 "מידע וחירום" keeps only emergency and essential info, plus a way to Travel Talk
+ok 768 - T149-8 Travel Talk: a third tab with the conduct rules by topic
+ok 769 - T149-9 recordings are kept: the Thai phrases keep their recording keys
+ok 770 - T149-10 texts in both languages
+ok 771 - T149-11 the sources are documented in INFO_SOURCES.md
+ok 772 - T149-12 the version rose from 1.4.8 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 773 - TS139-1 confirmed flights: flights marked booked or paid only, in date and time order
+ok 774 - TS139-2 entry flights: arrival = first confirmed flight, exit = last; one confirmed flight is not an exit
+ok 775 - TS139-3 the declaration: exact text, exit date "20 January 2031", built only from a confirmed exit flight
+ok 776 - TS139-4 the declaration never states a length of stay or that the stay is approved
+ok 777 - TS139-5 ready sentences: each only when its document is there; "screen" always; "one moment" always last
+ok 778 - TS139-6 nights between the arrival and exit flights (31 for 20.12 to 20.1); null without both
+ok 779 - TS139-7 stay warnings: pending, from 30 nights on exemption, after the visa date, after the stamp date, missing flight
+ok 780 - TS139-8 warning texts: Hebrew, as approved, with no promise; the limit is read from the data file
+ok 781 - TS139-9 work and extension sentences, and the polite ending in both forms (data file, checked by validateInfo)
+ok 782 - TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wiktionary source (community, not official)
+ok 783 - TS139-11 the 1.3.4 groups are unchanged (10 phrases, 3 particles); 1.4.9: both show in Travel Talk, not in "מידע וחירום"
+ok 784 - TS139-12 Thai politeness: every phrase by topic, existing ones reused (no copy). 1.4.9: + taxi, hotel; all phrases here
+ok 785 - TS139-13 validateInfo: a topic must be known, and a Travel Talk-only phrase needs one
+ok 786 - TS139-14 nothing Thai or Thai-audio goes into the border sentences
+ok 787 - TS139-15 the new phrases are documented in INFO_SOURCES.md
+ok 788 - TS139-16 the screen: \#/talk is a real screen with three tabs (1.4.9: + conduct), works offline, no browser speech for Thai
+ok 789 - T150-1 the new file is linked after the 1.4.8 window and precached
+ok 790 - T150-2 each tool screen gets its approved background, light and dark, never during onboarding
+ok 791 - T150-3 dark saved places: the plain page and the gold contour lines at half strength
+ok 792 - T150-4 no time motion, no new colour, and the other screens are untouched
+ok 793 - T150-6 text straight on the photo gets the approved plate (--plate-soft, as the Travel Talk lead)
+ok 794 - T150-5 the version rose from 1.4.10 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 795 - NT-1 a new trip is added next to the old one, the old trip is unchanged byte for byte, the data stays valid
+ok 796 - NT-2 a new trip becomes the shown trip; the ids never collide with an existing trip
+ok 797 - NT-3 an empty or too long name is refused and nothing changes
+ok 798 - AB-1 pending = users waiting for approval (not the approved, the blocked or the admin)
+ok 799 - AB-2 the cache: asked again only after the time limit, and only for the same admin
+ok 800 - AB-3 the count shown: only for the same admin, 0 hides it
+ok 801 - AU-1 blocked users are in their own group; everyone else stays in the main list, in order
+ok 802 - AU-2 add to a trip: only the trips the admin owns, without the ones the user is already on
+ok 803 - AU-3 add to a trip is never offered to a pending, blocked or admin user, or with no trip of the admin
+ok 804 - TL-1 five tabs, in order: home, itinerary, budget, lists, tools (\#/tools)
+ok 805 - TL-2 the tools screen: title "כלים", lead "מבט על כל הטיול", and the five global tools that open their own screens
+ok 806 - TL-3 the itinerary no longer repeats the five global tools; their screens still exist
+ok 807 - TL-4 the router: \#/tools is a screen, and the five global screens light the tools tab
+ok 808 - TL-5 home: four shortcuts kept, the title is "קיצורי דרך" (not "הכלים שלכם")
+ok 809 - TL-6 every new text key is in both languages
+ok 810 - TL-7 the new trip dialog is in the page (works with no account), and the trip choice works with no account
+ok 811 - TL-8 no push notifications and no new server call or migration
+ok 812 - T1410-1 the tour has 5 cards, "סיכום הטיול" is the 4th, with the summary icon
+ok 813 - T1410-2 the approved Hebrew texts, word for word
+ok 814 - T1410-3 the plane flies in a 4px arc during the 560 ms flight, and only then
+ok 815 - T1410-4 at rest the plane hovers 2px every 6 s
+ok 816 - T1410-5 reduced motion: the arc and the hover stop
+ok 817 - T1410-6 no new plane or character, the opening plane is unchanged
+ok 818 - T1410-7 the version rose from 1.4.9 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 819 - T-1: kinds and statuses; statuses map onto the budget statuses
+ok 820 - T-1: validateTransfer checks every field the user can type
+ok 821 - T-2: a priced transfer makes a linked expense: flight -> flight, others -> transport; status maps
+ok 822 - T-3: saving keeps transfer and expense in sync; the budget sees it exactly once
+ok 823 - T-3: clearing the price unlinks but never deletes the expense silently; a deleted expense is re-created on save
+ok 824 - T-4: removing a transfer removes its expense only when asked
+ok 825 - T-5: transfers sort by date then time; each stop shows the transfers on its days
+ok 826 - todayIn returns the calendar date in the destination time zone
+ok 827 - daysBetween counts calendar days, across months, years and leap days
+ok 828 - tripStatus: before, first day, middle, last day, after, and no dates
+ok 829 - validateDates blocks missing, impossible, reversed and overlong ranges
+ok 830 - validateBudget accepts positive amounts in an allowed currency only
+ok 831 - budgetSummary: nothing invented; spent is the sum of recorded expenses
+ok 832 - setupProgress counts the two setup steps
+ok 833 - store saves under the configured prefix and survives a reload
+ok 834 - store ignores corrupt or foreign data instead of crashing
+ok 835 - store works when storage is blocked (private mode)
+ok 836 - store can clear one part of the trip
+ok 837 - W-1: the two cloud layers are the approved files (pinned), sized for iPhone, precached, credited; generators kept
+ok 838 - W-2: the stylesheet loads after bg-147.css, is precached, colours only through tokens, no outside address
+ok 839 - W-3: tokens in light only, with the approved values (eyebrow \#4A3B2E)
+ok 840 - W-4: light home: far clouds on body::before, near clouds on body::after, both repeat down; window frame on html::after
+ok 841 - W-5: the eyebrow "הטיול שלכם:" uses --eyebrow-window in light home only
+ok 842 - W-6: the clouds move only with motion allowed: loop down (far 17s, near 12s) and scroll parallax under @supports
+ok 843 - W-7: every selector skips onboarding; images only from this file and the approved list
+ok 844 - W-8: the version rose from 1.4.7 (now 1.6.1, pinned by R161-6) in all three places (rule 18)
+ok 845 - W-9: the window waits for the boot to end, and light home has no layer while booting (no layout shift, R21)

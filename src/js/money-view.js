@@ -15,7 +15,7 @@ import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, st
 import { tripCounts } from './core/route-plan.js';
 import {
   validatePerson, balances, settle, validateSplit, SPLIT_MODES, activePeople, removePerson, unremovePerson, restorePerson,
-  missingPeople, splitStatus,
+  missingPeople, splitStatus, splitReport,
 } from './core/split.js';
 import { searchList, sumBase } from './core/search.js';
 import { setupSearch } from './search-view.js';
@@ -429,7 +429,10 @@ export function renderMoney(ctx) {
       li.append(el('span', '', interpolate(t('split.transfer'), { from: nameOf(x.from), to: nameOf(x.to), amount: fm(x.minor) })), b);
       ul.append(li);
     }
-    settleBox.replaceChildren(el('h3', 'tool-title', t('split.settleTitle')), moves.length ? ul : el('p', 'muted', t('split.none')));
+    // 1.6.1: each participant's account, before the moves. Open "how it is worked out" folds stay open on a redraw.
+    const openIds = new Set([...settleBox.querySelectorAll('.acct-how[open]')].map((d) => d.dataset.id));
+    const report = renderReport(ctx, m, people, nameOf, fm, openIds);
+    settleBox.replaceChildren(...report, el('h3', 'tool-title', t('split.settleTitle')), moves.length ? ul : el('p', 'muted', t('split.none')));
   }
   renderSplitIssues(ctx, m, split, people, nameOf);
   const counted = new Set(split.countedRepayments);
@@ -465,6 +468,74 @@ const personName = (t, people) => {
     return p.removed ? interpolate(t('split.removedName'), { name: p.name }) : p.name;
   };
 };
+
+/** 1.6.1: "balances by participant": paid, their share, repayments, the balance in words, and "how it is worked out". */
+function renderReport(ctx, m, people, nameOf, fm, openIds) {
+  const { t } = ctx;
+  const { perPerson } = splitReport(m.expenses, people, rawRepayments(m.trip));
+  const expenses = new Map(m.expenses.map((e) => [e.id, e]));
+  const money = (x) => ltrAmount(fm(x));
+  const words = (bal) => (bal > 0 ? interpolate(t('split.bal.owed'), { amount: money(bal) }) : bal < 0 ? interpolate(t('split.bal.owes'), { amount: money(-bal) }) : t('split.bal.even'));
+  const ul = el('ul', 'acct-list');
+  for (const person of people) {
+    const a = perPerson[person.id];
+    if (!a) continue;
+    const li = el('li', 'acct');
+    li.dataset.id = person.id;
+    const head = el('div', 'acct-head');
+    const badge = el('span', `badge acct-bal ${a.balanceMinor > 0 ? 'is-owed' : a.balanceMinor < 0 ? 'is-owes' : 'is-even'}`, words(a.balanceMinor));
+    head.append(el('span', 'acct-name', nameOf(person.id)), badge);
+    const parts = [interpolate(t('split.acct.paid'), { amount: money(a.paidMinor) }), interpolate(t('split.acct.share'), { amount: money(a.shareMinor) })];
+    if (a.repaidInMinor) parts.push(interpolate(t('split.acct.got'), { amount: money(a.repaidInMinor) }));
+    if (a.repaidOutMinor) parts.push(interpolate(t('split.acct.gave'), { amount: money(a.repaidOutMinor) }));
+    li.append(head, el('p', 'muted acct-line', parts.join(', ')));
+    if (a.items.length) {
+      const how = document.createElement('details');
+      how.className = 'acct-how';
+      how.dataset.id = person.id;
+      how.open = openIds.has(person.id);
+      const sum = el('summary', '', t('split.acct.how'));
+      sum.setAttribute('aria-label', interpolate(t('split.acct.howLabel'), { name: nameOf(person.id) }));
+      const table = el('table', 'acct-table');
+      const cap = el('caption', 'sr-only', interpolate(t('split.acct.caption'), { name: nameOf(person.id) }));
+      const thead = el('thead');
+      const hr = el('tr');
+      for (const k of ['split.acct.col.item', 'split.acct.col.paid', 'split.acct.col.share']) { const th = el('th', '', t(k)); th.scope = 'col'; hr.append(th); }
+      thead.append(hr);
+      const tbody = el('tbody');
+      for (const x of a.items) {
+        const tr = el('tr');
+        if (x.kind === 'expense') {
+          const e = expenses.get(x.id);
+          tr.append(el('th', '', e?.description || catName(ctx, e?.category)), el('td', '', x.paidMinor ? money(x.paidMinor) : '–'), el('td', '', money(x.shareMinor)));
+        } else {
+          const into = x.kind === 'repaidIn';
+          const td = el('td', '', interpolate(t(into ? 'split.acct.got' : 'split.acct.gave'), { amount: money(x.minor) }));
+          td.colSpan = 2;
+          tr.append(el('th', '', interpolate(t(into ? 'split.acct.repaidIn' : 'split.acct.repaidOut'), { name: nameOf(x.with) })), td);
+        }
+        tr.firstChild.scope = 'row';
+        tbody.append(tr);
+      }
+      const total = el('tr', 'acct-total');
+      const th = el('th', '', t('split.acct.total'));
+      th.scope = 'row';
+      // paid - share (+ repayments paid) (- repayments got) = the balance in words, in reading order
+      let calc = `${money(a.paidMinor)} − ${money(a.shareMinor)}`;
+      if (a.repaidOutMinor) calc += ` + ${money(a.repaidOutMinor)}`;
+      if (a.repaidInMinor) calc += ` − ${money(a.repaidInMinor)}`;
+      const td = el('td', '', interpolate(t('split.acct.sum'), { calc, result: words(a.balanceMinor) }));
+      td.colSpan = 2;
+      total.append(th, td);
+      tbody.append(total);
+      table.append(cap, thead, tbody);
+      how.append(sum, table);
+      li.append(how);
+    }
+    ul.append(li);
+  }
+  return [el('h3', 'tool-title', t('split.acct.title')), ul];
+}
 
 /** 1.6.0: "not counted in the balances": each item, its exact reason and the action that fixes it. */
 function renderSplitIssues(ctx, m, split, people, nameOf) {
