@@ -694,6 +694,15 @@ body::before {
 .split-checks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .split-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--on-dmetal); cursor: pointer; }
 .split-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--metal-4); }
+/* 1.6.0: removed people stay listed (their history counts); items that don't count say why and how to fix */
+.person.is-removed .person-name { color: var(--muted); font-weight: 600; }
+.person-removed { margin-inline-start: var(--space-2); }
+.exp-issue { color: var(--danger); border-color: var(--danger); background: var(--surface); cursor: pointer; min-height: 28px; }
+.split-issues { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--danger); border-radius: var(--radius-sm); background: var(--danger-soft); }
+.split-issues .tool-title { margin: 0; color: var(--danger); }
+.split-issues .muted { margin: 0; }
+.split-issue { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-2); color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 359px) { .split-issue { grid-template-columns: 1fr; } }
 .money-tools { display: grid; gap: var(--space-4); }
 .tool { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .tool-title { font-size: var(--text-body); font-weight: 700; color: var(--ink); }

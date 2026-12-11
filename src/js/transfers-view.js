@@ -3,11 +3,13 @@
 import { interpolate } from './core/i18n.js';
 import {
   KINDS, TRANSFER_STATUSES, TICKETS, validateTransfer, saveTransfer, removeTransfer, sortTransfers, safeLink,
+  transferSplitConflict,
 } from './core/transfers.js';
+import { splitIssue } from './core/split.js';
 import { parseFlightsFile, importFlights } from './core/flights.js';
 import { currenciesFor } from './core/money.js';
 import { formatDate } from './core/itinerary.js';
-import { moneyState, formatMinor } from './money-view.js';
+import { moneyState, formatMinor, peopleOf } from './money-view.js';
 import { makeId } from './core/ids.js';
 import { removeItemDocs } from './core/trip-docs.js';
 import { docLine, fillDocThumbs, deleteDocFiles } from './doc-view.js';
@@ -131,16 +133,25 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
     const input = Object.fromEntries([...FIELDS, 'price', 'seatPrice'].map((k) => [k, form[k].value]));
     if (input.kind !== 'flight') Object.assign(input, { flightNo: '', ticket: 'oneway', seat: '', seatPrice: '' }); // hidden fields never block a bus
     const errors = validateTransfer(input, currenciesFor(m.rates));
+    // 1.6.0: an amount split is in the expense's currency, so changing the currency would keep the numbers and
+    // change their meaning. Block it here; the split is changed in the budget first.
+    const conflict = editing ? transferSplitConflict(m.trip, input, editing) : null;
+    if (conflict) errors.push(conflict);
     if (errors.length) { showFormErrors(t, form, errors, 'transferErr'); return; }
     let savedId = null;
+    let splitGap = false;
     const result = ctx.change((st) => {
       const trip = st.trips[st.activeTripId];
       const next = saveTransfer(trip, input, editing, m.rates, () => makeId());
       trip.transfers = next.transfers;
       trip.expenses = next.expenses;
       savedId = editing?.id ?? next.transfers[next.transfers.length - 1].id;
+      const saved = next.transfers.find((x) => x.id === savedId);
+      const linked = saved?.expenseId ? trip.expenses.find((x) => x.id === saved.expenseId) : null;
+      splitGap = linked?.split?.mode === 'amount' && splitIssue(linked, peopleOf(trip))?.reason === 'amountMismatch';
     }, { now: true });
-    ctx.toast(!result?.ok ? 'form.saveFailed' : (input.price.trim() && input.ticket !== 'included' ? 'transfer.saved' : 'transfer.savedNoPrice'));
+    ctx.toast(!result?.ok ? 'form.saveFailed' : splitGap ? 'transfer.savedSplitGap'
+      : (input.price.trim() && input.ticket !== 'included' ? 'transfer.saved' : 'transfer.savedNoPrice'));
     opener = $(`#panel-transfers [data-action="transfer-edit"][data-id="${CSS.escape(String(savedId))}"]`) ?? opener;
     dlg.close();
   });

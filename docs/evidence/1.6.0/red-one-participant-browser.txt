@@ -1,0 +1,2 @@
+FAIL SP1-h: one active: "1 משתתפים", two active: "2 משתתפים"
+20/21 PASS

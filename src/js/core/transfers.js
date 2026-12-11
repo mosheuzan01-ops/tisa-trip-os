@@ -146,3 +146,17 @@ export function flightKey(t) {
   const no = txt(t.flightNo).replace(/\s+/g, '').toUpperCase();
   return no && t.date ? `${no}|${t.date}` : null;
 }
+
+/**
+ * 1.6.0 (owner, 2026-12-11): a split by amounts is kept in the currency of its expense. Changing the currency of a
+ * flight or transfer whose linked expense is split by amounts would make those amounts mean another currency
+ * (1,000 shekels -> 1,000 in a currency worth a tenth would count 70 instead of 700, with no warning), so it is refused until the split is
+ * changed in the budget. Returns an error key for the price field, or null. A price change alone is allowed: the
+ * amounts stay as chosen and the expense waits for a new split (splitIssue -> amountMismatch).
+ */
+export function transferSplitConflict(trip, input, existing) {
+  if (!existing?.expenseId) return null;
+  const linked = (trip?.expenses ?? []).find((e) => e?.id === existing.expenseId);
+  if (linked?.split?.mode !== 'amount' || txt(input?.price) === '') return null;
+  return input.currency !== linked.currency ? 'currency.splitAmounts' : null;
+}

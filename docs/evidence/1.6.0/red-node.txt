@@ -1,0 +1,534 @@
+TAP version 13
+# Subtest: P160-1: removing a participant with history marks them removed, and balances and moves stay exactly the same
+not ok 1 - P160-1: removing a participant with history marks them removed, and balances and moves stay exactly the same
+  ---
+  duration_ms: 2.226901
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:55:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: P160-2: a participant with no history is deleted as before; bringing a removed one back restores the exact data
+not ok 2 - P160-2: a participant with no history is deleted as before; bringing a removed one back restores the exact data
+  ---
+  duration_ms: 0.972261
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          id: 'a',
+          name: "משתתף א'"
+        },
+    ...
+        },
+    +   {
+    +     id: 'd',
+    +     name: "משתתף ד'"
+    +   }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'a'
+      name: "משתתף א'"
+    1:
+      id: 'b'
+      name: "משתתף ב'"
+    2:
+      id: 'c'
+      name: "משתתף ג'"
+  actual:
+    0:
+      id: 'a'
+      name: "משתתף א'"
+    1:
+      id: 'b'
+      name: "משתתף ב'"
+    2:
+      id: 'c'
+      name: "משתתף ג'"
+    3:
+      id: 'd'
+      name: "משתתף ד'"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:69:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: P160-3: a repayment alone is history too
+not ok 3 - P160-3: a repayment alone is history too
+  ---
+  duration_ms: 0.142326
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:77:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-4: missingPeople lists ids used in expenses or repayments that are not in the list, in first-seen order
+not ok 4 - P160-4: missingPeople lists ids used in expenses or repayments that are not in the list, in first-seen order
+  ---
+  duration_ms: 0.236506
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'c',
+    -   'x'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'c'
+    1: 'x'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:84:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-5: restorePerson brings a deleted participant back with the SAME id and gives back the old balances
+not ok 5 - P160-5: restorePerson brings a deleted participant back with the SAME id and gives back the old balances
+  ---
+  duration_ms: 0.433079
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== 'restored'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'restored'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:98:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-6: restorePerson never makes a duplicate: already back, removed, or a name in use
+not ok 6 - P160-6: restorePerson never makes a duplicate: already back, removed, or a name in use
+  ---
+  duration_ms: 0.178158
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== 'exists'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'exists'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:106:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-7: adding a name that a removed participant has points to bringing them back
+not ok 7 - P160-7: adding a name that a removed participant has points to bringing them back
+  ---
+  duration_ms: 0.238615
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'name.taken'
+    -   'name.removed'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'name.removed'
+  actual:
+    0: 'name.taken'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:124:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-8: splitIssue names the exact reason for every expense that cannot be counted
+not ok 8 - P160-8: splitIssue names the exact reason for every expense that cannot be counted
+  ---
+  duration_ms: 0.219764
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    removed payer
+    + actual - expected
+    
+    + undefined
+    - 'personMissing'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'personMissing'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:146:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-9: repaymentIssue: a missing participant, a sum that is not a positive whole number, or to oneself
+not ok 9 - P160-9: repaymentIssue: a missing participant, a sum that is not a positive whole number, or to oneself
+  ---
+  duration_ms: 0.427635
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:155:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'personMissing'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'personMissing'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:157:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-10: splitStatus puts every split expense and every repayment in exactly one group; nothing disappears
+not ok 10 - P160-10: splitStatus puts every split expense and every repayment in exactly one group; nothing disappears
+  ---
+  duration_ms: 0.563035
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:163:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    every split expense once, the personal one not at all
+    + actual - expected
+    
+    + []
+    - [
+    -   'c1',
+    -   'c10',
+    -   'c11',
+    -   'c2',
+    -   'c3',
+    -   'c4',
+    -   'c5',
+    -   'c6',
+    -   'c7',
+    -   'c8',
+    -   'c9',
+    -   'dinner',
+    -   'hotel',
+    -   'inner-flight',
+    -   'taxi',
+    -   'tour'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'c1'
+    1: 'c10'
+    2: 'c11'
+    3: 'c2'
+    4: 'c3'
+    5: 'c4'
+    6: 'c5'
+    7: 'c6'
+    8: 'c7'
+    9: 'c8'
+    10: 'c9'
+    11: 'dinner'
+    12: 'hotel'
+    13: 'inner-flight'
+    14: 'taxi'
+    15: 'tour'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:171:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-11: balances count only what splitStatus counts; valid data gives exactly the 1.5.1 result
+ok 11 - P160-11: balances count only what splitStatus counts; valid data gives exactly the 1.5.1 result
+  ---
+  duration_ms: 5.464975
+  type: 'test'
+  ...
+# Subtest: P160-12: data that is not valid is no longer counted with a wrong number; the sum stays 0
+not ok 12 - P160-12: data that is not valid is no longer counted with a wrong number; the sum stays 0
+  ---
+  duration_ms: 0.427394
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    amount sum != price
+    + actual - expected
+    
+      {
+    +   a: 3600,
+    +   b: -3600
+    -   a: 0,
+    -   b: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    a: 0
+    b: 0
+  actual:
+    a: 3600
+    b: -3600
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:216:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-13: a new flight price keeps a split by amounts as it was and shows the exact gap; percent keeps its ratio
+not ok 13 - P160-13: a new flight price keeps a split by amounts as it was and shows the exact gap; percent keeps its ratio
+  ---
+  duration_ms: 0.853036
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:232:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   undefined,
+    +   undefined
+    -   'amountMismatch',
+    -   20000
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'amountMismatch'
+    1: 20000
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:238:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-14: changing the currency of a flight split by amounts is refused (1,000 ILS -> 1,000 THB would count 70 instead of 700)
+not ok 14 - P160-14: changing the currency of a flight split by amounts is refused (1,000 ILS -> 1,000 THB would count 70 instead of 700)
+  ---
+  duration_ms: 0.182448
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:246:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - 'price.splitCurrency'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'price.splitCurrency'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:249:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-15: the removed mark goes through sync records and back unchanged
+ok 15 - P160-15: the removed mark goes through sync records and back unchanged
+  ---
+  duration_ms: 0.68866
+  type: 'test'
+  ...
+# Subtest: P160-16: a participant deleted by an older version comes back once, with the same id, on both phones
+not ok 16 - P160-16: a participant deleted by an older version comes back once, with the same id, on both phones
+  ---
+  duration_ms: 15.615891
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:296:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'c'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'c'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:301:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-17: two phones bring the same participant back at once: one participant, the other name kept as a copy
+not ok 17 - P160-17: two phones bring the same participant back at once: one participant, the other name kept as a copy
+  ---
+  duration_ms: 11.210642
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:312:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:321:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-18: a soft removal reaches the other phone with the same balances
+not ok 18 - P160-18: a soft removal reaches the other phone with the same balances
+  ---
+  duration_ms: 5.844325
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:325:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:331:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 2
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.173113

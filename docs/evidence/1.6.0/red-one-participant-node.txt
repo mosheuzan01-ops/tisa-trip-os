@@ -1,0 +1,171 @@
+TAP version 13
+# Subtest: P160-1: removing a participant with history marks them removed, and balances and moves stay exactly the same
+ok 1 - P160-1: removing a participant with history marks them removed, and balances and moves stay exactly the same
+  ---
+  duration_ms: 2.488505
+  type: 'test'
+  ...
+# Subtest: P160-2: a participant with no history is deleted as before; bringing a removed one back restores the exact data
+ok 2 - P160-2: a participant with no history is deleted as before; bringing a removed one back restores the exact data
+  ---
+  duration_ms: 0.301879
+  type: 'test'
+  ...
+# Subtest: P160-3: a repayment alone is history too
+ok 3 - P160-3: a repayment alone is history too
+  ---
+  duration_ms: 0.138277
+  type: 'test'
+  ...
+# Subtest: P160-4: missingPeople lists ids used in expenses or repayments that are not in the list, in first-seen order
+ok 4 - P160-4: missingPeople lists ids used in expenses or repayments that are not in the list, in first-seen order
+  ---
+  duration_ms: 0.431004
+  type: 'test'
+  ...
+# Subtest: P160-5: restorePerson brings a deleted participant back with the SAME id and gives back the old balances
+ok 5 - P160-5: restorePerson brings a deleted participant back with the SAME id and gives back the old balances
+  ---
+  duration_ms: 0.423166
+  type: 'test'
+  ...
+# Subtest: P160-6: restorePerson never makes a duplicate: already back, removed, or a name in use
+ok 6 - P160-6: restorePerson never makes a duplicate: already back, removed, or a name in use
+  ---
+  duration_ms: 0.209865
+  type: 'test'
+  ...
+# Subtest: P160-7: adding a name that a removed participant has points to bringing them back
+ok 7 - P160-7: adding a name that a removed participant has points to bringing them back
+  ---
+  duration_ms: 0.149291
+  type: 'test'
+  ...
+# Subtest: P160-8: splitIssue names the exact reason for every expense that cannot be counted
+ok 8 - P160-8: splitIssue names the exact reason for every expense that cannot be counted
+  ---
+  duration_ms: 0.263684
+  type: 'test'
+  ...
+# Subtest: P160-9: repaymentIssue: a missing participant, a sum that is not a positive whole number, or to oneself
+ok 9 - P160-9: repaymentIssue: a missing participant, a sum that is not a positive whole number, or to oneself
+  ---
+  duration_ms: 0.396849
+  type: 'test'
+  ...
+# Subtest: P160-10: splitStatus puts every split expense and every repayment in exactly one group; nothing disappears
+ok 10 - P160-10: splitStatus puts every split expense and every repayment in exactly one group; nothing disappears
+  ---
+  duration_ms: 1.317749
+  type: 'test'
+  ...
+# Subtest: P160-11: balances count only what splitStatus counts; valid data gives exactly the 1.5.1 result
+ok 11 - P160-11: balances count only what splitStatus counts; valid data gives exactly the 1.5.1 result
+  ---
+  duration_ms: 5.86278
+  type: 'test'
+  ...
+# Subtest: P160-12: data that is not valid is no longer counted with a wrong number; the sum stays 0
+ok 12 - P160-12: data that is not valid is no longer counted with a wrong number; the sum stays 0
+  ---
+  duration_ms: 0.384067
+  type: 'test'
+  ...
+# Subtest: P160-13: a new flight price keeps a split by amounts as it was and shows the exact gap; percent keeps its ratio
+ok 13 - P160-13: a new flight price keeps a split by amounts as it was and shows the exact gap; percent keeps its ratio
+  ---
+  duration_ms: 0.941001
+  type: 'test'
+  ...
+# Subtest: P160-14: changing the currency of a flight split by amounts is refused (1,000 ILS -> 1,000 THB would count 70 instead of 700)
+ok 14 - P160-14: changing the currency of a flight split by amounts is refused (1,000 ILS -> 1,000 THB would count 70 instead of 700)
+  ---
+  duration_ms: 0.200022
+  type: 'test'
+  ...
+# Subtest: P160-15: the removed mark goes through sync records and back unchanged
+ok 15 - P160-15: the removed mark goes through sync records and back unchanged
+  ---
+  duration_ms: 0.816157
+  type: 'test'
+  ...
+# Subtest: P160-16: a participant deleted by an older version comes back once, with the same id, on both phones
+ok 16 - P160-16: a participant deleted by an older version comes back once, with the same id, on both phones
+  ---
+  duration_ms: 22.493729
+  type: 'test'
+  ...
+# Subtest: P160-17: two phones bring the same participant back at once: one participant, the other name kept as a copy
+ok 17 - P160-17: two phones bring the same participant back at once: one participant, the other name kept as a copy
+  ---
+  duration_ms: 13.027687
+  type: 'test'
+  ...
+# Subtest: P160-18: a soft removal reaches the other phone with the same balances
+ok 18 - P160-18: a soft removal reaches the other phone with the same balances
+  ---
+  duration_ms: 7.192458
+  type: 'test'
+  ...
+# Subtest: P160-20: a backup keeps the removed mark, and an older backup without it gives the same balances
+ok 19 - P160-20: a backup keeps the removed mark, and an older backup without it gives the same balances
+  ---
+  duration_ms: 1.177176
+  type: 'test'
+  ...
+# Subtest: P160-21: remove, repay, bring back: ids, expenses, repayments and history kept, balances right, no duplicates
+ok 20 - P160-21: remove, repay, bring back: ids, expenses, repayments and history kept, balances right, no duplicates
+  ---
+  duration_ms: 0.414976
+  type: 'test'
+  ...
+# Subtest: P160-22: a participant deleted by older data, with a repayment: listed, brought back once, everything counts again
+ok 21 - P160-22: a participant deleted by older data, with a repayment: listed, brought back once, everything counts again
+  ---
+  duration_ms: 0.264484
+  type: 'test'
+  ...
+# Subtest: P160-23: a flight price change on a split by amounts: the gap both ways, the form refuses a wrong sum, a re-split counts again
+ok 22 - P160-23: a flight price change on a split by amounts: the gap both ways, the form refuses a wrong sum, a re-split counts again
+  ---
+  duration_ms: 0.585274
+  type: 'test'
+  ...
+# Subtest: P160-24: one participant has its own words in both languages, not "{n}" with 1 (owner, 2026-12-11)
+not ok 23 - P160-24: one participant has its own words in both languages, not "{n}" with 1 (owner, 2026-12-11)
+  ---
+  duration_ms: 3.711064
+  type: 'test'
+  location: '/home/user/wt-pr1/tests/split-160.test.js:423:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'משתתף אחד'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'משתתף אחד'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-pr1/tests/split-160.test.js:426:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P160-19: the version is 1.6.0 in all three places (rule 18), so installed apps get the fix
+ok 24 - P160-19: the version is 1.6.0 in all three places (rule 18), so installed apps get the fix
+  ---
+  duration_ms: 0.486396
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 23
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.269066

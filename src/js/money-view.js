@@ -13,7 +13,10 @@ import {
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
-import { validatePerson, balances, settle, validateSplit, SPLIT_MODES } from './core/split.js';
+import {
+  validatePerson, balances, settle, validateSplit, SPLIT_MODES, activePeople, removePerson, unremovePerson, restorePerson,
+  missingPeople, splitStatus,
+} from './core/split.js';
 import { searchList, sumBase } from './core/search.js';
 import { setupSearch } from './search-view.js';
 import { sortStops, cleanStops, formatDate } from './core/itinerary.js';
@@ -323,6 +326,10 @@ export function renderMoney(ctx) {
     return li;
   }));
 
+  // 1.6.0: what the split cannot count, and why (shown in the split card; a tag on the expense points there)
+  const split = splitStatus(m.expenses, peopleOf(m.trip), rawRepayments(m.trip));
+  const issueIds = new Set(split.issues.filter((i) => i.kind === 'expense').map((i) => i.id));
+
   // Expense list
   const box = $('[data-slot="exp-list"]');
   const focused = box.contains(document.activeElement) ? [document.activeElement.dataset.action, document.activeElement.dataset.id] : null;
@@ -339,6 +346,13 @@ export function renderMoney(ctx) {
       ...(e.description ? [el('span', '', catName(ctx, e.category))] : []),
       el('span', `badge exp-status exp-${e.status}`, t(`exp.status.${e.status}`)),
     );
+    if (issueIds.has(e.id)) {
+      const tag = el('button', 'badge exp-issue', t('split.issue.tag'));
+      tag.type = 'button';
+      tag.dataset.action = 'split-issues-open';
+      tag.dataset.id = e.id;
+      meta.append(tag);
+    }
     if (e.destinationId) { // 9.0b: a stop that moved to the archive still shows its name
       const where = stopNameFor(m.trip, e.destinationId);
       if (where) meta.append(el('span', where.archived ? 'muted' : '', where.archived ? interpolate(t('exp.stopArchived'), { name: where.name }) : where.name));
@@ -373,43 +387,53 @@ export function renderMoney(ctx) {
   upd.hidden = !m.rates.updatedAt;
   upd.textContent = m.rates.updatedAt ? interpolate(t('money.rates.updated'), { date: formatDate(m.rates.updatedAt, fmtLocale, { day: 'numeric', month: 'long', year: 'numeric' }) }) : '';
 
-  // Split: people and who pays whom (paid expenses only)
+  // Split: people and who pays whom (paid expenses only). 1.6.0: a removed participant stays, marked, with their history.
   const people = peopleOf(m.trip);
   const peopleBox = $('[data-slot="people"]');
   const focusedPerson = peopleBox.contains(document.activeElement) ? document.activeElement.dataset.id : null;
   peopleBox.replaceChildren(...people.map((p) => {
-    const li = el('li', 'person');
-    const b = el('button', 'icon-btn stop-btn');
+    const li = el('li', p.removed ? 'person is-removed' : 'person');
+    const name = el('span', 'person-name', p.name);
+    if (p.removed) name.append(' ', el('span', 'badge person-removed', t('split.removedTag')));
+    const b = el('button', p.removed ? 'btn btn-ghost btn-small' : 'icon-btn stop-btn');
     b.type = 'button';
-    b.dataset.action = 'person-delete';
+    b.dataset.action = p.removed ? 'person-unremove' : 'person-delete';
     b.dataset.id = p.id;
-    b.setAttribute('aria-label', interpolate(t('split.removeLabel'), { name: p.name }));
-    b.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}i-trash"/></svg>`;
-    li.append(el('span', 'person-name', p.name), b);
+    if (p.removed) {
+      b.textContent = t('split.unremove');
+      b.setAttribute('aria-label', interpolate(t('split.unremoveLabel'), { name: p.name }));
+    } else {
+      b.setAttribute('aria-label', interpolate(t('split.removeLabel'), { name: p.name }));
+      b.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}i-trash"/></svg>`;
+    }
+    li.append(name, b);
     return li;
   }));
   if (focusedPerson) peopleBox.querySelector(`[data-id="${CSS.escape(String(focusedPerson))}"]`)?.focus();
   const settleBox = $('[data-slot="settle"]');
-  $('[data-slot="split-sub"]').textContent = people.length ? interpolate(t('split.sub'), { n: people.length }) : '';
-  const names = new Map(people.map((p) => [p.id, p.name]));
+  const active = activePeople(people);
+  $('[data-slot="split-sub"]').textContent = !active.length ? '' : active.length === 1 ? t('split.sub.one') : interpolate(t('split.sub'), { n: active.length });
+  const nameOf = personName(t, people);
   const repayments = repaymentsOf(m.trip);
   const repaidBox = $('[data-slot="repaid"]');
   if (people.length < 2) settleBox.replaceChildren(el('p', 'muted', t('split.need')));
   else {
-    const moves = settle(balances(m.expenses, people, repayments));
+    const moves = settle(balances(m.expenses, people, rawRepayments(m.trip)));
     const ul = el('ul', 'settle-list');
     for (const x of moves) {
       const li = el('li', 'settle-item');
       const b = el('button', 'btn btn-ghost btn-small', t('split.markPaid'));
       b.type = 'button';
       Object.assign(b.dataset, { action: 'repay', from: x.from, to: x.to, minor: String(x.minor) });
-      b.setAttribute('aria-label', interpolate(t('split.markPaidLabel'), { from: names.get(x.from), to: names.get(x.to) }));
-      li.append(el('span', '', interpolate(t('split.transfer'), { from: names.get(x.from), to: names.get(x.to), amount: fm(x.minor) })), b);
+      b.setAttribute('aria-label', interpolate(t('split.markPaidLabel'), { from: nameOf(x.from), to: nameOf(x.to) }));
+      li.append(el('span', '', interpolate(t('split.transfer'), { from: nameOf(x.from), to: nameOf(x.to), amount: fm(x.minor) })), b);
       ul.append(li);
     }
     settleBox.replaceChildren(el('h3', 'tool-title', t('split.settleTitle')), moves.length ? ul : el('p', 'muted', t('split.none')));
   }
-  const shownRepaid = repayments.filter((r) => names.has(r.from) && names.has(r.to));
+  renderSplitIssues(ctx, m, split, people, nameOf);
+  const counted = new Set(split.countedRepayments);
+  const shownRepaid = repayments.filter((r) => counted.has(r.id));
   repaidBox.replaceChildren(...(shownRepaid.length ? [el('h3', 'tool-title', t('split.repaid.title')), (() => {
     const ul = el('ul', 'settle-list');
     for (const r of shownRepaid) {
@@ -417,9 +441,9 @@ export function renderMoney(ctx) {
       const b = el('button', 'icon-btn stop-btn');
       b.type = 'button';
       Object.assign(b.dataset, { action: 'unrepay', id: r.id });
-      b.setAttribute('aria-label', interpolate(t('split.repaid.remove'), { from: names.get(r.from), to: names.get(r.to) }));
+      b.setAttribute('aria-label', interpolate(t('split.repaid.remove'), { from: nameOf(r.from), to: nameOf(r.to) }));
       b.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}i-trash"/></svg>`;
-      li.append(el('span', '', interpolate(t('split.repaid.item'), { from: names.get(r.from), to: names.get(r.to), amount: fm(r.minor) })), b);
+      li.append(el('span', '', interpolate(t('split.repaid.item'), { from: nameOf(r.from), to: nameOf(r.to), amount: fm(r.minor) })), b);
       ul.append(li);
     }
     return ul;
@@ -429,7 +453,79 @@ export function renderMoney(ctx) {
 }
 
 const repaymentsOf = (trip) => (Array.isArray(trip.repayments) ? trip.repayments.filter((r) => r && typeof r.id === 'string' && Number.isInteger(r.minor)) : []);
-const peopleOf = (trip) => (Array.isArray(trip.people) ? trip.people.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string') : []);
+/** 1.6.0: every repayment as stored, so one that cannot be counted is listed with its reason and never dropped. */
+const rawRepayments = (trip) => (Array.isArray(trip.repayments) ? trip.repayments.filter((r) => r && typeof r === 'object') : []);
+
+/** 1.6.0: a participant's name as shown in the split: marked when removed, a plain label when deleted by older data. */
+const personName = (t, people) => {
+  const byId = new Map(people.map((p) => [p.id, p]));
+  return (id) => {
+    const p = byId.get(id);
+    if (!p) return t('split.missingName');
+    return p.removed ? interpolate(t('split.removedName'), { name: p.name }) : p.name;
+  };
+};
+
+/** 1.6.0: "not counted in the balances": each item, its exact reason and the action that fixes it. */
+function renderSplitIssues(ctx, m, split, people, nameOf) {
+  const { t, fmtLocale } = ctx;
+  const box = $('[data-slot="split-issues"]');
+  const missing = missingPeople(m.expenses, people, rawRepayments(m.trip));
+  if (!split.issues.length && !missing.length) { box.replaceChildren(); box.hidden = true; return; }
+  box.hidden = false;
+  const fm = (x) => formatMinor(x, BASE_CURRENCY, fmtLocale);
+  const action = (name, id, label, aria) => {
+    const b = el('button', 'btn btn-ghost btn-small', label);
+    b.type = 'button';
+    Object.assign(b.dataset, { action: name, id });
+    if (aria) b.setAttribute('aria-label', aria);
+    return b;
+  };
+  const ul = el('ul', 'settle-list split-issue-list');
+  for (const x of missing) {
+    const li = el('li', 'settle-item split-issue');
+    li.append(el('span', '', interpolate(t('split.missing.item'), { exp: x.expenses, rep: x.repayments })), action('person-restore', x.id, t('split.restore')));
+    ul.append(li);
+  }
+  const expenses = new Map(m.expenses.map((e) => [e.id, e]));
+  const reps = new Map(rawRepayments(m.trip).filter((r) => typeof r.id === 'string').map((r) => [r.id, r]));
+  for (const issue of split.issues) {
+    const li = el('li', 'settle-item split-issue');
+    li.dataset.reason = issue.reason;
+    if (issue.kind === 'expense') {
+      const e = expenses.get(issue.id);
+      const name = e?.description || catName(ctx, e?.category);
+      const amount = Number.isInteger(e?.amountMinor) ? ltrAmount(formatMinor(e.amountMinor, e.currency, fmtLocale)) : '';
+      li.append(el('span', '', interpolate(t('split.issue.expense'), { name, amount, reason: issueReason(ctx, issue) })));
+      const fix = ['amountMismatch', 'percentMismatch', 'badShares'].includes(issue.reason) ? 'split.issue.resplit' : 'split.issue.edit';
+      li.append(action('expense-edit', issue.id, t(fix), interpolate(t(`${fix}Label`), { name })));
+    } else {
+      const r = reps.get(issue.id) ?? {};
+      const amount = Number.isInteger(r.minor) ? fm(r.minor) : String(r.minor ?? '');
+      li.append(el('span', '', interpolate(t('split.issue.repayment'), { from: nameOf(r.from), to: nameOf(r.to), amount, reason: t(`split.issue.r.${issue.reason}`) })));
+      if (issue.reason === 'invalid' && typeof issue.id === 'string') li.append(action('repay-issue-delete', issue.id, t('split.issue.deleteRepay')));
+    }
+    ul.append(li);
+  }
+  const n = split.issues.length + missing.length;
+  const title = el('h3', 'tool-title', interpolate(t('split.issues.title'), { n }));
+  title.id = 'split-issues-title';
+  title.tabIndex = -1;
+  box.replaceChildren(title, el('p', 'muted', t('split.issues.text')), ul);
+}
+
+/** The exact reason, in words. */
+function issueReason(ctx, issue) {
+  const { t, fmtLocale } = ctx;
+  if (issue.reason === 'personMissing') return t(issue.payerMissing ? 'split.issue.payerMissing' : 'split.issue.personMissing');
+  if (issue.reason === 'percentMismatch') return interpolate(t('split.issue.percentMismatch'), { sum: issue.percentSum / 100 });
+  if (issue.reason === 'amountMismatch') {
+    const f = (x) => ltrAmount(formatMinor(x, issue.currency, fmtLocale));
+    return interpolate(t(issue.gapMinor > 0 ? 'split.issue.amountShort' : 'split.issue.amountOver'), { shares: f(issue.sharesMinor), amount: f(issue.amountMinor), gap: f(Math.abs(issue.gapMinor)) });
+  }
+  return t(`split.issue.${issue.reason}`);
+}
+export const peopleOf = (trip) => (Array.isArray(trip.people) ? trip.people.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string') : []);
 
 /** Converter and ATM: computed from the inputs and today's rates; nothing is saved. */
 function renderTools(ctx, m = moneyState(ctx)) {
@@ -499,6 +595,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     ctx.toast(result?.ok ? message : 'form.saveFailed');
   };
   const option = (value, label) => Object.assign(document.createElement('option'), { value, textContent: label });
+  const fmtBase = (minor) => formatMinor(minor, BASE_CURRENCY, fmtLocale);
 
   // ---------- 1.0.1: one total (whole shekels) and the suggested split, saved only on "approve" ----------
   // 1.3.1: refit the total when its card appears or changes width (screen shown, rotated, pencil form closed).
@@ -574,12 +671,13 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const stops = sortStops(cleanStops(m.trip.destinations));
     $('[data-slot="exp-stop"]').replaceChildren(option('', t('exp.noStop')), ...stops.map((x) => option(x.id, x.name)));
     const today = todayIn(ctx.country.timeZone);
-    const people = peopleOf(m.trip);
+    const people = formPeople(t, m.trip, exp);
+    formPeopleCount = people.length;
     $('[data-slot="exp-split"]').hidden = people.length < 2;
     $('[data-slot="exp-paid-by"]').replaceChildren(option('', t('split.noOne')), ...people.map((p) => option(p.id, p.name)));
     const mode = exp?.split?.mode ?? 'equal';
     const shares = exp?.split?.shares ?? null;
-    const shared = shares ? Object.keys(shares) : (exp?.sharedBy ?? people.map((p) => p.id));
+    const shared = shares ? Object.keys(shares) : (exp?.sharedBy ?? people.filter((p) => !p.removed).map((p) => p.id));
     $('[data-slot="exp-split-mode"]').replaceChildren(...SPLIT_MODES.map((x) => option(x, t(`split.mode.${x}`))));
     form.splitMode.value = mode;
     $('[data-slot="exp-shared-by"]').replaceChildren(...people.map((p) => {
@@ -619,6 +717,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     form.amount.focus();
   }
 
+  let formPeopleCount = 0;
   /** The values typed for the split, in hundredths (percent) or minor units (amount). */
   const splitValues = () => {
     const out = {};
@@ -651,7 +750,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     if (errors.length) { showFormErrors(t, form, errors, 'expErr'); return; }
     const next = editing ? editExpense(editing, input, m.rates) : makeExpense(input, m.rates, () => makeId());
     delete next.paidBy; delete next.sharedBy; delete next.split;
-    if (peopleOf(m.trip).length >= 2 && form.paidBy.value) {
+    if (formPeopleCount >= 2 && form.paidBy.value) {
       const mode = form.splitMode.value;
       const values = splitValues();
       const bad = Object.values(values).some((v) => Number.isNaN(v)) ? ['value.invalid'] : validateSplit(mode, values, next.amountMinor);
@@ -906,9 +1005,39 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   $('[data-action="person-delete-confirm"]').addEventListener('click', () => {
     const id = removing;
     if (!id) return;
-    commit((st) => { const trip = st.trips[st.activeTripId]; trip.people = peopleOf(trip).filter((p) => p.id !== id); }, 'split.removed');
+    let soft = false;
+    const result = ctx.change((st) => {
+      const trip = st.trips[st.activeTripId];
+      const res = removePerson(peopleOf(trip), id, Array.isArray(trip.expenses) ? trip.expenses : [], rawRepayments(trip));
+      trip.people = res.people;
+      soft = res.soft;
+    }, { now: true });
+    ctx.toast(!result?.ok ? 'form.saveFailed' : (soft ? 'split.removedSoft' : 'split.removed'));
     opener = $('[data-form="person"] [name="name"]');
     dlgPerson.close();
+  });
+
+  // ---------- 1.6.0: bring back a participant that older data deleted, with the same id ----------
+  const dlgRestore = $('#dlg-person-restore');
+  const restoreForm = $('[data-form="person-restore"]');
+  let restoring = null;
+  wireDialog(dlgRestore, () => { restoring = null; restore(); });
+  restoreForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = restoring;
+    if (!id) return;
+    const name = restoreForm.name.value.trim();
+    const check = restorePerson(peopleOf(ctx.trip()), id, name);
+    if (check.errors.length) { showFormErrors(t, restoreForm, check.errors, 'splitErr'); return; }
+    let res = null;
+    const result = ctx.change((st) => { // again on the latest data: a sync may have brought them back meanwhile
+      const trip = st.trips[st.activeTripId];
+      res = restorePerson(peopleOf(trip), id, name);
+      trip.people = res.people;
+    }, { now: true });
+    ctx.toast(!result?.ok || res?.errors.length ? 'form.saveFailed' : `split.restore.${res.result}`);
+    opener = $(`[data-slot="people"] [data-id="${CSS.escape(String(id))}"]`) ?? $('[data-form="person"] [name="name"]');
+    dlgRestore.close();
   });
 
   // ---------- Generic yes / no for split actions ----------
@@ -973,15 +1102,47 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       const k = action === 'repay' ? 'repay' : 'unrepay';
       openConfirm(btn, t(`split.${k}.title`), interpolate(t(`split.${k}.text`), vars), t(`split.${k}.confirm`), () => commit((st) => {
         const trip = st.trips[st.activeTripId];
-        const list = repaymentsOf(trip);
+        const list = rawRepayments(trip); // 1.6.0: keep every stored repayment, even one that cannot be counted
         trip.repayments = action === 'repay' ? [...list, { id: makeId(), from: r.from, to: r.to, minor: r.minor, date: todayIn(ctx.country.timeZone) }] : list.filter((x) => x.id !== r.id);
       }, action === 'repay' ? 'split.repaidDone' : 'split.unrepaidDone'));
+    }
+    if (action === 'person-unremove') {
+      commit((st) => { const trip = st.trips[st.activeTripId]; trip.people = unremovePerson(peopleOf(trip), id); }, 'split.unremoved');
+      $(`[data-slot="people"] [data-action="person-delete"][data-id="${CSS.escape(String(id))}"]`)?.focus();
+    }
+    if (action === 'person-restore') {
+      opener = btn;
+      restoring = id;
+      restoreForm.reset();
+      showFormErrors(t, restoreForm, [], 'splitErr');
+      dlgRestore.showModal();
+      restoreForm.name.focus();
+    }
+    if (action === 'repay-issue-delete') {
+      openConfirm(btn, t('split.unrepay.title'), t('split.issue.deleteRepayText'), t('split.unrepay.confirm'), () => commit((st) => {
+        const trip = st.trips[st.activeTripId];
+        trip.repayments = rawRepayments(trip).filter((x) => x.id !== id);
+      }, 'split.unrepaidDone'));
+    }
+    if (action === 'split-issues-open') {
+      const fold = $('[data-slot="split-fold"]');
+      fold.open = true;
+      const head = $('#split-issues-title');
+      head?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      head?.focus({ preventScroll: true });
     }
     if (action === 'person-delete') {
       opener = btn;
       removing = id;
-      const p = peopleOf(ctx.trip()).find((x) => x.id === id);
-      $('[data-slot="person-delete-text"]').textContent = interpolate(t('split.remove.text'), { name: p?.name ?? '' });
+      const trip = ctx.trip();
+      const p = peopleOf(trip).find((x) => x.id === id);
+      const exps = (Array.isArray(trip.expenses) ? trip.expenses : []).filter((e) => e && (e.paidBy === id || (Array.isArray(e.sharedBy) && e.sharedBy.includes(id)) || (e.split?.shares && Object.hasOwn(e.split.shares, id)))).length;
+      const reps = rawRepayments(trip).filter((r) => r.from === id || r.to === id).length;
+      const bal = balances(trip.expenses ?? [], peopleOf(trip), rawRepayments(trip))[id] ?? 0;
+      const balance = bal > 0 ? interpolate(t('split.bal.owed'), { amount: fmtBase(bal) }) : bal < 0 ? interpolate(t('split.bal.owes'), { amount: fmtBase(-bal) }) : t('split.bal.even');
+      $('[data-slot="person-delete-text"]').textContent = exps || reps
+        ? interpolate(t('split.remove.soft'), { name: p?.name ?? '', exp: exps, rep: reps, balance })
+        : interpolate(t('split.remove.text'), { name: p?.name ?? '' });
       dlgPerson.showModal();
       dlgPerson.querySelector('[data-close]').focus();
     }
@@ -1014,4 +1175,15 @@ function exportCsv(ctx) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   ctx.toast('csv.done');
+}
+
+/** 1.6.0: who the expense form offers: everyone active, plus anyone already on this expense who was removed (marked)
+ *  or deleted by older data (a plain label), so saving never drops their part without the user seeing it. */
+function formPeople(t, trip, exp) {
+  const people = peopleOf(trip);
+  const onIt = new Set(exp ? [exp.paidBy, ...(Array.isArray(exp.sharedBy) ? exp.sharedBy : []), ...Object.keys(exp.split?.shares ?? {})].filter((x) => typeof x === 'string' && x) : []);
+  const out = people.filter((p) => !p.removed || onIt.has(p.id)).map((p) => (p.removed ? { ...p, name: interpolate(t('split.removedName'), { name: p.name }) } : p));
+  const known = new Set(people.map((p) => p.id));
+  for (const id of onIt) if (!known.has(id)) out.push({ id, name: t('split.missingName'), missing: true });
+  return out;
 }
