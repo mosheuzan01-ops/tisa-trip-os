@@ -1709,5 +1709,6 @@
   "split.excluded.title": "Not in the balances",
   "split.excluded.planned": "{name} {amount}: planned. A planned expense is not split.",
   "split.excluded.committed": "{name} {amount}: committed. It goes into the balances once you mark it \"paid\".",
-  "exp.delete.repaid": "The recorded repayments stay, and the balances will change."
+  "exp.delete.repaid": "The recorded repayments stay, and the balances will change.",
+  "transfer.savedShared": "Saved. The budget already has a shared expense for this, so the price was not added again."
 }

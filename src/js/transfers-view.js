@@ -3,7 +3,7 @@
 import { interpolate } from './core/i18n.js';
 import {
   KINDS, TRANSFER_STATUSES, TICKETS, validateTransfer, saveTransfer, removeTransfer, sortTransfers, safeLink,
-  transferSplitConflict,
+  transferSplitConflict, sharedTransferExpense,
 } from './core/transfers.js';
 import { splitIssue } from './core/split.js';
 import { parseFlightsFile, importFlights } from './core/flights.js';
@@ -140,6 +140,7 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
     if (errors.length) { showFormErrors(t, form, errors, 'transferErr'); return; }
     let savedId = null;
     let splitGap = false;
+    let shared = false;
     const result = ctx.change((st) => {
       const trip = st.trips[st.activeTripId];
       const next = saveTransfer(trip, input, editing, m.rates, () => makeId());
@@ -149,8 +150,10 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
       const saved = next.transfers.find((x) => x.id === savedId);
       const linked = saved?.expenseId ? trip.expenses.find((x) => x.id === saved.expenseId) : null;
       splitGap = linked?.split?.mode === 'amount' && splitIssue(linked, peopleOf(trip))?.reason === 'amountMismatch';
+      // 1.6.3: the price stays on this card only, because the budget already has the shared expense for it
+      shared = !linked && Number.isInteger(saved?.priceMinor) && !!sharedTransferExpense(trip, saved);
     }, { now: true });
-    ctx.toast(!result?.ok ? 'form.saveFailed' : splitGap ? 'transfer.savedSplitGap'
+    ctx.toast(!result?.ok ? 'form.saveFailed' : splitGap ? 'transfer.savedSplitGap' : shared ? 'transfer.savedShared'
       : (input.price.trim() && input.ticket !== 'included' ? 'transfer.saved' : 'transfer.savedNoPrice'));
     opener = $(`#panel-transfers [data-action="transfer-edit"][data-id="${CSS.escape(String(savedId))}"]`) ?? opener;
     dlg.close();
