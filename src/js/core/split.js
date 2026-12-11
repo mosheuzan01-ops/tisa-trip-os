@@ -267,3 +267,14 @@ export function splitReport(expenses = [], people = [], repayments = []) {
   for (const p of Object.values(perPerson)) p.balanceMinor = p.paidMinor - p.shareMinor + p.repaidOutMinor - p.repaidInMinor;
   return { perPerson };
 }
+
+// ---------------------------------------------------------------- 1.6.2: what deleting an expense does to the balances
+/**
+ * True when deleting this expense changes balances that recorded repayments were based on: the expense is counted
+ * (paid, split, no issue) and a counted repayment involves someone on it. The repayments stay; the balances move.
+ */
+export function deleteMovesRepaid(e, people = [], repayments = []) {
+  if (e?.status !== 'paid' || !isSplitExpense(e) || splitIssue(e, people)) return false;
+  const on = new Set([e.paidBy, ...Object.keys(expenseShares(e) ?? {})]);
+  return repayments.some((r) => !repaymentIssue(r, people) && (on.has(r.from) || on.has(r.to)));
+}

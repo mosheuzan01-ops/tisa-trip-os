@@ -1705,5 +1705,9 @@
   "split.acct.repaidIn": "החזר מ{name}",
   "split.acct.repaidOut": "החזר ל{name}",
   "split.acct.total": "יתרה",
-  "split.acct.sum": "{calc} = {result}"
+  "split.acct.sum": "{calc} = {result}",
+  "split.excluded.title": "לא נכלל ביתרות",
+  "split.excluded.planned": "{name} {amount}: מתוכנן. הוצאה מתוכננת לא נכנסת לחלוקה.",
+  "split.excluded.committed": "{name} {amount}: התחייבות עתידית. תיכנס ליתרות כשתסמנו אותה \"שולם\".",
+  "exp.delete.repaid": "ההחזרים שנרשמו נשארים, והיתרות ישתנו."
 }

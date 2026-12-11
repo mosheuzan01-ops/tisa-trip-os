@@ -1705,5 +1705,9 @@
   "split.acct.repaidIn": "Repayment from {name}",
   "split.acct.repaidOut": "Repayment to {name}",
   "split.acct.total": "Balance",
-  "split.acct.sum": "{calc} = {result}"
+  "split.acct.sum": "{calc} = {result}",
+  "split.excluded.title": "Not in the balances",
+  "split.excluded.planned": "{name} {amount}: planned. A planned expense is not split.",
+  "split.excluded.committed": "{name} {amount}: committed. It goes into the balances once you mark it \"paid\".",
+  "exp.delete.repaid": "The recorded repayments stay, and the balances will change."
 }
