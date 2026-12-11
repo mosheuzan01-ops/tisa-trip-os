@@ -1,0 +1,107 @@
+[
+  {
+    "id": "SP1-a",
+    "ok": true,
+    "detail": "confirm text names the history and balance: \"משתתף ג' מופיע ב-3 הוצאות וב-0 החזרים. הוא לא יופיע לבחירה בהוצאות חדשות, והחשבון שלו נשאר. היתרה שלו היום: חייב ‏173.33 ‏₪.\""
+  },
+  {
+    "id": "SP1-b",
+    "ok": true,
+    "detail": "3 rows, ג' marked removed: [[\"pa\",false],[\"pb\",false],[\"pc\",true]]"
+  },
+  {
+    "id": "SP1-c",
+    "ok": true,
+    "detail": "settle unchanged: \"pc>pa:17333 pb>pa:9333\""
+  },
+  {
+    "id": "SP1-d",
+    "ok": true,
+    "detail": "active count: \"2 משתתפים\""
+  },
+  {
+    "id": "SP1-f",
+    "ok": true,
+    "detail": "editing keeps the removed participant on the expense: [\"pa\",\"pb\",\"pc\"]"
+  },
+  {
+    "id": "SP1-g",
+    "ok": true,
+    "detail": "a new expense offers only active people: [[\"pa\",true],[\"pb\",true]]"
+  },
+  {
+    "id": "SP1-e",
+    "ok": true,
+    "detail": "back to the trip: no removed mark, settle unchanged"
+  },
+  {
+    "id": "SP1-h",
+    "ok": true,
+    "detail": "one active: \"משתתף אחד\", two active: \"2 משתתפים\""
+  },
+  {
+    "id": "SP2-a",
+    "ok": true,
+    "detail": "listed with reasons: [\"משתתף שנמחק: מופיע ב-3 הוצאות וב-0 החזרים.החזרת המשתתף\",\"מלון לדוגמה 900 ₪: אחד המשתתפים נמחק מהחלוקהעריכה\",\"ארוחה לדוגמה 100 ₪: אחד המשתתפים נמחק מהחלוקהעריכה\",\"מונית לדוגמה 200 ₪: מי ששילם נמחק מהחלוקהעריכה\"]"
+  },
+  {
+    "id": "SP2-b",
+    "ok": true,
+    "detail": "3 expenses tagged \"not counted\": 3"
+  },
+  {
+    "id": "SP2-c",
+    "ok": true,
+    "detail": "a taken name is refused: \"השם הזה כבר ברשימה.\""
+  },
+  {
+    "id": "SP2-d",
+    "ok": true,
+    "detail": "restored with the same id, no duplicate: [\"pa\",\"pb\",\"pc\"]"
+  },
+  {
+    "id": "SP2-e",
+    "ok": true,
+    "detail": "stored: [\"pa\",\"pb\",\"pc\"]"
+  },
+  {
+    "id": "SP3-a",
+    "ok": true,
+    "detail": "reason with the gap: \"סיור לדוגמה 1,000 ₪: החלוקה (900 ₪) לא תואמת לסכום (1,000 ₪). חסרים 100 ₪חלוקה מחדש\""
+  },
+  {
+    "id": "SP3-b",
+    "ok": true,
+    "detail": "the tag moves focus to the list"
+  },
+  {
+    "id": "SP3-c",
+    "ok": true,
+    "detail": "\"split again\" opens the expense with its amount split: mode=amount"
+  },
+  {
+    "id": "SP4-a",
+    "ok": true,
+    "detail": "refused: \"להוצאה של הנסיעה יש חלוקה לפי סכומים במטבע הקודם. כדי להחליף מטבע, שנו קודם את החלוקה בתקציב.\", currency aria-invalid=true"
+  },
+  {
+    "id": "SP4-b",
+    "ok": true,
+    "detail": "stored currency unchanged: ILS"
+  },
+  {
+    "id": "SP4-c",
+    "ok": true,
+    "detail": "price saved, amounts kept ({\"pa\":70000,\"pb\":30000}, 120000), toast: \"נשמר. החלוקה לפי סכומים כבר לא תואמת למחיר: עדכנו אותה בתקציב.\""
+  },
+  {
+    "id": "SP4-d",
+    "ok": true,
+    "detail": "listed with the gap (\"נקודה א – נקודה ב 1,200 ₪: החלוקה (1,000 ₪) לא תואמת לסכום (1,200 ₪). חסרים 200 ₪חלוקה מחדש\"); moves before \"pb>pa:39333 pc>pa:17333\", after \"pc>pa:17333 pb>pa:9333\" (the flight no longer counted)"
+  },
+  {
+    "id": "SP5",
+    "ok": true,
+    "detail": "console errors: none"
+  }
+]

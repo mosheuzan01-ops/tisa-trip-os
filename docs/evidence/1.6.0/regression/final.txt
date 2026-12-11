@@ -1,0 +1,72 @@
+a11y-names-browser               run1 PASS  final PASS
+assistant-browser                run1 PASS  final PASS
+audio-139-browser                run1 PASS  final PASS
+bg-147-browser                   run1 PASS  final PASS
+budget-total-browser             run1 PASS  final PASS
+clear-dates-143-browser          run1 PASS  final PASS
+contrast-browser                 run1 PASS  final PASS
+design-120-browser               run1 PASS  final PASS
+design-130-browser               run1 PASS  final PASS
+design-133-browser               run1 PASS  final PASS
+design-141-browser               run1 PASS  final PASS
+docs-139-browser                 run1 PASS  final PASS
+fonts-135-browser                run1 SKIP  final PASS on its own run with BEFORE_BASE (skipped in run 1)
+img-size-1310-browser            run1 PASS  final PASS
+info-134-browser                 run1 PASS  final PASS
+info-browser                     run1 PASS  final PASS
+motion-145-browser               run1 FAIL  final PASS on re-run (reruns.txt)
+onboarding-142-browser           run1 PASS  final PASS
+places-browser                   run1 PASS  final PASS
+places-share-browser             run1 PASS  final PASS
+purple-146-browser               run1 PASS  final PASS
+qa-144-browser                   run1 PASS  final PASS
+qa-fix-131-browser               run1 PASS  final PASS
+qa-publish-110-browser           run1 PASS  final PASS
+ready-checklist-browser          run1 PASS  final PASS
+ready-trip-browser               run1 PASS  final PASS
+release-055-browser              run1 PASS  final PASS
+review-136-browser               run1 PASS  final PASS
+review-fixes-browser             run1 PASS  final PASS
+sea-151-browser                  run1 FAIL  final PASS on re-run with BEFORE_DIR = 1.4.8 (MOVE compares with a main before the moving sea)
+search-browser                   run1 PASS  final PASS
+share-137-browser                run1 PASS  final PASS
+smart-bag-browser                run1 PASS  final PASS
+split-160-browser                run1 PASS  final PASS
+stage13-keyboard-browser         run1 FAIL  final PASS x3 after the script was updated to reach the new dialog
+stage13-layout-browser           run1 PASS  final PASS
+stage13-release-browser          run1 PASS  final PASS
+stage13-upgrade-browser          run1 FAIL  final PASS on re-run after git fetch --unshallow
+stage14-account-layout-browser   run1 PASS  final PASS
+stage14-browser                  run1 PASS  final PASS
+stage14-delete-browser           run1 PASS  final PASS
+stage14-move-two-trips-browser   run1 PASS  final PASS
+stage2-browser                   run1 PASS  final PASS
+stage3-browser                   run1 PASS  final PASS
+stage3-polish-browser            run1 PASS  final PASS
+stage4-browser                   run1 PASS  final PASS
+stage4-polish-browser            run1 PASS  final PASS
+stage4-tools-browser             run1 FAIL  final PASS x3 after the script was updated to the soft remove, and once more after the last change
+stage5-browser                   run1 PASS  final PASS
+stage6-calendar-browser          run1 PASS  final PASS
+stage6-checkin-browser           run1 PASS  final PASS
+stage6-data-browser              run1 PASS  final PASS
+stage6-journal-browser           run1 PASS  final PASS
+stage6-luggage-browser           run1 PASS  final PASS
+stage7-browser                   run1 PASS  final PASS
+stage7-close-browser             run1 PASS  final PASS
+stage7-offline-browser           run1 PASS  final PASS
+stage9-brand-browser             run1 PASS  final PASS
+stage9-browser                   run1 PASS  final PASS
+stage9-flights-browser           run1 PASS  final PASS
+talk-139-browser                 run1 PASS  final PASS
+talk-screen-139-browser          run1 PASS  final PASS
+tips-browser                     run1 PASS  final PASS
+tools-150-browser                run1 FAIL  final PASS on re-run with BEFORE_DIR = origin/main
+tools-admin-114-browser          run1 PASS  final PASS
+tour-1410-browser                run1 PASS  final PASS
+transfers-browser                run1 PASS  final PASS
+upgrade-100-browser              run1 PASS  final PASS
+window-148-browser               run1 PASS  final PASS
+qa-live-060                      run1 PASS  final PASS
+
+70 scripts: 63 passed in run 1, 6 failed in run 1, 1 skipped in run 1. Final: all 70 PASS.

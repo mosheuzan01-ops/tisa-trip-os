@@ -1,0 +1,8 @@
+Re-runs of what failed in run1 (only those, rule 23):
+motion-145: PASS MOVE PASS EDGE PASS REDUCE PASS CON-IMG PASS ONB PASS SCROLL PASS RUN 
+tools-150: PASS BG PASS STILL PASS SAME PASS ONB PASS SCROLL PASS CON-IMG PASS RUN 
+sea-151: PASS ON PASS ALIGN FAIL MOVE PASS STILL PASS ONLY PASS CON-IMG PASS CON-MOVE PASS HERO PASS PERF PASS SCROLL PASS RUN 
+stage13-upgrade: PASS  U1 0.7.1 opens the 0.7.1 sample data (schema 5) with no error; the photo file is stored PASS  U2 the old app shows the update banner; no reload before the tap PASS  U3 after the tap: this version, schema 8, the old cache is gone PASS  U4 every 0.7.1 field of the trip and of the settings is unchanged (the migration only adds) PASS  U5 the photo file is still in IndexedDB; no corrupt copy was made PASS  U6 the screens show the 0.7.1 data: every stop, both expenses, the extra list item, the journal note, the check-in, the bag, the photo PASS  U7 a JSON backup from the upgraded app restores to the same trip data PASS  no JS errors PASS  no requests outside the app 
+sea-151 vs 1.4.8: PASS ON PASS ALIGN PASS MOVE PASS STILL PASS ONLY PASS CON-IMG PASS CON-MOVE PASS HERO PASS PERF PASS SCROLL PASS RUN 
+fonts-135: PASS F135-1 fonts load PASS F135-2 woff2 only PASS F135-3 same pixels before and after PASS F135-4 no errors, nothing leaves the machine PASS RUN  (BEFORE_BASE = a server on the origin/main copy)
+stage4-tools after the one-participant wording (money-view changed): PASS S4-17 PASS S4-14 PASS S4-15 PASS S4-16 PASS backup PASS layout PASS no 

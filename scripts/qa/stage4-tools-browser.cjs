@@ -113,12 +113,17 @@ const shot = async (page, name, full = false) => { if (SHOTS) await page.screens
   await page.click(`.person:has-text("יוסי") [data-action="person-delete"]`);
   await page.click('[data-action="person-delete-confirm"]');
   await closed(page, '#dlg-person-delete');
-  const afterYes = (await trip(page)).people.length;
+  // 1.6.0 (owner, 2026-12-11): a participant with history is marked removed, not deleted, so the balances stay.
+  const peopleYes = (await trip(page)).people;
+  const afterYes = peopleYes.filter((p) => !p.removed).length;
+  const removedKept = peopleYes.length === 3 && peopleYes.find((p) => p.name === 'יוסי')?.removed === true;
+  const movesAfter = await page.locator('.settle-list li').allTextContents();
   const expensesKept = (await trip(page)).expenses.length;
   pass('S4-16', /לפחות שני/.test(needBefore) && /כבר ברשימה/.test(dupErr)
     && moves.length === 2 && /יוסי למשה: .*130/.test(moves[0]) && /דנה למשה: .*70/.test(moves[1])
-    && saved.every(([p, nShared]) => p && nShared) && /להסיר את יוסי/.test(ask) && afterNo === 3 && afterYes === 2 && expensesKept === 2,
-  { needBefore, dupErr, moves, saved, ask, afterNo, afterYes, expensesKept });
+    && saved.every(([p, nShared]) => p && nShared) && /יוסי מופיע ב-2 הוצאות/.test(ask) && afterNo === 3 && afterYes === 2 && removedKept
+    && movesAfter.length === 2 && /יוסי \(הוסר\) למשה: .*130/.test(movesAfter[0]) && expensesKept === 2,
+  { needBefore, dupErr, moves, saved, ask, afterNo, afterYes, removedKept, movesAfter, expensesKept });
 
   // ---------- backup keeps people and split fields ----------
   await page.click('.settings-btn');
@@ -136,8 +141,8 @@ const shot = async (page, name, full = false) => { if (SHOTS) await page.screens
   await closed(page, '#dlg-import');
   const after = await trip(page);
   fs.unlinkSync(file);
-  pass('backup (people + split)', JSON.stringify(before.people) === JSON.stringify(after.people) && JSON.stringify(before.expenses) === JSON.stringify(after.expenses) && after.people.length === 2,
-    { people: after.people.length });
+  pass('backup (people + split)', JSON.stringify(before.people) === JSON.stringify(after.people) && JSON.stringify(before.expenses) === JSON.stringify(after.expenses) && after.people.length === 3 && after.people.filter((p) => p.removed).length === 1,
+    { people: after.people.length, removed: after.people.filter((p) => p.removed).length });
 
   // ---------- layout of the new cards and the expense dialog with split ----------
   await page.click('[data-tab="budget"]');

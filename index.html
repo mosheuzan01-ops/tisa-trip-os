@@ -635,6 +635,7 @@
             <p class="form-error" id="person-error" role="alert"></p>
           </form>
           <div class="settle" data-slot="settle" aria-live="polite"></div>
+          <div class="split-issues" data-slot="split-issues" hidden></div>
           <div class="repaid" data-slot="repaid"></div>
         </details>
 
@@ -1582,6 +1583,20 @@
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
         </div>
       </div>
+    </dialog>
+
+    <!-- 1.6.0: bring back a participant that older data deleted, with the same id -->
+    <dialog class="sheet dmetal" id="dlg-person-restore" aria-labelledby="dlg-person-restore-title" aria-describedby="dlg-person-restore-text">
+      <form class="sheet-form" data-form="person-restore" novalidate>
+        <h2 id="dlg-person-restore-title" data-i18n="split.restore.title">החזרת משתתף</h2>
+        <p class="sheet-hint" id="dlg-person-restore-text" data-i18n="split.restore.text">המשתתף יחזור עם אותו חשבון, וכל ההוצאות וההחזרים שלו ייספרו שוב. כתבו את השם שלו.</p>
+        <label class="field"><span data-i18n="split.name">שם</span><input type="text" name="name" maxlength="30" autocomplete="off" aria-describedby="person-restore-error"></label>
+        <p class="form-error" id="person-restore-error" role="alert"></p>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="submit" data-i18n="split.restore.confirm">להחזיר</button>
+          <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        </div>
+      </form>
     </dialog>
 
     <!-- Split: record or remove a repayment only after a yes -->

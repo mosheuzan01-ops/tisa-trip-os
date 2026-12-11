@@ -289,6 +289,20 @@ async function checkDialog(page, id) {
         record('dlg-budget', 'home > today > set budget', await checkDialog(page, 'dlg-budget'));
       }
     }
+    // 1.6.0: "החזרת המשתתף" shows only when older data deleted a participant who is still on an expense.
+    if (!reached.has('dlg-person-restore')) {
+      const legacy = JSON.parse(blank);
+      Object.assign(legacy.trips[legacy.activeTripId], {
+        people: [{ id: 'kp-a', name: "משתתף א'" }, { id: 'kp-b', name: "משתתף ב'" }],
+        expenses: [{ id: 'kx-1', amountMinor: 30000, currency: 'ILS', rate: 1, baseMinor: 30000, category: 'food', date: '2030-12-22', destinationId: null, description: 'דוגמה', note: '', method: 'card', status: 'paid', paidBy: 'kp-a', sharedBy: ['kp-a', 'kp-b', 'kp-c'] }],
+      });
+      await fresh(page, JSON.stringify(legacy), 'money');
+      await page.evaluate(() => { const b = document.querySelector('[data-slot="split-issues"] [data-action="person-restore"]'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); window.__opener = b; } });
+      await page.keyboard.press('Enter');
+      if (await page.waitForSelector('#dlg-person-restore[open]', { timeout: 2000 }).then(() => true, () => false)) {
+        record('dlg-person-restore', 'money > split > not counted > bring back', await checkDialog(page, 'dlg-person-restore'));
+      }
+    }
     pass('K1 every screen: the first 25 Tab stops are visible and show a focus mark', Object.keys(ringMiss).length === 0, { ringMiss });
 
     // Stage 14: these account dialogs open only after a real sign-in (share, members, confirm, move to account, admin,
