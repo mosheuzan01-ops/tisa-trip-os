@@ -57,6 +57,9 @@ export function setupOnboarding(ctx) {
   let tourIndex = 0;
   let infoOpen = false;
   let prog = null; // the progress bar stays between steps, so the plane can fly
+  // 1.6.5: index.html ships the welcome screen (first paint); keep its mascot once, the rest is rebuilt the same way.
+  let staticMascot = wrap.hasAttribute('data-ob-static') ? wrap.querySelector('.ob-mascot') : null;
+  wrap.removeAttribute('data-ob-static');
   const ob = () => onboardingOf(ctx.state);
   const editing = () => ob().status === 'edit';
   const save = (fn) => ctx.change(fn, { now: true });
@@ -268,6 +271,8 @@ export function setupOnboarding(ctx) {
     if (step && !prog) prog = makeProg();
     const parts = screen === 'welcome' ? welcome() : screen === 'tour' ? tour()
       : [null, stepDestination, stepDates, stepRoute, stepBudget][screen]();
+    if (staticMascot && screen === 'welcome') parts[1] = staticMascot; // 1.6.5: its entrance already started at the first paint
+    staticMascot = null;
     wrap.append(...parts);
     if (step) {
       // Place the plane at the previous gem first, then fly to this one (two frames, so the transition runs).

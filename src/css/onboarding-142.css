@@ -7,6 +7,8 @@ html[data-onboarding] :is(.skip, .topbar, #main, .tabbar) { display: none !impor
 
 .ob { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow-y: auto; color: var(--ink); }
 .ob[hidden] { display: none; }
+/* 1.6.5: the section ships without [hidden] (its welcome paints with the page); only theme-boot's mark shows it. */
+html:not([data-onboarding]) .ob { display: none; }
 .ob-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* The photo behind the flow is the page's own body::before (design-130.css, html[data-ob-bg]). */
 

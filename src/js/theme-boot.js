@@ -15,7 +15,8 @@
     onboarding = raw === null ? !localStorage.getItem('tisa:trip') : !!(ob && ob.status === 'new');
     if (/access_token=|type=(recovery|signup|invite|magiclink)/.test(String(location.hash))) onboarding = false;
   } catch (e) { onboarding = false; /* storage blocked or unreadable: fall back to the device setting */ }
-  if (onboarding) document.documentElement.setAttribute('data-onboarding', 'open');
+  // 1.6.5: and the welcome photo, so the static welcome in index.html paints with its own background from the start.
+  if (onboarding) { document.documentElement.setAttribute('data-onboarding', 'open'); document.documentElement.setAttribute('data-ob-bg', 'home'); }
   if (theme !== 'light' && theme !== 'dark') {
     theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }

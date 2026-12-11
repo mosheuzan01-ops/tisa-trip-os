@@ -1,0 +1,32 @@
+1.6.5 first paint of the welcome screen: measurements (2026-12-11). Sample data only; first visit, empty phone.
+
+PageSpeed Insights, live site (1.6.4), mobile, read in the owner's linked browser
+  run  report time (IL)  Performance  FCP    LCP    TBT    CLS  SI     LCP element
+  1    16:26             81           1.4 s  5.1 s  20 ms  0    2.4 s  p.ob-lead (render delay 1,400 ms)
+  2    17:30 (?psi=2)    81           1.4 s  5.1 s  50 ms  0    2.2 s  p.ob-lead
+  Desktop 16:30: 99, LCP 1.0 s. Earlier note (2026-12-05, 1.3.9): mobile 97, LCP 1.4 s.
+  A third mobile run was not made: the linked browser went offline.
+
+Local, Chromium (Playwright), slow phone as PageSpeed models it: 150 ms RTT, 1.6 Mbps down, CPU x4,
+412x823 mobile, no service worker, served with gzip like GitHub Pages. 3 runs each, LCP in ms.
+  version  FCP          LCP                 LCP element
+  1.3.9    1344-1460    5916-5940           h1.display (drawn by app.js); static home text painted at ~3150
+  1.4.1    (same as 1.3.9 without gzip: home text at ~5000, h1 at ~10000)
+  1.6.4    1680-1692    5772-5940           p.ob-lead (built by onboarding-view.js; nothing on screen before it)
+  1.6.4 + preload of the 5 data files       5600-5792   p.ob-lead  (saves ~0.2 s only)
+  1.6.4 + preload of all 74 modules/files   4592-4976   p.ob-lead  but FCP fell to ~3950 (photo and logo late): rejected
+  1.6.5    1624-1788    1624-1788           p.ob-lead (static in index.html), CLS 0
+
+Without gzip (the repo's own serve.js): 1.3.9 h1 ~10,000; 1.4.2, 1.4.10, 1.5.1, 1.6.4 ob-lead 9,800-10,460; 1.6.5 ob-lead ~3,110.
+
+What the app does before the welcome can appear (1.6.4, gzip run)
+  0.4-1.5 s   HTML, 14 CSS files, 2 fonts, logo
+  1.5-4.9 s   71 JS modules (app.js imports 33 views/cores, they import 34 more, one more level), while the
+              311 KB home photo also downloads
+  4.7-5.1 s   config/app.config.json, then he.json, th.json, info, packing, packs/th.js
+  5.9 s       boot() draws everything; setupOnboarding() builds the welcome; the lead text is the largest paint
+The whole boot chain is the same length in 1.3.9 (its home heading also comes at ~5.9 s). The difference: 1.3.9's home
+was static HTML and showed at once; since 1.4.2 a new install hides home (theme-boot.js, owner decision) and the welcome
+existed only in JS, so the screen stayed empty until boot ended. Returning users are not affected.
+
+Kit (not part of the app): /mnt/project-files/tisa/lcp-1.6.5/kit (lcpgz.cjs, gzserve.cjs, tracegz.cjs, cls.cjs, seq.cjs).

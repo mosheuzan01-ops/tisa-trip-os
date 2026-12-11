@@ -105,10 +105,10 @@ test('R161-5: an expense in another currency counts in shekel agorot, its percen
   assert.deepEqual(pick(r.perPerson.a)?.slice(0, 2), [33, shares[0]]);
 });
 
-test('R161-6: the version rose to 1.6.1 in all three places (rule 18), so installed apps get the breakdown (now 1.6.4, pinned by R164-5)', async () => {
+test('R161-6: the version rose to 1.6.1 in all three places (rule 18), so installed apps get the breakdown (now 1.6.5, pinned by F165-5)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.6.4');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.4');
-  assert.match(read('sw.js'), /const VERSION = '1\.6\.4';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.6.5');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.5');
+  assert.match(read('sw.js'), /const VERSION = '1\.6\.5';/);
 });

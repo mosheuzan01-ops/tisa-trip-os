@@ -1,0 +1,17 @@
+not ok 1 - F165-1: index.html carries the welcome screen inside the onboarding section, with every text keyed to he.json
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+not ok 2 - F165-2: the section is no longer hidden by the attribute; CSS hides it for anyone theme-boot did not mark
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+not ok 3 - F165-3: theme-boot.js marks the welcome photo before the first paint, only for a new install
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+not ok 4 - F165-4: onboarding-view.js adopts the static mascot once (its entrance is not restarted) and rebuilds the rest
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+not ok 5 - F165-5: the version is 1.6.5 in all three places (rule 18)
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+# pass 0
+# fail 5

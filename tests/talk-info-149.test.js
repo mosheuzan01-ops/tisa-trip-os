@@ -132,8 +132,8 @@ test('T149-11 the sources are documented in INFO_SOURCES.md', () => {
   assert.ok(md.includes('thai-language.com'));
 });
 
-test('T149-12 the version rose from 1.4.8 (now 1.6.4, pinned by R164-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.6.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.6.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.6\.4';/);
+test('T149-12 the version rose from 1.4.8 (now 1.6.5, pinned by F165-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.6.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.6.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.6\.5';/);
 });

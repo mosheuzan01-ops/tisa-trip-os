@@ -1,0 +1,32 @@
+[
+  {
+    "id": "FP1",
+    "ok": false,
+    "detail": "{\"ob\":false,\"home\":false,\"main\":false,\"lead\":false,\"buttons\":[],\"bg\":null,\"photo\":\"linear-gradient(rgba(246, 241, 230, 0.34) 0%, rgba(246, 241, 230, 0.06) 40%, rgba(246, 241, 230, 0) 70%, rgba(246, 241, 230, 0.2) 100%), url(\\\"http://127.0.0.1:8369/assets/bg/home-light-beach.webp\\\"), none\",\"marker\":false}"
+  },
+  {
+    "id": "FP2",
+    "ok": true,
+    "detail": "{\"ob\":false,\"main\":true,\"home\":true,\"bg\":null}"
+  },
+  {
+    "id": "FP3",
+    "ok": false,
+    "detail": "{\"mascotKept\":false,\"rebuiltFresh\":true,\"bootEqualsBuild\":true,\"staticEqualsBuild\":false,\"focus\":\"ob-title\"}"
+  },
+  {
+    "id": "FP4",
+    "ok": true,
+    "detail": "{\"theme\":[\"light\",\"dark\"],\"step1\":true,\"home\":true}"
+  },
+  {
+    "id": "FP5",
+    "ok": false,
+    "detail": "{\"config\":8205}"
+  },
+  {
+    "id": "SCRIPT",
+    "ok": false,
+    "detail": "page.evaluate: Target page, context or browser has been closed\n    at shot (/home/user/wt-qa/scripts/qa/first-paint-165-browser.cjs:169:22)\n    at async /home/user/wt-qa/scripts/qa/first-paint-165-browser.cjs:175:19"
+  }
+]

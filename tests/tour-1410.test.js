@@ -51,8 +51,8 @@ test('T1410-6 no new plane or character, the opening plane is unchanged', () => 
   assert.match(css, /@keyframes ob-float \{ 0%, 100% \{ transform: translateY\(0\) rotate\(-38deg\) rotateX\(0deg\); \} 50% \{ transform: translateY\(-5px\) rotate\(-36deg\) rotateX\(14deg\); \} \}/);
 });
 
-test('T1410-7 the version rose from 1.4.9 (now 1.6.4, pinned by R164-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.6.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.6.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.6\.4';/);
+test('T1410-7 the version rose from 1.4.9 (now 1.6.5, pinned by F165-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.6.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.6.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.6\.5';/);
 });

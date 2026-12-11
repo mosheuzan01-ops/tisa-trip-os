@@ -60,12 +60,12 @@ test('R164-4: no amount the cap allows turns a debt around', () => {
   }
 });
 
-test('R164-5: the version is 1.6.4 in all three places (rule 18)', async () => {
+test('R164-5: the version rose to 1.6.4 in all three places (now 1.6.5, pinned by F165-5) (rule 18)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.6.4');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.4');
-  assert.match(read('sw.js'), /const VERSION = '1\.6\.4';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.6.5');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.6.5');
+  assert.match(read('sw.js'), /const VERSION = '1\.6\.5';/);
 });
 
 test('R164-6: the texts exist in Hebrew and English, and the confirm sheet has the amount field', async () => {
