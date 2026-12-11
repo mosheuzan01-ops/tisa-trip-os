@@ -509,7 +509,7 @@
   "split.markPaid": "לרשום החזר",
   "split.markPaidLabel": "לרשום החזר: {from} ל{to}",
   "split.repay.title": "רישום החזר",
-  "split.repay.text": "לרשום ש-{from} העביר/ה ל-{to} {amount}? החוב ייסגר.",
+  "split.repay.text": "{from} מעביר/ה ל-{to}. ההצעה סוגרת את החוב: {amount}. אפשר לרשום גם חלק ממנו.",
   "split.repay.confirm": "לרשום",
   "split.repaid.title": "החזרים שנרשמו",
   "split.repaid.item": "{from} ל{to}: {amount}",
@@ -1710,5 +1710,11 @@
   "split.excluded.planned": "{name} {amount}: מתוכנן. הוצאה מתוכננת לא נכנסת לחלוקה.",
   "split.excluded.committed": "{name} {amount}: התחייבות עתידית. תיכנס ליתרות כשתסמנו אותה \"שולם\".",
   "exp.delete.repaid": "ההחזרים שנרשמו נשארים, והיתרות ישתנו.",
-  "transfer.savedShared": "נשמר. כבר יש בתקציב הוצאה משותפת על זה, אז המחיר לא נוסף שוב."
+  "transfer.savedShared": "נשמר. כבר יש בתקציב הוצאה משותפת על זה, אז המחיר לא נוסף שוב.",
+  "repay.amount": "סכום ההחזר (₪)",
+  "repay.over": "הסכום גדול מהחוב ({max})",
+  "repay.positive": "מזינים סכום גדול מ-0",
+  "repay.agorot": "עד שתי ספרות אחרי הנקודה (אגורות שלמות)",
+  "repay.invalid": "מזינים סכום, למשל 50 או 93.33",
+  "split.repaidPart": "ההחזר החלקי נרשם. שאר החוב נשאר ב\"מי מעביר למי\"."
 }

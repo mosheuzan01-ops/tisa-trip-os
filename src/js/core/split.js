@@ -278,3 +278,29 @@ export function deleteMovesRepaid(e, people = [], repayments = []) {
   const on = new Set([e.paidBy, ...Object.keys(expenseShares(e) ?? {})]);
   return repayments.some((r) => !repaymentIssue(r, people) && (on.has(r.from) || on.has(r.to)));
 }
+
+// ---------------------------------------------------------------- 1.6.4: partial repayments
+/**
+ * The most `from` can repay `to` now: the smaller of what `from` owes and what `to` is owed, in agorot, never below
+ * 0. So no repayment turns a debt around (owner, 2026-12-11). Run again when the repayment is confirmed.
+ */
+export function repayCap(expenses = [], people = [], repayments = [], from, to) {
+  const bal = balances(expenses, people, repayments);
+  return Math.max(0, Math.min(-(bal[from] ?? 0), bal[to] ?? 0));
+}
+
+/** The repayment amount typed in shekels -> { minor } or { error, max? }. Whole agorot, more than 0, at most the cap. */
+export function parseRepay(text, capMinor) {
+  const s = String(text ?? '').replace(/\s/g, '');
+  if (s === '') return { error: 'repay.invalid' };
+  if (/^-/.test(s) || /^0+([.,]0*)?$/.test(s)) return { error: 'repay.positive' };
+  if (/^\d+[.,]\d{3,}$/.test(s) && !/^\d{1,3}(,\d{3})+$/.test(s)) return { error: 'repay.agorot' };
+  let clean = s;
+  if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s)) clean = s.replace(/,/g, '');
+  else if (/^\d+,\d{1,2}$/.test(s)) clean = s.replace(',', '.');
+  const m = /^(\d+)(?:\.(\d{1,2}))?$/.exec(clean);
+  if (!m) return { error: 'repay.invalid' };
+  const minor = Number(m[1]) * 100 + Number((m[2] ?? '').padEnd(2, '0'));
+  if (!Number.isSafeInteger(minor)) return { error: 'repay.invalid' };
+  return minor > capMinor ? { error: 'repay.over', max: capMinor } : { minor };
+}

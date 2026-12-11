@@ -15,7 +15,7 @@ import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, st
 import { tripCounts } from './core/route-plan.js';
 import {
   validatePerson, balances, settle, validateSplit, SPLIT_MODES, activePeople, removePerson, unremovePerson, restorePerson,
-  missingPeople, splitStatus, splitReport, deleteMovesRepaid,
+  missingPeople, splitStatus, splitReport, deleteMovesRepaid, repayCap, parseRepay,
 } from './core/split.js';
 import { searchList, sumBase } from './core/search.js';
 import { setupSearch } from './search-view.js';
@@ -1143,18 +1143,29 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   const dlgConfirm = $('#dlg-confirm');
   let onYes = null;
   wireDialog(dlgConfirm, () => { onYes = null; restore(); });
-  function openConfirm(from, title, text, yes, fn) {
+  const repayField = $('[data-slot="repay-field"]');
+  const repayInput = repayField.querySelector('input');
+  const repayError = $('[data-slot="repay-error"]');
+  const setRepayError = (msg) => {
+    repayError.textContent = msg;
+    if (msg) repayInput.setAttribute('aria-invalid', 'true'); else repayInput.removeAttribute('aria-invalid');
+  };
+  /** `amount` (1.6.4): show the repayment amount field with this value; fn returning false keeps the sheet open. */
+  function openConfirm(from, title, text, yes, fn, amount = null) {
     opener = from;
     onYes = fn;
     $('[data-slot="confirm-title"]').textContent = title;
     $('[data-slot="confirm-text"]').textContent = text;
     $('[data-slot="confirm-yes"]').textContent = yes;
+    repayField.hidden = amount === null;
+    repayInput.value = amount ?? '';
+    setRepayError('');
     dlgConfirm.showModal();
     dlgConfirm.querySelector('[data-close]').focus();
   }
   $('[data-action="confirm-yes"]').addEventListener('click', () => {
     const fn = onYes;
-    if (fn) fn();
+    if (fn && fn() === false) return;
     opener = $('#panel-money .settle-list button') ?? $('[data-form="person"] [name="name"]');
     dlgConfirm.close();
   });
@@ -1195,17 +1206,38 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       showSplit();
     }
     if (action === 'csv-export') exportCsv(ctx);
-    if (action === 'repay' || action === 'unrepay') {
+    if (action === 'repay') {
+      // 1.6.4: the amount can be part of the suggested move; the cap is checked again when it is confirmed, because
+      // a sync may change the balances while the sheet is open.
       const names = new Map(peopleOf(ctx.trip()).map((p) => [p.id, p.name]));
-      const r = action === 'repay' ? { from: btn.dataset.from, to: btn.dataset.to, minor: Number(btn.dataset.minor) } : repaymentsOf(ctx.trip()).find((x) => x.id === id);
+      const r = { from: btn.dataset.from, to: btn.dataset.to, minor: Number(btn.dataset.minor) };
+      const vars = { from: names.get(r.from), to: names.get(r.to), amount: formatMinor(r.minor, BASE_CURRENCY, fmtLocale) };
+      openConfirm(btn, t('split.repay.title'), interpolate(t('split.repay.text'), vars), t('split.repay.confirm'), () => {
+        const trip = ctx.trip();
+        const cap = repayCap(trip.expenses ?? [], peopleOf(trip), repaymentsOf(trip), r.from, r.to);
+        const got = parseRepay(repayInput.value, cap);
+        if (got.error) {
+          setRepayError(interpolate(t(got.error), { max: formatMinor(got.max ?? 0, BASE_CURRENCY, fmtLocale) }));
+          repayInput.focus();
+          return false;
+        }
+        commit((st) => {
+          const tr = st.trips[st.activeTripId];
+          const list = rawRepayments(tr); // 1.6.0: keep every stored repayment, even one that cannot be counted
+          tr.repayments = [...list, { id: makeId(), from: r.from, to: r.to, minor: got.minor, date: todayIn(ctx.country.timeZone) }];
+        }, got.minor < cap ? 'split.repaidPart' : 'split.repaidDone');
+        return true;
+      }, (r.minor / 100).toFixed(2).replace(/\.00$/, ''));
+    }
+    if (action === 'unrepay') {
+      const names = new Map(peopleOf(ctx.trip()).map((p) => [p.id, p.name]));
+      const r = repaymentsOf(ctx.trip()).find((x) => x.id === id);
       if (!r) return;
       const vars = { from: names.get(r.from), to: names.get(r.to), amount: formatMinor(r.minor, BASE_CURRENCY, fmtLocale) };
-      const k = action === 'repay' ? 'repay' : 'unrepay';
-      openConfirm(btn, t(`split.${k}.title`), interpolate(t(`split.${k}.text`), vars), t(`split.${k}.confirm`), () => commit((st) => {
+      openConfirm(btn, t('split.unrepay.title'), interpolate(t('split.unrepay.text'), vars), t('split.unrepay.confirm'), () => commit((st) => {
         const trip = st.trips[st.activeTripId];
-        const list = rawRepayments(trip); // 1.6.0: keep every stored repayment, even one that cannot be counted
-        trip.repayments = action === 'repay' ? [...list, { id: makeId(), from: r.from, to: r.to, minor: r.minor, date: todayIn(ctx.country.timeZone) }] : list.filter((x) => x.id !== r.id);
-      }, action === 'repay' ? 'split.repaidDone' : 'split.unrepaidDone'));
+        trip.repayments = rawRepayments(trip).filter((x) => x.id !== r.id);
+      }, 'split.unrepaidDone'));
     }
     if (action === 'person-unremove') {
       commit((st) => { const trip = st.trips[st.activeTripId]; trip.people = unremovePerson(peopleOf(trip), id); }, 'split.unremoved');

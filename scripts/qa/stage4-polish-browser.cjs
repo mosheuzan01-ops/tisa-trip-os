@@ -156,7 +156,7 @@ async function addExpense(page, o) {
     const back = await page.locator('.settle-list .settle-item').count();
     pass('S4-21', /100/.test(badPct) && saved.length === 2 && saved[0][1] === 'percent' && saved[0][2] === '{"' + (await trip(page)).people[0].id + '":7000,"' + (await trip(page)).people[1].id + '":3000}' && saved[1][1] === 'amount',
       { badPct, saved });
-    pass('S4-22', moves.length === 1 && /דנה למשה: .*10/.test(moves[0]) && /דנה .*משה .*10/.test(ask) && afterNo === 0 && /הכול מאוזן/.test(settled) && repaid.length === 1 && back === 1,
+    pass('S4-22', moves.length === 1 && /דנה למשה: .*10/.test(moves[0]) && /דנה .*משה.*10/.test(ask) /* 1.6.4: "דנה מעביר/ה ל-משה. ההצעה סוגרת את החוב: 10" */ && afterNo === 0 && /הכול מאוזן/.test(settled) && repaid.length === 1 && back === 1,
       { moves, ask, afterNo, settled, repaid, backAfterUndo: back });
 
     // layout audit with everything open

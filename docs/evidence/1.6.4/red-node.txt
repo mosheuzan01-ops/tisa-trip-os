@@ -1,0 +1,13 @@
+not ok 1 - R164-1: the cap is the smaller of the debt and the credit
+  name: 'AssertionError'
+not ok 2 - R164-2: the amount: whole agorot, more than 0, not more than the cap
+  name: 'AssertionError'
+ok 3 - R164-3: a partial repayment lowers the debt and keeps its direction; the rest stays suggested
+not ok 4 - R164-4: no amount the cap allows turns a debt around
+  name: 'AssertionError'
+not ok 5 - R164-5: the version is 1.6.4 in all three places (rule 18)
+  name: 'AssertionError'
+not ok 6 - R164-6: the texts exist in Hebrew and English, and the confirm sheet has the amount field
+  name: 'AssertionError'
+# pass 1
+# fail 5
