@@ -1,0 +1,12 @@
+not ok 1 - R163-1: B adds a price to the shared flight: no second expense on B, on A or in the cloud
+  name: 'AssertionError'
+not ok 2 - R163-2: sharedTransferExpense finds the shared expense another member keeps for this transfer
+  name: 'AssertionError'
+not ok 3 - R163-3: unchanged: a personal expense still follows its flight, and a flight without a shared expense gets one
+  name: 'AssertionError'
+not ok 4 - R163-4: the version is 1.6.3 in all three places (rule 18)
+  name: 'AssertionError'
+not ok 5 - R163-5: the message exists in Hebrew and English
+  name: 'AssertionError'
+# pass 0
+# fail 5

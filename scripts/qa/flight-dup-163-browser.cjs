@@ -56,9 +56,11 @@ const stored = (page) => page.evaluate(() => { const s = JSON.parse(localStorage
     const form = 'dialog[open] [data-form="transfer"]';
     await page.waitForSelector(form);
     await page.fill(`${form} [name="price"]`, '1000');
+    await page.selectOption(`${form} [name="currency"]`, 'ILS'); // the currency is personal too: this member picks it
     await page.selectOption(`${form} [name="status"]`, 'paid');
     await page.click(`${form} [type="submit"]`);
-    await page.waitForFunction(() => !document.querySelector('dialog[open] [data-form="transfer"]'));
+    await page.waitForFunction(() => !document.querySelector('dialog[open] [data-form="transfer"]'), null, { timeout: 5000 })
+      .catch(async () => { throw new Error(`form stayed open: ${await page.$eval(`${form} .form-error`, (n) => n.textContent).catch(() => '?')} ${JSON.stringify(await page.$$eval(`${form} [aria-invalid="true"]`, (ns) => ns.map((n) => n.name)))}`); });
     await page.waitForFunction(() => document.querySelector('[data-slot="toast"]')?.textContent.includes('הוצאה משותפת'), null, { timeout: 3000 }).catch(() => {});
     const said = await page.$eval('[data-slot="toast"]', (n) => n.textContent.trim());
     check('FD1', said === 'נשמר. כבר יש בתקציב הוצאה משותפת על זה, אז המחיר לא נוסף שוב.', `toast: "${said}"`);

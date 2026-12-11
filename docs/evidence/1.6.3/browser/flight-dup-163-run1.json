@@ -1,0 +1,22 @@
+[
+  {
+    "id": "FD1",
+    "ok": true,
+    "detail": "toast: \"נשמר. כבר יש בתקציב הוצאה משותפת על זה, אז המחיר לא נוסף שוב.\""
+  },
+  {
+    "id": "FD2",
+    "ok": true,
+    "detail": "expenses for the flight [\"e1\"], moves pb>pa:50000 -> pb>pa:50000"
+  },
+  {
+    "id": "FD3",
+    "ok": true,
+    "detail": "flight price 100000, linked null"
+  },
+  {
+    "id": "FD4",
+    "ok": true,
+    "detail": "no console errors"
+  }
+]

@@ -1,0 +1,5 @@
+FAIL FD1: toast: "נשמר. המחיר עודכן בתקציב."
+FAIL FD2: expenses for the flight ["e1","36f27b84-003c-4554-9d4f-35083b48fec8"], moves pb>pa:50000 -> pb>pa:50000
+FAIL FD3: flight price 100000, linked 36f27b84-003c-4554-9d4f-35083b48fec8
+PASS FD4: no console errors
+1/4 PASS
