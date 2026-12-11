@@ -3,6 +3,7 @@
 // budget counts it exactly once. Nothing is fetched or guessed: no live prices, times or availability.
 import { isIsoDate } from './trip.js';
 import { parseMoney, makeExpense, editExpense } from './money.js';
+import { isSharedExpense } from './sync-map.js';
 
 export const KINDS = ['flight', 'bus', 'train', 'boat', 'car', 'other'];
 /** Transfer status -> budget status of the linked expense. */
@@ -111,7 +112,11 @@ export function saveTransfer(trip, input, existing, rates, makeId) {
   const t = makeTransfer(input, makeId, existing);
   let expenses = [...(trip.expenses ?? [])];
   const linked = t.expenseId ? expenses.find((e) => e?.id === t.expenseId) ?? null : null;
-  if (Number.isInteger(t.priceMinor)) {
+  // 1.6.3: another member already keeps a shared (split) expense for this transfer. A price added here stays on
+  // this phone's card only; a second expense would count the flight twice in this member's budget.
+  if (!linked && Number.isInteger(t.priceMinor) && sharedTransferExpense({ expenses }, t)) {
+    t.expenseId = null;
+  } else if (Number.isInteger(t.priceMinor)) {
     const e = expenseFor(t, rates, makeId, linked);
     t.expenseId = e.id;
     expenses = linked ? expenses.map((x) => (x?.id === e.id ? e : x)) : [...expenses, e];
@@ -159,4 +164,14 @@ export function transferSplitConflict(trip, input, existing) {
   const linked = (trip?.expenses ?? []).find((e) => e?.id === existing.expenseId);
   if (linked?.split?.mode !== 'amount' || txt(input?.price) === '') return null;
   return input.currency !== linked.currency ? 'currency.splitAmounts' : null;
+}
+
+/**
+ * 1.6.3 (owner, 2026-12-11): the shared (split) expense that another member of the trip keeps for this transfer, or
+ * null. The price, currency and linked expense of a transfer are personal (sync-map TRANSFER_PERSONAL), so the member
+ * who did not enter the price sees the flight without one, and the expense split with them under its transferId.
+ */
+export function sharedTransferExpense(trip, t) {
+  if (!t?.id) return null;
+  return (trip?.expenses ?? []).find((e) => e?.transferId === t.id && e.id !== t.expenseId && isSharedExpense(e)) ?? null;
 }

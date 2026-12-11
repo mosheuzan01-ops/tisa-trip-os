@@ -1709,5 +1709,6 @@
   "split.excluded.title": "לא נכלל ביתרות",
   "split.excluded.planned": "{name} {amount}: מתוכנן. הוצאה מתוכננת לא נכנסת לחלוקה.",
   "split.excluded.committed": "{name} {amount}: התחייבות עתידית. תיכנס ליתרות כשתסמנו אותה \"שולם\".",
-  "exp.delete.repaid": "ההחזרים שנרשמו נשארים, והיתרות ישתנו."
+  "exp.delete.repaid": "ההחזרים שנרשמו נשארים, והיתרות ישתנו.",
+  "transfer.savedShared": "נשמר. כבר יש בתקציב הוצאה משותפת על זה, אז המחיר לא נוסף שוב."
 }

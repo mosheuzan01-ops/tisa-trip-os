@@ -22,9 +22,9 @@ const dialog = (id) => {
 const loadInvite = () => import('../src/js/core/app-invite.js').catch(() => null);
 
 test('S137-V one version everywhere it appears (1.3.7 here; since 1.3.9 pinned by A139-9)', () => {
-  assert.equal(readJson('package.json').version, '1.6.2');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.6.2');
-  assert.match(readText('sw.js'), /VERSION = '1\.6\.2'/);
+  assert.equal(readJson('package.json').version, '1.6.3');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.6.3');
+  assert.match(readText('sw.js'), /VERSION = '1\.6\.3'/);
 });
 
 test('S137-1 the invite link is the app\'s own address, without the screen, query or file name', async () => {
