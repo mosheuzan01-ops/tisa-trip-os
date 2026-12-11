@@ -15,7 +15,7 @@ import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, st
 import { tripCounts } from './core/route-plan.js';
 import {
   validatePerson, balances, settle, validateSplit, SPLIT_MODES, activePeople, removePerson, unremovePerson, restorePerson,
-  missingPeople, splitStatus, splitReport,
+  missingPeople, splitStatus, splitReport, deleteMovesRepaid,
 } from './core/split.js';
 import { searchList, sumBase } from './core/search.js';
 import { setupSearch } from './search-view.js';
@@ -435,6 +435,7 @@ export function renderMoney(ctx) {
     settleBox.replaceChildren(...report, el('h3', 'tool-title', t('split.settleTitle')), moves.length ? ul : el('p', 'muted', t('split.none')));
   }
   renderSplitIssues(ctx, m, split, people, nameOf);
+  renderExcluded(ctx, m, split);
   const counted = new Set(split.countedRepayments);
   const shownRepaid = repayments.filter((r) => counted.has(r.id));
   repaidBox.replaceChildren(...(shownRepaid.length ? [el('h3', 'tool-title', t('split.repaid.title')), (() => {
@@ -535,6 +536,33 @@ function renderReport(ctx, m, people, nameOf, fm, openIds) {
     ul.append(li);
   }
   return [el('h3', 'tool-title', t('split.acct.title')), ul];
+}
+
+/** 1.6.2: split expenses that are not in the balances by design: planned ones, and committed ones until paid. */
+function renderExcluded(ctx, m, split) {
+  const { t, fmtLocale } = ctx;
+  const box = $('[data-slot="split-excluded"]');
+  const items = [...split.planned.map((id) => ['planned', id]), ...split.committed.map((id) => ['committed', id])];
+  if (!items.length) { box.replaceChildren(); box.hidden = true; return; }
+  box.hidden = false;
+  const byId = new Map(m.expenses.map((e) => [e.id, e]));
+  const ul = el('ul', 'settle-list split-excluded-list');
+  for (const [kind, id] of items) {
+    const e = byId.get(id);
+    if (!e) continue;
+    const name = e.description || catName(ctx, e.category);
+    const li = el('li', 'settle-item split-excluded-item');
+    li.dataset.kind = kind;
+    const amount = Number.isInteger(e.amountMinor) ? ltrAmount(formatMinor(e.amountMinor, e.currency, fmtLocale)) : '';
+    li.append(el('span', '', interpolate(t(`split.excluded.${kind}`), { name, amount })));
+    const b = el('button', 'btn btn-ghost btn-small', t('split.issue.edit'));
+    b.type = 'button';
+    Object.assign(b.dataset, { action: 'expense-edit', id });
+    b.setAttribute('aria-label', interpolate(t('split.issue.editLabel'), { name }));
+    li.append(b);
+    ul.append(li);
+  }
+  box.replaceChildren(el('h3', 'tool-title', t('split.excluded.title')), ul);
 }
 
 /** 1.6.0: "not counted in the balances": each item, its exact reason and the action that fixes it. */
@@ -1152,6 +1180,8 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       deleting = id;
       const exp = find();
       $('[data-slot="expense-delete-text"]').textContent = interpolate(t('exp.delete.text'), { name: exp?.description || catName(ctx, exp?.category) });
+      // 1.6.2: only when recorded repayments were based on it: they stay, and the balances move
+      $('[data-slot="expense-delete-warn"]').hidden = !deleteMovesRepaid(exp, peopleOf(ctx.trip()), rawRepayments(ctx.trip()));
       dlgDelete.showModal();
       dlgDelete.querySelector('[data-close]').focus(); // the safe choice has focus
     }

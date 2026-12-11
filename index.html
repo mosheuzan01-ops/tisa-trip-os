@@ -636,6 +636,7 @@
           </form>
           <div class="settle" data-slot="settle" aria-live="polite"></div>
           <div class="split-issues" data-slot="split-issues" hidden></div>
+          <div class="split-excluded" data-slot="split-excluded" hidden></div>
           <div class="repaid" data-slot="repaid"></div>
         </details>
 
@@ -1516,10 +1517,11 @@
     </dialog>
 
     <!-- Money: delete only after a yes -->
-    <dialog class="sheet dmetal" id="dlg-expense-delete" aria-labelledby="dlg-expense-delete-title" aria-describedby="dlg-expense-delete-text">
+    <dialog class="sheet dmetal" id="dlg-expense-delete" aria-labelledby="dlg-expense-delete-title" aria-describedby="dlg-expense-delete-text dlg-expense-delete-warn">
       <div class="sheet-form">
         <h2 id="dlg-expense-delete-title" data-i18n="exp.delete.title">מחיקת הוצאה</h2>
         <p class="sheet-hint" id="dlg-expense-delete-text" data-slot="expense-delete-text"></p>
+        <p class="sheet-hint delete-warn" id="dlg-expense-delete-warn" data-slot="expense-delete-warn" data-i18n="exp.delete.repaid" hidden>ההחזרים שנרשמו נשארים, והיתרות ישתנו.</p>
         <div class="sheet-actions">
           <button class="btn metal-btn btn-danger-solid" type="button" data-action="expense-delete-confirm" data-i18n="stop.delete.confirm">למחוק</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
