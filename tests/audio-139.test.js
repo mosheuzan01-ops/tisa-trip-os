@@ -114,8 +114,8 @@ test('A139-8 the microphone is asked for only on a tap, and the page allows reco
   assert.match(readText('index.html'), /media-src 'self' blob:/);
 });
 
-test('A139-9 the last PR of 1.3.9 raised the version (now 1.6.3, pinned by R163-4) in all three places', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.6.3');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.6.3');
-  assert.match(readText('sw.js'), /const VERSION = '1\.6\.3';/);
+test('A139-9 the last PR of 1.3.9 raised the version (now 1.6.4, pinned by R164-5) in all three places', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.6.4');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.6.4');
+  assert.match(readText('sw.js'), /const VERSION = '1\.6\.4';/);
 });

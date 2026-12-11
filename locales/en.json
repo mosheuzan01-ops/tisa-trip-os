@@ -509,7 +509,7 @@
   "split.markPaid": "Record repayment",
   "split.markPaidLabel": "Record repayment: {from} to {to}",
   "split.repay.title": "Record a repayment",
-  "split.repay.text": "Record that {from} paid {to} {amount}? The debt will be closed.",
+  "split.repay.text": "{from} pays {to}. The suggestion closes the debt: {amount}. You can record part of it too.",
   "split.repay.confirm": "Record",
   "split.repaid.title": "Recorded repayments",
   "split.repaid.item": "{from} to {to}: {amount}",
@@ -1710,5 +1710,11 @@
   "split.excluded.planned": "{name} {amount}: planned. A planned expense is not split.",
   "split.excluded.committed": "{name} {amount}: committed. It goes into the balances once you mark it \"paid\".",
   "exp.delete.repaid": "The recorded repayments stay, and the balances will change.",
-  "transfer.savedShared": "Saved. The budget already has a shared expense for this, so the price was not added again."
+  "transfer.savedShared": "Saved. The budget already has a shared expense for this, so the price was not added again.",
+  "repay.amount": "Repayment amount (₪)",
+  "repay.over": "The amount is more than the debt ({max})",
+  "repay.positive": "Enter an amount above 0",
+  "repay.agorot": "Up to two digits after the point (whole agorot)",
+  "repay.invalid": "Enter an amount, for example 50 or 93.33",
+  "split.repaidPart": "The partial repayment was recorded. The rest of the debt stays in \"who pays whom\"."
 }

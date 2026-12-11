@@ -1606,6 +1606,8 @@
       <div class="sheet-form">
         <h2 id="dlg-confirm-title" data-slot="confirm-title"></h2>
         <p class="sheet-hint" id="dlg-confirm-text" data-slot="confirm-text"></p>
+        <label class="field" data-slot="repay-field" hidden><span data-i18n="repay.amount">סכום ההחזר (₪)</span><input class="ltr" type="text" name="repay-amount" inputmode="decimal" autocomplete="off" aria-describedby="repay-error"></label>
+        <p class="form-error" id="repay-error" data-slot="repay-error" role="alert"></p>
         <div class="sheet-actions">
           <button class="btn metal-btn" type="button" data-action="confirm-yes" data-slot="confirm-yes"></button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
