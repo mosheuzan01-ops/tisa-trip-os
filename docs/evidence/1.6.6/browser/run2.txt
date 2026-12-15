@@ -1,0 +1,8 @@
+PASS HC1 light 320
+PASS HC1 light 390
+PASS HC3 light 1440
+PASS HC1 dark 320
+PASS HC1 dark 390
+PASS HC3 dark 1440
+PASS HC2 today, short title
+PASS HC4 no console errors

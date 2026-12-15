@@ -927,7 +927,9 @@ button.bar-row:active { translate: 0 1px; }
 .checkin-state.is-overdue { color: var(--danger); border-color: var(--danger); background: var(--surface); }
 .checkin-state.is-today { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .checkin-other { color: var(--muted); }
-.home-checkin { justify-self: start; }
+/* 1.6.6: a due check-in title can be long; the line wraps inside its card instead of widening home (was the .btn nowrap). */
+.home-checkin { justify-self: start; white-space: normal; text-align: start; min-width: 0; max-width: 100%; padding-block: var(--space-2); }
+.home-checkin .icon { flex-shrink: 0; }
 .home-checkin.is-overdue { color: var(--danger); border-color: var(--danger); }
 
 /* ---------- 6.0e: luggage (one card per bag; red only when over the user's own limit) ---------- */
