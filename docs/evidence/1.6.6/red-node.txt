@@ -1,0 +1,6 @@
+node --test tests/home-checkin-166.test.js, before the CSS fix and the version bump (main 1.6.5):
+not ok 1 - H166-1: the home check-in line wraps (white-space: normal) instead of the button nowrap
+not ok 2 - H166-2: the home check-in line can shrink to its card (min-width: 0; max-width: 100%) and its text starts at the start
+not ok 3 - H166-3: the version is 1.6.6 in all three places (rule 18)
+# pass 0
+# fail 3

@@ -1,0 +1,9 @@
+FAIL HC1 light 320: scroll 738/320, inside true, cut false, lines 1, h 44, w 680/722, red true
+FAIL HC1 light 390: scroll 742/390, inside true, cut false, lines 1, h 44, w 680/722, red true
+PASS HC3 light 1440: scroll 1440/1440, inside true, cut false, lines 1, h 44
+FAIL HC1 dark 320: scroll 738/320, inside true, cut false, lines 1, h 44, w 680/722, red true
+FAIL HC1 dark 390: scroll 742/390, inside true, cut false, lines 1, h 44, w 680/722, red true
+PASS HC3 dark 1440: scroll 1440/1440, inside true, cut false, lines 1, h 44
+PASS HC2 today, short title: lines 1, red false, inside true, h 44, opens transfers true
+PASS HC4 no console errors: none
+FAIL 4
