@@ -1,0 +1,1 @@
+design-130-browser on 1.7.4 after the fix: 14/0 (CON-IMG PASS). Before the fix, the full regression on the top of the stack found: itinerary-dark route-line numbers 1.2:1 (ink on the gold gradient plate).
