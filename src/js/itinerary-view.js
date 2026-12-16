@@ -73,11 +73,11 @@ const line = (iconId, text, time) => {
 
 /** 1.7.1: during the trip, today's plan from the calendar day (only what was entered), inside the stop you are at,
  *  which the route opens on (1.7.0). The full days stay in the calendar (Tools; the route does not repeat tools, TL-3). */
-function todayPlan(t, day) {
+function todayPlan(t, day, { level, id }) {
   const box = el('section', 'itin-today-box');
   box.dataset.slot = 'itin-today';
-  const title = el('h4', 'itin-today-title', t('itin.today.title'));
-  title.id = 'itin-today-title';
+  const title = el(level, 'itin-today-title', t('itin.today.title'));
+  title.id = id; // 1.7.2: the same plan on home too, so each copy has its own id
   box.setAttribute('aria-labelledby', title.id);
   const list = el('ul', 'itin-today');
   const items = [
@@ -170,7 +170,7 @@ export function renderItinerary(ctx) {
     const meta = el('p', 'stop-meta');
     meta.append(el('span', 'stop-dates', formatRange(stop, fmtLocale)), el('span', 'stop-nights', nightsText(t, stopNights(stop))));
     li.append(head, meta);
-    if (todayDay && stop.id === where.currentId) li.append(todayPlan(t, todayDay)); // 1.7.1
+    if (todayDay && stop.id === where.currentId) li.append(todayPlan(t, todayDay, { level: 'h4', id: 'itin-today-title' })); // 1.7.1
     // 0.5.3: transfers on this stop's days (arrival and departure days included). Display only, no date changes.
     for (const x of transfersForStop(Array.isArray(trip.transfers) ? trip.transfers.filter((y) => y && y.date) : [], stop)) {
       const line = el('p', 'stop-transfer');
@@ -216,6 +216,13 @@ export function renderItinerary(ctx) {
       link.href = '#/itinerary';
       homeStop.replaceChildren(el('span', 'today-stop-label', t(where.currentId ? 'today.stop.during' : 'today.stop.next')), link);
     }
+  }
+
+  // 1.7.2: during the trip, the same plan on the home today card, under the stop of the day.
+  const homePlan = $('[data-slot="home-today-plan"]');
+  if (homePlan) {
+    homePlan.hidden = !todayDay;
+    homePlan.replaceChildren(...(todayDay ? [todayPlan(t, todayDay, { level: 'h3', id: 'home-today-title' })] : []));
   }
 
   const dates = tripDates(trip);

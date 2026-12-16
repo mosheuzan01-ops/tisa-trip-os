@@ -1722,5 +1722,6 @@
   "split.repaidPart": "ההחזר החלקי נרשם. שאר החוב נשאר ב\"מי מעביר למי\".",
   "itin.today.title": "התוכנית להיום",
   "itin.today.none": "אין משהו מתוכנן להיום.",
-  "cal.place": "מקום מתוכנן: {name}"
+  "cal.place": "מקום מתוכנן: {name}",
+  "home.summary": "לסיכום הטיול"
 }

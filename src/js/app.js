@@ -320,6 +320,7 @@ function renderTrip({ t, locale, country, trip }) {
   const sub = $('[data-slot="today-sub"]');
   const passDates = $('[data-slot="pass-dates"]');
   $('[data-slot="today-title"]').textContent = t(`today.title.${status.phase}`);
+  $('[data-slot="home-summary"]').hidden = status.phase !== 'after'; // 1.7.2: after the trip, the way to its summary
   $('.home').dataset.setup = progress.done === progress.total ? 'done' : 'open';
   delete $('.home').dataset.boot; // Stage 13 (F1): the home cards show only once their order is known, so nothing jumps
   if (status.phase === 'unset') {
