@@ -52,7 +52,8 @@ test('S-4 (L8, L9): share sheet first, then copy; no direct WhatsApp link and no
   const cloudUrl = JSON.parse(readText('config/app.config.json')).cloud?.url || null; // stage 14: rule 5, third exception
   if (cloudUrl) assert.match(cloudUrl, /^https:\/\/[a-z0-9]{20}\.supabase\.co$/);
   const urls = readText('config/app.config.json').match(/https?:\/\/[^"]+/g) ?? [];
-  assert.deepEqual(urls, cloudUrl ? [BASE, cloudUrl] : [BASE], 'only the maps address, and the one Supabase project (rule 5)');
+  const DIR = 'https://www.google.com/maps/dir/?api=1'; // 1.7.4: directions between stops, same exception (RULES.md)
+  assert.deepEqual(urls, cloudUrl ? [BASE, DIR, cloudUrl] : [BASE, DIR], 'only the maps addresses, and the one Supabase project (rule 5)');
 });
 
 // ---------- L10: places files: export and import, no overwrite, no duplicates ----------

@@ -18,8 +18,9 @@
     "he": "ישראל",
     "en": "Israel"
   },
-  "appVersion": "1.7.3",
+  "appVersion": "1.7.4",
   "mapsSearchUrl": "https://www.google.com/maps/search/?api=1&query=",
+  "mapsDirUrl": "https://www.google.com/maps/dir/?api=1",
   "cloud": {
     "url": "https://picrnywobwgvtavozrvn.supabase.co",
     "publishableKey": "sb_publishable_SzVCTbqH-vPTCnNm09vPRg__mckkWb1"

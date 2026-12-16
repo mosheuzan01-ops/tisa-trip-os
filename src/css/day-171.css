@@ -23,3 +23,23 @@ html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today :is(.muted
 .cal-ics { display: grid; justify-items: start; gap: var(--space-1); margin-block-start: var(--space-3); }
 .cal-ics-hint { margin: 0; font-size: .875rem; }
 html[data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-calendar:not([hidden])) #panel-calendar .cal-ics-hint { width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--plate-soft); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* 1.7.4: the route at a glance (stops in order on one line, drawn here, no map tiles) and the way to each stop. */
+.route-line-box { margin-block: var(--space-3); padding: var(--space-3) var(--space-2); border-radius: var(--radius-lg); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.route-line { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; inline-size: max-content; min-inline-size: 100%; justify-content: center; }
+.route-line-stop { position: relative; flex: 0 0 auto; inline-size: 4.75rem; display: grid; justify-items: center; }
+/* the track: from this stop's dot to the one before it (RTL: the one on the right) */
+.route-line-stop + .route-line-stop::before { content: ""; position: absolute; inset-block-start: 1.375rem; inset-inline-end: 50%; inline-size: 100%; block-size: 2px; background: var(--line); }
+.route-line-btn { position: relative; display: grid; justify-items: center; gap: var(--space-1); inline-size: 100%; min-block-size: 44px; padding: var(--space-1) 2px; border: 0; border-radius: var(--radius-md); background: none; color: inherit; font: inherit; cursor: pointer; }
+.route-line-num { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); font: 700 .8125rem/1 var(--font-mono); }
+.route-line-name { max-inline-size: 100%; font-size: .8125rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.route-line-stop.is-today .route-line-num { background: var(--accent); color: var(--on-accent); }
+.route-line-stop.is-today .route-line-name { font-weight: 700; }
+.route-line-stop.is-done .route-line-num { border-style: dashed; }
+.stop-leg { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 44px; font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; }
+.stop-leg .icon { inline-size: 18px; block-size: 18px; flex: none; }
+html[data-theme][data-theme][data-theme] #panel-itinerary .route-line-box { background: var(--pg-row); color: var(--pg-ink); border-radius: 20px; box-shadow: inset 0 1px 0 var(--pg-row-edge), inset 0 0 0 1px var(--pg-row-line), var(--pg-drop); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .route-line-stop + .route-line-stop::before { background: var(--pg-row-line); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .route-line-num { background: var(--pg-plate); color: var(--pg-ink); border-color: var(--pg-head); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .route-line-stop.is-today .route-line-num { background: var(--c-f5c451); color: var(--c-17181b); border-color: var(--c-f5c451); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .stop > .stop-leg { grid-column: 2 / -1; margin: 2px 0 0; color: var(--pg-ink); font: 500 var(--text-caption)/1.4 var(--font-sans); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .stop-leg .icon { color: var(--pg-head); }
