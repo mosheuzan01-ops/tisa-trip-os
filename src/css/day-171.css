@@ -17,3 +17,9 @@ html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today :is(.muted
 .home-today-plan .itin-today-title { font-size: .9375rem; color: var(--ink); }
 .home-today-plan .itin-today-icon .icon { color: var(--accent); }
 .home .today .home-summary { justify-self: start; }
+/* 1.7.3: the pasted-confirmation preview and the calendar file button. */
+.paste-list { margin: var(--space-2) 0 0; padding-inline-start: var(--space-4); display: grid; gap: var(--space-2); }
+.paste-list .paste-missing, .paste-list .paste-dup { color: var(--muted); }
+.cal-ics { display: grid; justify-items: start; gap: var(--space-1); margin-block-start: var(--space-3); }
+.cal-ics-hint { margin: 0; font-size: .875rem; }
+html[data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-calendar:not([hidden])) #panel-calendar .cal-ics-hint { width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--plate-soft); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

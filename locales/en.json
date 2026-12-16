@@ -1723,5 +1723,20 @@
   "itin.today.title": "Today's plan",
   "itin.today.none": "Nothing planned for today.",
   "cal.place": "Planned place: {name}",
-  "home.summary": "Trip summary"
+  "home.summary": "Trip summary",
+  "flights.paste.open": "Paste a booking confirmation",
+  "flights.paste.title": "Paste a booking confirmation",
+  "flights.paste.hint": "Copy the text of the booking confirmation (from the email or the site) and paste it here. The text stays on the phone. Only what is written is taken: flight number, airport codes (like TLV and BKK), a date with its year, and the time. Dates with / or dots are read day first.",
+  "flights.paste.field": "Confirmation text",
+  "flights.paste.check": "Check",
+  "flights.paste.confirm": "Add",
+  "flights.paste.none": "No flights found in the text. You can add a flight by hand.",
+  "flights.paste.missing": "Missing: {fields}. Not added. You can add it by hand.",
+  "flights.paste.dup": "Already here (same number and date). Not changed.",
+  "flights.paste.field.from": "from",
+  "flights.paste.field.to": "to",
+  "flights.paste.field.date": "date with year",
+  "cal.ics": "Export to the phone calendar",
+  "cal.icsHint": "An .ics file with the stops, flights, transfers and check-ins as all-day events. Open it and the calendar adds them. Saved on the phone, sent nowhere.",
+  "cal.icsCheckin": "Check-in"
 }

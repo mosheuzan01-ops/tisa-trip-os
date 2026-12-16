@@ -1,0 +1,12 @@
+node --test tests/paste-173.test.js on 1.7.2, with empty placeholder modules (booking-text.js, ics.js export nothing), no 1.7.3 code:
+not ok 1 - P173-1: an English confirmation with two flights, arrows and month names
+not ok 2 - P173-2: Hebrew text, airports in brackets, day-first numeric dates
+not ok 3 - P173-3: nothing is guessed: no year, no route or an impossible date leaves the field empty and marks it missing
+not ok 4 - P173-4: not a flight number: years, prices, codes inside words; empty and junk text
+not ok 5 - P173-5: the found flights go through the same import as the file (same dedupe, nothing overwritten)
+not ok 6 - P173-6: the calendar file: one all-day event per stop, transfer and check-in; times stay in the title
+not ok 7 - P173-7: escaping and folding (RFC 5545)
+not ok 8 - P173-8: the calendar screen offers the file; copy in Hebrew and English
+not ok 9 - P173-9: the version is 1.7.3 in all three places (rule 18)
+# pass 0
+# fail 9

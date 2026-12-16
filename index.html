@@ -804,6 +804,10 @@
         <button class="btn btn-ghost flights-import-btn" type="button" data-action="flights-import">
           <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="flights.import.open">ייבוא טיסות</span>
         </button>
+        <!-- 1.7.3: flights from a pasted booking confirmation. Read on the phone; preview first; same dedupe as the file. -->
+        <button class="btn btn-ghost flights-import-btn" type="button" data-action="flights-paste">
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plane"/></svg><span data-i18n="flights.paste.open">הדבקת אישור הזמנה</span>
+        </button>
         <p class="form-error" role="alert" data-slot="flights-import-error"></p>
         <section class="card surface money-empty empty-state" data-slot="transfers-empty" aria-labelledby="transfers-empty-title" hidden>
           <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-plane"/></svg></span>
@@ -842,6 +846,13 @@
         <div class="itin-head">
           <h1 class="display" id="calendar-title" data-i18n="cal.title">לוח שנה</h1>
           <p class="muted" data-slot="cal-lead"></p>
+          <!-- 1.7.3: the trip as an .ics file for the phone's calendar; made here, saved as a file, sent nowhere -->
+          <div class="cal-ics" data-slot="cal-ics" hidden>
+            <button class="btn btn-ghost btn-small" type="button" data-action="cal-ics">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-calendar"/></svg><span data-i18n="cal.ics">ייצוא ליומן בטלפון</span>
+            </button>
+            <p class="muted cal-ics-hint" data-i18n="cal.icsHint">קובץ ics עם התחנות, הטיסות, המעברים והצ'ק-אין, כאירועים של יום שלם.</p>
+          </div>
         </div>
         <section class="card surface money-empty empty-state" data-slot="cal-empty" aria-labelledby="cal-empty-title" hidden>
           <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-calendar"/></svg></span>
@@ -2065,6 +2076,23 @@
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
         </div>
       </div>
+    </dialog>
+
+    <!-- 1.7.3: paste a booking confirmation. "בדיקה" lists what was found; nothing is saved before "להוסיף". -->
+    <dialog class="sheet dmetal" id="dlg-flights-paste" aria-labelledby="dlg-flights-paste-title" aria-describedby="dlg-flights-paste-hint">
+      <form class="sheet-form" data-form="flights-paste" novalidate>
+        <h2 id="dlg-flights-paste-title" data-i18n="flights.paste.title">הדבקת אישור הזמנה</h2>
+        <p class="sheet-hint" id="dlg-flights-paste-hint" data-i18n="flights.paste.hint">מעתיקים את הטקסט של אישור ההזמנה (מהמייל או מהאתר) ומדביקים כאן. הטקסט נשאר בטלפון. לוקחים רק מה שכתוב בו: מספר טיסה, קודי שדות (כמו TLV ו-BKK), תאריך עם שנה ושעה. תאריך עם / או נקודה נקרא יום קודם.</p>
+        <label class="field"><span data-i18n="flights.paste.field">הטקסט של האישור</span><textarea name="booking-text" rows="6" maxlength="20000" dir="auto"></textarea></label>
+        <div class="sheet-actions">
+          <button class="btn btn-ghost" type="button" data-action="flights-paste-check" data-i18n="flights.paste.check">בדיקה</button>
+        </div>
+        <div data-slot="flights-paste-result" role="status"></div>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="button" data-action="flights-paste-confirm" data-i18n="flights.paste.confirm" disabled>להוסיף</button>
+          <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        </div>
+      </form>
     </dialog>
 
     <!-- Transfers: delete after a yes; the linked expense goes too only if ticked -->

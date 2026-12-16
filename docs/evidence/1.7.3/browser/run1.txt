@@ -1,0 +1,7 @@
+PASS PB1 light 390 paste, check, add
+PASS PB2 the same text again: already here, nothing to add
+PASS PB3 cancel after "בדיקה" saves nothing
+PASS PB4 calendar file
+PASS PB1 dark 390 paste, check, add
+PASS PB1 light 1440 paste, check, add
+PASS PB5 no console errors

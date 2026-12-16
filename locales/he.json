@@ -1723,5 +1723,20 @@
   "itin.today.title": "התוכנית להיום",
   "itin.today.none": "אין משהו מתוכנן להיום.",
   "cal.place": "מקום מתוכנן: {name}",
-  "home.summary": "לסיכום הטיול"
+  "home.summary": "לסיכום הטיול",
+  "flights.paste.open": "הדבקת אישור הזמנה",
+  "flights.paste.title": "הדבקת אישור הזמנה",
+  "flights.paste.hint": "מעתיקים את הטקסט של אישור ההזמנה (מהמייל או מהאתר) ומדביקים כאן. הטקסט נשאר בטלפון. לוקחים רק מה שכתוב בו: מספר טיסה, קודי שדות (כמו TLV ו-BKK), תאריך עם שנה ושעה. תאריך עם / או נקודה נקרא יום קודם.",
+  "flights.paste.field": "הטקסט של האישור",
+  "flights.paste.check": "בדיקה",
+  "flights.paste.confirm": "להוסיף",
+  "flights.paste.none": "לא מצאנו טיסות בטקסט. אפשר להוסיף טיסה ביד.",
+  "flights.paste.missing": "חסר: {fields}. לא תיכנס. אפשר להוסיף אותה ביד.",
+  "flights.paste.dup": "כבר קיימת (אותו מספר ותאריך). לא תשתנה.",
+  "flights.paste.field.from": "מוצא",
+  "flights.paste.field.to": "יעד",
+  "flights.paste.field.date": "תאריך עם שנה",
+  "cal.ics": "ייצוא ליומן בטלפון",
+  "cal.icsHint": "קובץ ics עם התחנות, הטיסות, המעברים והצ'ק-אין, כאירועים של יום שלם. פותחים אותו, והיומן מוסיף אותם. נשמר בטלפון, לא נשלח לשום מקום.",
+  "cal.icsCheckin": "צ'ק-אין"
 }

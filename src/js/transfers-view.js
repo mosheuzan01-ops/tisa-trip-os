@@ -7,6 +7,7 @@ import {
 } from './core/transfers.js';
 import { splitIssue } from './core/split.js';
 import { parseFlightsFile, importFlights } from './core/flights.js';
+import { parseBookingText } from './core/booking-text.js';
 import { currenciesFor } from './core/money.js';
 import { formatDate } from './core/itinerary.js';
 import { moneyState, formatMinor, peopleOf } from './money-view.js';
@@ -223,11 +224,78 @@ export function setupTransfers(ctx, { wireDialog, showFormErrors }) {
     if (added) ctx.toast('flights.import.done', { n: added }); else ctx.toast('flights.import.nothing');
   });
 
+  // ---------- 1.7.3: flights from a pasted booking confirmation (preview, then the same import as the file) ----------
+  const dlgPaste = $('#dlg-flights-paste');
+  const pasteForm = dlgPaste.querySelector('form');
+  const pasteResult = $('[data-slot="flights-paste-result"]');
+  const pasteYes = $('[data-action="flights-paste-confirm"]');
+  let pasteReady = null; // the complete flights found, as the flights file would hold them
+  wireDialog(dlgPaste, () => { pasteReady = null; restore(); });
+  const pasteCheck = () => {
+    const found = parseBookingText(pasteForm['booking-text'].value).flights;
+    const ok = found.filter((f) => !f.missing.length).map(({ missing, ...f }) => ({ ...f, status: 'planned' }));
+    const preview = importFlights(ctx.trip(), ok, importOpts(moneyState(ctx))); // a dry run: nothing is saved
+    const dupAt = new Set(preview.duplicates.map((d) => d.index)); // indexes in `ok`
+    let okIndex = -1;
+    const rows = found.map((f) => {
+      if (!f.missing.length) okIndex += 1;
+      const li = document.createElement('li');
+      const route = f.from && f.to ? `${f.from} → ${f.to}` : '';
+      const when = [f.date ? formatDate(f.date, ctx.fmtLocale, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '', f.time].filter(Boolean).join(' ');
+      const lineText = Object.assign(document.createElement('bdi'), { textContent: `${f.flightNo}: ${[route, when].filter(Boolean).join(', ')}` });
+      lineText.dir = 'ltr'; // codes and times read left to right; the notes under it stay Hebrew
+      li.append(lineText);
+      if (f.missing.length) {
+        li.className = 'paste-missing';
+        li.append(document.createElement('br'), interpolate(t('flights.paste.missing'), { fields: f.missing.map((k) => t(`flights.paste.field.${k}`)).join(', ') }));
+      } else if (dupAt.has(okIndex)) {
+        li.className = 'paste-dup';
+        li.append(document.createElement('br'), t('flights.paste.dup'));
+      }
+      return li;
+    });
+    const list = document.createElement('ul');
+    list.className = 'paste-list';
+    list.append(...rows);
+    const summary = document.createElement('p');
+    summary.textContent = found.length ? interpolate(t('flights.import.text'), { added: preview.added, dup: preview.duplicates.length, bad: found.length - ok.length }) : t('flights.paste.none');
+    pasteResult.replaceChildren(summary, ...(found.length ? [list] : []));
+    pasteReady = preview.added ? ok : null;
+    pasteYes.disabled = !pasteReady;
+  };
+  $('[data-action="flights-paste-check"]').addEventListener('click', pasteCheck);
+  pasteForm['booking-text'].addEventListener('input', () => { pasteReady = null; pasteYes.disabled = true; });
+  pasteYes.addEventListener('click', () => {
+    const flights = pasteReady;
+    if (!flights) return;
+    pasteReady = null; // a double tap adds once
+    const m = moneyState(ctx);
+    let added = 0;
+    const result = ctx.change((st) => {
+      const trip = st.trips[st.activeTripId];
+      const r = importFlights(trip, flights, importOpts(m)); // against the saved trip, so a duplicate is never added
+      trip.transfers = r.trip.transfers;
+      trip.expenses = r.trip.expenses;
+      added = r.added;
+    }, { now: true });
+    dlgPaste.close();
+    if (!result?.ok) { ctx.toast('form.saveFailed'); return; }
+    if (added) ctx.toast('flights.import.done', { n: added }); else ctx.toast('flights.import.nothing');
+  });
+
   panel.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const { action, id } = btn.dataset;
     if (action === 'flights-import') { opener = btn; importError.textContent = ''; fileInput.click(); }
+    if (action === 'flights-paste') {
+      opener = btn;
+      pasteForm.reset();
+      pasteResult.replaceChildren();
+      pasteYes.disabled = true;
+      dlgPaste.showModal();
+      pasteForm['booking-text'].focus();
+    }
     if (action === 'transfer-add') open(null, btn);
     if (action === 'transfer-edit') open(list().find((x) => x.id === id), btn);
     if (action === 'transfer-delete') {
