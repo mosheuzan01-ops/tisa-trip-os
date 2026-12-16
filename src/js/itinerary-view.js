@@ -13,6 +13,7 @@ import { tipButton } from './tip.js';
 import { transfersForStop } from './core/transfers.js';
 import { planRoute } from './core/route-plan.js';
 import { buildCalendar } from './core/calendar.js';
+import { routeLegs } from './core/route-legs.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -155,6 +156,25 @@ export function renderItinerary(ctx) {
   const statuses = stopStatuses(stops, today);
   const cal = where.phase === 'during' ? buildCalendar(trip, today) : null;
   const todayDay = cal && cal.todayIndex >= 0 ? cal.days[cal.todayIndex] : null;
+  // 1.7.4: the route at a glance. One button per stop, in order; a tap brings that stop into view.
+  const lineBox = $('[data-slot="route-line-box"]');
+  lineBox.hidden = stops.length < 2;
+  $('[data-slot="route-line"]').replaceChildren(...(stops.length < 2 ? [] : stops.map((stop, i) => {
+    const li = el('li', 'route-line-stop');
+    if (stop.id === where.currentId) li.classList.add('is-today');
+    else if (statuses[stop.id] === 'done') li.classList.add('is-done');
+    const b = el('button', 'route-line-btn');
+    b.type = 'button';
+    b.dataset.action = 'route-jump';
+    b.dataset.id = stop.id;
+    b.setAttribute('aria-label', interpolate(t('itin.line.jump'), { n: i + 1, name: stop.name }));
+    if (stop.id === where.currentId) b.setAttribute('aria-current', 'location');
+    b.append(el('span', 'route-line-num ltr', String(i + 1)), el('span', 'route-line-name', stop.name));
+    li.append(b);
+    return li;
+  })));
+  // 1.7.4: from the second stop on, the way from the stop before, in Google Maps (names only; opens on tap, rule 5).
+  const legTo = new Map(routeLegs(stops, { base: ctx.config?.mapsDirUrl, region: country.names?.en }).map((x) => [x.toId, x]));
   const list = $('[data-slot="stops"]');
   const focused = list.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = focused ? [focused.dataset.action, focused.dataset.id] : null;
@@ -182,6 +202,17 @@ export function renderItinerary(ctx) {
     // 9.0b: between suggested stops, say plainly that the transfer is not entered (no times are invented).
     if (stop.suggested && i > 0 && !(trip.transfers ?? []).some((y) => y?.date === stop.startDate)) {
       li.append(el('p', 'stop-transfer-missing muted', interpolate(t('route.transferMissing'), { from: stops[i - 1].name })));
+    }
+    const leg = legTo.get(stop.id);
+    if (leg?.url) {
+      const a = el('a', 'stop-leg');
+      a.href = leg.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', interpolate(t('itin.leg.label'), { from: leg.from, to: leg.to }));
+      a.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}i-route"/></svg>`;
+      a.append(el('span', '', interpolate(t('itin.leg'), { from: leg.from })));
+      li.append(a);
     }
     if (stop.note) li.append(el('p', 'stop-note', stop.note));
     const actions = el('div', 'stop-actions');
@@ -329,6 +360,10 @@ export function setupItinerary(ctx, { wireDialog, showFormErrors }) {
     if (!btn || btn.disabled) return;
     const { action, id } = btn.dataset;
     if (action === 'stop-add') openStop(null, btn);
+    if (action === 'route-jump') { // 1.7.4: the stop comes into view and takes focus (keyboard and screen readers follow)
+      const stop = panel.querySelector(`.stop[data-id="${CSS.escape(String(id))}"]`);
+      if (stop) { stop.tabIndex = -1; stop.scrollIntoView({ block: 'start' }); stop.focus({ preventScroll: true }); }
+    }
     if (action === 'stop-edit') openStop(findStop(id), btn);
     if (action === 'stop-delete') {
       opener = btn;

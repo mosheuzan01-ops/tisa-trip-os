@@ -1,0 +1,11 @@
+node --test tests/legs-174.test.js on 1.7.3, with an empty core/route-legs.js (export {}), no 1.7.4 code:
+not ok 1 - L174-1: one directions link, from the names only, with the country after each name
+not ok 2 - L174-2: one leg per pair of stops, in the route order; a stop without a name breaks no other leg
+not ok 3 - L174-3: the directions base is in the config, beside the search one
+not ok 4 - L174-4: the route screen has the line of stops; the copy is in both locales, without arrows
+not ok 5 - L174-5: the view draws the legs from core and opens them safely; the module is cached for offline
+not ok 6 - L174-6: version 1.7.4 in all three places
+# pass 0
+# fail 6
+
+After the red, two mistakes in the test itself were fixed (L174-2 expected 2 legs for 4 stops instead of 3; L174-4 cut the screen at its first inner section). The checks did not get weaker.

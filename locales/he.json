@@ -1738,5 +1738,9 @@
   "flights.paste.field.date": "תאריך עם שנה",
   "cal.ics": "ייצוא ליומן בטלפון",
   "cal.icsHint": "קובץ ics עם התחנות, הטיסות, המעברים והצ'ק-אין, כאירועים של יום שלם. פותחים אותו, והיומן מוסיף אותם. נשמר בטלפון, לא נשלח לשום מקום.",
-  "cal.icsCheckin": "צ'ק-אין"
+  "cal.icsCheckin": "צ'ק-אין",
+  "itin.line.label": "המסלול במבט אחד",
+  "itin.line.jump": "לתחנה {n}: {name}",
+  "itin.leg": "הדרך מ{from} במפות Google",
+  "itin.leg.label": "הדרך מ{from} אל {to} במפות Google. נפתח בחלון חדש."
 }

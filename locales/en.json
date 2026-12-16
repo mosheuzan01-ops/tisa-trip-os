@@ -1738,5 +1738,9 @@
   "flights.paste.field.date": "date with year",
   "cal.ics": "Export to the phone calendar",
   "cal.icsHint": "An .ics file with the stops, flights, transfers and check-ins as all-day events. Open it and the calendar adds them. Saved on the phone, sent nowhere.",
-  "cal.icsCheckin": "Check-in"
+  "cal.icsCheckin": "Check-in",
+  "itin.line.label": "The route at a glance",
+  "itin.line.jump": "Go to stop {n}: {name}",
+  "itin.leg": "The way from {from} in Google Maps",
+  "itin.leg.label": "The way from {from} to {to} in Google Maps. Opens in a new window."
 }

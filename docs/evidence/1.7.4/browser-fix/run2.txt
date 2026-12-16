@@ -1,0 +1,15 @@
+PASS LB1 light 320 line and ways
+PASS LB2 light 320 nothing outside
+PASS LB1 light 390 line and ways
+PASS LB2 light 390 nothing outside
+PASS LB3 a tap on the line brings the stop into view, with focus
+PASS LB4 the way link opens the directions in a new window
+PASS LB1 light 1440 line and ways
+PASS LB2 light 1440 nothing outside
+PASS LB1 dark 320 line and ways
+PASS LB2 dark 320 nothing outside
+PASS LB1 dark 390 line and ways
+PASS LB2 dark 390 nothing outside
+PASS LB1 dark 1440 line and ways
+PASS LB2 dark 1440 nothing outside
+PASS LB5 no console errors

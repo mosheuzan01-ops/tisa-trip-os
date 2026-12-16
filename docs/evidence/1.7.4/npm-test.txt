@@ -1,0 +1,1 @@
+npm test on 1.7.4 (this branch, before commit), x1: pass 900, fail 0 (display + a link; no money, data or sync change, rule 23)

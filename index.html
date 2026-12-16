@@ -438,6 +438,11 @@
 
         <section class="card surface route-note" data-slot="route-note" role="status" hidden></section>
 
+        <!-- 1.7.4: the route at a glance, the stops in order (drawn by the app, no map tiles, works offline) -->
+        <nav class="route-line-box" data-slot="route-line-box" aria-label="המסלול במבט אחד" data-i18n-label="itin.line.label" hidden>
+          <ol class="route-line" data-slot="route-line"></ol>
+        </nav>
+
         <!-- 1.2.0: the departures-board caption; its text is drawn by design-130.css (Hebrew since 1.3.0), shown when there are stops -->
         <p class="stops-head" data-slot="stops-head" aria-hidden="true" hidden></p>
         <ol class="stops" data-slot="stops" aria-label="תחנות" data-i18n-label="itin.listLabel"></ol>
