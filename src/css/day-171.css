@@ -30,8 +30,8 @@ html[data-theme][data-theme][data-theme][data-theme][data-theme]:not([data-onboa
 /* the track: from this stop's dot to the one before it (RTL: the one on the right) */
 .route-line-stop + .route-line-stop::before { content: ""; position: absolute; inset-block-start: 1.375rem; inset-inline-end: 50%; inline-size: 100%; block-size: 2px; background: var(--line); }
 .route-line-btn { position: relative; display: grid; justify-items: center; gap: var(--space-1); inline-size: 100%; min-block-size: 44px; padding: var(--space-1) 2px; border: 0; border-radius: var(--radius-md); background: none; color: inherit; font: inherit; cursor: pointer; }
-.route-line-num { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); font: 700 .8125rem/1 var(--font-mono); }
-.route-line-name { max-inline-size: 100%; font-size: .8125rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.route-line-num { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); font: 700 var(--text-caption)/1 var(--font-mono); }
+.route-line-name { max-inline-size: 100%; font-size: var(--text-caption); line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .route-line-stop.is-today .route-line-num { background: var(--accent); color: var(--on-accent); }
 .route-line-stop.is-today .route-line-name { font-weight: 700; }
 .route-line-stop.is-done .route-line-num { border-style: dashed; }

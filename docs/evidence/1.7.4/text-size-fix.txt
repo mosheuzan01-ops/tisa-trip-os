@@ -1,0 +1,4 @@
+The full regression on the top of the stack found the route line text at 13px (floor 14px, S3-9 and stage13-layout W). After the fix, on 1.7.4 (last line of each):
+PASS  no errors / no outside requests
+ALL PASS
+14/0
