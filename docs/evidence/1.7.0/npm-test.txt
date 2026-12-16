@@ -1,0 +1,4 @@
+npm test on 1.7.0 (this branch, before commit), once:
+# tests 875
+# pass 875
+# fail 0

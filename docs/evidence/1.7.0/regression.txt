@@ -1,0 +1,92 @@
+Full browser regression, once (rule 23), on 1.7.0 (this branch, before commit; base origin/main c42847f = 1.6.6): every scripts/qa/*-browser.cjs and qa-live-060.cjs.
+BEFORE_DIR = origin/main (1.6.6) copy; sea-151 with 1.4.8 (112a9d9) as in 1.5.1; fonts-135 with BEFORE_BASE on origin/main.
+Result: 77 scripts. First pass: 75 exit 0, 2 exit 1 (below). After the fixes: all pass except the expected fonts-135 F135-3.
+
+Exit 1 in the first pass:
+- fonts-135: the runner gave BEFORE_BASE without a trailing slash (invalid URL). Re-run with it: F135-1, F135-2, F135-4 PASS.
+  F135-3 (same pixels as main) FAIL, expected: it compares every screen with 1.6.6, and 1.7.0 changes three of them on purpose
+  (money: the new empty expenses card; checklist: headings in the empty cards; itinerary: opens scrolled to today's stop).
+  home, tools and info stay pixel-identical. Fonts are unchanged by 1.7.0.
+- tools-150 CON-IMG: the checkins empty text moved down (the transfers empty card above it is taller) and sat half under the
+  fixed bottom tab bar; the shared measure read the bar's own labels behind it (contrast 1). Fix in scripts/qa/lib/con-img.cjs:
+  only text wholly above the fixed tab bar is measured. Re-run: tools-150 7/7 PASS; the other users of the lib
+  (bg-147, motion-145, window-148, sea-151) re-run once, exit 0.
+
+Columns: exit code, script, seconds (first pass).
+0 a11y-names-browser 6
+0 assistant-browser 15
+0 audio-139-browser 35
+0 bg-147-browser 104
+0 budget-total-browser 6
+0 clear-dates-143-browser 4
+0 contrast-browser 3
+0 design-120-browser 12
+0 design-130-browser 43
+0 design-133-browser 17
+0 design-141-browser 6
+0 docs-139-browser 6
+0 empty-170-browser 21
+0 first-paint-165-browser 21
+0 flight-dup-163-browser 1
+1 fonts-135-browser 2
+0 home-checkin-166-browser 4
+0 img-size-1310-browser 2
+0 info-134-browser 13
+0 info-browser 8
+0 motion-145-browser 49
+0 onboarding-142-browser 16
+0 places-browser 15
+0 places-share-browser 10
+0 purple-146-browser 8
+0 qa-144-browser 6
+0 qa-fix-131-browser 19
+0 qa-publish-110-browser 4
+0 ready-checklist-browser 9
+0 ready-trip-browser 8
+0 release-055-browser 3
+0 repay-164-browser 7
+0 review-136-browser 7
+0 review-fixes-browser 5
+0 sea-151-browser 129
+0 search-browser 25
+0 share-137-browser 8
+0 smart-bag-browser 7
+0 split-160-browser 15
+0 split-161-browser 6
+0 split-162-browser 6
+0 stage13-keyboard-browser 826
+0 stage13-layout-browser 21
+0 stage13-release-browser 28
+0 stage13-upgrade-browser 8
+0 stage14-account-layout-browser 5
+0 stage14-browser 29
+0 stage14-delete-browser 8
+0 stage14-move-two-trips-browser 5
+0 stage2-browser 22
+0 stage3-browser 12
+0 stage3-polish-browser 8
+0 stage4-browser 19
+0 stage4-polish-browser 18
+0 stage4-tools-browser 7
+0 stage5-browser 28
+0 stage6-calendar-browser 7
+0 stage6-checkin-browser 9
+0 stage6-data-browser 10
+0 stage6-journal-browser 15
+0 stage6-luggage-browser 10
+0 stage7-browser 9
+0 stage7-close-browser 31
+0 stage7-offline-browser 2
+0 stage9-brand-browser 8
+0 stage9-browser 5
+0 stage9-flights-browser 32
+0 talk-139-browser 5
+0 talk-screen-139-browser 9
+0 tips-browser 6
+1 tools-150-browser 55
+0 tools-admin-114-browser 11
+0 tour-1410-browser 6
+0 transfers-browser 23
+0 upgrade-100-browser 8
+0 window-148-browser 32
+0 qa-live-060 32
