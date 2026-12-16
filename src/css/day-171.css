@@ -61,3 +61,5 @@ html[data-theme][data-theme] #panel-checklist .item .bring-who { margin-inline-s
 .item .bring-who.is-nobody { font-weight: 400; color: var(--muted); }
 .bring-nobody { margin: 0; }
 html[data-theme][data-theme] #panel-checklist .bring-who.is-nobody { color: var(--paper-muted); }
+.bring-empty { display: grid; gap: var(--space-1); }
+.bring-empty > * { margin: 0; }
