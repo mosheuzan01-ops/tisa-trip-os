@@ -1,0 +1,10 @@
+PASS DB1 light 320 today's plan in the current stop
+PASS DB1 light 390 today's plan in the current stop
+PASS DB1 light 1440 today's plan in the current stop
+PASS DB1 dark 320 today's plan in the current stop
+PASS DB1 dark 390 today's plan in the current stop
+PASS DB1 dark 1440 today's plan in the current stop
+PASS DB2 calendar today lists the planned place
+PASS DB3 a day with nothing entered
+PASS DB4 no today's plan before the trip
+PASS DB5 no console errors

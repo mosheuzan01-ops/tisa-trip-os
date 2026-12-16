@@ -1,0 +1,9 @@
+node --test tests/day-171.test.js (final version of the test) on 1.7.0 (claude/project-thread-96mxf5, 5e580a7), no 1.7.1 code:
+not ok 1 - D171-1: places planned for a day, in the order they were saved; broken entries and other days are left out
+not ok 2 - D171-2: every calendar day carries its planned places
+not ok 3 - D171-3: the calendar draws a planned place with the pin icon
+not ok 4 - D171-4: during the trip, today's plan sits inside the stop you are at; the calendar link stays in Tools (TL-3)
+not ok 5 - D171-5: the copy, Hebrew and English
+not ok 6 - D171-6: the version is 1.7.1 in all three places (rule 18)
+# pass 0
+# fail 6
