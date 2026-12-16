@@ -10,6 +10,7 @@ import { interpolate } from './core/i18n.js';
 import { badgeDue, badgeCount, pendingOf } from './core/admin-users.js';
 import { inviteUrl, inviteText } from './core/app-invite.js';
 import { copyText } from './places-view.js';
+import { recentFor, RECENT_KINDS } from './core/recent-changes.js';
 
 const LIB = './vendor/supabase/supabase-js-2.119.2.umd.js';
 const LIB_INTEGRITY = 'sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM='; // = the pin in tests/stage14-vendor.test.js
@@ -605,6 +606,34 @@ export function renderPill(ctx) {
   $('[data-slot="cloud-pill-text"]').textContent = t(`cloud.pill.${key}`);
 }
 
+/** 1.7.7: the shown trip's recent shared changes from the sync, newest first (core/recent-changes.js). */
+function renderRecent(ctx, signedIn) {
+  const { cloud, t } = ctx;
+  const box = $('[data-slot="cloud-recent"]');
+  if (!box) return;
+  const items = signedIn ? recentFor(cloud.sync.recent, ctx.state.activeTripId) : [];
+  box.hidden = items.length === 0;
+  const list = $('[data-slot="cloud-recent-list"]');
+  const key = JSON.stringify([items, ctx.fmtLocale]);
+  if (list.dataset.key === key) return;
+  list.dataset.key = key;
+  $('[data-slot="cloud-recent-count"]').textContent = interpolate(t('recent.count'), { n: items.length });
+  list.replaceChildren(...items.map((x) => {
+    const li = document.createElement('li');
+    const kind = RECENT_KINDS.includes(x.kind) ? x.kind : 'other';
+    const vars = { action: t(`recent.${x.action}`), kind: t(`recent.kind.${kind}`), name: x.name };
+    const text = Object.assign(document.createElement('span'), { textContent: interpolate(t(x.name ? 'recent.line' : 'recent.lineNoName'), vars) });
+    const when = new Date(x.at);
+    li.append(text);
+    if (!Number.isNaN(when.getTime())) {
+      const time = Object.assign(document.createElement('time'), { dateTime: x.at,
+        textContent: when.toLocaleString(ctx.fmtLocale, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) });
+      li.append(time);
+    }
+    return li;
+  }));
+}
+
 export function renderCloud(ctx) {
   const { cloud, t } = ctx;
   const card = $('[data-slot="cloud-card"]');
@@ -627,6 +656,7 @@ export function renderCloud(ctx) {
   line.hidden = !sl;
   if (sl) line.textContent = sl.text;
   show('sync-now', !!sl && sl.key !== 'syncing' && sl.key !== 'offline'); // 1.7.5
+  renderRecent(ctx, st === 'approved');
 
   // restore choice
   $('[data-slot="cloud-restore"]').hidden = !(st === 'approved' && cloud.sync.restorePending);

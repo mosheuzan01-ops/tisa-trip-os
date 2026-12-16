@@ -1,0 +1,8 @@
+PASS RC1 nothing from anyone yet: no fold: hidden
+PASS RC2 B's own changes are not listed on B: hidden on B
+PASS RC3 light 390 A sees B's two additions: count "(2)", [{"text":"הוספה במי מביא מה: מטען נייד לדוגמה","time":"16.12, 20:11"},{"text":"הוספה במי מביא מה: רמקול לדוגמה","time":"16.12, 20:11"}], sideways 0
+PASS RC3 dark 390 A sees B's two additions: count "(2)", [{"text":"הוספה במי מביא מה: מטען נייד לדוגמה","time":"16.12, 20:11"},{"text":"הוספה במי מביא מה: רמקול לדוגמה","time":"16.12, 20:11"}], sideways 0
+PASS RC3 light 1440 A sees B's two additions: count "(2)", [{"text":"הוספה במי מביא מה: מטען נייד לדוגמה","time":"16.12, 20:11"},{"text":"הוספה במי מביא מה: רמקול לדוגמה","time":"16.12, 20:11"}], sideways 0
+PASS RC4 signed out: no fold: hidden
+PASS RC5 no console errors, nothing outside: none
+PASS all 7

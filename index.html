@@ -1155,6 +1155,12 @@
           <p class="settings-meta" data-slot="cloud-sync" role="status" hidden></p>
           <!-- 1.7.5: the same sync as every 5 minutes, now -->
           <button class="btn btn-ghost btn-small cloud-sync-now" type="button" data-cloud="sync-now" data-i18n="cloud.syncNow" hidden>לסנכרן עכשיו</button>
+          <!-- 1.7.7: shared changes that came in from the cloud for the shown trip. On this phone only, no author names. -->
+          <details class="cloud-recent" data-slot="cloud-recent" hidden>
+            <summary><span data-i18n="recent.title">שינויים אחרונים</span> <span class="cloud-recent-count" data-slot="cloud-recent-count"></span></summary>
+            <p class="cloud-recent-note" data-i18n="recent.note">מה שהגיע מהסנכרון לטיול הזה: מחברי הטיול, או מטלפון אחר שלכם. נשמר רק בטלפון הזה.</p>
+            <ul class="cloud-recent-list" data-slot="cloud-recent-list"></ul>
+          </details>
           <div class="cloud-restore" data-slot="cloud-restore" hidden>
             <p data-i18n="cloud.restore.text">שחזרתם גיבוי. לאן לשחזר?</p>
             <div class="settings-actions">

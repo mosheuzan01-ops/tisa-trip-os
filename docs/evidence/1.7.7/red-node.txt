@@ -1,0 +1,205 @@
+TAP version 13
+# Subtest: R177-1: the name of a changed item, per list; nothing made up when there is none
+not ok 1 - R177-1: the name of a changed item, per list; nothing made up when there is none
+  ---
+  duration_ms: 1.368191
+  type: 'test'
+  location: '/home/user/wt-177/tests/recent-177.test.js:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    core/recent-changes.js exports changeName
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-177/tests/recent-177.test.js:24:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: R177-2: newest first, at most 20, per trip
+not ok 2 - R177-2: newest first, at most 20, per trip
+  ---
+  duration_ms: 0.217067
+  type: 'test'
+  location: '/home/user/wt-177/tests/recent-177.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 20
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 20
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-177/tests/recent-177.test.js:38:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R177-3: two members: A sees what B added, changed and deleted; B sees nothing of its own; nothing on download
+not ok 3 - R177-3: two members: A sees what B added, changed and deleted; B sees nothing of its own; nothing on download
+  ---
+  duration_ms: 20.941766
+  type: 'test'
+  location: '/home/user/wt-177/tests/recent-177.test.js:51:1'
+  failureType: 'testCodeFailure'
+  error: 'recentFor is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-177/tests/recent-177.test.js:89:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R177-4: the card: a "recent changes" fold in the account card, hidden until there is something; the copy
+not ok 4 - R177-4: the card: a "recent changes" fold in the account card, hidden until there is something; the copy
+  ---
+  duration_ms: 0.899454
+  type: 'test'
+  location: '/home/user/wt-177/tests/recent-177.test.js:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /<details[^>]*data-slot="cloud-recent"[^>]*hidden/. Input:
+    
+    'data-slot="cloud-card">\n' +
+      '          <h2 id="cloud-title" data-i18n="cloud.title">החשבון והטיולים שלי</h2>\n' +
+      '          <p data-slot="cloud-text" data-i18n="cloud.off">הסנכרון לענן עוד לא הוגדר. הכול נשמר במכשיר הזה.</p>\n' +
+      '          <p class="settings-meta" data-slot="cloud-who" hidden></p>\n' +
+      '          <p class="settings-meta" data-slot="cloud-sync" role="status" hidden></p>\n' +
+      '          <!-- 1.7.5: the same sync as every 5 minutes, now -->\n' +
+      '          <button class="btn btn-ghost btn-small cloud-sync-now" type="button" data-cloud="sync-now" data-i18n="cloud.syncNow" hidden>לסנכרן עכשיו</button>\n' +
+      '          <div class="cloud-restore" data-slot="cloud-restore" hidden>\n' +
+      '            <p data-i18n="cloud.restore.text">שחזרתם גיבוי. לאן לשחזר?</p>\n' +
+      '            <div class="settings-actions">\n' +
+      '              <button class="btn btn-ghost" type="button" data-cloud="restore-device" data-i18n="cloud.restore.device">רק למכשיר הזה</button>\n' +
+      '              <button class="btn btn-ghost" type="button" data-cloud="restore-cloud" data-i18n="cloud.restore.cloud">גם לענן</button>\n' +
+      '            </div>\n' +
+      '          </div>\n' +
+      '          <fieldset class="choice-group cloud-trips" data-slot="cloud-trips" hidden>\n' +
+      '            <legend data-i18n="cloud.trips.legend">הטיול שמוצג</legend>\n' +
+      '            <div class="choices" data-slot="cloud-trip-list"></div>\n' +
+      '          </fieldset>\n' +
+      '          <!-- 1.1.4: a new trip on this phone ("on this device only"); works with no account. No trip is changed. -->\n' +
+      '          <div class="settings-actions" data-slot="trip-actions">\n' +
+      '            <button class="btn btn-ghost" type="button" data-action="trip-new"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="trip.new">טיול חדש</span></button>\n' +
+      '          </div>\n' +
+      "          <!-- 1.1.2: two groups. The shown trip's actions (just under the trip choice), then the account's own actions\n" +
+      '               after a thin line. Each row is filled edge to edge (main.css .settings-actions): no empty cell. -->\n' +
+      '          <div class="settings-actions" data-slot="cloud-actions">\n' +
+      '            <button class="btn btn-primary" type="button" data-cloud="signin" hidden><span data-i18n="cloud.signin">כניסה</span></button>\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="signup" hidden><span data-i18n="cloud.signup">הרשמה</span></button>\n' +
+      '            <button class="btn btn-primary" type="button" data-cloud="share" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-share"/></svg><span data-i18n="cloud.share">שיתוף עם חבר</span></button>\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="members" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-list"/></svg><span data-i18n="cloud.members">חברי הטיול</span></button>\n' +
+      '            <button class="btn btn-primary" type="button" data-cloud="upload" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="cloud.upload">העברה לחשבון</span></button>\n' +
+      '            <button class="btn btn-ghost btn-danger" type="button" data-cloud="delete" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-trash"/></svg><span data-i18n="cloud.delete">מחיקת טיול</span></button>\n' +
+      '          </div>\n' +
+      '          <div class="settings-actions cloud-account-actions" data-slot="cloud-account-actions">\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="admin" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-gear"/></svg><span data-i18n="cloud.admin">ניהול</span><span class="count-badge ltr" data-slot="admin-badge" hidden></span></button>\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="retry" hidden><span data-i18n="cloud.retry">בדיקה שוב</span></button>\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="password" hidden><span data-i18n="cloud.password">שינוי סיסמה</span></button>\n' +
+      '            <button class="btn btn-ghost" type="button" data-cloud="signout" hidden><span data-i18n="cloud.signout">התנתקות</span></button>\n' +
+      '          </div>\n' +
+      '        '
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    data-slot="cloud-card">
+              <h2 id="cloud-title" data-i18n="cloud.title">החשבון והטיולים שלי</h2>
+              <p data-slot="cloud-text" data-i18n="cloud.off">הסנכרון לענן עוד לא הוגדר. הכול נשמר במכשיר הזה.</p>
+              <p class="settings-meta" data-slot="cloud-who" hidden></p>
+              <p class="settings-meta" data-slot="cloud-sync" role="status" hidden></p>
+              <!-- 1.7.5: the same sync as every 5 minutes, now -->
+              <button class="btn btn-ghost btn-small cloud-sync-now" type="button" data-cloud="sync-now" data-i18n="cloud.syncNow" hidden>לסנכרן עכשיו</button>
+              <div class="cloud-restore" data-slot="cloud-restore" hidden>
+                <p data-i18n="cloud.restore.text">שחזרתם גיבוי. לאן לשחזר?</p>
+                <div class="settings-actions">
+                  <button class="btn btn-ghost" type="button" data-cloud="restore-device" data-i18n="cloud.restore.device">רק למכשיר הזה</button>
+                  <button class="btn btn-ghost" type="button" data-cloud="restore-cloud" data-i18n="cloud.restore.cloud">גם לענן</button>
+                </div>
+              </div>
+              <fieldset class="choice-group cloud-trips" data-slot="cloud-trips" hidden>
+                <legend data-i18n="cloud.trips.legend">הטיול שמוצג</legend>
+                <div class="choices" data-slot="cloud-trip-list"></div>
+              </fieldset>
+              <!-- 1.1.4: a new trip on this phone ("on this device only"); works with no account. No trip is changed. -->
+              <div class="settings-actions" data-slot="trip-actions">
+                <button class="btn btn-ghost" type="button" data-action="trip-new"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="trip.new">טיול חדש</span></button>
+              </div>
+              <!-- 1.1.2: two groups. The shown trip's actions (just under the trip choice), then the account's own actions
+                   after a thin line. Each row is filled edge to edge (main.css .settings-actions): no empty cell. -->
+              <div class="settings-actions" data-slot="cloud-actions">
+                <button class="btn btn-primary" type="button" data-cloud="signin" hidden><span data-i18n="cloud.signin">כניסה</span></button>
+                <button class="btn btn-ghost" type="button" data-cloud="signup" hidden><span data-i18n="cloud.signup">הרשמה</span></button>
+                <button class="btn btn-primary" type="button" data-cloud="share" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-share"/></svg><span data-i18n="cloud.share">שיתוף עם חבר</span></button>
+                <button class="btn btn-ghost" type="button" data-cloud="members" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-list"/></svg><span data-i18n="cloud.members">חברי הטיול</span></button>
+                <button class="btn btn-primary" type="button" data-cloud="upload" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="cloud.upload">העברה לחשבון</span></button>
+                <button class="btn btn-ghost btn-danger" type="button" data-cloud="delete" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-trash"/></svg><span data-i18n="cloud.delete">מחיקת טיול</span></button>
+              </div>
+              <div class="settings-actions cloud-account-actions" data-slot="cloud-account-actions">
+                <button class="btn btn-ghost" type="button" data-cloud="admin" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-gear"/></svg><span data-i18n="cloud.admin">ניהול</span><span class="count-badge ltr" data-slot="admin-badge" hidden></span></button>
+                <button class="btn btn-ghost" type="button" data-cloud="retry" hidden><span data-i18n="cloud.retry">בדיקה שוב</span></button>
+                <button class="btn btn-ghost" type="button" data-cloud="password" hidden><span data-i18n="cloud.password">שינוי סיסמה</span></button>
+                <button class="btn btn-ghost" type="button" data-cloud="signout" hidden><span data-i18n="cloud.signout">התנתקות</span></button>
+              </div>
+            
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-177/tests/recent-177.test.js:101:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R177-5: version 1.7.7 in all three places
+not ok 5 - R177-5: version 1.7.7 in all three places
+  ---
+  duration_ms: 0.26908
+  type: 'test'
+  location: '/home/user/wt-177/tests/recent-177.test.js:113:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.7.6' !== '1.7.7'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.7.7'
+  actual: '1.7.6'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-177/tests/recent-177.test.js:114:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.973308
