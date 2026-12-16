@@ -24,8 +24,8 @@ test('H166-2: the home check-in line can shrink to its card (min-width: 0; max-w
   assert.match(r, /text-align:\s*start/);
 });
 
-test('H166-3: the version rose to 1.6.6 in all three places (now 1.7.4, pinned by L174-6) (rule 18)', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.7.4');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.7.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.4';/);
+test('H166-3: the version rose to 1.6.6 in all three places (now 1.7.5, pinned by T175-6) (rule 18)', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.7.5');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.7.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.5';/);
 });

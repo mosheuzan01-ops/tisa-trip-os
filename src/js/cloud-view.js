@@ -530,6 +530,7 @@ export function setupCloud(ctx, { wireDialog }) {
     if (a === 'signin' || a === 'signup') openAuth(a, b);
     if (a === 'password') openAuth('newpass', b); // e.g. after the admin set a temporary password (docs/BACKEND_HE.md)
     if (a === 'retry') { await ensureApi().catch(() => {}); refresh(); }
+    if (a === 'sync-now') refresh(); // 1.7.5
     if (a === 'share') openInvite(b); // 1.3.7: shares the app; adding to a trip is in "חברי הטיול"
     if (a === 'members') showMembers(b);
     if (a === 'upload') offerMigrate(true);
@@ -625,6 +626,7 @@ export function renderCloud(ctx) {
   const sl = syncLine(ctx);
   line.hidden = !sl;
   if (sl) line.textContent = sl.text;
+  show('sync-now', !!sl && sl.key !== 'syncing' && sl.key !== 'offline'); // 1.7.5
 
   // restore choice
   $('[data-slot="cloud-restore"]').hidden = !(st === 'approved' && cloud.sync.restorePending);

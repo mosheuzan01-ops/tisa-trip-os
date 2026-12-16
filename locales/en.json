@@ -1742,5 +1742,13 @@
   "itin.line.label": "The route at a glance",
   "itin.line.jump": "Go to stop {n}: {name}",
   "itin.leg": "The way from {from} in Google Maps",
-  "itin.leg.label": "The way from {from} to {to} in Google Maps. Opens in a new window."
+  "itin.leg.label": "The way from {from} to {to} in Google Maps. Opens in a new window.",
+  "cloud.syncNow": "Sync now",
+  "split.share": "Share the summary",
+  "split.share.title": "Who pays whom, {trip}",
+  "split.share.sent": "Sent.",
+  "split.share.copied": "The summary was copied.",
+  "split.share.noSheetCopied": "No share sheet here, so the summary was copied. Paste it in any chat.",
+  "split.share.failed": "Could not copy. Try again.",
+  "split.share.cancelled": "Sharing was cancelled."
 }

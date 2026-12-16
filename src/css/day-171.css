@@ -45,3 +45,8 @@ html[data-theme][data-theme][data-theme] #panel-itinerary .stop > .stop-leg { gr
 html[data-theme][data-theme][data-theme] #panel-itinerary .stop-leg .icon { color: var(--pg-head); }
 /* dark: one solid gold (the plate is a gradient, read as an image behind a number the line may half scroll away) */
 html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-itinerary .route-line-stop:not(.is-today) .route-line-num { background: var(--pg-head); }
+/* 1.7.5: sync now (account card) and share the summary (who pays whom). */
+.cloud-sync-now { justify-self: start; }
+.settle-share { display: grid; justify-items: start; gap: var(--space-1); margin-block-start: var(--space-3); }
+.settle-share-status { margin: 0; font-size: .875rem; }
+.settle-share-status:empty { display: none; }

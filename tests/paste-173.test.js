@@ -1,4 +1,4 @@
-// 1.7.4 (plan 1.7, PR 4): flights from a pasted booking confirmation, and the trip as a calendar file (.ics).
+// 1.7.3 (plan 1.7, PR 4): flights from a pasted booking confirmation, and the trip as a calendar file (.ics).
 // The text never leaves the phone. Only what is written in it is taken; a missing year, route or date is never
 // guessed, and such a flight is shown as "missing" and not added. Dates with slashes or dots are day first (Israel).
 // Nothing is saved before the preview and a yes; the same dedupe as the flights file (number + date).
@@ -131,8 +131,8 @@ test('P173-8: the calendar screen offers the file; copy in Hebrew and English', 
   }
 });
 
-test('P173-9: the version rose to 1.7.3 in all three places (now 1.7.4, pinned by L174-6) (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.7.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.4'/);
+test('P173-9: the version rose to 1.7.3 in all three places (now 1.7.5, pinned by T175-6) (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.7.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.5'/);
 });
