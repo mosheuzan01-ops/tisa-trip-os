@@ -1,0 +1,9 @@
+node --test tests/empty-170.test.js on origin/main (1.6.6, c42847f), before any 1.7.0 code:
+not ok 1 - E170-1: every empty card has the shared empty-state class, an icon badge and a heading
+not ok 2 - E170-2: the expenses screen has its own empty card; the small line is left for "no results"
+not ok 3 - E170-3: the copy says what each screen gives you (Hebrew and English)
+not ok 4 - E170-4: the empty-state CSS is loaded and kept offline; its colours come from tokens only
+not ok 5 - E170-5: during the trip the route opens on the stop you are at, like the calendar opens on today
+not ok 6 - E170-6: the version is 1.7.0 in all three places (rule 18)
+# pass 0
+# fail 6

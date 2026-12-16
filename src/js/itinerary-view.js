@@ -494,3 +494,9 @@ export function setupItinerary(ctx, { wireDialog, showFormErrors }) {
     dlgReplan.close();
   });
 }
+
+/** 1.7.0: on opening the route during the trip, bring the stop you are at into view (as the calendar does with today). */
+export function revealHere() {
+  const here = $('#panel-itinerary .stop.is-today');
+  if (here) here.scrollIntoView({ block: 'start' });
+}

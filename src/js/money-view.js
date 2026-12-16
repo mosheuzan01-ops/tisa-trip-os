@@ -292,7 +292,9 @@ export function renderMoney(ctx) {
   const shown = searchList(filterExpenses(m.expenses, filters), query, searchFields)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const any = Object.values(filters).some(Boolean) || query.trim() !== '';
-  $('[data-slot="exp-empty"]').textContent = shown.length ? '' : t(m.expenses.length && any ? 'money.exp.emptyFiltered' : 'money.exp.empty');
+  // 1.7.0: no expenses at all -> the empty card (what this list gives you); the small line is only for "no results".
+  $('[data-slot="exp-empty-card"]').hidden = m.expenses.length > 0;
+  $('[data-slot="exp-empty"]').textContent = shown.length || !m.expenses.length ? '' : t('money.exp.emptyFiltered');
   const fsum = $('[data-slot="money-filtered"]');
   fsum.hidden = !any || shown.length === 0;
   fsum.textContent = shown.length === 1 ? interpolate(t('money.filtered.one'), { sum: fm(sumBase(shown)) })

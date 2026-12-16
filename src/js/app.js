@@ -14,7 +14,7 @@ import { dataSummary } from './core/device-data.js';
 import { exportBackup, parseBackup, backupFileName } from './core/backup.js';
 import { makeId } from './core/ids.js';
 import { createAutosave } from './core/autosave.js';
-import { setupItinerary, renderItinerary } from './itinerary-view.js';
+import { setupItinerary, renderItinerary, revealHere } from './itinerary-view.js';
 import { setupMoney, renderMoney, moneyState, formatMinor, wholeShekels, fxText } from './money-view.js';
 import { parseWholeShekels, setTotal } from './core/money.js';
 import { setupLists, renderLists } from './checklist-view.js';
@@ -501,6 +501,7 @@ function setupRouter(ctx) {
     renderBanners(ctx);
     if (focus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
     if (route === 'calendar') revealToday(); // the calendar opens on today while the trip is on
+    if (route === 'itinerary') revealHere(); // 1.7.0: the route opens on the stop you are at while the trip is on
     if (route === 'photos') renderPhotos(ctx); // also checks how full the storage is
   }
 

@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="./src/css/window-148.css">
   <link rel="stylesheet" href="./src/css/tools-150.css">
   <link rel="stylesheet" href="./src/css/sea-151.css">
+  <link rel="stylesheet" href="./src/css/empty-170.css">
   <script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
@@ -416,9 +417,10 @@
           </div>
         </section>
 
-        <section class="card surface itin-empty" data-slot="itin-empty" aria-labelledby="itin-empty-title" hidden>
-          <h2 id="itin-empty-title" data-i18n="itin.empty.title">עוד אין תחנות</h2>
-          <p data-i18n="itin.empty.text">מוסיפים תחנה: מקום, תאריך הגעה ותאריך עזיבה.</p>
+        <section class="card surface itin-empty empty-state" data-slot="itin-empty" aria-labelledby="itin-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-route"/></svg></span>
+          <h2 id="itin-empty-title" data-i18n="itin.empty.title">המסלול שלכם מתחיל כאן</h2>
+          <p data-i18n="itin.empty.text">קובעים תאריכים ומקבלים מסלול מוצע, או מוסיפים תחנות בעצמכם. הלילות נספרים לבד.</p>
           <div class="settings-actions">
             <button class="btn btn-primary" type="button" data-action="stop-add">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg>
@@ -571,7 +573,8 @@
             <p class="form-warn-calm" data-slot="suggest-warn" data-i18n="suggest.replace" hidden>הסכומים הנוכחיים בקטגוריות יוחלפו. קרן החירום לא משתנה.</p>
             <button class="btn btn-primary" type="button" data-action="suggest-apply" data-i18n="suggest.apply">לאשר את ההצעה</button>
           </div>
-          <section class="card surface money-empty" data-slot="money-empty" aria-labelledby="money-empty-title" hidden>
+          <section class="card surface money-empty empty-state" data-slot="money-empty" aria-labelledby="money-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-wallet"/></svg></span>
             <h2 id="money-empty-title" data-i18n="money.empty.title">עוד אין חלוקה לקטגוריות</h2>
             <p data-i18n="money.empty.text">טוענים פרופיל מוכן ומשנים את הסכומים, או כותבים סכומים משלכם.</p>
             <div class="settings-actions">
@@ -618,6 +621,11 @@
             <p class="sr-only" id="pie-desc" data-slot="pie-desc"></p>
             <ul class="pie-legend" data-slot="pie-legend" aria-hidden="true"></ul>
           </div>
+          <section class="card surface money-empty empty-state" data-slot="exp-empty-card" aria-labelledby="exp-empty-title" hidden>
+            <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-wallet"/></svg></span>
+            <h3 class="tool-title" id="exp-empty-title" data-i18n="money.exp.emptyTitle">עוד אין הוצאות</h3>
+            <p data-i18n="money.exp.emptyText">כל ההוצאות במקום אחד. מוסיפים הוצאה, ורואים כמה נשאר ומי חייב למי.</p>
+          </section>
           <p class="muted money-exp-empty" data-slot="exp-empty"></p>
           <ul class="exp-list" data-slot="exp-list"></ul>
           <button class="btn btn-ghost btn-small money-csv" type="button" data-action="csv-export" data-slot="csv-btn" hidden>
@@ -737,9 +745,10 @@
               <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="list.add">הוספת פריט</span>
             </button>
           </div>
-          <section class="card surface money-empty" data-slot="list-empty" aria-labelledby="list-empty-title" hidden>
+          <section class="card surface money-empty empty-state" data-slot="list-empty" aria-labelledby="list-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
             <h3 class="tool-title" id="list-empty-title" data-i18n="list.empty.title">הרשימה ריקה</h3>
-            <p data-i18n="list.empty.text">אפשר להוסיף את הרשימה המובנית, או פריטים משלכם.</p>
+            <p data-i18n="list.empty.text">רשימת ציוד מוכנה לתאילנד, לשינוי חופשי. מוסיפים אותה, או פריטים משלכם.</p>
           </section>
           <!-- Pre-stage-10 PR A: one-time offer of the built-in items an old list does not have. Nothing changes before yes. -->
           <section class="card surface builtin-offer" data-slot="builtin-offer" aria-labelledby="builtin-offer-title" hidden>
@@ -763,7 +772,8 @@
               <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>
             </button>
           </div>
-          <section class="card surface money-empty" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
+          <section class="card surface money-empty empty-state" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
             <h3 class="tool-title" id="tasks-empty-title" data-i18n="task.empty.title">אין משימות</h3>
             <p data-i18n="task.empty.text">טוענים משימות מוצעות לפני טיסה, או מוסיפים משלכם.</p>
             <button class="btn btn-ghost" type="button" data-action="tasks-seed" data-i18n="task.seed.open">לטעון משימות מוצעות</button>
@@ -790,9 +800,10 @@
           <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-upload"/></svg><span data-i18n="flights.import.open">ייבוא טיסות</span>
         </button>
         <p class="form-error" role="alert" data-slot="flights-import-error"></p>
-        <section class="card surface money-empty" data-slot="transfers-empty" aria-labelledby="transfers-empty-title" hidden>
+        <section class="card surface money-empty empty-state" data-slot="transfers-empty" aria-labelledby="transfers-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-plane"/></svg></span>
           <h3 class="tool-title" id="transfers-empty-title" data-i18n="transfers.empty.title">עוד אין טיסות או מעברים</h3>
-          <p data-i18n="transfers.empty.text">מוסיפים טיסה, אוטובוס, רכבת, מעבורת או נסיעה. כל הפרטים נכתבים ידנית.</p>
+          <p data-i18n="transfers.empty.text">כל הטיסות והמעברים במקום אחד, לפי תאריך. מוסיפים טיסה, אוטובוס, רכבת או מעבורת.</p>
         </section>
         <ul class="transfer-list" data-slot="transfer-list"></ul>
 
@@ -809,7 +820,9 @@
           <p class="tz-diff" data-slot="tz-diff"></p>
           <p class="muted" data-i18n="tz.note">לפי נתוני אזורי הזמן במכשיר. בישראל יש שעון קיץ, ולכן ההפרש משתנה במהלך השנה.</p>
         </section>
-        <section class="card surface money-empty" data-slot="checkins-empty" hidden>
+        <section class="card surface money-empty empty-state" data-slot="checkins-empty" aria-labelledby="checkins-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-clock"/></svg></span>
+          <h3 class="tool-title" id="checkins-empty-title" data-i18n="checkins.emptyTitle">עוד אין צ'ק-אין</h3>
           <p data-i18n="checkins.empty">עוד אין צ'ק-אין. מתי הצ'ק-אין נפתח לא מחושב כאן: כותבים את מה שחברת התעופה או המלון מסרו.</p>
         </section>
         <ul class="transfer-list" data-slot="checkin-list" aria-labelledby="checkins-title"></ul>
@@ -825,7 +838,8 @@
           <h1 class="display" id="calendar-title" data-i18n="cal.title">לוח שנה</h1>
           <p class="muted" data-slot="cal-lead"></p>
         </div>
-        <section class="card surface money-empty" data-slot="cal-empty" aria-labelledby="cal-empty-title" hidden>
+        <section class="card surface money-empty empty-state" data-slot="cal-empty" aria-labelledby="cal-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-calendar"/></svg></span>
           <h2 class="tool-title" id="cal-empty-title" data-i18n="cal.empty.title">עוד אין תאריכי טיול</h2>
           <p data-i18n="cal.empty.text">קובעים תאריכים במסך המסלול, והימים יופיעו כאן.</p>
           <button class="btn btn-ghost" type="button" data-go="itinerary">
@@ -853,7 +867,8 @@
         <input class="sr-only" type="file" id="doc-file" accept="image/*" tabindex="-1" aria-hidden="true">
         <input class="sr-only" type="file" id="audio-import-file" accept=".zip,application/zip" tabindex="-1" aria-hidden="true">
         <p class="muted photo-busy" role="status" data-slot="photo-busy" hidden></p>
-        <section class="card surface money-empty" data-slot="photo-empty" aria-labelledby="photo-empty-title" hidden>
+        <section class="card surface money-empty empty-state" data-slot="photo-empty" aria-labelledby="photo-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-image"/></svg></span>
           <h2 class="tool-title" id="photo-empty-title" data-i18n="photo.empty.title">עוד אין תמונות</h2>
           <p data-i18n="photo.empty.text">מוסיפים מהגלריה או מהמצלמה. התמונה נכנסת ליום שבו צולמה.</p>
         </section>
@@ -920,9 +935,10 @@
           </div>
         </div>
 
-        <section class="card surface money-empty" data-slot="place-empty" aria-labelledby="place-empty-title" hidden>
+        <section class="card surface money-empty empty-state" data-slot="place-empty" aria-labelledby="place-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-pin"/></svg></span>
           <h2 class="tool-title" id="place-empty-title" data-i18n="place.empty.title">עוד אין מקומות</h2>
-          <p data-i18n="place.empty.text">מוסיפים מקום ביד, או שומרים את המיקום הנוכחי. קואורדינטות אפשר להעתיק מאפליקציית מפות.</p>
+          <p data-i18n="place.empty.text">מסעדה שאהבתם? חוף שרוצים לראות? שומרים אותו עם המיקום, ומשבצים אותו ליום במסלול.</p>
         </section>
         <p class="no-results" data-slot="place-none" data-i18n="search.none" hidden>אין תוצאות</p>
         <ul class="place-list" data-slot="place-list" aria-label="מקומות" data-i18n-label="place.listLabel"></ul>
@@ -995,7 +1011,8 @@
             <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="lug.addBag">תיק חדש</span>
           </button>
         </div>
-        <section class="card surface money-empty" data-slot="luggage-empty" aria-labelledby="luggage-empty-title" hidden>
+        <section class="card surface money-empty empty-state" data-slot="luggage-empty" aria-labelledby="luggage-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-bag"/></svg></span>
           <h2 class="tool-title" id="luggage-empty-title" data-i18n="lug.empty.title">עוד אין תיקים</h2>
           <p data-i18n="lug.empty.text">מוסיפים תיק, למשל מזוודה או תיק גב, ואז את הפריטים והמשקל של כל אחד.</p>
         </section>

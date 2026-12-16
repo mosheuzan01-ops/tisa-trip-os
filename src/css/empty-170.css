@@ -1,0 +1,43 @@
+/* 1.7.0: one empty-state look on every screen. A gold badge with the screen's own icon, a short heading, one line on
+   what the screen gives you, and the screen's actions under it. Colours only from tokens.css (rule enforced by tests). */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding-block: var(--space-5);
+}
+.empty-state > h2,
+.empty-state > h3 { margin: 0; }
+.empty-state > p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.empty-state .settings-actions { justify-content: center; }
+.empty-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--gold-metal);
+  box-shadow: var(--gold-edge), var(--gold-glow);
+  color: var(--gold-ink);
+}
+.empty-icon .icon { inline-size: 26px; block-size: 26px; }
+
+/* the stop you are at is brought into view on opening the route (itinerary-view.js revealHere) */
+.stop.is-today { scroll-margin-top: var(--space-4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .empty-state:not([hidden]) .empty-icon { animation: empty-icon-in 420ms ease-out both; }
+}
+@keyframes empty-icon-in {
+  from { opacity: 0; transform: translateY(6px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* one heading size on every empty card (some screens use h2, some h3) */
+.empty-state > :is(h2, h3) { font-size: 1.25rem; line-height: 1.3; }

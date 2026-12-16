@@ -20,7 +20,10 @@ async function textOnImage(page, panel) {
       const rg = document.createRange(); let gx1 = Infinity; let gy1 = Infinity; let gx2 = -Infinity; let gy2 = -Infinity;
       for (const c of el.childNodes) if (c.nodeType === 3 && c.textContent.trim()) { rg.selectNodeContents(c); for (const q of rg.getClientRects()) { gx1 = Math.min(gx1, q.left); gy1 = Math.min(gy1, q.top); gx2 = Math.max(gx2, q.right); gy2 = Math.max(gy2, q.bottom); } }
       if (gx2 > gx1) { const x1 = Math.max(cb.x, gx1); const y1 = Math.max(cb.y, gy1); cb.w = Math.min(cb.x + cb.w, gx2) - x1; cb.h = Math.min(cb.y + cb.h, gy2) - y1; cb.x = x1; cb.y = y1; }
-      if (cb.y < 0 || cb.y + cb.h > innerHeight) continue; // only text wholly on screen
+      // only text wholly on screen, and wholly above the fixed bottom tab bar (1.7.0: text half under the bar was
+      // measured against the bar's own icons and labels, a contrast of 1 that nobody sees)
+      const bar = document.querySelector('.tabbar'); const barTop = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : innerHeight;
+      if (cb.y < 0 || cb.y + cb.h > Math.min(innerHeight, barTop)) continue;
       const hit = document.elementFromPoint(cb.x + cb.w / 2, cb.y + cb.h / 2);
       if (!hit || !(el.contains(hit) || hit.contains(el))) continue;
       let p = el; let onImage = true; while (p && p !== document.body) { if (painted(p) && !(p === el && cs.backgroundClip === 'text')) { onImage = false; break; } p = p.parentElement; }

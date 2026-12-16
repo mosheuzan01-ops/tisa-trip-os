@@ -113,8 +113,8 @@ test('S151-8 the new tokens are in dark only', () => {
   }
 });
 
-test('S151-9 the version rose from 1.5.0 (now 1.6.6, pinned by H166-3) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.6.6');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.6.6');
-  assert.match(readText('sw.js'), /const VERSION = '1\.6\.6';/);
+test('S151-9 the version rose from 1.5.0 (now 1.7.0, pinned by E170-6) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.7.0');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.0');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.0';/);
 });
