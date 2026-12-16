@@ -61,5 +61,12 @@ html[data-theme][data-theme] #panel-checklist .item .bring-who { margin-inline-s
 .item .bring-who.is-nobody { font-weight: 400; color: var(--muted); }
 .bring-nobody { margin: 0; }
 html[data-theme][data-theme] #panel-checklist .bring-who.is-nobody { color: var(--paper-muted); }
+
+/* 1.7.7: recent changes from the sync (account card). */
+.cloud-recent > summary { cursor: pointer; font-weight: 600; padding-block: 10px; }
+.cloud-recent-note { margin: 0 0 var(--space-2); color: var(--muted); font-weight: 400; }
+.cloud-recent-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.cloud-recent-list li { display: grid; gap: 2px; overflow-wrap: anywhere; font-weight: 400; color: var(--ink); }
+.cloud-recent-list time { color: var(--muted); font-size: var(--text-caption); font-weight: 400; }
 .bring-empty { display: grid; gap: var(--space-1); }
 .bring-empty > * { margin: 0; }

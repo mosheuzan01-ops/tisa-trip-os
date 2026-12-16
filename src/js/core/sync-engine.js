@@ -9,6 +9,7 @@
 import { tripToRecords, recordsToTrip, hashValue, recKey, parseKey, stableJson } from './sync-map.js';
 import { createTrip } from './schema.js';
 import { CloudError } from './cloud-api.js';
+import { changeOf, addRecent } from './recent-changes.js';
 
 const PULL_OVERLAP_MS = 120_000;
 const PAGE = 1000;
@@ -25,7 +26,7 @@ const later = (a, b) => Date.parse(a) > Date.parse(b);
 
 export const emptySyncState = () => ({
   v: 1, userId: null, profile: null, trips: {}, declined: {}, restorePending: false,
-  conflicts: [], cloudTrips: [], settings: { shadow: null, lastLocal: null, dirtyAt: null },
+  conflicts: [], cloudTrips: [], recent: [], settings: { shadow: null, lastLocal: null, dirtyAt: null },
   lastSyncAt: null, lastError: null,
 });
 
@@ -96,6 +97,7 @@ export async function syncTrip({ api, entry: entryIn, trip, userId, serverTrip, 
   let { meta, records } = tripToRecords(trip);
   const copies = [];
   const notices = [];
+  const changes = []; // 1.7.7: shared records taken from the cloud that changed the trip here
   let changed = false;
   const setShadow = (k, h) => { if (h === null) delete e.shadow[k]; else e.shadow[k] = h; };
 
@@ -136,6 +138,10 @@ export async function syncTrip({ api, entry: entryIn, trip, userId, serverTrip, 
         if (localDirty) {
           copies.push({ type: 'replaced', tripId, key: k, local: local?.data ?? null, remote: row.deleted ? null : row.data, at: nowIso });
           notices.push({ type: 'replaced', tripId, kind: row.kind });
+        }
+        if (scope === 'shared') { // 1.7.7: recent changes (phone only)
+          const c = changeOf({ tripId, kind: row.kind, recId: row.rec_id, local: local?.data, row, nowIso });
+          if (c) changes.push(c);
         }
         if (row.deleted) {
           if (local) { copies.push({ type: 'removed', tripId, key: k, local: local.data, at: nowIso }); records.delete(k); }
@@ -188,7 +194,7 @@ export async function syncTrip({ api, entry: entryIn, trip, userId, serverTrip, 
   e.lastLocal = {};
   for (const [k, r] of records) e.lastLocal[k] = hashValue(r.data);
   e.meta.lastLocal = hashValue(meta);
-  return { trip: changed ? recordsToTrip(trip, meta, records) : null, entry: e, copies, notices };
+  return { trip: changed ? recordsToTrip(trip, meta, records) : null, entry: e, copies, notices, changes };
 }
 
 function keepCopies(sync, copies) {
@@ -234,6 +240,7 @@ export async function runSync({ api, sync: syncIn, state, nowIso }) {
     if (r.trip) out.trips[id] = r.trip;
     keepCopies(sync, r.copies);
     out.notices.push(...r.notices);
+    if (r.changes.length) sync.recent = addRecent(sync.recent, r.changes);
   }
 
   // Settings that follow the account: language and the assistant limit (theme and backup date stay on the phone).
