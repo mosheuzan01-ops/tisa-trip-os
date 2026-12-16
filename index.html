@@ -742,6 +742,29 @@
           <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bag"/></svg><span data-i18n="sbag.open">מזוודה חכמה: הצעות לאריזה</span>
         </button>
 
+        <!-- 1.7.6: who brings what. Shared with the trip members in the sync; the checklist and tasks below stay personal. -->
+        <section class="card surface lists-block bring-block" data-slot="bring-card" aria-labelledby="bring-title">
+          <div class="money-card-head">
+            <h2 class="section-title" id="bring-title" data-i18n="bring.title">מי מביא מה</h2>
+            <button class="btn btn-primary btn-small" type="button" data-action="bring-add">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="bring.add">הוספה</span>
+            </button>
+          </div>
+          <p class="bring-note" data-i18n="bring.shared">רשימה משותפת לכל חברי הטיול. כדי שתסתנכרן אצל כולם, כולם צריכים את הגרסה החדשה של האפליקציה.</p>
+          <div class="bring-empty" data-slot="bring-empty" hidden>
+            <h3 class="tool-title" data-i18n="bring.empty.title">עוד לא חילקתם</h3>
+            <p data-i18n="bring.empty.text">רמקול, מטען, ערכת עזרה ראשונה: רושמים מה צריך ומי מביא, וכולם רואים.</p>
+          </div>
+          <div class="card surface list-group bring-card" data-slot="bring-box" hidden>
+            <div class="list-group-head">
+              <h3 class="tool-title" data-i18n="bring.listTitle">מה מביאים</h3>
+              <span class="bar-num" data-slot="bring-count"></span>
+            </div>
+            <p class="item-note bring-nobody" data-slot="bring-nobody" hidden></p>
+            <ul class="items bring-list" data-slot="bring-list"></ul>
+          </div>
+        </section>
+
         <div class="lists-body">
           <div class="filter-bar" data-slot="lists-bar">
             <div class="search-bar" data-search="lists" role="search">
@@ -1707,6 +1730,21 @@
         </div>
         <label class="field"><span data-i18n="task.note">הערה (לא חובה)</span><input type="text" name="note" maxlength="140" autocomplete="off" aria-describedby="task-error"></label>
         <p class="form-error" id="task-error" role="alert"></p>
+        <div class="sheet-actions">
+          <button class="btn metal-btn" type="submit" data-i18n="form.save">שמירה</button>
+          <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Lists 1.7.6: add or edit a "who brings what" item -->
+    <dialog class="sheet dmetal" id="dlg-bring" aria-labelledby="dlg-bring-title">
+      <form class="sheet-form" data-form="bring" novalidate>
+        <h2 id="dlg-bring-title" data-slot="bring-dlg-title"></h2>
+        <label class="field"><span data-i18n="bring.name">מה צריך להביא</span><input type="text" name="name" maxlength="60" autocomplete="off" aria-describedby="bring-error"></label>
+        <label class="field"><span data-i18n="bring.who">מי מביא</span><select name="who" data-slot="bring-who" aria-describedby="bring-error"></select></label>
+        <p class="sheet-hint" data-slot="bring-no-people" data-i18n="bring.noPeople" hidden>משתתפים מוסיפים במסך התקציב, בחלוקת הוצאות.</p>
+        <p class="form-error" id="bring-error" role="alert"></p>
         <div class="sheet-actions">
           <button class="btn metal-btn" type="submit" data-i18n="form.save">שמירה</button>
           <button class="btn btn-ghost" type="button" data-close data-i18n="form.cancel">ביטול</button>

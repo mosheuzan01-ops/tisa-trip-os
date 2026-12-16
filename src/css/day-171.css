@@ -50,3 +50,16 @@ html[data-theme="dark"][data-theme][data-theme][data-theme] #panel-itinerary .ro
 .settle-share { display: grid; justify-items: start; gap: var(--space-1); margin-block-start: var(--space-3); }
 .settle-share-status { margin: 0; font-size: .875rem; }
 .settle-share-status:empty { display: none; }
+
+/* 1.7.6: who brings what (shared list on the lists screen). */
+.bring-note { margin: 0; color: var(--muted); }
+.bring-card { display: grid; gap: var(--space-2); }
+.bring-count { margin: 0; }
+.bring-list { margin: 0; }
+.item .bring-who { margin: 0; margin-inline-start: calc(24px + var(--space-3)); font-weight: 600; overflow-wrap: anywhere; }
+html[data-theme][data-theme] #panel-checklist .item .bring-who { margin-inline-start: 46px; }
+.item .bring-who.is-nobody { font-weight: 400; color: var(--muted); }
+.bring-nobody { margin: 0; }
+html[data-theme][data-theme] #panel-checklist .bring-who.is-nobody { color: var(--paper-muted); }
+.bring-empty { display: grid; gap: var(--space-1); }
+.bring-empty > * { margin: 0; }

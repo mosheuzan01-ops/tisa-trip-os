@@ -64,8 +64,8 @@ test('L174-5: the view draws the legs from core and opens them safely; the modul
   assert.match(readText('sw.js'), /core\/route-legs\.js/);
 });
 
-test('L174-6: version rose to 1.7.4 in all three places (now 1.7.5, pinned by T175-6)', () => {
-  assert.equal(readJson('package.json').version, '1.7.5');
-  assert.equal(config.appVersion, '1.7.5');
-  assert.match(readText('sw.js'), /VERSION = '1\.7\.5'/);
+test('L174-6: version rose to 1.7.4 in all three places (now 1.7.6, pinned by B176-8)', () => {
+  assert.equal(readJson('package.json').version, '1.7.6');
+  assert.equal(config.appVersion, '1.7.6');
+  assert.match(readText('sw.js'), /VERSION = '1\.7\.6'/);
 });

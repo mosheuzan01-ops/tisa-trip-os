@@ -1,0 +1,8 @@
+PASS BR1 light 390 add, assign, pack: empty true, options ["עוד לא נקבע","חבר א","חבר ב"], [{"name":"רמקול לדוגמה","who":"עוד לא נקבע","done":false}] -> [{"name":"רמקול לדוגמה","who":"חבר ב","done":true}], "1 מתוך 1 ארוזים", sideways 0
+PASS BR2 empty name refused: {"text":"כתבו מה צריך להביא.","invalid":"true","open":true}
+PASS BR3 delete asks first, deletes after yes: focus on cancel true, 2 -> 2 -> 1
+PASS BR1 dark 390 add, assign, pack: empty true, options ["עוד לא נקבע","חבר א","חבר ב"], [{"name":"רמקול לדוגמה","who":"עוד לא נקבע","done":false}] -> [{"name":"רמקול לדוגמה","who":"חבר ב","done":true}], "1 מתוך 1 ארוזים", sideways 0
+PASS BR1 light 1440 add, assign, pack: empty true, options ["עוד לא נקבע","חבר א","חבר ב"], [{"name":"רמקול לדוגמה","who":"עוד לא נקבע","done":false}] -> [{"name":"רמקול לדוגמה","who":"חבר ב","done":true}], "1 מתוך 1 ארוזים", sideways 0
+PASS BR4 two phones share one list; the checklist stays personal: B saw [{"name":"ערכת עזרה ראשונה לדוגמה","who":"עוד לא נקבע","done":false}], A now [{"name":"ערכת עזרה ראשונה לדוגמה","who":"חבר ב","done":true}], checklist A 61 B 0
+PASS BR5 no console errors, nothing outside: none
+PASS all 7
