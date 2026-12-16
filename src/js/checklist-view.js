@@ -13,6 +13,8 @@ import { makeId } from './core/ids.js';
 import { tipButton } from './tip.js';
 import { searchList } from './core/search.js';
 import { setupSearch } from './search-view.js';
+import { validateBring, makeBring, cleanBring, bringSummary } from './core/bring.js';
+import { activePeople } from './core/split.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -60,6 +62,43 @@ function setBar(ctx, kind, bar) {
   // 1.3.6: on the lists screen each section note is a button to its section; its name says so, with the count.
   const jump = $(`#panel-checklist [data-jump="${kind}"]`);
   if (jump) jump.setAttribute('aria-label', `${interpolate(t('lists.jump'), { name: t(`lists.${kind}`) })}, ${$(`[data-slot="${kind}-num"]`).textContent}`);
+}
+
+const peopleOf = (trip) => (Array.isArray(trip?.people) ? trip.people.filter((p) => p && typeof p.id === 'string') : []);
+
+/** 1.7.6: the shared "who brings what" list. Not filtered by the search or the "hide done" toggles below it. */
+function renderBring(ctx) {
+  const { t } = ctx;
+  const trip = ctx.trip();
+  const items = cleanBring(trip.bring);
+  const people = peopleOf(trip);
+  const sum = bringSummary(items);
+  $('[data-slot="bring-empty"]').hidden = items.length > 0;
+  $('[data-slot="bring-box"]').hidden = items.length === 0;
+  $('[data-slot="bring-count"]').textContent = interpolate(t('bring.count'), sum);
+  const nobody = $('[data-slot="bring-nobody"]');
+  nobody.hidden = sum.nobody === 0;
+  nobody.textContent = interpolate(t('bring.nobodyCount'), sum);
+  const whoText = (who) => {
+    if (!who) return t('bring.nobody');
+    const p = people.find((x) => x.id === who);
+    if (!p) return t('bring.nobody');
+    return p.removed ? interpolate(t('bring.whoRemoved'), { name: p.name }) : p.name;
+  };
+  $('[data-slot="bring-list"]').replaceChildren(...items.map((x) => {
+    const li = el('li', `item bring-item${x.done ? ' is-done' : ''}`);
+    li.dataset.id = x.id;
+    const top = el('div', 'item-top');
+    top.append(checkbox('bring-toggle', x.id, x.done === true, x.name));
+    const actions = el('div', 'stop-actions row-actions');
+    actions.append(
+      iconButton('i-edit', interpolate(t('bring.editLabel'), { name: x.name }), 'bring-edit', x.id),
+      iconButton('i-trash', interpolate(t('bring.deleteLabel'), { name: x.name }), 'bring-delete', x.id),
+    );
+    top.append(actions);
+    li.append(top, el('p', `bring-who${x.who ? '' : ' is-nobody'}`, whoText(x.who)));
+    return li;
+  }));
 }
 
 export function renderLists(ctx) {
@@ -183,6 +222,9 @@ export function renderLists(ctx) {
     return li;
   }));
 
+  // ---------- 1.7.6: who brings what (shared with the trip members) ----------
+  renderBring(ctx);
+
   if (focused) panel.querySelector(`[data-action="${focused[0]}"][data-id="${CSS.escape(String(focused[1]))}"]`)?.focus();
 }
 
@@ -283,6 +325,46 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
   ctx.openNewTask = (from) => openTask(null, from);
   $('[data-action="task-quick"]').addEventListener('click', (e) => openTask(null, e.currentTarget));
 
+  // ---------- 1.7.6: who brings what, add / edit ----------
+  const dlgBring = $('#dlg-bring');
+  const bForm = $('[data-form="bring"]');
+  let editingBring = null;
+  wireDialog(dlgBring, restore);
+  function openBring(item, from) {
+    opener = from;
+    editingBring = item;
+    bForm.reset();
+    showFormErrors(t, bForm, [], 'bringErr');
+    $('[data-slot="bring-dlg-title"]').textContent = t(item ? 'bring.editTitle' : 'bring.addTitle');
+    const people = peopleOf(ctx.trip());
+    // Active participants; a removed one stays offered only on an item that already has them.
+    const offered = people.filter((p) => !p.removed || p.id === item?.who);
+    $('[data-slot="bring-who"]').replaceChildren(option('', t('bring.nobody')),
+      ...offered.map((p) => option(p.id, p.removed ? interpolate(t('bring.whoRemoved'), { name: p.name }) : p.name)));
+    $('[data-slot="bring-no-people"]').hidden = activePeople(people).length > 0;
+    if (item) {
+      bForm.name.value = item.name;
+      bForm.who.value = offered.some((p) => p.id === item.who) ? item.who : '';
+    }
+    dlgBring.showModal();
+    bForm.name.focus();
+  }
+  bForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = { name: bForm.name.value, who: bForm.who.value };
+    const errors = validateBring(input, peopleOf(ctx.trip()), { keep: editingBring?.who ?? null });
+    if (errors.length) { showFormErrors(t, bForm, errors, 'bringErr'); return; }
+    const next = makeBring(input, () => makeId(), editingBring);
+    commit((st) => {
+      const trip = tripOf(st);
+      if (!Array.isArray(trip.bring)) trip.bring = [];
+      const i = trip.bring.findIndex((x) => x?.id === next.id);
+      if (i >= 0) trip.bring[i] = next; else trip.bring.push(next);
+    }, 'bring.saved');
+    opener = $(`#panel-checklist [data-action="bring-edit"][data-id="${CSS.escape(String(next.id))}"]`) ?? opener;
+    dlgBring.close();
+  });
+
   // ---------- Yes / no: delete and starter lists ----------
   const dlgConfirm = $('#dlg-list-confirm');
   const yesBtn = $('[data-action="list-confirm-yes"]');
@@ -320,6 +402,7 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
       const trip = tripOf(st);
       if (action === 'item-toggle') { const x = trip.checklist.find((i) => i?.id === id); if (x) x.done = box.checked; }
       if (action === 'task-toggle') { const x = trip.tasks.find((i) => i?.id === id); if (x) x.status = box.checked ? 'done' : 'open'; }
+      if (action === 'bring-toggle' && Array.isArray(trip.bring)) { const x = trip.bring.find((i) => i?.id === id); if (x) x.done = box.checked; }
     }, { now: true });
     if (!result?.ok) ctx.toast('form.saveFailed');
   });
@@ -345,6 +428,12 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
     if (action === 'item-edit') openItem(s.items.find((x) => x.id === id), btn);
     if (action === 'task-add') openTask(null, btn);
     if (action === 'task-edit') openTask(s.tasks.find((x) => x.id === id), btn);
+    if (action === 'bring-add') openBring(null, btn);
+    if (action === 'bring-edit') openBring(cleanBring(s.trip.bring).find((x) => x.id === id), btn);
+    if (action === 'bring-delete') {
+      const x = cleanBring(s.trip.bring).find((i) => i.id === id);
+      confirm(btn, 'bring.delete', { name: x?.name ?? '' }, () => commit((st) => { const trip = tripOf(st); trip.bring = (trip.bring ?? []).filter((i) => i?.id !== id); }, 'bring.deleted'));
+    }
     if (action === 'item-delete') {
       const x = s.items.find((i) => i.id === id);
       confirm(btn, 'list.delete', { name: x?.name ?? '' }, () => commit((st) => { const trip = tripOf(st); trip.checklist = trip.checklist.filter((i) => i?.id !== id); }, 'list.deleted'));

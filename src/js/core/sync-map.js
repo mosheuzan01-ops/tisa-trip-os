@@ -8,13 +8,15 @@
 //     info notes, assistant, archive, expenses that are not split, own flight price/status/note/booking/seat,
 //     photo links of places, 1.3.9: document photo links (docPhotoId) and the entry status, and any field this version does not know (kept, never dropped).
 //   on this phone only: photos (and their files in IndexedDB), the one-time offers.
+// 1.7.6 (owner decision 2026-12-16): the "who brings what" list (trip.bring) is shared, kind 'bring'. The checklist and
+//   tasks stay personal. A phone older than 1.7.6 does not know the kind and drops it, so all members need 1.7.6.
 // Nothing is ever lost on the way: entries without a usable id travel as one personal "loose" record per list.
 
 export const META_FIELDS = ['name', 'countryCode', 'startDate', 'endDate'];
 export const LOCAL_ONLY = ['id', 'photos', 'templateOffer', 'builtinOffer'];
 export const TRANSFER_PERSONAL = ['priceMinor', 'currency', 'seatPriceMinor', 'expenseId', 'seat', 'booking', 'status', 'note', 'docPhotoId'];
 export const PLACE_PERSONAL = ['photoIds'];
-const SHARED_LISTS = { destinations: 'stop', places: 'place', transfers: 'transfer', people: 'person', repayments: 'repayment' };
+const SHARED_LISTS = { destinations: 'stop', places: 'place', transfers: 'transfer', people: 'person', repayments: 'repayment', bring: 'bring' };
 const PERSONAL_LISTS = { checklist: 'item', tasks: 'task', checkins: 'checkin', events: 'event' };
 const PERSONAL_OBJECTS = ['budget', 'rates', 'luggage', 'smartBag', 'journal', 'info', 'assistant', 'archive', 'entry'];
 const LIST_OF_KIND = Object.fromEntries([...Object.entries(SHARED_LISTS), ...Object.entries(PERSONAL_LISTS), ['expenses', 'expense']].map(([f, k]) => [k, f]));

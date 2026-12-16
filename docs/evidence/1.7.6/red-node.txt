@@ -1,0 +1,380 @@
+TAP version 13
+# Subtest: B176-1: an item needs a name; who brings it is an active participant or nobody yet
+not ok 1 - B176-1: an item needs a name; who brings it is an active participant or nobody yet
+  ---
+  duration_ms: 1.242187
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    core/bring.js exports validateBring
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:26:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: B176-2: a saved item; editing keeps its id, its tick and any field this version does not know
+not ok 2 - B176-2: a saved item; editing keeps its id, its tick and any field this version does not know
+  ---
+  duration_ms: 0.106758
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: 'makeBring is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:38:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B176-3: broken entries are not drawn (and never deleted); the count says how many are open and unassigned
+not ok 3 - B176-3: broken entries are not drawn (and never deleted); the count says how many are open and unassigned
+  ---
+  duration_ms: 0.076994
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:46:1'
+  failureType: 'testCodeFailure'
+  error: 'cleanBring is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:48:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B176-4: in the sync the list is shared (kind "bring"); the checklist and tasks stay personal
+not ok 4 - B176-4: in the sync the list is shared (kind "bring"); the checklist and tasks stay personal
+  ---
+  duration_ms: 1.142403
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'personal:extra',
+        'personal:item',
+        'personal:task',
+    -   'shared:bring',
+    -   'shared:bring'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'personal:item'
+    1: 'personal:task'
+    2: 'shared:bring'
+    3: 'shared:bring'
+  actual:
+    0: 'personal:extra'
+    1: 'personal:item'
+    2: 'personal:task'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:60:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B176-5: the stored shape does not change: no schema step, a trip with or without the list is valid and backs up
+ok 5 - B176-5: the stored shape does not change: no schema step, a trip with or without the list is valid and backs up
+  ---
+  duration_ms: 3.534542
+  type: 'test'
+  ...
+# Subtest: B176-6: two trip members, one list: A adds, B sees it, B takes an item and packs it, A sees that
+not ok 6 - B176-6: two trip members, one list: A adds, B sees it, B takes an item and packs it, A sees that
+  ---
+  duration_ms: 14.053031
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B sees the list
+    + actual - expected
+    
+    + undefined
+    - [
+    -   {
+    -     done: false,
+    -     id: 'x1',
+    -     name: 'Sample speaker',
+    -     who: null
+    -   }
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'x1'
+      name: 'Sample speaker'
+      who: ~
+      done: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:102:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B176-7: the screen: a shared section on the lists screen, its dialog, the copy in both locales, cached offline
+not ok 7 - B176-7: the screen: a shared section on the lists screen, its dialog, the copy in both locales, cached offline
+  ---
+  duration_ms: 0.767254
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:115:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /data-slot="bring-card"/. Input:
+    
+    'id="panel-checklist" role="tabpanel" aria-labelledby="tab-lists" hidden>\n' +
+      '        <div class="itin-head">\n' +
+      '          <h1 class="display" data-i18n="lists.title">רשימות</h1>\n' +
+      '          <p class="lists-summary" data-slot="lists-summary" hidden><span data-i18n="lists.notebook">מחברת הטיול</span><span class="lists-summary-count" data-slot="lists-summary-count"></span></p>\n' +
+      '        </div>\n' +
+      '\n' +
+      '        <section class="card surface lists-progress" aria-labelledby="lists-progress-title">\n' +
+      '          <h2 class="sr-only" id="lists-progress-title" data-i18n="lists.progress">התקדמות</h2>\n' +
+      '          <button class="bar-row" type="button" data-jump="prep"><span class="bar-label" data-i18n="lists.prep">הכנות</span><span class="bar-num" data-slot="prep-num"></span></button>\n' +
+      '          <span class="meter" role="progressbar" aria-labelledby="prep-label" data-slot="prep-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="prep-fill"></span></span>\n' +
+      '          <span class="sr-only" id="prep-label" data-i18n="lists.prep">הכנות</span>\n' +
+      '          <button class="bar-row" type="button" data-jump="carry"><span class="bar-label" data-i18n="lists.carry">תיק יד</span><span class="bar-num" data-slot="carry-num"></span></button>\n' +
+      '          <span class="meter" role="progressbar" aria-labelledby="carry-label" data-slot="carry-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="carry-fill"></span></span>\n' +
+      '          <span class="sr-only" id="carry-label" data-i18n="lists.carry">תיק יד</span>\n' +
+      '          <button class="bar-row" type="button" data-jump="bag"><span class="bar-label" data-i18n="lists.bag">מזוודה</span><span class="bar-num" data-slot="bag-num"></span></button>\n' +
+      '          <span class="meter" role="progressbar" aria-labelledby="bag-label" data-slot="bag-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="bag-fill"></span></span>\n' +
+      '          <span class="sr-only" id="bag-label" data-i18n="lists.bag">מזוודה</span>\n' +
+      '          <button class="bar-row" type="button" data-jump="arrival"><span class="bar-label" data-i18n="lists.arrival">אחרי הנחיתה</span><span class="bar-num" data-slot="arrival-num"></span></button>\n' +
+      '          <span class="meter" role="progressbar" aria-labelledby="arrival-label" data-slot="arrival-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="arrival-fill"></span></span>\n' +
+      '          <span class="sr-only" id="arrival-label" data-i18n="lists.arrival">אחרי הנחיתה</span>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <button class="btn btn-ghost itin-transfers-link" type="button" data-go="luggage">\n' +
+      '          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bag"/></svg><span data-i18n="lug.open">משקל מזוודה</span>\n' +
+      '        </button>\n' +
+      '        <button class="btn btn-ghost itin-transfers-link" type="button" data-go="smart-bag">\n' +
+      '          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bag"/></svg><span data-i18n="sbag.open">מזוודה חכמה: הצעות לאריזה</span>\n' +
+      '        </button>\n' +
+      '\n' +
+      '        <div class="lists-body">\n' +
+      '          <div class="filter-bar" data-slot="lists-bar">\n' +
+      '            <div class="search-bar" data-search="lists" role="search">\n' +
+      '              <svg class="icon search-icon" aria-hidden="true"><use href="./assets/icons.svg#i-search"/></svg>\n' +
+      '              <input type="search" data-slot="search-input" autocomplete="off" enterkeyhint="search" data-i18n-label="search.lists" aria-label="חיפוש" placeholder="" data-i18n-placeholder="search.lists">\n' +
+      '              <button class="icon-btn search-clear" type="button" data-action="search-clear" data-i18n-label="search.clear" aria-label="ניקוי החיפוש"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-close"/></svg></button>\n' +
+      '            </div>\n' +
+      '            <div class="filter-toggles">\n' +
+      '              <label class="split-check filter-toggle" data-slot="items-filter"><input type="checkbox" data-filter="hide-done-items"><span data-i18n="list.hideDone">להסתיר מה שכבר מוכן</span></label>\n' +
+      '              <label class="split-check filter-toggle" data-slot="tasks-filter"><input type="checkbox" data-filter="hide-done-tasks"><span data-i18n="task.hideDone">להסתיר משימות שבוצעו</span></label>\n' +
+      '            </div>\n' +
+      '          </div>\n' +
+      '          <p class="filtered-summary" data-slot="lists-filtered" aria-live="polite" hidden></p>\n' +
+      '          <p class="no-results" data-slot="lists-no-results" data-i18n="search.none" hidden>אין תוצאות</p>\n' +
+      '        <section class="lists-block" aria-labelledby="list-title">\n' +
+      '          <div class="money-card-head">\n' +
+      `            <h2 class="section-title" id="list-title" data-i18n="list.title">צ'ק ליסט</h2>\n` +
+      '            <button class="btn btn-primary btn-small" type="button" data-action="item-add">\n' +
+      '              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="list.add">הוספת פריט</span>\n' +
+      '            </button>\n' +
+      '          </div>\n' +
+      '          <section class="card surface money-empty empty-state" data-slot="list-empty" aria-labelledby="list-empty-title" hidden>\n' +
+      '          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>\n' +
+      '            <h3 class="tool-title" id="list-empty-title" data-i18n="list.empty.title">הרשימה ריקה</h3>\n' +
+      '            <p data-i18n="list.empty.text">רשימת ציוד מוכנה לתאילנד, לשינוי חופשי. מוסיפים אותה, או פריטים משלכם.</p>\n' +
+      '          </section>\n' +
+      '          <!-- Pre-stage-10 PR A: one-time offer of the built-in items an old list does not have. Nothing changes before yes. -->\n' +
+      '          <section class="card surface builtin-offer" data-slot="builtin-offer" aria-labelledby="builtin-offer-title" hidden>\n' +
+      '            <h3 class="tool-title" id="builtin-offer-title" data-i18n="list.builtin.offerTitle">רשימה מובנית לטיול</h3>\n' +
+      '            <p data-slot="builtin-offer-text"></p>\n' +
+      '            <div class="settings-actions builtin-offer-actions">\n' +
+      '              <button class="btn btn-primary btn-small" type="button" data-action="builtin-add" data-i18n="list.builtin.offerYes">להוסיף אותם</button>\n' +
+      '              <button class="btn btn-ghost btn-small" type="button" data-action="builtin-later" data-i18n="list.builtin.offerLater">לא עכשיו</button>\n' +
+      '            </div>\n' +
+      '          </section>\n' +
+      '          <button class="btn btn-ghost list-builtin-btn" type="button" data-action="list-builtin" hidden>\n' +
+      '            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="list.builtin.open">להוסיף פריטים מובנים חסרים</span>\n' +
+      '          </button>\n' +
+      '          <div class="groups" data-slot="groups"></div>\n' +
+      '        </section>\n' +
+      '\n' +
+      '        <section class="lists-block" aria-labelledby="tasks-title">\n' +
+      '          <div class="money-card-head">\n' +
+      '            <h2 class="section-title" id="tasks-title" data-i18n="task.title">משימות</h2>\n' +
+      '            <button class="btn btn-primary btn-small" type="button" data-action="task-add">\n' +
+      '              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>\n' +
+      '            </button>\n' +
+      '          </div>\n' +
+      '          <section class="card surface money-empty empty-state" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>\n' +
+      '          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>\n' +
+      '            <h3 class="tool-title" id="tasks-empty-title" data-i18n="task.empty.title">אין משימות</h3>\n' +
+      '            <p data-i18n="task.empty.text">טוענים משימות מוצעות לפני טיסה, או מוסיפים משלכם.</p>\n' +
+      '            <button class="btn btn-ghost" type="button" data-action="tasks-seed" data-i18n="task.seed.open">לטעון משימות מוצעות</button>\n' +
+      '          </section>\n' +
+      '          <ul class="task-list" data-slot="task-list"></ul>\n' +
+      '        </section>\n' +
+      '        </div>\n' +
+      '      '
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    id="panel-checklist" role="tabpanel" aria-labelledby="tab-lists" hidden>
+            <div class="itin-head">
+              <h1 class="display" data-i18n="lists.title">רשימות</h1>
+              <p class="lists-summary" data-slot="lists-summary" hidden><span data-i18n="lists.notebook">מחברת הטיול</span><span class="lists-summary-count" data-slot="lists-summary-count"></span></p>
+            </div>
+    
+            <section class="card surface lists-progress" aria-labelledby="lists-progress-title">
+              <h2 class="sr-only" id="lists-progress-title" data-i18n="lists.progress">התקדמות</h2>
+              <button class="bar-row" type="button" data-jump="prep"><span class="bar-label" data-i18n="lists.prep">הכנות</span><span class="bar-num" data-slot="prep-num"></span></button>
+              <span class="meter" role="progressbar" aria-labelledby="prep-label" data-slot="prep-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="prep-fill"></span></span>
+              <span class="sr-only" id="prep-label" data-i18n="lists.prep">הכנות</span>
+              <button class="bar-row" type="button" data-jump="carry"><span class="bar-label" data-i18n="lists.carry">תיק יד</span><span class="bar-num" data-slot="carry-num"></span></button>
+              <span class="meter" role="progressbar" aria-labelledby="carry-label" data-slot="carry-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="carry-fill"></span></span>
+              <span class="sr-only" id="carry-label" data-i18n="lists.carry">תיק יד</span>
+              <button class="bar-row" type="button" data-jump="bag"><span class="bar-label" data-i18n="lists.bag">מזוודה</span><span class="bar-num" data-slot="bag-num"></span></button>
+              <span class="meter" role="progressbar" aria-labelledby="bag-label" data-slot="bag-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="bag-fill"></span></span>
+              <span class="sr-only" id="bag-label" data-i18n="lists.bag">מזוודה</span>
+              <button class="bar-row" type="button" data-jump="arrival"><span class="bar-label" data-i18n="lists.arrival">אחרי הנחיתה</span><span class="bar-num" data-slot="arrival-num"></span></button>
+              <span class="meter" role="progressbar" aria-labelledby="arrival-label" data-slot="arrival-meter" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" data-slot="arrival-fill"></span></span>
+              <span class="sr-only" id="arrival-label" data-i18n="lists.arrival">אחרי הנחיתה</span>
+            </section>
+    
+            <button class="btn btn-ghost itin-transfers-link" type="button" data-go="luggage">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bag"/></svg><span data-i18n="lug.open">משקל מזוודה</span>
+            </button>
+            <button class="btn btn-ghost itin-transfers-link" type="button" data-go="smart-bag">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bag"/></svg><span data-i18n="sbag.open">מזוודה חכמה: הצעות לאריזה</span>
+            </button>
+    
+            <div class="lists-body">
+              <div class="filter-bar" data-slot="lists-bar">
+                <div class="search-bar" data-search="lists" role="search">
+                  <svg class="icon search-icon" aria-hidden="true"><use href="./assets/icons.svg#i-search"/></svg>
+                  <input type="search" data-slot="search-input" autocomplete="off" enterkeyhint="search" data-i18n-label="search.lists" aria-label="חיפוש" placeholder="" data-i18n-placeholder="search.lists">
+                  <button class="icon-btn search-clear" type="button" data-action="search-clear" data-i18n-label="search.clear" aria-label="ניקוי החיפוש"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-close"/></svg></button>
+                </div>
+                <div class="filter-toggles">
+                  <label class="split-check filter-toggle" data-slot="items-filter"><input type="checkbox" data-filter="hide-done-items"><span data-i18n="list.hideDone">להסתיר מה שכבר מוכן</span></label>
+                  <label class="split-check filter-toggle" data-slot="tasks-filter"><input type="checkbox" data-filter="hide-done-tasks"><span data-i18n="task.hideDone">להסתיר משימות שבוצעו</span></label>
+                </div>
+              </div>
+              <p class="filtered-summary" data-slot="lists-filtered" aria-live="polite" hidden></p>
+              <p class="no-results" data-slot="lists-no-results" data-i18n="search.none" hidden>אין תוצאות</p>
+            <section class="lists-block" aria-labelledby="list-title">
+              <div class="money-card-head">
+                <h2 class="section-title" id="list-title" data-i18n="list.title">צ'ק ליסט</h2>
+                <button class="btn btn-primary btn-small" type="button" data-action="item-add">
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="list.add">הוספת פריט</span>
+                </button>
+              </div>
+              <section class="card surface money-empty empty-state" data-slot="list-empty" aria-labelledby="list-empty-title" hidden>
+              <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
+                <h3 class="tool-title" id="list-empty-title" data-i18n="list.empty.title">הרשימה ריקה</h3>
+                <p data-i18n="list.empty.text">רשימת ציוד מוכנה לתאילנד, לשינוי חופשי. מוסיפים אותה, או פריטים משלכם.</p>
+              </section>
+              <!-- Pre-stage-10 PR A: one-time offer of the built-in items an old list does not have. Nothing changes before yes. -->
+              <section class="card surface builtin-offer" data-slot="builtin-offer" aria-labelledby="builtin-offer-title" hidden>
+                <h3 class="tool-title" id="builtin-offer-title" data-i18n="list.builtin.offerTitle">רשימה מובנית לטיול</h3>
+                <p data-slot="builtin-offer-text"></p>
+                <div class="settings-actions builtin-offer-actions">
+                  <button class="btn btn-primary btn-small" type="button" data-action="builtin-add" data-i18n="list.builtin.offerYes">להוסיף אותם</button>
+                  <button class="btn btn-ghost btn-small" type="button" data-action="builtin-later" data-i18n="list.builtin.offerLater">לא עכשיו</button>
+                </div>
+              </section>
+              <button class="btn btn-ghost list-builtin-btn" type="button" data-action="list-builtin" hidden>
+                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="list.builtin.open">להוסיף פריטים מובנים חסרים</span>
+              </button>
+              <div class="groups" data-slot="groups"></div>
+            </section>
+    
+            <section class="lists-block" aria-labelledby="tasks-title">
+              <div class="money-card-head">
+                <h2 class="section-title" id="tasks-title" data-i18n="task.title">משימות</h2>
+                <button class="btn btn-primary btn-small" type="button" data-action="task-add">
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>
+                </button>
+              </div>
+              <section class="card surface money-empty empty-state" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
+              <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
+                <h3 class="tool-title" id="tasks-empty-title" data-i18n="task.empty.title">אין משימות</h3>
+                <p data-i18n="task.empty.text">טוענים משימות מוצעות לפני טיסה, או מוסיפים משלכם.</p>
+                <button class="btn btn-ghost" type="button" data-action="tasks-seed" data-i18n="task.seed.open">לטעון משימות מוצעות</button>
+              </section>
+              <ul class="task-list" data-slot="task-list"></ul>
+            </section>
+            </div>
+          
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:117:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B176-8: version 1.7.6 in all three places
+not ok 8 - B176-8: version 1.7.6 in all three places
+  ---
+  duration_ms: 0.175569
+  type: 'test'
+  location: '/home/user/wt-176/tests/bring-176.test.js:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.7.5' !== '1.7.6'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.7.6'
+  actual: '1.7.5'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt-176/tests/bring-176.test.js:138:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.63615
