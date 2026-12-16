@@ -9,6 +9,7 @@ import { formatMinor } from './money-view.js';
 import { NOTE_MAX, validateNote, noteOf, setNote, removeNote } from './core/journal.js';
 import { stopsOnDay } from './core/calendar.js';
 import { calendarPhotos, fillThumbs } from './photos-view.js';
+import { buildIcs } from './core/ics.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -32,6 +33,7 @@ export function renderCalendar(ctx) {
   $('[data-slot="cal-lead"]').textContent = interpolate(t('cal.lead'), { city });
   const cal = buildCalendar(ctx.trip(), todayIn(country.timeZone));
   $('[data-slot="cal-empty"]').hidden = cal.hasDates;
+  $('[data-slot="cal-ics"]').hidden = !cal.hasDates; // 1.7.3
 
   const list = $('[data-slot="cal-days"]');
   const focusDate = list.contains(document.activeElement) ? document.activeElement.dataset.day : null;
@@ -117,6 +119,16 @@ export function renderCalendar(ctx) {
 
 /** 6.0c: the note dialog. Saving an empty note never deletes; deleting is its own step and asks first. */
 export function setupCalendar(ctx, { wireDialog, showFormErrors }) {
+  // 1.7.3: the trip as a calendar file. Built on the phone and saved through the browser's own download.
+  $('[data-action="cal-ics"]')?.addEventListener('click', () => {
+    const text = buildIcs(ctx.trip(), { now: new Date().toISOString(), labels: { checkin: ctx.t('cal.icsCheckin') } });
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'latisa-trip.ics' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   const panel = $('#panel-calendar');
   if (!panel) return;
   const { t } = ctx;
