@@ -121,7 +121,7 @@ const sec = async (ids, fn) => {
     // LS1, LS2, CON (lists)
     await sec(['LS1', 'LS2'], async () => {
     await tab(page, 'checklist'); await page.waitForTimeout(200);
-    const read = () => page.evaluate(() => ({ group: document.querySelector('#panel-checklist .list-group-head .bar-num').textContent,
+    const read = () => page.evaluate(() => ({ group: document.querySelector('#panel-checklist [data-slot="groups"] .list-group-head .bar-num').textContent,
       notes: [...document.querySelectorAll('#panel-checklist .lists-progress .bar-num')].map((n) => n.textContent).join('|'),
       line: document.querySelector('[data-slot="lists-summary-count"]').textContent, lineHidden: document.querySelector('[data-slot="lists-summary"]').hidden,
       checked: document.querySelector('#panel-checklist .item-check input').checked }));
