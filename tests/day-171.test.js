@@ -73,8 +73,8 @@ test('D171-5: the copy, Hebrew and English', () => {
   assert.match(he['cal.lead'], /מקומות/, 'the calendar lead mentions places');
 });
 
-test('D171-6: the version rose to 1.7.1 in all three places (now 1.7.4, pinned by L174-6)', () => {
-  assert.equal(readJson('package.json').version, '1.7.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.4');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.4'/);
+test('D171-6: the version rose to 1.7.1 in all three places (now 1.7.5, pinned by T175-6)', () => {
+  assert.equal(readJson('package.json').version, '1.7.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.5');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.5'/);
 });

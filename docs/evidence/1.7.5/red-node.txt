@@ -1,0 +1,9 @@
+node --test tests/together-175.test.js on 1.7.4, with an empty core/settle-share.js (export {}), no 1.7.5 code:
+not ok 1 - T175-1: one line per move, in the given order, under a title with the trip name
+not ok 2 - T175-2: nothing to move says so; broken moves are left out, never made up
+not ok 3 - T175-3: the screens: "sync now" in the account card, "share the summary" under who pays whom
+not ok 4 - T175-4: the copy in both locales
+not ok 5 - T175-5: the code: sync-now runs the same sync; sharing uses the share sheet or the clipboard, no WhatsApp link
+not ok 6 - T175-6: version 1.7.5 in all three places
+# pass 0
+# fail 6

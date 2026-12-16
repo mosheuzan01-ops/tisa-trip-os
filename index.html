@@ -653,6 +653,14 @@
             <p class="form-error" id="person-error" role="alert"></p>
           </form>
           <div class="settle" data-slot="settle" aria-live="polite"></div>
+          <!-- 1.7.5: "who pays whom" as text, through the share sheet or the clipboard -->
+          <div class="settle-share" data-slot="settle-share" hidden>
+            <button class="btn btn-ghost btn-small" type="button" data-action="settle-share">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-share"/></svg>
+              <span data-i18n="split.share">שיתוף הסיכום</span>
+            </button>
+            <p class="muted settle-share-status" data-slot="settle-share-status" role="status"></p>
+          </div>
           <div class="split-issues" data-slot="split-issues" hidden></div>
           <div class="split-excluded" data-slot="split-excluded" hidden></div>
           <div class="repaid" data-slot="repaid"></div>
@@ -1121,6 +1129,8 @@
           <p data-slot="cloud-text" data-i18n="cloud.off">הסנכרון לענן עוד לא הוגדר. הכול נשמר במכשיר הזה.</p>
           <p class="settings-meta" data-slot="cloud-who" hidden></p>
           <p class="settings-meta" data-slot="cloud-sync" role="status" hidden></p>
+          <!-- 1.7.5: the same sync as every 5 minutes, now -->
+          <button class="btn btn-ghost btn-small cloud-sync-now" type="button" data-cloud="sync-now" data-i18n="cloud.syncNow" hidden>לסנכרן עכשיו</button>
           <div class="cloud-restore" data-slot="cloud-restore" hidden>
             <p data-i18n="cloud.restore.text">שחזרתם גיבוי. לאן לשחזר?</p>
             <div class="settings-actions">

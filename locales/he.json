@@ -1742,5 +1742,13 @@
   "itin.line.label": "המסלול במבט אחד",
   "itin.line.jump": "לתחנה {n}: {name}",
   "itin.leg": "הדרך מ{from} במפות Google",
-  "itin.leg.label": "הדרך מ{from} אל {to} במפות Google. נפתח בחלון חדש."
+  "itin.leg.label": "הדרך מ{from} אל {to} במפות Google. נפתח בחלון חדש.",
+  "cloud.syncNow": "לסנכרן עכשיו",
+  "split.share": "שיתוף הסיכום",
+  "split.share.title": "מי מעביר למי, {trip}",
+  "split.share.sent": "נשלח.",
+  "split.share.copied": "הסיכום הועתק.",
+  "split.share.noSheetCopied": "אין כאן חלון שיתוף, אז הסיכום הועתק. אפשר להדביק בכל צ'אט.",
+  "split.share.failed": "לא הצלחנו להעתיק. אפשר לנסות שוב.",
+  "split.share.cancelled": "השיתוף בוטל."
 }

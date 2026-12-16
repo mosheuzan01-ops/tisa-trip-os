@@ -1,0 +1,1 @@
+npm test on 1.7.5 (this branch, before commit), x1: pass 906, fail 0. Also re-run because the account card changed: stage14-account-layout-browser ALL PASS, stage14-delete-browser ALL PASS.

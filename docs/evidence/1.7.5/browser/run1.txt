@@ -1,0 +1,7 @@
+PASS TB1 light 390 share sheet with the moves on the screen
+PASS TB1 dark 390 share sheet with the moves on the screen
+PASS TB1 light 1440 share sheet with the moves on the screen
+PASS TB2 no share sheet: copied, and said so
+PASS TB3 cancel: nothing copied
+PASS TB4 sync now: hidden signed out, shown when synced, runs a sync
+PASS TB5 no console errors, nothing outside

@@ -46,7 +46,7 @@ test('PR-2 (S13-4) the privacy text says what 1.0.0 does, and what not to keep i
 test('PR-3 (S13-4) the text names every network part there is: the only outside address in the app is the Maps link in config', () => {
   const cfg = JSON.parse(read('config/app.config.json'));
   const outsideInConfig = Object.entries(cfg).filter(([, v]) => typeof v === 'string' && /^https?:/.test(v)).map(([k]) => k);
-  assert.deepEqual(outsideInConfig, ['mapsSearchUrl', 'mapsDirUrl']); // 1.7.4: directions between stops, same exception (RULES.md)
+  assert.deepEqual(outsideInConfig, ['mapsSearchUrl', 'mapsDirUrl']); // 1.7.5: directions between stops, same exception (RULES.md)
   const code = readdirSync(new URL('../src/js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'))
     .map((f) => read(`src/js/${f}`)).join('\n');
   assert.doesNotMatch(code, /fetch\(\s*['"`]https?:/, 'the code fetches an outside address');

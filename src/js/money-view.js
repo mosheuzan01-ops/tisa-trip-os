@@ -23,6 +23,8 @@ import { sortStops, cleanStops, formatDate } from './core/itinerary.js';
 import { makeId } from './core/ids.js';
 import { tipButton } from './tip.js';
 import { fitFigures } from './fit-figures.js';
+import { settleText } from './core/settle-share.js';
+import { copyText } from './places-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 // 1.3.1 (QA 2026-11-28): the big budget figures that shrink only when a long amount does not fit (fit-figures.js).
@@ -418,9 +420,12 @@ export function renderMoney(ctx) {
   const nameOf = personName(t, people);
   const repayments = repaymentsOf(m.trip);
   const repaidBox = $('[data-slot="repaid"]');
+  const shareBox = $('[data-slot="settle-share"]');
+  shareBox.hidden = true;
   if (people.length < 2) settleBox.replaceChildren(el('p', 'muted', t('split.need')));
   else {
     const moves = settle(balances(m.expenses, people, rawRepayments(m.trip)));
+    shareBox.hidden = moves.length === 0; // 1.7.5: share only when someone owes someone
     const ul = el('ul', 'settle-list');
     for (const x of moves) {
       const li = el('li', 'settle-item');
@@ -456,6 +461,33 @@ export function renderMoney(ctx) {
   })()] : []));
   $('[data-slot="csv-btn"]').hidden = m.expenses.length === 0;
   renderTools(ctx, m);
+}
+
+/** 1.7.5: "who pays whom" as text, worked out again on the tap (a sync may have changed it), through the share sheet
+ * (WhatsApp is one of its targets) or the clipboard. The app itself sends nothing. */
+async function shareSettle(ctx) {
+  const { t, fmtLocale } = ctx;
+  const status = $('[data-slot="settle-share-status"]');
+  const m = moneyState(ctx); // the same expenses the screen counts
+  const trip = m.trip;
+  const people = peopleOf(trip);
+  const nameOf = personName(t, people);
+  const moves = settle(balances(m.expenses, people, rawRepayments(trip)));
+  const text = settleText(moves, {
+    trip: trip.name || '', nameOf, fmt: (x) => formatMinor(x, BASE_CURRENCY, fmtLocale),
+    strings: { title: t('split.share.title'), line: t('split.transfer'), none: t('split.none') },
+  });
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: interpolate(t('split.share.title'), { trip: trip.name || '' }).trim(), text });
+      status.textContent = t('split.share.sent');
+      return;
+    } catch (error) {
+      if (error?.name === 'AbortError') { status.textContent = t('split.share.cancelled'); return; }
+    }
+  }
+  const ok = await copyText(text); // no share sheet here (most computers): copy instead, and say so
+  status.textContent = t(ok ? 'split.share.noSheetCopied' : 'split.share.failed');
 }
 
 const repaymentsOf = (trip) => (Array.isArray(trip.repayments) ? trip.repayments.filter((r) => r && typeof r.id === 'string' && Number.isInteger(r.minor)) : []);
@@ -1208,6 +1240,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       showSplit();
     }
     if (action === 'csv-export') exportCsv(ctx);
+    if (action === 'settle-share') shareSettle(ctx);
     if (action === 'repay') {
       // 1.6.4: the amount can be part of the suggested move; the cap is checked again when it is confirmed, because
       // a sync may change the balances while the sheet is open.
