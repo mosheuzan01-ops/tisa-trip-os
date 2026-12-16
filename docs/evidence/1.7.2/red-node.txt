@@ -1,0 +1,7 @@
+node --test tests/home-172.test.js on 1.7.1 (d8407a3), before any 1.7.2 code:
+not ok 1 - H172-1: the home today card has a slot for today's plan, right after the stop of the day
+not ok 2 - H172-2: after the trip the card leads to the summary
+not ok 3 - H172-3: one plan builder for the route and home; the home copy has its own heading level and id
+not ok 4 - H172-4: the version is 1.7.2 in all three places (rule 18)
+# pass 0
+# fail 4

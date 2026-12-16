@@ -430,10 +430,10 @@ test('P160-24: one participant has its own words in both languages, not "{n}" wi
 });
 
 // ---------------------------------------------------------------- version (rule 18)
-test('P160-19: the version rose from 1.5.1 (now 1.7.1, pinned by D171-6) in all three places (rule 18)', async () => {
+test('P160-19: the version rose from 1.5.1 (now 1.7.2, pinned by H172-4) in all three places (rule 18)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.7.1');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.7.1');
-  assert.match(read('sw.js'), /const VERSION = '1\.7\.1';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.7.2');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.7.2');
+  assert.match(read('sw.js'), /const VERSION = '1\.7\.2';/);
 });

@@ -1,0 +1,9 @@
+PASS HB1 light 320 home shows today's plan
+PASS HB1 light 390 home shows today's plan
+PASS HB1 light 1440 home shows today's plan
+PASS HB1 dark 320 home shows today's plan
+PASS HB1 dark 390 home shows today's plan
+PASS HB1 dark 1440 home shows today's plan
+PASS HB2 before the trip: no plan, no summary button
+PASS HB3 after the trip: the summary button opens the summary
+PASS HB4 no console errors

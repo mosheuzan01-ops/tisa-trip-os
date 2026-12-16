@@ -1722,5 +1722,6 @@
   "split.repaidPart": "The partial repayment was recorded. The rest of the debt stays in \"who pays whom\".",
   "itin.today.title": "Today's plan",
   "itin.today.none": "Nothing planned for today.",
-  "cal.place": "Planned place: {name}"
+  "cal.place": "Planned place: {name}",
+  "home.summary": "Trip summary"
 }

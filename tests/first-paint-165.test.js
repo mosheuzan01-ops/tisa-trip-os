@@ -51,8 +51,8 @@ test('F165-4: onboarding-view.js adopts the static mascot once (its entrance is 
   assert.match(v, /if \(staticMascot && screen === 'welcome'\)/);
 });
 
-test('F165-5: the version rose to 1.6.5 in all three places (now 1.7.1, pinned by D171-6) (rule 18)', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.7.1');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.7.1');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.1';/);
+test('F165-5: the version rose to 1.6.5 in all three places (now 1.7.2, pinned by H172-4) (rule 18)', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.7.2');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.7.2');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.2';/);
 });

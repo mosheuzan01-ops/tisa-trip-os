@@ -12,3 +12,8 @@ html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-title { co
 html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-item { font: 500 .9375rem/1.45 var(--font-sans); }
 html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-icon .icon { color: var(--pg-head); }
 html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today :is(.muted, .itin-today-none) { color: var(--pg-muted); }
+/* 1.7.2: the same plan on the home today card, under the stop of the day; after the trip, the summary button. */
+.home-today-plan > .itin-today-box { margin: 0; padding: 0; border: 0; }
+.home-today-plan .itin-today-title { font-size: .9375rem; color: var(--ink); }
+.home-today-plan .itin-today-icon .icon { color: var(--accent); }
+.home .today .home-summary { justify-self: start; }
