@@ -1,0 +1,14 @@
+/* 1.7.1: today's plan inside the stop you are at (the route opens on it). Colours from tokens and the board's own
+   variables (design.css). Like the transfer lines it sits under the stop name, after them, before the actions. */
+.itin-today-box { margin-block-start: var(--space-3); padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.itin-today-title { margin: 0 0 var(--space-2); font-size: 1rem; line-height: 1.3; }
+.itin-today { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.itin-today-item { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.itin-today-text { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.itin-today-icon { flex: none; display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; }
+.itin-today-icon .icon { inline-size: 1.125rem; block-size: 1.125rem; }
+html[data-theme][data-theme][data-theme] #panel-itinerary .stop > .itin-today-box { grid-column: 2 / -1; order: 9; margin: 10px 0 2px; padding: 10px 0 0; border-top: 1px dashed var(--pg-row-line); color: var(--pg-ink); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-title { color: var(--pg-ink); font: 700 .9375rem/1.3 var(--font-sans); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-item { font: 500 .9375rem/1.45 var(--font-sans); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today-icon .icon { color: var(--pg-head); }
+html[data-theme][data-theme][data-theme] #panel-itinerary .itin-today :is(.muted, .itin-today-none) { color: var(--pg-muted); }

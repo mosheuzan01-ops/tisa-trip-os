@@ -12,6 +12,7 @@ import { makeId } from './core/ids.js';
 import { tipButton } from './tip.js';
 import { transfersForStop } from './core/transfers.js';
 import { planRoute } from './core/route-plan.js';
+import { buildCalendar } from './core/calendar.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ICONS = './assets/icons.svg#';
@@ -58,6 +59,36 @@ function iconButton(icon, label, action, id) {
   b.setAttribute('aria-label', label);
   b.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}${icon}"/></svg>`;
   return b;
+}
+
+const ICON_OF = { flight: 'i-plane' };
+const line = (iconId, text, time) => {
+  const li = el('li', 'itin-today-item');
+  const span = el('span', 'itin-today-icon');
+  span.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${ICONS}${iconId}"/></svg>`;
+  li.append(span, el('span', 'itin-today-text', text));
+  if (time) li.append(el('span', 'ltr muted', time));
+  return li;
+};
+
+/** 1.7.1: during the trip, today's plan from the calendar day (only what was entered), inside the stop you are at,
+ *  which the route opens on (1.7.0). The full days stay in the calendar (Tools; the route does not repeat tools, TL-3). */
+function todayPlan(t, day) {
+  const box = el('section', 'itin-today-box');
+  box.dataset.slot = 'itin-today';
+  const title = el('h4', 'itin-today-title', t('itin.today.title'));
+  title.id = 'itin-today-title';
+  box.setAttribute('aria-labelledby', title.id);
+  const list = el('ul', 'itin-today');
+  const items = [
+    ...day.transfers.map((x) => line(ICON_OF[x.kind] ?? 'i-route', interpolate(t('transfer.route'), { from: x.from, to: x.to }), x.time)),
+    ...day.checkins.map((c) => line('i-clock', interpolate(t('cal.checkin'), { title: c.title }), c.time)),
+    ...day.places.map((p) => line('i-pin', interpolate(t('cal.place'), { name: p.name }))),
+    ...day.tasks.filter((x) => x.state !== 'done').map((x) => line('i-list', x.title)),
+  ];
+  list.append(...(items.length ? items : [el('li', 'itin-today-none muted', t('itin.today.none'))]));
+  box.append(title, list);
+  return box;
 }
 
 export function renderItinerary(ctx) {
@@ -122,6 +153,8 @@ export function renderItinerary(ctx) {
   // 1.2.0 departures board: the caption (drawn by design.css) and one status per stop, from the dates only.
   $('[data-slot="stops-head"]').hidden = stops.length === 0;
   const statuses = stopStatuses(stops, today);
+  const cal = where.phase === 'during' ? buildCalendar(trip, today) : null;
+  const todayDay = cal && cal.todayIndex >= 0 ? cal.days[cal.todayIndex] : null;
   const list = $('[data-slot="stops"]');
   const focused = list.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = focused ? [focused.dataset.action, focused.dataset.id] : null;
@@ -137,6 +170,7 @@ export function renderItinerary(ctx) {
     const meta = el('p', 'stop-meta');
     meta.append(el('span', 'stop-dates', formatRange(stop, fmtLocale)), el('span', 'stop-nights', nightsText(t, stopNights(stop))));
     li.append(head, meta);
+    if (todayDay && stop.id === where.currentId) li.append(todayPlan(t, todayDay)); // 1.7.1
     // 0.5.3: transfers on this stop's days (arrival and departure days included). Display only, no date changes.
     for (const x of transfersForStop(Array.isArray(trip.transfers) ? trip.transfers.filter((y) => y && y.date) : [], stop)) {
       const line = el('p', 'stop-transfer');

@@ -7,6 +7,7 @@ import { taskState, cleanTasks } from './checklist.js';
 import { EMERGENCY } from './money.js';
 import { noteOf } from './journal.js';
 import { checkinsOnDay } from './checkins.js';
+import { cleanPlaces } from './places.js';
 
 /** Every calendar day from start to end, both included. Missing or reversed dates give no days. */
 export function tripDays(start, end) {
@@ -48,6 +49,11 @@ export function plannedForDay(expenses, day) {
   return { minor: list.reduce((n, e) => n + e.baseMinor, 0), count: list.length };
 }
 
+/** 1.7.1: saved places planned for a day (the place's own "planned day"), in the order they were saved. */
+export const placesOnDay = (places, day) => cleanPlaces(places)
+  .filter((p) => p.plannedDate === day)
+  .map((p) => ({ id: p.id, name: p.name, category: p.category, status: p.status }));
+
 /** The whole calendar for a trip. `today` is the Bangkok calendar date. */
 export function buildCalendar(trip, today) {
   const dates = tripDays(trip?.startDate, trip?.endDate);
@@ -61,6 +67,7 @@ export function buildCalendar(trip, today) {
     planned: plannedForDay(trip.expenses, date),
     note: noteOf(trip.journal, date),
     checkins: checkinsOnDay(trip.checkins, date),
+    places: placesOnDay(trip.places, date),
   }));
   return { hasDates: dates.length > 0, days, todayIndex: dates.indexOf(today) };
 }

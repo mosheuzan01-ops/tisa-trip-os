@@ -77,6 +77,12 @@ export function renderCalendar(ctx) {
       li.append(line);
     }
 
+    for (const p of d.places) { // 1.7.1: places planned for this day
+      const line = el('p', 'cal-task cal-place');
+      line.append(icon('i-pin'), el('span', 'cal-task-title', interpolate(t('cal.place'), { name: p.name })));
+      li.append(line);
+    }
+
     for (const x of d.tasks) {
       const line = el('p', `cal-task is-${x.state}`);
       line.append(icon('i-list'), el('span', 'cal-task-title', x.title));

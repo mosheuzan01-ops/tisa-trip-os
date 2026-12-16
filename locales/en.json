@@ -744,7 +744,7 @@
   "screen.calendar": "Calendar",
   "cal.open": "Calendar",
   "cal.title": "Calendar",
-  "cal.lead": "Every day of the trip: where you are, transfers, tasks and what is planned to spend. Today follows the clock in {city}.",
+  "cal.lead": "Every day of the trip: where you are, transfers, places, tasks and what is planned to spend. Today follows the clock in {city}.",
   "cal.listLabel": "Trip days",
   "cal.empty.title": "No trip dates yet",
   "cal.empty.text": "Set the dates on the itinerary screen and the days will show here.",
@@ -1719,5 +1719,8 @@
   "repay.positive": "Enter an amount above 0",
   "repay.agorot": "Up to two digits after the point (whole agorot)",
   "repay.invalid": "Enter an amount, for example 50 or 93.33",
-  "split.repaidPart": "The partial repayment was recorded. The rest of the debt stays in \"who pays whom\"."
+  "split.repaidPart": "The partial repayment was recorded. The rest of the debt stays in \"who pays whom\".",
+  "itin.today.title": "Today's plan",
+  "itin.today.none": "Nothing planned for today.",
+  "cal.place": "Planned place: {name}"
 }
