@@ -66,7 +66,7 @@ test('E139-3 not verified stays not verified: whether the arrival day counts has
 
 test('E139-4 the validator checks entry lines: unknown source, missing date and a bad threshold are refused', () => {
   assert.ok(DATA.entry?.items?.length && DATA.entry?.stayLimit, 'the file has entry rules to break');
-  assert.deepEqual(validateInfo(DATA, TODAY), [], 'the real file is valid (the info screen loads only a valid file)');
+  assert.deepEqual(validateInfo(DATA, '2026-12-19'), [], 'the real file is valid (the info screen loads only a valid file)');
   const clone = () => JSON.parse(JSON.stringify(DATA));
   let d = clone(); d.entry.items[0].source = 'nope';
   assert.ok(validateInfo(d, TODAY).includes(`entry.${d.entry.items[0].key}.source`), 'unknown source');

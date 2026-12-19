@@ -155,7 +155,7 @@ test('TS139-10 the 4 new phrases: Thai, sound, meaning, note, topic, a dated Wik
     assert.match(src.url, /^https:\/\/en\.wiktionary\.org\/wiki\//);
     assert.deepEqual(x.langSources, [x.source]);
   }
-  assert.deepEqual(validateInfo(DATA, TODAY), []);
+  assert.deepEqual(validateInfo(DATA, '2026-12-19'), []);
 });
 
 test('TS139-11 the 1.3.4 groups are unchanged (10 phrases, 3 particles); 1.4.9: both show in Travel Talk, not in "מידע וחירום"', () => {

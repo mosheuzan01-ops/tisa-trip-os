@@ -57,8 +57,8 @@ test('T175-5: the code: sync-now runs the same sync; sharing uses the share shee
   assert.match(readText('sw.js'), /core\/settle-share\.js/);
 });
 
-test('T175-6: version rose to 1.7.5 in all three places (now 1.7.7, pinned by R177-5)', () => {
-  assert.equal(readJson('package.json').version, '1.7.7');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.7');
-  assert.match(readText('sw.js'), /VERSION = '1\.7\.7'/);
+test('T175-6: version rose to 1.7.5 in all three places (now 1.7.8, pinned by R177-5)', () => {
+  assert.equal(readJson('package.json').version, '1.7.8');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.8');
+  assert.match(readText('sw.js'), /VERSION = '1\.7\.8'/);
 });

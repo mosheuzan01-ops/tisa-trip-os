@@ -6,6 +6,7 @@
 import { interpolate } from './core/i18n.js';
 import {
   isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX, sosPhrases,
+  cleanEmergencyContacts, addEmergencyContact, removeEmergencyContact,
 } from './core/info.js';
 import { copyText } from './places-view.js';
 import { tipButton } from './tip.js';
@@ -259,9 +260,27 @@ function build(ctx) {
   $('[data-slot="info-checked"]').textContent = interpolate(t('info.checkedAll'), { date: day(info.checkedAt, ctx.fmtLocale) });
 }
 
+function renderMyContacts(ctx) {
+  const list = $('[data-slot="info-my-contacts"]');
+  if (!list) return;
+  const contacts = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
+  list.replaceChildren(...contacts.map((c, i) => {
+    const li = el('li', 'info-row');
+    const main = el('div', 'info-row-main');
+    main.append(el('span', 'info-row-label', c.name), el('span', 'info-row-value', c.phone));
+    const acts = el('div', 'info-row-acts');
+    const call = el('a', 'btn btn-ghost info-call', interpolate(ctx.t('info.call'), { n: c.phone }));
+    call.href = `tel:${c.phone.replace(/[^\d+]/g, '')}`;
+    const rm = el('button', 'btn btn-ghost', ctx.t('info.myContacts.remove'));
+    rm.type = 'button'; rm.dataset.action = 'info-contact-remove'; rm.dataset.index = String(i);
+    acts.append(call, rm); li.append(main, acts); return li;
+  }));
+}
+
 export function renderInfo(ctx) {
   const panel = $('#panel-info');
   if (!panel || !ctx.info) return;
+  renderMyContacts(ctx);
   const trip = ctx.trip();
   for (const area of panel.querySelectorAll('[data-note-for]')) {
     if (document.activeElement === area) continue; // never overwrite what the user is typing
@@ -282,6 +301,18 @@ export function setupInfo(ctx) {
     } else if (b.dataset.action === 'info-map') {
       if (navigator.onLine === false) ctx.toast('place.map.offline');
       window.open(b.dataset.url, '_blank', 'noopener');
+    } else if (b.dataset.action === 'info-contact-add') {
+      const name = panel.querySelector('[data-slot="info-contact-name"]');
+      const phone = panel.querySelector('[data-slot="info-contact-phone"]');
+      const before = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
+      ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = addEmergencyContact(trip.info, name.value, phone.value); }, { now: true });
+      const after = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
+      if (after > before) { name.value = ''; phone.value = ''; ctx.toast('info.myContacts.saved'); }
+      else ctx.toast('info.myContacts.bad');
+      renderMyContacts(ctx);
+    } else if (b.dataset.action === 'info-contact-remove') {
+      ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = removeEmergencyContact(trip.info, Number(b.dataset.index)); }, { now: true });
+      renderMyContacts(ctx);
     } else if (b.dataset.action === 'info-note-save') {
       const key = b.dataset.noteKey;
       const area = panel.querySelector(`[data-note-for="${key}"]`);

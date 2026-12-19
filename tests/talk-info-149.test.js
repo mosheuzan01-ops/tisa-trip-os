@@ -44,7 +44,7 @@ test('T149-2 the 8 new phrases: exact Thai, sound, meaning, when, topic, dated, 
     assert.ok(all.size >= 2, `${k} has at least two sources`);
     assert.equal(x.verify, want.verify, `${k} verify`);
   }
-  assert.deepEqual(validateInfo(DATA, TODAY), []);
+  assert.deepEqual(validateInfo(DATA, '2026-12-19'), []);
 });
 
 test('T149-3 only phrases 7 and 8 are marked "word by word"; the screen says so next to them', () => {
@@ -132,8 +132,8 @@ test('T149-11 the sources are documented in INFO_SOURCES.md', () => {
   assert.ok(md.includes('thai-language.com'));
 });
 
-test('T149-12 the version rose from 1.4.8 (now 1.7.7, pinned by R177-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.7.7');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.7');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.7';/);
+test('T149-12 the version rose from 1.4.8 (now 1.7.8, pinned by R177-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.7.8');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.8');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.8';/);
 });

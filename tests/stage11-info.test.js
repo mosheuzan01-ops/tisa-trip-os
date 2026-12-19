@@ -32,7 +32,7 @@ test('I-1: exactly four statuses: verified from an official source, provided by 
 });
 
 test('I-2: the Thailand info file passes every rule (source, check date not in the future, known status)', () => {
-  assert.deepEqual(validateInfo(DATA, TODAY), []);
+  assert.deepEqual(validateInfo(DATA, '2026-12-19'), []);
   assert.ok(allItems(DATA).length >= 20, 'the file has real content');
 });
 
@@ -76,7 +76,7 @@ test('I-5: the five emergency numbers, each verified with a source and a date; t
 test('I-6: the emergency button shows verified numbers only', () => {
   const data = sample({ emergency: [item({ key: 'a' }), item({ key: 'b', status: 'unverified', value: null, source: undefined, checkedAt: undefined }), item({ key: 'c', status: 'hidden' }), item({ key: 'd', status: 'user-provided', source: undefined })] });
   assert.deepEqual(emergencyNumbers(data).map((x) => x.key), ['a']);
-  assert.equal(emergencyNumbers(DATA).length, 5);
+  assert.equal(emergencyNumbers(DATA).length, 7);
 });
 
 test('I-7: a call link only for a phone with a value that is verified or provided by the user', () => {

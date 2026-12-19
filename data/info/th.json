@@ -537,6 +537,15 @@
    "linkless": true,
    "checkedAt": "2026-12-08",
    "type": "reference-dictionary"
+  },
+  "passportcard": {
+   "title": {
+    "he": "PassportCard: מוקד חירום ושירות",
+    "en": "PassportCard: emergency and service center"
+   },
+   "url": "https://www.passportcard.co.il/apple-pay/",
+   "checkedAt": "2026-12-19",
+   "type": "organization"
   }
  },
  "emergency": [
@@ -624,6 +633,38 @@
    "use": {
     "he": "מרכז המידע לתיירים של רשות התיירות (TAT): מידע ועזרה. שעות הפעילות לא אומתו. במקרה חירום: 191, 1669 או 1155.",
     "en": "TAT Tourism Information Center: information and help. Opening hours are not verified. In an emergency: 191, 1669 or 1155."
+   }
+  },
+  {
+   "key": "passportcard-abroad",
+   "kind": "phone",
+   "value": "+972-9-8920930",
+   "status": "verified-official",
+   "source": "passportcard",
+   "checkedAt": "2026-12-19",
+   "label": {
+    "he": "PassportCard מחו\"ל",
+    "en": "PassportCard from abroad"
+   },
+   "use": {
+    "he": "מוקד החירום של ביטוח הנסיעות, 24/7 מכל מקום בעולם.",
+    "en": "Travel insurance emergency center, 24/7 from anywhere."
+   }
+  },
+  {
+   "key": "passportcard-whatsapp",
+   "kind": "phone",
+   "value": "+972-50-670-8544",
+   "status": "verified-official",
+   "source": "passportcard",
+   "checkedAt": "2026-12-19",
+   "label": {
+    "he": "PassportCard בוואטסאפ",
+    "en": "PassportCard on WhatsApp"
+   },
+   "use": {
+    "he": "שירות לקוחות בוואטסאפ לשוהים בחו\"ל.",
+    "en": "WhatsApp support for customers abroad."
    }
   }
  ],
