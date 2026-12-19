@@ -263,9 +263,6 @@
         <section class="card surface info-sos" id="info-emergency" aria-labelledby="info-sos-title">
           <h2 class="tool-title" id="info-sos-title" data-i18n="info.sos.title">מספרי חירום</h2>
           <p class="muted info-dial-note" data-i18n="info.dialNote">חיוג דורש קליטה סלולרית. במצב טיסה החיוג לא מובטח. אפשר להעתיק את המספר.</p>
-          <ul class="info-list" data-slot="info-sos"></ul>
-          <!-- 1.4.9 (owner): "הצילו!" stays next to the emergency numbers, and is in Travel Talk too -->
-          <div class="info-sos-phrase" data-slot="info-sos-phrase"></div>
           <h3 class="info-sub-title" data-i18n="info.myContacts.title">אנשי הקשר שלי לחירום</h3>
           <p class="muted" data-i18n="info.myContacts.lead">בני משפחה וקרובים. נשמר רק בטלפון הזה, עובד בלי אינטרנט, ונכנס לגיבוי.</p>
           <ul class="info-list" data-slot="info-my-contacts"></ul>
@@ -274,6 +271,9 @@
             <label class="field"><span data-i18n="info.myContacts.phone">מספר טלפון</span><input type="tel" data-slot="info-contact-phone" maxlength="30" autocomplete="off" dir="ltr"></label>
             <button class="btn btn-ghost" type="button" data-action="info-contact-add" data-i18n="info.myContacts.add">הוספת איש קשר</button>
           </div>
+          <ul class="info-list" data-slot="info-sos"></ul>
+          <!-- 1.4.9 (owner): "הצילו!" stays next to the emergency numbers, and is in Travel Talk too -->
+          <div class="info-sos-phrase" data-slot="info-sos-phrase"></div>
           <div class="info-sos-other" data-slot="info-sos-other" hidden>
             <h3 class="info-sub-title" data-i18n="info.sos.other">מספרים שעוד לא אומתו</h3>
             <ul class="info-list"></ul>
