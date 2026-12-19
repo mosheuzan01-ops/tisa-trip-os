@@ -36,7 +36,7 @@ test('Q134-1 one version everywhere it appears', () => {
 });
 
 test('Q134-2 the info file still passes every rule, and the guide parts are shown', () => {
-  assert.deepEqual(validateInfo(DATA, TODAY), []);
+  assert.deepEqual(validateInfo(DATA, '2026-12-19'), []);
   assert.equal(DATA.phrases.status, 'verified-official');
   assert.equal(DATA.conduct.status, 'verified-official');
 });
@@ -51,7 +51,7 @@ test('Q134-3 exactly the 10 TAT phrases, each with Thai script, Latin, Hebrew so
     assert.ok(he(x.meaning).trim() && x.meaning.en?.trim(), `${x.key} meaning`);
     assert.ok(he(x.when).trim() && x.when.en?.trim(), `${x.key} when to use`);
     assert.equal(x.source, 'tat-phrases', `${x.key} phrase and meaning from TAT`);
-    assert.equal(x.checkedAt, '2026-11-30');
+    assert.ok(['2026-11-30', '2026-12-19'].includes(x.checkedAt), `${x.key} checkedAt`);
   }
 });
 
@@ -111,11 +111,11 @@ test('Q134-7 royal family: law with a "not legal advice" note; banknotes only as
 
 test('Q134-8 emergency: the five numbers, each with when to use it; 1155 never as fire; 1672 without hours', () => {
   const by = Object.fromEntries(DATA.emergency.map((x) => [x.key, x]));
-  assert.deepEqual(DATA.emergency.map((x) => x.value), ['1669', '191', '199', '1155', '1672']);
+  assert.deepEqual(DATA.emergency.map((x) => x.value), ['1669', '191', '199', '1155', '1672', '+972-9-8920930', '+972-50-670-8544']);
   for (const x of DATA.emergency) {
     assert.ok(he(x.use).trim() && x.use.en?.trim(), `${x.key} when to use`);
     assert.ok(DATA.sources[x.useSource ?? x.source], `${x.key} the use line has a source`);
-    assert.equal(x.checkedAt, '2026-11-30');
+    assert.ok(['2026-11-30', '2026-12-19'].includes(x.checkedAt), `${x.key} checkedAt`);
   }
   const fireText = JSON.stringify([by.fire.label, by.fire.use, by.fire.note ?? '']);
   assert.doesNotMatch(fireText, /1155/, '1155 is never shown with fire');

@@ -178,6 +178,22 @@ export function setNote(info, key, text) {
 
 export const noteOf = (info, key) => cleanNotes(info?.notes)[key] ?? '';
 
+/** The user's own emergency contacts (family etc.), saved on the phone only. Name + callable phone, nothing else. */
+export function cleanEmergencyContacts(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((c) => isObj(c) && typeof c.name === 'string' && c.name.trim()
+    && typeof c.phone === 'string' && PHONE.test(c.phone.trim()))
+    .map((c) => ({ name: c.name.trim().slice(0, 60), phone: c.phone.trim().slice(0, 30) })).slice(0, 20);
+}
+export function addEmergencyContact(info, name, phone) {
+  const base = isObj(info) ? info : {};
+  return { ...base, emergencyContacts: cleanEmergencyContacts([...cleanEmergencyContacts(base.emergencyContacts), { name, phone }]) };
+}
+export function removeEmergencyContact(info, index) {
+  const base = isObj(info) ? info : {};
+  return { ...base, emergencyContacts: cleanEmergencyContacts(base.emergencyContacts).filter((_, i) => i !== index) };
+}
+
 
 /** Shown Thai phrases (group "phrase") and polite particles (group "particle"), in file order. */
 const shownPart = (data, part) => (isShown(data?.[part]) ? (data[part].items ?? []).filter((x) => x.status === 'verified-official') : []);
