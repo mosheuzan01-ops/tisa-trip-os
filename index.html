@@ -6,17 +6,20 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://*.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>LATISA, תכנון הטיול במקום אחד</title>
+  <title>LATISA — אפליקציית תכנון טיול: מסלול, תקציב, רשימות ומסמכים</title>
   <meta name="description" content="מסלול, תקציב, רשימות ומסמכים של הטיול במקום אחד. עובד גם בלי אינטרנט, והנתונים נשמרים רק במכשיר שלכם. גרסה ניסיונית.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
-  <meta property="og:title" content="LATISA, תכנון הטיול במקום אחד">
+  <meta property="og:title" content="LATISA — אפליקציית תכנון טיול: מסלול, תקציב, רשימות ומסמכים">
   <meta property="og:description" content="מסלול, תקציב, רשימות ומסמכים של הטיול במקום אחד. עובד גם בלי אינטרנט, והנתונים נשמרים רק במכשיר שלכם. גרסה ניסיונית.">
   <meta property="og:image" content="https://mosheuzan01-ops.github.io/tisa-trip-os/icons/share-512.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta property="og:image:alt" content="הלוגו של LATISA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LATISA — אפליקציית תכנון טיול: מסלול, תקציב, רשימות ומסמכים">
+  <meta name="twitter:description" content="מסלול, תקציב, רשימות ומסמכים של הטיול במקום אחד. עובד גם בלי אינטרנט.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -254,7 +257,7 @@
       <!-- Placeholder for the tabs that are not built yet -->
       <section class="panel info" id="panel-info" role="tabpanel" aria-labelledby="info-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="info-title" data-i18n="info.title">מידע וחירום</h1>
+          <h2 class="display" id="info-title" data-i18n="info.title">מידע וחירום</h2>
           <p class="muted" data-i18n="info.lead">שמור בטלפון ועובד בלי אינטרנט. ליד כל פרט: מקור ותאריך בדיקה, או "טרם אומת".</p>
           <p class="muted info-checked" data-slot="info-checked"></p>
         </div>
@@ -303,7 +306,7 @@
            user only), Thai politeness (every phrase, by topic) and conduct (1.4.9). Built by talk-view.js; works offline. -->
       <section class="panel talk" id="panel-talk" role="tabpanel" aria-labelledby="talk-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span></h1>
+          <h2 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span></h2>
           <p class="muted" data-i18n="talk.lead">משפטים מוכנים באנגלית לביקורת הגבולות, ונימוס בסיסי בתאית. עובד בלי אינטרנט.</p>
         </div>
         <div class="talk-tabs" role="tablist" data-i18n-label="talk.tabs" aria-label="Travel Talk">
@@ -386,7 +389,7 @@
         <div class="soon-box">
           <span class="soon-icon surface"><svg class="icon" aria-hidden="true"><use data-slot="soon-icon" href="./assets/icons.svg#i-route"/></svg></span>
           <span class="badge" data-i18n="common.soon">בקרוב</span>
-          <h1 class="soon-title" data-slot="soon-title"></h1>
+          <h2 class="soon-title" data-slot="soon-title"></h2>
           <p class="muted" data-slot="soon-text"></p>
           <button class="btn btn-primary" type="button" data-go="home">
             <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-home"/></svg>
@@ -403,7 +406,7 @@
       <section class="panel itinerary" id="panel-itinerary" role="tabpanel" aria-labelledby="tab-itinerary" hidden>
         <div class="itin-head">
           <p class="itin-country" data-slot="itin-country"></p>
-          <h1 class="display itin-title" data-i18n="itin.title">המסלול</h1>
+          <h2 class="display itin-title" data-i18n="itin.title">המסלול</h2>
           <p class="muted" data-slot="itin-summary"></p>
         </div>
 
@@ -470,7 +473,7 @@
       <!-- 1.1.4: TOOLS, the fifth tab. The five tools that look at the whole trip; each opens its own screen. -->
       <section class="panel tools-tab" id="panel-tools" role="tabpanel" aria-labelledby="tools-tab-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="tools-tab-title" data-i18n="toolsTab.title">כלים</h1>
+          <h2 class="display" id="tools-tab-title" data-i18n="toolsTab.title">כלים</h2>
           <p class="muted" data-i18n="toolsTab.lead">מבט על כל הטיול</p>
         </div>
         <!-- 1.3.9: Travel Talk comes here when its pin moves it from home; outside the list, so the list colours keep their order -->
@@ -515,7 +518,7 @@
       <!-- MONEY (features 2-4, Stage 4): budget, expenses, planning rates. Amounts are whole agorot. -->
       <section class="panel money" id="panel-money" role="tabpanel" aria-labelledby="tab-budget" hidden>
         <div class="itin-head">
-          <h1 class="display" data-i18n="money.title">תקציב</h1>
+          <h2 class="display" data-i18n="money.title">תקציב</h2>
         </div>
 
         <!-- 9.0b: one-time offer for a user who already has data. Nothing changes without a yes. -->
@@ -558,6 +561,7 @@
           </div>
           <p class="money-before" data-slot="money-free-before"></p>
           <p class="money-today" data-slot="money-today"></p>
+          <p class="muted money-explain" data-i18n="money.explain">איך זה עובד: התקציב שהקציתם מתחלק לשולם, מתוכנן ונשאר להוציא. הוצאה חדשה עוברת ממתוכנן לשולם, אז הנשאר לא קופץ למינוס מדומה.</p>
           <div class="money-bar" data-slot="money-bar" aria-hidden="true"></div>
           <dl class="money-split">
             <div><dt><span class="dot dot-paid" aria-hidden="true"></span><span data-i18n="money.paid">שולם</span></dt><dd class="ltr" data-slot="money-paid"></dd></div>
@@ -718,7 +722,7 @@
       <!-- LISTS (feature 10, Stage 5): checklist with two progress bars, and tasks. No rule is stated as fact. -->
       <section class="panel lists" id="panel-checklist" role="tabpanel" aria-labelledby="tab-lists" hidden>
         <div class="itin-head">
-          <h1 class="display" data-i18n="lists.title">רשימות</h1>
+          <h2 class="display" data-i18n="lists.title">רשימות</h2>
           <p class="lists-summary" data-slot="lists-summary" hidden><span data-i18n="lists.notebook">מחברת הטיול</span><span class="lists-summary-count" data-slot="lists-summary-count"></span></p>
         </div>
 
@@ -861,7 +865,7 @@
       <!-- FLIGHTS AND TRANSFERS (0.5.3): entered by hand. Search and live prices are a future version. -->
       <section class="panel transfers" id="panel-transfers" role="tabpanel" aria-labelledby="transfers-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="transfers-title" data-i18n="transfers.title">טיסות ומעברים</h1>
+          <h2 class="display" id="transfers-title" data-i18n="transfers.title">טיסות ומעברים</h2>
           <p class="muted" data-i18n="transfers.lead">הטיסות והמעברים שלכם, בהזנה ידנית. מחיר נכנס לתקציב, ותאריך מופיע במסלול.</p>
         </div>
         <div class="money-card-head">
@@ -914,7 +918,7 @@
       <!-- CALENDAR (6.0b): the trip as a list of days, opened from the itinerary. Built from the user's own data only. -->
       <section class="panel calendar" id="panel-calendar" role="tabpanel" aria-labelledby="calendar-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="calendar-title" data-i18n="cal.title">לוח שנה</h1>
+          <h2 class="display" id="calendar-title" data-i18n="cal.title">לוח שנה</h2>
           <p class="muted" data-slot="cal-lead"></p>
           <!-- 1.7.3: the trip as an .ics file for the phone's calendar; made here, saved as a file, sent nowhere -->
           <div class="cal-ics" data-slot="cal-ics" hidden>
@@ -938,7 +942,7 @@
       <!-- PHOTOS (7.0b): stored on this device in IndexedDB, never on a server. Only ids and details go into the data. -->
       <section class="panel photos" id="panel-photos" role="tabpanel" aria-labelledby="photos-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="photos-title" data-i18n="photo.title">תמונות</h1>
+          <h2 class="display" id="photos-title" data-i18n="photo.title">תמונות</h2>
           <p class="muted" data-i18n="photo.lead">התמונות נשמרות רק בטלפון הזה, מוקטנות. כל תמונה משויכת ליום וליעד לפי תאריך הצילום.</p>
         </div>
         <p class="banner photo-warn" role="status" data-slot="photo-storage-warn" hidden></p>
@@ -965,7 +969,7 @@
            Google Maps opens only when the user taps (rule 5). -->
       <section class="panel places" id="panel-places" role="tabpanel" aria-labelledby="places-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="places-title" data-i18n="place.title">מקומות שמורים</h1>
+          <h2 class="display" id="places-title" data-i18n="place.title">מקומות שמורים</h2>
           <p class="muted" data-i18n="place.lead">מקומות שרוצים לבקר בהם, שביקרתם בהם או שאהבתם. נשמרים רק בטלפון הזה.</p>
         </div>
 
@@ -1033,7 +1037,7 @@
       <!-- SUMMARY (7.0c): the trip at a glance. Every money figure comes from the money screen's own summary. -->
       <section class="panel summary" id="panel-summary" role="tabpanel" aria-labelledby="summary-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="summary-title" data-i18n="sum.title">סיכום הטיול</h1>
+          <h2 class="display" id="summary-title" data-i18n="sum.title">סיכום הטיול</h2>
           <p class="muted" data-i18n="sum.lead">הימים, המקומות, כמה הוצאתם מול התכנון, ומצגת של התמונות.</p>
         </div>
         <section class="card surface sum-show" aria-labelledby="sum-show-title">
@@ -1088,7 +1092,7 @@
       <!-- LUGGAGE (6.0e): weight per bag, opened from the lists. The user sets each limit; the app only adds up. -->
       <section class="panel luggage" id="panel-luggage" role="tabpanel" aria-labelledby="luggage-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="luggage-title" data-i18n="lug.title">משקל מזוודה</h1>
+          <h2 class="display" id="luggage-title" data-i18n="lug.title">משקל מזוודה</h2>
           <p class="muted" data-i18n="lug.lead">קובעים לכל תיק את המגבלה שחברת התעופה מסרה לכם. האפליקציה רק מסכמת ומזהירה כשעוברים אותה.</p>
         </div>
         <div class="money-card-head">
@@ -1109,7 +1113,7 @@
       <!-- Stage 12 PR 2: smart suitcase (src/js/smart-bag-view.js), opened from the lists -->
       <section class="panel smart-bag" id="panel-smart-bag" role="tabpanel" aria-labelledby="smart-bag-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="smart-bag-title" tabindex="-1" data-i18n="sbag.title">מזוודה חכמה</h1>
+          <h2 class="display" id="smart-bag-title" tabindex="-1" data-i18n="sbag.title">מזוודה חכמה</h2>
           <p class="muted" data-i18n="sbag.lead">הצעות בלבד, לפי הימים, היעדים והפעילויות. שום דבר לא נוסף לרשימות בלי לחיצה.</p>
         </div>
         <section class="card surface sbag-trip" aria-labelledby="sbag-trip-title">
@@ -1150,7 +1154,7 @@
 
       <section class="panel assistant" id="panel-assistant" role="tabpanel" aria-labelledby="assistant-title" hidden>
         <div class="itin-head">
-          <h1 class="display" id="assistant-title" data-i18n="ast.title">עוזר</h1>
+          <h2 class="display" id="assistant-title" data-i18n="ast.title">עוזר</h2>
           <p class="muted" data-i18n="ast.lead">מבוסס רק על הנתונים שלכם. כל מספר מגיע עם החישוב שלו, ושום דבר לא מנוחש.</p>
         </div>
         <section class="card surface ast-card" aria-labelledby="ast-money-title">
@@ -1178,7 +1182,7 @@
 
       <!-- SETTINGS (feature 8) -->
       <section class="panel settings" id="panel-settings" aria-labelledby="settings-title" hidden>
-        <h1 class="display settings-title" id="settings-title" data-i18n="settings.title">הגדרות</h1>
+        <h2 class="display settings-title" id="settings-title" data-i18n="settings.title">הגדרות</h2>
 
         <!-- Stage 14: account, sync and "my trips". Works without it: the app never needs a sign-in. -->
         <section class="card surface settings-card cloud-card" aria-labelledby="cloud-title" data-slot="cloud-card">
@@ -1429,7 +1433,7 @@
         <div class="ob-top"><span class="ob-brand ltr">LATISA</span><span class="ob-top-end"><button class="ob-icon-btn" type="button" data-ob="theme" data-i18n-label="theme.toggle" aria-label="מצב כהה"><svg class="icon only-light" aria-hidden="true"><use href="./assets/icons.svg#i-moon"></use></svg><svg class="icon only-dark" aria-hidden="true"><use href="./assets/icons.svg#i-sun"></use></svg></button></span></div>
         <div class="ob-mascot" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#ob-plane"></use></svg><span class="ob-trail"></span><span class="ob-sheen"></span><span class="ob-twinkle t1"></span><span class="ob-twinkle t2"></span></div>
         <div class="ob-spacer"></div>
-        <div class="ob-glass"><h1 class="ob-title" id="ob-title" data-i18n="ob.welcome.title">הטיול שלכם, במקום אחד</h1><p class="ob-lead" data-i18n="ob.welcome.lead">כל מה שצריך לטיול שלכם, במקום אחד. מתכננים מסלול, מנהלים תקציב ושומרים את כל הפרטים החשובים, בחוויה אחת פשוטה ומדויקת.</p><p class="ob-q" data-i18n="ob.welcome.q">רוצים שנכין יחד את הטיול?</p><div class="ob-stack"><button class="btn btn-primary" type="button" data-ob="start" data-i18n="ob.welcome.start">המשך להכנת הטיול</button><button class="btn btn-ghost" type="button" data-ob="tour-first" data-i18n="ob.welcome.tour">קודם להכיר את האפליקציה</button></div></div>
+        <div class="ob-glass"><h2 class="ob-title" id="ob-title" data-i18n="ob.welcome.title">הטיול שלכם, במקום אחד</h2><p class="ob-lead" data-i18n="ob.welcome.lead">כל מה שצריך לטיול שלכם, במקום אחד. מתכננים מסלול, מנהלים תקציב ושומרים את כל הפרטים החשובים, בחוויה אחת פשוטה ומדויקת.</p><p class="ob-q" data-i18n="ob.welcome.q">רוצים שנכין יחד את הטיול?</p><div class="ob-stack"><button class="btn btn-primary" type="button" data-ob="start" data-i18n="ob.welcome.start">המשך להכנת הטיול</button><button class="btn btn-ghost" type="button" data-ob="tour-first" data-i18n="ob.welcome.tour">קודם להכיר את האפליקציה</button></div></div>
         <p class="ob-center"><button class="ob-quiet" type="button" data-ob="skip-all" data-i18n="ob.welcome.skip">דילוג, ישר לאפליקציה</button></p>
       </div>
     </section>

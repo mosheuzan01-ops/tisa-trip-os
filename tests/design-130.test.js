@@ -84,7 +84,7 @@ test('D13-5: "כסף" becomes "תקציב" only in the approved strings; ids, ro
   assert.equal(en['money.title'], 'Budget');
   assert.equal(en['screen.money'], 'Budget');
   for (const [where, text] of [['he.json', JSON.stringify(he)], ['index.html', html]]) assert.doesNotMatch(text, /מסך הכסף/, `${where}: "מסך הכסף" is now "מסך התקציב"`);
-  assert.match(html, /<h1 class="display" data-i18n="money\.title">תקציב<\/h1>/);
+  assert.match(html, /<h2 class="display" data-i18n="money\.title">תקציב<\/h2>/);
   // kept on purpose: here "money" is the right word
   assert.equal(he['list.group.money'], 'כסף ותשלום');
   assert.match(html, /כמה כסף יש לך לחופשה\?/);
