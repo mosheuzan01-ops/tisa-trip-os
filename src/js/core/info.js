@@ -67,7 +67,6 @@ export function validateInfo(data, today) {
   const errs = [];
   const sources = isObj(data.sources) ? data.sources : {};
   for (const [k, s] of Object.entries(sources)) {
-    // 1.4.9: a source with no https page (thai-language.com) is named as plain text: no link at all, and its site name.
     const linkless = isObj(s) && s.linkless === true && s.url === undefined && hasValue(s.site);
     if (!isObj(s) || !(linkless || (s.linkless === undefined && isHttps(s.url)))) errs.push(`sources.${k}.url`);
     if (!datedOk(s?.checkedAt, today)) errs.push(`sources.${k}.checkedAt`);
@@ -98,10 +97,10 @@ export function validateInfo(data, today) {
   for (const part of ['phrases', 'conduct']) {
     const p = data[part];
     if (!isObj(p) || !INFO_STATUSES.includes(p.status) || !Array.isArray(p.items)) { errs.push(part); continue; }
+    if (p.status !== 'hidden' && p.items.some((x) => x.status === 'verified-official' === false && x.status !== 'verified-official')) errs.push(`${part}.unsourced`);
     if (p.status !== 'hidden' && p.items.some((x) => x.status !== 'verified-official')) errs.push(`${part}.unsourced`);
   }
   for (const it of allItems(data)) errs.push(...checkItem(it, sources, today));
-  // 1.3.9: entry rules (optional). Checked like every item, kept out of allItems so nothing new is listed or shown.
   if (data.entry !== undefined) {
     const e = data.entry;
     if (!isObj(e) || !Array.isArray(e.items)) errs.push('entry');
@@ -123,14 +122,12 @@ export function validateInfo(data, today) {
       }
     }
   }
-  if (data.talk !== undefined) errs.push(...validateTalkText(data.talk)); // 1.3.9 PR 4
+  if (data.talk !== undefined) errs.push(...validateTalkText(data.talk));
   return errs;
 }
 
-/** 1.3.9 PR 4: the ready sentences of Travel Talk, in the approved order. */
 export const TALK_SENTENCE_KEYS = ['returnTicket', 'hotelBooking', 'screen', 'arrivalCard', 'oneMoment'];
 
-/** Problems in the Travel Talk text of an info file (data/info/<id>.json, "talk"), as short codes. Empty = valid. */
 export function validateTalkText(text) {
   if (!text || typeof text !== 'object') return ['talk'];
   const errs = [];
@@ -144,13 +141,9 @@ export function validateTalkText(text) {
 export const isShown = (it) => INFO_STATUSES.includes(it?.status) && it.status !== 'hidden';
 const callable = (it) => it?.kind === 'phone' && (it.status === 'verified-official' || it.status === 'user-provided') && typeof it.value === 'string' && PHONE.test(it.value);
 
-/** The emergency button: verified numbers only (owner, 2026-11-22). */
 export const emergencyNumbers = (data) => (data?.emergency ?? []).filter((x) => x.status === 'verified-official' && callable(x));
-
-/** tel: link for a phone that is verified or given by the user; null otherwise. */
 export const telHref = (it) => (callable(it) ? `tel:${it.value.replace(/[^\d+]/g, '')}` : null);
 
-/** Map search link from a verified address only (Latin first, then Thai). Opened only on tap (rule 5). */
 export function mapLink(fields, base) {
   if (typeof base !== 'string' || !base) return null;
   const addr = ['address', 'addressTh'].map((k) => (fields ?? []).find((f) => f.key === k))
@@ -158,16 +151,13 @@ export function mapLink(fields, base) {
   return addr ? `${base}${encodeURIComponent(addr.value.trim())}` : null;
 }
 
-/** The source of an item as { title, url, checkedAt }, or null. */
 export const sourceOf = (data, it) => (it?.source && isObj(data?.sources?.[it.source]) ? data.sources[it.source] : null);
 
-/** The user's notes (insurance, policy, own remarks) by key; only text is kept. */
 export function cleanNotes(notes) {
   if (!isObj(notes)) return {};
   return Object.fromEntries(Object.entries(notes).filter(([, v]) => typeof v === 'string' && v.trim()).map(([k, v]) => [k, v.slice(0, NOTE_MAX)]));
 }
 
-/** A copy of trip.info with one note set (trimmed, capped) or removed when empty. Other fields stay. */
 export function setNote(info, key, text) {
   const base = isObj(info) ? info : {};
   const notes = cleanNotes(base.notes);
@@ -178,7 +168,6 @@ export function setNote(info, key, text) {
 
 export const noteOf = (info, key) => cleanNotes(info?.notes)[key] ?? '';
 
-/** The user's own emergency contacts (family etc.), saved on the phone only. Name + callable phone, nothing else. */
 export function cleanEmergencyContacts(list) {
   if (!Array.isArray(list)) return [];
   return list.filter((c) => isObj(c) && typeof c.name === 'string' && c.name.trim()
@@ -194,37 +183,35 @@ export function removeEmergencyContact(info, index) {
   return { ...base, emergencyContacts: cleanEmergencyContacts(base.emergencyContacts).filter((_, i) => i !== index) };
 }
 
+/** Replace one own emergency contact by index. Invalid index or bad name/phone leaves the list unchanged. */
+export function updateEmergencyContact(info, index, name, phone) {
+  const base = isObj(info) ? info : {};
+  const list = cleanEmergencyContacts(base.emergencyContacts);
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return { ...base, emergencyContacts: list };
+  const next = cleanEmergencyContacts([{ name, phone }]);
+  if (!next.length) return { ...base, emergencyContacts: list };
+  list[index] = next[0];
+  return { ...base, emergencyContacts: list };
+}
 
-/** Shown Thai phrases (group "phrase") and polite particles (group "particle"), in file order. */
 const shownPart = (data, part) => (isShown(data?.[part]) ? (data[part].items ?? []).filter((x) => x.status === 'verified-official') : []);
 export const phraseItems = (data) => shownPart(data, 'phrases').filter((x) => (x.group ?? 'phrase') === 'phrase');
 export const particleItems = (data) => shownPart(data, 'phrases').filter((x) => x.group === 'particle');
-/** 1.3.9 PR 4: shown phrases by Travel Talk topic, in TALK_TOPICS order and file order inside each. */
 export function talkPhrasesByTopic(data) {
   const out = Object.fromEntries(TALK_TOPICS.map((g) => [g, []]));
   for (const x of shownPart(data, 'phrases')) if (out[x.topic]) out[x.topic].push(x);
   return out;
 }
-
-/** 1.4.9: the phrases shown next to the emergency numbers too ("הצילו!"). */
 export const sosPhrases = (data) => shownPart(data, 'phrases').filter((x) => x.sos === true);
-
-/** Conduct rules by topic, in CONDUCT_GROUPS order. */
 export function conductByGroup(data) {
   const out = Object.fromEntries(CONDUCT_GROUPS.map((g) => [g, []]));
   for (const x of shownPart(data, 'conduct')) if (out[x.group]) out[x.group].push(x);
   return out;
 }
-
-/** Every source of an item (its own source, the source of its "when to use" line, its language checks), https only,
- *  without repeats, as { key, title, url, checkedAt, type }. Opened only on tap (RULES.md rule 5). */
 export function sourceLinks(data, it) {
   const keys = [it?.source, it?.useSource, ...(Array.isArray(it?.langSources) ? it.langSources : [])].filter(Boolean);
   return [...new Set(keys)].map((k) => ({ key: k, ...data?.sources?.[k] })).filter((s) => isHttps(s.url));
 }
-
-/** 1.4.9: every source of an item, like sourceLinks, plus the ones with no https page, which come as
- *  { key, title, site, linkless: true } and are shown as plain text, never as a link. */
 export function sourceRefs(data, it) {
   const keys = [it?.source, it?.useSource, ...(Array.isArray(it?.langSources) ? it.langSources : [])].filter(Boolean);
   return [...new Set(keys)].map((k) => ({ key: k, ...data?.sources?.[k] }))
