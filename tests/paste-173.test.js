@@ -131,8 +131,8 @@ test('P173-8: the calendar screen offers the file; copy in Hebrew and English', 
   }
 });
 
-test('P173-9: the version rose to 1.7.3 in all three places (now 1.8.1, pinned by R177-5) (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.8.1');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.8.1');
-  assert.match(readText('sw.js'), /const VERSION = '1\.8\.1'/);
+test('P173-9: the version rose to 1.7.3 in all three places (now 1.8.2, pinned by R177-5) (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.8.2');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.8.2');
+  assert.match(readText('sw.js'), /const VERSION = '1\.8\.2'/);
 });
