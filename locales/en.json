@@ -1814,5 +1814,5 @@
   "kosher.none": "When there is no kosher restaurant",
   "kosher.noneText": "Vegetarian or vegan is not kosher. Beware fish sauce and shrimp paste. Buy sealed products with a kosher mark, whole fruit and vegetables.",
   "kosher.copied": "Tag copied.",
-  "money.explain": "How it works: your allocated budget splits into paid, planned and left to spend. A new expense moves from planned to paid, so the remainder does not jump into a fake minus."
+  "money.explain": "Left to spend is calculated after paid expenses, planned spending and future commitments are deducted. Any flight budget not yet covered by flight expenses is set aside. If the emergency fund is included in the total budget, it is also kept out of the free amount. New expenses default to Paid, but you can change their status."
 }

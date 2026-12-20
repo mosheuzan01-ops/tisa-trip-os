@@ -17,6 +17,7 @@ const section = () => {
 
 test('F165-1: index.html carries the welcome screen inside the onboarding section, with every text keyed to he.json', () => {
   const s = section();
+  const onboardingView = readText('src/js/onboarding-view.js');
   assert.match(s, /<div class="ob-wrap" data-slot="ob-wrap" data-ob-static>/);
   const keys = ['title', 'lead', 'q', 'start', 'tour', 'skip'];
   for (const k of keys) {
