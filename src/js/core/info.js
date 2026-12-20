@@ -194,6 +194,17 @@ export function removeEmergencyContact(info, index) {
   return { ...base, emergencyContacts: cleanEmergencyContacts(base.emergencyContacts).filter((_, i) => i !== index) };
 }
 
+/** Replace one own emergency contact by index. Invalid index or bad name/phone leaves the list unchanged. */
+export function updateEmergencyContact(info, index, name, phone) {
+  const base = isObj(info) ? info : {};
+  const list = cleanEmergencyContacts(base.emergencyContacts);
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return { ...base, emergencyContacts: list };
+  const next = cleanEmergencyContacts([{ name, phone }]);
+  if (!next.length) return { ...base, emergencyContacts: list };
+  list[index] = next[0];
+  return { ...base, emergencyContacts: list };
+}
+
 
 /** Shown Thai phrases (group "phrase") and polite particles (group "particle"), in file order. */
 const shownPart = (data, part) => (isShown(data?.[part]) ? (data[part].items ?? []).filter((x) => x.status === 'verified-official') : []);
