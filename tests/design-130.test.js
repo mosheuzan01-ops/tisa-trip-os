@@ -94,6 +94,27 @@ test('D13-5: "כסף" becomes "תקציב" only in the approved strings; ids, ro
   for (const k of ['money.title', 'screen.money', 'ast.money.title']) assert.ok(k in he && k in en, `key ${k} kept`);
 });
 
+test('D13-17: page headings use one home H1 while screen H2 titles retain display styling', () => {
+  const html = readText('index.html');
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+  assert.match(html, /<h1 class="display" data-slot="country"><\/h1>/);
+  assert.match(html, /<h2 class="display" id="info-title"/);
+  assert.match(html, /<h2 class="display" data-i18n="money\.title"/);
+  assert.match(html, /<h2 class="soon-title"/);
+  assert.match(html, /<h2 class="ob-title"/);
+  const design = readText('src/css/design.css');
+  const displayRule = rulesOf(design).find(({ sel, body }) => sel.includes('.panel h2') && /font-size\s*:/.test(body));
+  assert.ok(displayRule);
+  assert.match(displayRule.sel, /:not\([^)]*\.display/);
+  assert.match(displayRule.sel, /:not\([^)]*\.soon-title/);
+  const soonTitleRule = rulesOf(design).find(({ sel }) => sel === 'html[data-theme] .panel .soon-title');
+  assert.ok(soonTitleRule);
+  assert.match(soonTitleRule.body, /font-family:\s*var\(--font-sans\)/);
+  assert.match(soonTitleRule.body, /font-size:\s*var\(--text-h2\)/);
+  assert.match(soonTitleRule.body, /font-weight:\s*800/);
+  assert.match(soonTitleRule.body, /line-height:\s*1\.6/);
+});
+
 test('D13-6: the four backgrounds are local files, byte for byte the owner originals (metadata kept), precached, credited', () => {
   const sw = readText('sw.js'); const credits = readText('CREDITS.md'); const all = css();
   for (const [file, hash] of Object.entries(BG)) {

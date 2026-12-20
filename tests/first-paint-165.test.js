@@ -28,6 +28,8 @@ test('F165-1: index.html carries the welcome screen inside the onboarding sectio
   for (const a of ['start', 'tour-first', 'skip-all', 'theme']) assert.match(s, new RegExp(`data-ob="${a}"`), `button ${a}`);
   assert.match(s, /<p class="ob-lead"/);
   assert.match(s, /<h2 class="ob-title" id="ob-title"/);
+  assert.match(onboardingView, /el\('h2', \{ class: 'ob-title'/);
+  assert.doesNotMatch(onboardingView, /el\('h1', \{ class: 'ob-title'/);
   assert.match(s, /<div class="ob-mascot" aria-hidden="true">/);
 });
 

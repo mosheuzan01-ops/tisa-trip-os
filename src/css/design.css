@@ -32,7 +32,8 @@ html[data-theme] :is(.display, .panel h2, .section-title, .stop-name, .itin-now-
   .list-group-head .tool-title, .money-big, .status-num, .back-title, .sum-kpi dd) { font-family: var(--font-figure); font-weight: 700; letter-spacing: 0; }
 html[data-theme] :is(.money-hero-label, .itin-now-label, .today .card-head h2, .sr-only) { font-family: var(--font-sans); }
 html[data-theme] .display { font-size: calc(var(--text-display) * 1.06); line-height: 1.05; }
-html[data-theme] :is(.panel h2, .section-title):not(.money-hero-label, .itin-now-label, .sr-only, .today .card-head h2) { font-size: calc(var(--text-h3) * 1.08); }
+html[data-theme] :is(.panel h2, .section-title):not(.display, .soon-title, .money-hero-label, .itin-now-label, .sr-only, .today .card-head h2) { font-size: calc(var(--text-h3) * 1.08); }
+html[data-theme] .panel .soon-title { font-family: var(--font-sans); font-size: var(--text-h2); font-weight: 800; line-height: 1.6; letter-spacing: normal; }
 html[data-theme] .tile-name { font-size: calc(var(--text-lead) * 1.06); }
 html[data-theme] .panel .display { color: var(--title); background: var(--h1-fill); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
 html[data-theme] .eyebrow { color: var(--muted); }
