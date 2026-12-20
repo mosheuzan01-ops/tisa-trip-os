@@ -2,7 +2,7 @@
 // Data lives in localStorage and is never touched here. Stage 14: requests to Supabase (another origin) are never
 // handled or cached here, so no answer or token from the server is ever stored by the worker. A new VERSION means a new cache; the new worker
 // waits until the user taps "Update" in the app (message SKIP_WAITING), then old caches are deleted.
-const VERSION = '1.7.11';
+const VERSION = '1.7.12';
 const CACHE = `tisa-${VERSION}`;
 const PRECACHE = [
   './',
@@ -16,6 +16,7 @@ const PRECACHE = [
   './src/css/design-141.css',
   './src/css/onboarding-142.css',
   './src/css/motion-145.css', './src/css/purple-146.css', './src/css/bg-147.css', './src/css/window-148.css', './src/css/tools-150.css', './src/css/sea-151.css', './src/css/empty-170.css',
+  './src/css/contacts-172.css',
   './src/css/day-171.css',
   './assets/bg/home-light-mist.webp',
   './assets/bg/home-light-beach.webp',
@@ -78,13 +79,9 @@ const PRECACHE = [
   './src/js/core/route-legs.js', './src/js/core/settle-share.js', './src/js/core/bring.js', './src/js/core/recent-changes.js',
   './src/js/core/assistant.js',
   './src/js/core/calendar.js',
-  './src/js/core/journal.js',
   './src/js/core/checkins.js',
-  './src/js/core/timezones.js',
   './src/js/core/luggage.js',
   './src/js/core/photos.js',
-  './src/js/core/zip.js',
-  './src/js/core/photo-backup.js',
   './src/js/core/summary.js',
   './src/js/core/places.js',
   './src/js/core/geo.js',
@@ -145,7 +142,6 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-// Cache first, so every file comes from the same version. Pages fall back to the cached index.html.
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
