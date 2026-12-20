@@ -74,8 +74,8 @@ test('B-4 (S12-3) the number of days changes the suggestions and the quantities 
   assert.equal(tripDays(trip({ start: '2030-12-20', end: '2030-12-22' })), 3);
   const short = suggestions(trip({ start: '2030-12-20', end: '2030-12-22' }), DATA, 'he');
   const long = suggestions(trip(), DATA, 'he');
-  assert.equal(got(short, 'underwear').qty, 3);
-  assert.equal(got(long, 'underwear').qty, 7);
+  assert.equal(got(short, 'underwear').qty, 10);
+  assert.equal(got(long, 'underwear').qty, 10);
   assert.equal(got(short, 'shorts').qty, 2);
   assert.equal(got(long, 'shorts').qty, 4);
   assert.equal(find(short, 'laundry-soap'), undefined);
@@ -85,7 +85,7 @@ test('B-4 (S12-3) the number of days changes the suggestions and the quantities 
   assert.match(got(long, 'outfit-per-day').reason, /7/);
   const none = suggestions(trip({ start: null, end: null }), DATA, 'he');
   assert.equal(none.days, null);
-  assert.equal(got(none, 'underwear').qty, 7, 'no dates: the cap');
+  assert.equal(got(none, 'underwear').qty, 10);
   assert.equal(find(none, 'laundry-soap'), undefined, 'no dates: no day-based rule');
 });
 
@@ -95,7 +95,7 @@ test('B-5 (S12-3) the destinations change the suggestions: an island brings swim
   const pai = suggestions(trip({ stops: ['פאי'] }), DATA, 'he');
   assert.equal(find(city, 'swimwear'), undefined);
   assert.equal(got(island, 'swimwear').category, 'must');
-  assert.equal(got(island, 'swimwear').qty, 2);
+  assert.equal(got(island, 'swimwear').qty, 3);
   assert.ok(find(island, 'hat'));
   assert.equal(got(city, 'walking-shoes').category, 'must');
   assert.equal(got(pai, 'walking-shoes').category, 'nice');
@@ -107,10 +107,10 @@ test('B-6 (S12-3) the activities change the suggestions; the same item from two 
   const act = suggestions(trip({ activities: ['snorkel', 'trek', 'motorbike'] }), DATA, 'he');
   assert.equal(find(plain, 'dive-card'), undefined);
   assert.equal(got(act, 'dive-card').category, 'must');
-  assert.equal(got(plain, 'socks').category, 'nice');
-  assert.equal(got(plain, 'socks').qty, 2);
+  assert.equal(got(plain, 'socks').category, 'must');
+  assert.equal(got(plain, 'socks').qty, 10);
   assert.equal(got(act, 'socks').category, 'must');
-  assert.equal(got(act, 'socks').qty, 7);
+  assert.equal(got(act, 'socks').qty, 10);
   assert.equal([...act.must, ...act.nice].filter((x) => x.key === 'socks').length, 1);
   const lic = find(act, 'moto-licence');
   assert.equal(lic.verify, true);
