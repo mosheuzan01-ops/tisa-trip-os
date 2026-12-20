@@ -245,6 +245,7 @@ function build(ctx) {
       badge: { cls: prio[h.priority], text: t(`info.priority.${h.priority}`) }, fold: true, open: h.priority === 'high',
     });
   }));
+  $('[data-slot="info-insurance"]').replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
   $('[data-slot="info-insurance"] details').open = true;
   // 1.4.9 (owner): "הצילו!" next to the emergency numbers (it is in Travel Talk too, same recording key there).
   const sosPh = sosPhrases(info);
@@ -264,16 +265,15 @@ function renderMyContacts(ctx) {
   if (!list) return;
   const contacts = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
   list.replaceChildren(...contacts.map((c, i) => {
-    const li = el('li', 'card surface info-card info-my-contact');
-    const head = el('div', 'info-card-head');
-    head.append(el('h3', 'info-card-title', c.name));
-    const value = el('p', 'info-row-value', c.phone); value.dir = 'ltr';
+    const li = el('li', 'info-row');
+    const main = el('div', 'info-row-main');
+    main.append(el('span', 'info-row-label', c.name), el('span', 'info-row-value', c.phone));
     const acts = el('div', 'info-row-acts');
-    const call = el('a', 'btn btn-primary info-call', interpolate(ctx.t('info.call'), { n: c.phone }));
+    const call = el('a', 'btn btn-ghost info-call', interpolate(ctx.t('info.call'), { n: c.phone }));
     call.href = `tel:${c.phone.replace(/[^\d+]/g, '')}`;
     const rm = el('button', 'btn btn-ghost', ctx.t('info.myContacts.remove'));
     rm.type = 'button'; rm.dataset.action = 'info-contact-remove'; rm.dataset.index = String(i);
-    acts.append(call, rm); li.append(head, value, acts); return li;
+    acts.append(call, rm); li.append(main, acts); return li;
   }));
 }
 
