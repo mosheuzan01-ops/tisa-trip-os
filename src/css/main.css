@@ -1467,3 +1467,5 @@ html[data-theme] :is(.talk-open, .talk-pin):focus-visible { outline: 3px solid v
 [dir="rtl"] .talk-say .is-playing { box-shadow: inset -4px 0 0 var(--accent); }
 .talk-polite-row .rec { flex-basis: 100%; }
 .talk-audio .settings-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.info-my-contact{margin-top:var(--space-3)}
+.info-add-contact{display:grid;gap:var(--space-2);margin-top:var(--space-3)}

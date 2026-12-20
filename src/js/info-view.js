@@ -265,15 +265,18 @@ function renderMyContacts(ctx) {
   if (!list) return;
   const contacts = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
   list.replaceChildren(...contacts.map((c, i) => {
-    const li = el('li', 'info-row');
-    const main = el('div', 'info-row-main');
-    main.append(el('span', 'info-row-label', c.name), el('span', 'info-row-value', c.phone));
-    const acts = el('div', 'info-row-acts');
-    const call = el('a', 'btn btn-ghost info-call', interpolate(ctx.t('info.call'), { n: c.phone }));
+    const li = el('li', 'card surface info-card info-my-contact');
+    const head = el('div', 'info-card-head');
+    head.append(el('h3', 'info-card-title', c.name));
+    const value = el('p', 'info-value info-value-phone', c.phone); value.dir = 'ltr';
+    const acts = el('div', 'info-acts');
+    const call = el('a', 'btn btn-primary info-call');
     call.href = `tel:${c.phone.replace(/[^\d+]/g, '')}`;
+    call.innerHTML = `${icon('i-phone')}<span></span>`;
+    call.querySelector('span').textContent = interpolate(ctx.t('info.call'), { n: `\u2066${c.phone}\u2069` });
     const rm = el('button', 'btn btn-ghost', ctx.t('info.myContacts.remove'));
     rm.type = 'button'; rm.dataset.action = 'info-contact-remove'; rm.dataset.index = String(i);
-    acts.append(call, rm); li.append(main, acts); return li;
+    acts.append(call, rm); li.append(head, value, acts); return li;
   }));
 }
 

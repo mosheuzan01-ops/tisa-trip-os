@@ -64,9 +64,9 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
       status: li.dataset.status, href: li.querySelector('a.info-call')?.getAttribute('href'), src: li.querySelector('.info-src')?.textContent ?? '',
       copy: !!li.querySelector('[data-action="info-copy"]'), value: li.querySelector('.info-value')?.textContent,
     })));
-    const want = ['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672'];
-    pass('J2 emergency: exactly the five verified numbers, each with a tel: link, a copy button, its source and check date; 1155 (not 1151)',
-      rows.length === 5 && rows.every((r) => r.status === 'verified-official' && r.copy && /מקור:/.test(r.src) && /30\.11\.2026/.test(r.src) && /https:\/\//.test(r.src))
+    const want = ['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672', 'tel:+97298920930', 'tel:+972506708544'];
+    pass('J2 emergency: exactly the seven verified numbers, each with a tel: link, a copy button, its source and check date; 1155 (not 1151)',
+      rows.length === 7 && rows.every((r) => r.status === 'verified-official' && r.copy && /מקור:/.test(r.src) && /(30\.11\.2026|19\.12\.2026)/.test(r.src) && /https:\/\//.test(r.src))
       && JSON.stringify(rows.map((r) => r.href)) === JSON.stringify(want) && !(await a.page.locator('#panel-info').innerText()).includes('1151'), { rows }); // visible text only: random ids in the HTML can hold "1151" (Stage 12)
     const dialNote = await a.page.locator('#panel-info .info-dial-note').innerText();
     pass('J3 the screen explains that calling needs a phone signal and is not guaranteed in airplane mode', /קליטה/.test(dialNote) && /מצב טיסה/.test(dialNote), { dialNote });
