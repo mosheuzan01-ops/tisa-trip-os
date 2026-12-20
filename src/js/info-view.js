@@ -6,7 +6,7 @@
 import { interpolate } from './core/i18n.js';
 import {
   isShown, emergencyNumbers, telHref, mapLink, sourceOf, setNote, noteOf, NOTE_MAX, sosPhrases,
-  cleanEmergencyContacts, addEmergencyContact, removeEmergencyContact,
+  cleanEmergencyContacts, addEmergencyContact, removeEmergencyContact, updateEmergencyContact,
 } from './core/info.js';
 import { copyText } from './places-view.js';
 import { tipButton } from './tip.js';
@@ -128,190 +128,207 @@ function card(ctx, { key, title, sub, fields, badge, fold = false, open = false 
   const head = el('div', 'info-card-head');
   head.append(el('h3', 'info-card-title', title));
   if (badge) head.append(el('span', `badge info-prio ${badge.cls}`, badge.text));
+  if (sub) head.append(el('p', 'muted info-card-sub', sub));
   c.append(head);
-  if (sub) c.append(el('p', 'muted info-card-sub', sub));
-  const shown = fields.filter(isShown).sort(byOrder);
-  const done = shown.filter((f) => f.status !== 'unverified');
+  const shown = (fields ?? []).filter(isShown).sort(byOrder);
+  const ready = shown.filter((f) => f.status !== 'unverified');
   const pending = shown.filter((f) => f.status === 'unverified');
-  const label = (f) => t(`info.field.${f.key}`);
-  // Hospitals fold to keep the screen short: the call button stays outside; details, sources and notes open on tap.
-  let host = c;
-  if (fold) {
-    const tel = telHref(fields.find((f) => f.key === 'phone'));
-    if (tel) {
-      const call = el('a', 'btn btn-primary info-call info-quick-call');
-      call.href = tel;
-      call.innerHTML = `${icon('i-phone')}<span></span>`;
-      call.querySelector('span').textContent = interpolate(t('info.call'), { n: `\u2066${fields.find((f) => f.key === 'phone').value}\u2069` });
-      c.append(call);
-    }
-    host = el('details', 'info-fold');
-    host.open = open;
-    host.append(el('summary', 'info-fold-sum', t('info.details')));
-    c.append(host);
-  }
-  if (done.length) {
+  if (ready.length) {
     const ul = el('ul', 'info-list');
-    for (const f of done) ul.append(row(ctx, f, label(f), `${key}.${f.key}`));
-    host.append(ul);
-  }
-  const map = mapLink(fields, ctx.config.mapsSearchUrl);
-  if (map) {
-    const b = el('button', 'btn btn-ghost info-map');
-    b.type = 'button';
-    b.dataset.action = 'info-map';
-    b.dataset.url = map;
-    b.innerHTML = `${icon('i-pin')}<span></span>`;
-    b.querySelector('span').textContent = t('info.map');
-    host.append(b);
+    for (const f of ready) ul.append(row(ctx, f, t(`info.field.${f.key}`), `${key}.${f.key}`));
+    c.append(ul);
   }
   if (pending.length) {
-    const d = el('details', 'info-pending');
-    d.append(el('summary', 'info-pending-sum', interpolate(t('info.pending'), { n: pending.length })));
+    const det = el('details', 'info-pending');
+    if (open) det.open = true;
+    det.append(el('summary', 'info-pending-sum', t('info.pending')));
     const ul = el('ul', 'info-list');
-    for (const f of pending) ul.append(row(ctx, f, label(f), `${key}.${f.key}`));
-    d.append(ul);
-    host.append(d);
+    for (const f of pending) ul.append(row(ctx, f, t(`info.field.${f.key}`), `${key}.${f.key}`));
+    det.append(ul);
+    c.append(det);
   }
-  host.append(noteBox(ctx, key, title));
-  return c;
-}
-
-/** 1.3.4: one Thai phrase: Thai script (copy on tap), Latin, approximate Hebrew sound, meaning, when to use it, the phrase
- *  source (TAT) and the language check (Wiktionary, a community dictionary, never shown as official).
- *  1.4.9: only "הצילו!" is shown here, next to the emergency numbers; every phrase is in Travel Talk. */
-function phraseCard(ctx, x) {
-  const { t, locale, fmtLocale, info } = ctx;
-  const c = el('li', 'card surface info-phrase');
-  c.dataset.phraseKey = x.key;
-  const th = el('p', 'info-thai', x.value.th);
-  th.lang = 'th';
-  th.dir = 'ltr';
-  const latin = el('p', 'info-latin', x.value.latin);
-  latin.lang = 'th-Latn';
-  latin.dir = 'ltr';
-  const head = el('div', 'info-phrase-head');
-  head.append(el('p', 'info-phrase-meaning', pick(x.meaning, locale)));
-  const copy = el('button', 'btn btn-ghost info-copy info-phrase-copy');
-  copy.type = 'button';
-  copy.dataset.action = 'info-copy';
-  copy.dataset.copy = x.value.th;
-  copy.innerHTML = `${icon('i-copy')}<span></span>`;
-  copy.querySelector('span').textContent = t('info.phrase.copy');
-  copy.setAttribute('aria-label', interpolate(t('info.phrase.copyLabel'), { meaning: pick(x.meaning, locale) }));
-  head.append(copy);
-  c.append(head, th, latin, el('p', 'info-sound', interpolate(t('info.phrase.sound'), { he: x.value.he })), el('p', 'info-use', pick(x.when, locale)));
-  const src = el('div', 'info-phrase-src');
-  if (x.source !== x.langSources?.[0]) {
-    const own = srcLine(ctx, x.source);
-    if (own) src.append(own);
+  const map = mapLink(fields, ctx.config?.mapsSearchUrl);
+  if (map) {
+    const a = el('a', 'btn btn-ghost info-map', t('info.map'));
+    a.href = map; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    c.append(a);
   }
-  const lang = el('p', 'info-src info-lang');
-  lang.append(el('span', null, interpolate(t('info.lang'), { date: day(x.checkedAt, fmtLocale) })), ' ');
-  (x.langSources ?? []).forEach((k, i) => {
-    const s = info.sources?.[k];
-    if (!s?.url) return;
-    if (i) lang.append(', ');
-    const a = srcLink(s.url, decodeURIComponent(s.url.split('/wiki/')[1] ?? s.url));
-    a.lang = 'th';
-    lang.append(a);
-  });
-  src.append(lang);
-  c.append(src);
+  c.append(noteBox(ctx, key, title));
   return c;
 }
 
 function build(ctx) {
   const { t, locale, info } = ctx;
   const sos = $('[data-slot="info-sos"]');
-  const err = $('[data-slot="info-error"]');
-  err.hidden = !!info;
-  if (!info) return;
-  sos.replaceChildren(...emergencyNumbers(info).map((x) => row(ctx, x, pick(x.label, locale), `emergency.${x.key}`)));
-  // Emergency numbers that are not verified are never in the emergency list; if any, they wait below with their status.
-  const others = info.emergency.filter((x) => isShown(x) && !emergencyNumbers(info).includes(x));
-  const rest = $('[data-slot="info-sos-other"]');
-  rest.hidden = others.length === 0;
-  rest.querySelector('ul').replaceChildren(...others.map((x) => row(ctx, x, pick(x.label, locale), `emergency.${x.key}`)));
-
-  $('[data-slot="info-contacts"]').replaceChildren(...info.contacts.map((c) => card(ctx, { key: c.key, title: pick(c.title, locale), fields: c.fields })));
-  $('[data-slot="info-draft"]').textContent = info.hospitals.draft ? pick(info.hospitals.draftNote, locale) : '';
-  $('[data-slot="info-draft"]').hidden = !info.hospitals.draft;
-  const prio = { high: 'is-high', normal: 'is-normal', low: 'is-low' };
-  $('[data-slot="info-hospitals"]').replaceChildren(...info.hospitals.list.map((h) => {
-    const name = h.fields.find((f) => f.key === 'name' && f.status === 'verified-official');
-    return card(ctx, {
-      key: `hospital-${h.key}`, title: pick(h.area, locale), sub: name ? pick(name.value, locale) : t('info.noName'), fields: h.fields,
-      badge: { cls: prio[h.priority], text: t(`info.priority.${h.priority}`) }, fold: true, open: h.priority === 'high',
-    });
-  }));
-  $('[data-slot="info-insurance"]').replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
-  $('[data-slot="info-insurance"] details').open = true;
-  // 1.4.9 (owner): "הצילו!" next to the emergency numbers (it is in Travel Talk too, same recording key there).
-  const sosPh = sosPhrases(info);
-  const sosSlot = $('[data-slot="info-sos-phrase"]');
-  sosSlot.replaceChildren();
-  if (sosPh.length) {
-    const ul = el('ul', 'info-phrase-list');
-    ul.dataset.list = 'sos-phrases';
-    ul.append(...sosPh.map((x) => phraseCard(ctx, x)));
-    sosSlot.append(el('h3', 'info-sub-title', t('info.sos.phrase')), ul);
+  if (sos) {
+    const nums = emergencyNumbers(info);
+    sos.replaceChildren(...nums.map((x) => row(ctx, x, pick(x.label, locale) || x.value, `emergency.${x.key}`)));
   }
-  $('[data-slot="info-checked"]').textContent = interpolate(t('info.checkedAll'), { date: day(info.checkedAt, ctx.fmtLocale) });
+  const phrase = $('[data-slot="info-sos-phrase"]');
+  if (phrase) {
+    const items = sosPhrases(info);
+    if (items.length) {
+      phrase.hidden = false;
+      phrase.replaceChildren(...items.map((x) => {
+        const box = el('div', 'info-sos-phrase-item');
+        box.append(el('p', 'info-sos-phrase-title', t('info.sos.phrase')));
+        box.append(el('p', 'info-sos-phrase-th', pick(x.value?.th, locale) || x.value?.th || ''));
+        const latin = pick(x.value?.latin, locale) || x.value?.latin;
+        if (latin) box.append(el('p', 'muted info-sos-phrase-latin', latin));
+        const he = pick(x.value?.he, locale) || x.value?.he;
+        if (he) box.append(el('p', 'info-sos-phrase-he', he));
+        return box;
+      }));
+    } else phrase.hidden = true;
+  }
+  const other = $('[data-slot="info-sos-other"]');
+  if (other) {
+    const rest = (info?.emergency ?? []).filter((x) => x.status === 'unverified' && isShown(x));
+    other.hidden = !rest.length;
+    if (rest.length) {
+      const ul = other.querySelector('ul') || el('ul', 'info-list');
+      ul.replaceChildren(...rest.map((x) => row(ctx, x, pick(x.label, locale) || x.key, `emergency.${x.key}`)));
+      if (!other.contains(ul)) other.append(ul);
+    }
+  }
+  const contacts = $('[data-slot="info-contacts"]');
+  if (contacts) {
+    contacts.replaceChildren(...(info?.contacts ?? []).filter((c) => isShown(c) || (c.fields ?? []).some(isShown)).map((c) => card(ctx, {
+      key: c.key, title: pick(c.title, locale) || c.key, fields: c.fields,
+    })));
+  }
+  const hospitals = $('[data-slot="info-hospitals"]');
+  if (hospitals) {
+    hospitals.replaceChildren(...(info?.hospitals?.list ?? []).map((h) => card(ctx, {
+      key: h.key, title: pick(h.title, locale) || h.key, fields: h.fields,
+      badge: h.priority === 'high' ? { cls: 'is-high', text: t('info.priority.high') } : null,
+    })));
+  }
+  const insSlot = $('[data-slot="info-insurance"]');
+  if (insSlot) {
+    insSlot.replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
+    const insDetails = insSlot.querySelector('details');
+    if (insDetails) insDetails.open = true;
+  }
+  renderMyContacts(ctx);
 }
 
+/** Own emergency contacts as separate cards: bold name title, phone below, gold dial like official numbers. */
 function renderMyContacts(ctx) {
   const list = $('[data-slot="info-my-contacts"]');
   if (!list) return;
   const contacts = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
   list.replaceChildren(...contacts.map((c, i) => {
-    const li = el('li', 'info-row');
-    const main = el('div', 'info-row-main');
-    main.append(el('span', 'info-row-label', c.name), el('span', 'info-row-value', c.phone));
-    const acts = el('div', 'info-row-acts');
-    const call = el('a', 'btn btn-ghost info-call', interpolate(ctx.t('info.call'), { n: c.phone }));
+    const card = el('article', 'card surface info-my-card');
+    card.dataset.contactIndex = String(i);
+    card.append(el('h3', 'info-card-title', c.name));
+    const phone = el('p', 'info-value info-value-phone', c.phone);
+    phone.dir = 'ltr';
+    card.append(phone);
+    const acts = el('div', 'info-acts');
+    const call = el('a', 'btn btn-primary info-call');
     call.href = `tel:${c.phone.replace(/[^\d+]/g, '')}`;
+    call.innerHTML = `${icon('i-phone')}<span></span>`;
+    call.querySelector('span').textContent = interpolate(ctx.t('info.call'), { n: `\u2066${c.phone}\u2069` });
+    const edit = el('button', 'btn btn-ghost', ctx.t('info.myContacts.edit'));
+    edit.type = 'button';
+    edit.dataset.action = 'info-contact-edit';
+    edit.dataset.index = String(i);
     const rm = el('button', 'btn btn-ghost', ctx.t('info.myContacts.remove'));
-    rm.type = 'button'; rm.dataset.action = 'info-contact-remove'; rm.dataset.index = String(i);
-    acts.append(call, rm); li.append(main, acts); return li;
+    rm.type = 'button';
+    rm.dataset.action = 'info-contact-remove';
+    rm.dataset.index = String(i);
+    acts.append(call, edit, rm);
+    card.append(acts);
+    return card;
   }));
 }
 
-export function renderInfo(ctx) {
-  const panel = $('#panel-info');
-  if (!panel || !ctx.info) return;
-  renderMyContacts(ctx);
-  const trip = ctx.trip();
-  for (const area of panel.querySelectorAll('[data-note-for]')) {
-    if (document.activeElement === area) continue; // never overwrite what the user is typing
-    area.value = noteOf(trip.info, area.dataset.noteFor);
+function contactFormMode(panel, { editIndex = null, name = '', phone = '' } = {}) {
+  const form = panel?.querySelector('[data-slot="info-add-contact"]');
+  const nameEl = panel?.querySelector('[data-slot="info-contact-name"]');
+  const phoneEl = panel?.querySelector('[data-slot="info-contact-phone"]');
+  const save = panel?.querySelector('[data-slot="info-contact-save"]');
+  const cancel = panel?.querySelector('[data-slot="info-contact-cancel"]');
+  const title = panel?.querySelector('[data-slot="info-contact-form-title"]');
+  if (!form || !nameEl || !phoneEl || !save) return;
+  const editing = editIndex !== null && editIndex !== undefined && editIndex !== '';
+  if (editing) form.dataset.editIndex = String(editIndex);
+  else delete form.dataset.editIndex;
+  nameEl.value = name;
+  phoneEl.value = phone;
+  if (save.dataset.labelAdd && save.dataset.labelSave) {
+    save.textContent = editing ? save.dataset.labelSave : save.dataset.labelAdd;
   }
+  if (title?.dataset.labelAdd && title.dataset.labelEdit) {
+    title.textContent = editing ? title.dataset.labelEdit : title.dataset.labelAdd;
+  }
+  if (cancel) cancel.hidden = !editing;
+}
+
+export function renderInfo(ctx) {
+  build(ctx);
 }
 
 export function setupInfo(ctx) {
   const panel = $('#panel-info');
   if (!panel) return;
   build(ctx);
+  // Labels for add vs edit on the own-contacts form (filled once from i18n).
+  const saveBtn = panel.querySelector('[data-slot="info-contact-save"]');
+  const formTitle = panel.querySelector('[data-slot="info-contact-form-title"]');
+  if (saveBtn) {
+    saveBtn.dataset.labelAdd = ctx.t('info.myContacts.add');
+    saveBtn.dataset.labelSave = ctx.t('info.myContacts.save');
+  }
+  if (formTitle) {
+    formTitle.dataset.labelAdd = ctx.t('info.myContacts.addTitle');
+    formTitle.dataset.labelEdit = ctx.t('info.myContacts.editTitle');
+  }
+  contactFormMode(panel);
   $('[data-action="home-emergency"]')?.addEventListener('click', () => ctx.go('info'));
-  panel.addEventListener('click', async (e) => {
+  panel.addEventListener('click', (e) => {
     const b = e.target.closest('[data-action]');
-    if (!b) return;
+    if (!b || !panel.contains(b)) return;
     if (b.dataset.action === 'info-copy') {
-      ctx.toast(await copyText(b.dataset.copy) ? 'info.copied' : 'info.copyFailed');
-    } else if (b.dataset.action === 'info-map') {
-      if (navigator.onLine === false) ctx.toast('place.map.offline');
-      window.open(b.dataset.url, '_blank', 'noopener');
-    } else if (b.dataset.action === 'info-contact-add') {
+      copyText(b.dataset.copy || '');
+      ctx.toast('info.copied');
+    } else if (b.dataset.action === 'info-contact-save') {
       const name = panel.querySelector('[data-slot="info-contact-name"]');
       const phone = panel.querySelector('[data-slot="info-contact-phone"]');
-      const before = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
-      ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = addEmergencyContact(trip.info, name.value, phone.value); }, { now: true });
-      const after = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
-      if (after > before) { name.value = ''; phone.value = ''; ctx.toast('info.myContacts.saved'); }
-      else ctx.toast('info.myContacts.bad');
+      const form = panel.querySelector('[data-slot="info-add-contact"]');
+      if (!name || !phone) return;
+      const editRaw = form?.dataset.editIndex;
+      const editing = editRaw !== undefined && editRaw !== '';
+      const editIndex = editing ? Number(editRaw) : null;
+      if (editing) {
+        const before = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
+        const prev = before[editIndex];
+        ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = updateEmergencyContact(trip.info, editIndex, name.value, phone.value); }, { now: true });
+        const after = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
+        const changed = prev && after[editIndex] && (after[editIndex].name !== prev.name || after[editIndex].phone !== prev.phone);
+        if (changed) { contactFormMode(panel); ctx.toast('info.myContacts.saved'); }
+        else ctx.toast('info.myContacts.bad');
+      } else {
+        const before = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
+        ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = addEmergencyContact(trip.info, name.value, phone.value); }, { now: true });
+        const after = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts).length;
+        if (after > before) { contactFormMode(panel); ctx.toast('info.myContacts.saved'); }
+        else ctx.toast('info.myContacts.bad');
+      }
       renderMyContacts(ctx);
+    } else if (b.dataset.action === 'info-contact-edit') {
+      const contacts = cleanEmergencyContacts(ctx.trip().info?.emergencyContacts);
+      const c = contacts[Number(b.dataset.index)];
+      if (!c) return;
+      contactFormMode(panel, { editIndex: Number(b.dataset.index), name: c.name, phone: c.phone });
+      panel.querySelector('[data-slot="info-contact-name"]')?.focus();
+    } else if (b.dataset.action === 'info-contact-cancel') {
+      contactFormMode(panel);
     } else if (b.dataset.action === 'info-contact-remove') {
       ctx.change((s) => { const trip = s.trips[s.activeTripId]; trip.info = removeEmergencyContact(trip.info, Number(b.dataset.index)); }, { now: true });
+      const form = panel.querySelector('[data-slot="info-add-contact"]');
+      if (form?.dataset.editIndex !== undefined) contactFormMode(panel);
       renderMyContacts(ctx);
     } else if (b.dataset.action === 'info-note-save') {
       const key = b.dataset.noteKey;
