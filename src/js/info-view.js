@@ -245,8 +245,6 @@ function build(ctx) {
       badge: { cls: prio[h.priority], text: t(`info.priority.${h.priority}`) }, fold: true, open: h.priority === 'high',
     });
   }));
-  $('[data-slot="info-insurance"]').replaceChildren(noteBox(ctx, 'insurance', t('info.insurance.title')));
-  $('[data-slot="info-insurance"] details').open = true;
   // 1.4.9 (owner): "הצילו!" next to the emergency numbers (it is in Travel Talk too, same recording key there).
   const sosPh = sosPhrases(info);
   const sosSlot = $('[data-slot="info-sos-phrase"]');

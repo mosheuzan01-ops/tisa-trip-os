@@ -17,3 +17,7 @@ test('stage1: every data-slot referenced in info-view exists in index.html', () 
   const slots = [...view.matchAll(/data-slot="([a-z-]+)"/g)].map((m) => m[1]);
   for (const s of new Set(slots)) assert.ok(html.includes(`data-slot="${s}"`), s);
 });
+test('stage2: insurance is out of the emergency screen, no dangling references', () => {
+  assert.ok(!html.includes('info-insurance'));
+  assert.ok(!view.includes('info-insurance'));
+});
