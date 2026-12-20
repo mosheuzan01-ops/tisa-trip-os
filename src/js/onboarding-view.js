@@ -141,7 +141,7 @@ export function setupOnboarding(ctx) {
       mascot,
       el('div', { class: 'ob-spacer' }),
       el('div', { class: 'ob-glass' },
-        el('h1', { class: 'ob-title', id: 'ob-title', text: t('ob.welcome.title') }),
+        el('h2', { class: 'ob-title', id: 'ob-title', text: t('ob.welcome.title') }),
         el('p', { class: 'ob-lead', text: t('ob.welcome.lead') }),
         el('p', { class: 'ob-q', text: t('ob.welcome.q') }),
         el('div', { class: 'ob-stack' }, btn('btn btn-primary', t('ob.welcome.start'), 'start'), btn('btn btn-ghost', t('ob.welcome.tour'), 'tour-first'))),
