@@ -27,7 +27,7 @@ test('F165-1: index.html carries the welcome screen inside the onboarding sectio
   }
   for (const a of ['start', 'tour-first', 'skip-all', 'theme']) assert.match(s, new RegExp(`data-ob="${a}"`), `button ${a}`);
   assert.match(s, /<p class="ob-lead"/);
-  assert.match(s, /<h1 class="ob-title" id="ob-title"/);
+  assert.match(s, /<h2 class="ob-title" id="ob-title"/);
   assert.match(s, /<div class="ob-mascot" aria-hidden="true">/);
 });
 
@@ -51,8 +51,8 @@ test('F165-4: onboarding-view.js adopts the static mascot once (its entrance is 
   assert.match(v, /if \(staticMascot && screen === 'welcome'\)/);
 });
 
-test('F165-5: the version rose to 1.6.5 in all three places (now 1.7.15, pinned by R177-5) (rule 18)', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.7.15');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.7.15');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.15';/);
+test('F165-5: the version rose to 1.6.5 in all three places (now 1.8.2, pinned by R177-5) (rule 18)', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.8.2');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.8.2');
+  assert.match(readText('sw.js'), /const VERSION = '1\.8\.2';/);
 });
