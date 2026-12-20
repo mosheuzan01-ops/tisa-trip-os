@@ -424,7 +424,6 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
     if (!btn || btn.disabled) return;
     const { action, id } = btn.dataset;
     const s = listState(ctx);
-    if (action === 'kosher-copy') { navigator.clipboard?.writeText(btn.dataset.copy).then(() => ctx.toast('info.copied'), () => ctx.toast('info.copyFailed')); }
     if (action === 'item-add') openItem(null, btn);
     if (action === 'item-edit') openItem(s.items.find((x) => x.id === id), btn);
     if (action === 'task-add') openTask(null, btn);
