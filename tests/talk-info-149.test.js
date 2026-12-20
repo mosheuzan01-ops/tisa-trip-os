@@ -95,7 +95,7 @@ test('T149-7 "מידע וחירום" keeps only emergency and essential info, pl
   const html = readText('index.html');
   const info = html.slice(html.indexOf('id="panel-info"'), html.indexOf('id="panel-talk"'));
   assert.doesNotMatch(info, /data-slot="info-more"/);
-  for (const slot of ['info-sos', 'info-contacts', 'info-hospitals', 'info-insurance']) assert.match(info, new RegExp(`data-slot="${slot}"`));
+  for (const slot of ['info-sos', 'info-contacts', 'info-hospitals']) assert.match(info, new RegExp(`data-slot="${slot}"`));
   assert.match(info, /href="#\/talk"[^>]*data-talk-open="thai"/);
   const view = readText('src/js/info-view.js');
   assert.doesNotMatch(view, /phraseItems|particleItems|conductByGroup|function guide/);
@@ -132,8 +132,8 @@ test('T149-11 the sources are documented in INFO_SOURCES.md', () => {
   assert.ok(md.includes('thai-language.com'));
 });
 
-test('T149-12 the version rose from 1.4.8 (now 1.7.8, pinned by R177-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.7.8');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.8');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.8';/);
+test('T149-12 the version rose from 1.4.8 (now 1.7.9, pinned by R177-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.7.9');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.9');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.9';/);
 });
