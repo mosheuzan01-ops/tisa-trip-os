@@ -1,0 +1,6 @@
+/* 1.7.12 own emergency contact cards */
+.info-my-block { display: grid; gap: var(--space-2); }
+.info-my-cards { display: grid; gap: var(--space-3); }
+.info-my-card { display: grid; gap: var(--space-2); }
+.info-add-contact { display: grid; gap: var(--space-2); }
+.info-add-contact .field { margin: 0; }
