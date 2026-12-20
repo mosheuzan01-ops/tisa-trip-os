@@ -49,3 +49,16 @@ test('Q7: og:image is an absolute URL on the project GitHub Pages origin', () =>
     assert.match(meta(readText(page), 'property', 'og:image'), /^https:\/\/mosheuzan01-ops\.github\.io\/tisa-trip-os\/icons\/[\w-]+\.png$/, page);
   }
 });
+
+test('Q8 index share metadata uses the app title without adding a canonical URL or external image', () => {
+  const html = readText('index.html');
+  const title = 'LATISA — אפליקציית תכנון טיול: מסלול, תקציב, רשימות ומסמכים';
+  assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], title);
+  assert.equal(meta(html, 'property', 'og:title'), title);
+  assert.equal(meta(html, 'name', 'twitter:title'), title);
+  assert.ok(meta(html, 'name', 'twitter:description'));
+  assert.equal(meta(html, 'name', 'twitter:card'), 'summary_large_image');
+  assert.equal(meta(html, 'name', 'twitter:image'), null);
+  assert.doesNotMatch(html, /<link[^>]*rel="canonical"/i);
+  assert.doesNotMatch(`${meta(html, 'name', 'twitter:title')} ${meta(html, 'name', 'twitter:description')}`, /https?:\/\//);
+});
