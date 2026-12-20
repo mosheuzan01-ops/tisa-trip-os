@@ -8,6 +8,7 @@ import { readyTrip, needsTemplateOffer, TEMPLATE_ID } from '../src/js/core/templ
 import { summarize, toMinor, dailyAllowance } from '../src/js/core/money.js';
 import { planRoute } from '../src/js/core/route-plan.js';
 import { TH } from '../data/packs/th.js';
+import { readJson, readText } from './helpers.js';
 
 const opts = { now: () => new Date('2030-01-01T00:00:00Z'), appVersion: '0.0.0-test', countryCode: 'TH', tripName: 'תאילנד' };
 const idGen = (p) => { let n = 0; return () => `${p}-${++n}`; };
@@ -18,6 +19,24 @@ const fresh = () => {
   return trip;
 };
 const ILS = (n) => toMinor(n);
+test('budget explanation is connected to the screen and accurate in both locales', () => {
+  const html = readText('index.html');
+  const he = readJson('locales/he.json')['money.explain'];
+  const en = readJson('locales/en.json')['money.explain'];
+
+  const explanation = /<p class="muted money-explain" data-i18n="money\.explain">([^<]*)<\/p>/.exec(html);
+  assert.ok(explanation);
+  assert.equal(explanation[1], he);
+  assert.match(he, /הוצאות ששולמו.*הוצאות מתוכננות.*התחייבויות עתידיות/);
+  assert.match(he, /כסף מתקציב הטיסה.*נשמר בצד/);
+  assert.match(he, /קרן החירום כלולה בתקציב הכולל/);
+  assert.match(he, /כברירת מחדל כשולמה/);
+  assert.match(en, /paid expenses, planned spending and future commitments/i);
+  assert.match(en, /flight budget.*set aside/i);
+  assert.match(en, /emergency fund is included in the total budget/i);
+  assert.match(en, /New expenses default to Paid/);
+});
+
 const tplBudget = () => {
   const tpl = TH.budgetTemplates.find((x) => x.id === TEMPLATE_ID);
   const categoriesMinor = Object.fromEntries(Object.entries(tpl.categories).map(([k, v]) => [k, ILS(v)]));
