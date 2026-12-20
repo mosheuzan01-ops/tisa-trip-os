@@ -1469,3 +1469,4 @@ html[data-theme] :is(.talk-open, .talk-pin):focus-visible { outline: 3px solid v
 .talk-audio .settings-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .info-my-contact{margin-top:var(--space-3)}
 .info-add-contact{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
+.kosher-tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0}

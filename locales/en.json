@@ -1801,5 +1801,17 @@
   "split.share.failed": "Could not copy. Try again.",
   "split.share.cancelled": "Sharing was cancelled.",
   "list.group.open": "Open",
-  "list.group.close": "Close"
+  "list.group.close": "Close",
+  "kosher.title": "Kosher food",
+  "kosher.warn": "A search tag is a food style, not proof of kashrut. Even a Kosher result does not prove certification, and may return shrimp due to tagging or kosher salt. Check a certificate or local Chabad.",
+  "kosher.byDest": "By destination",
+  "kosher.bangkok": "Bangkok: Chabad near Khao San, JCafe and J Deli in Sukhumvit area.",
+  "kosher.samui": "Koh Samui: Chabad in Chaweng.",
+  "kosher.phangan": "Koh Phangan: Chabad in Sri Thanu, Israeli House in Haad Rin.",
+  "kosher.tao": "Koh Tao: bring food from Koh Samui or Koh Phangan.",
+  "kosher.shabbat": "Shabbat",
+  "kosher.shabbatText": "Order Shabbat food in advance from the nearest Chabad, before Friday.",
+  "kosher.none": "When there is no kosher restaurant",
+  "kosher.noneText": "Vegetarian or vegan is not kosher. Beware fish sauce and shrimp paste. Buy sealed products with a kosher mark, whole fruit and vegetables.",
+  "kosher.copied": "Tag copied."
 }

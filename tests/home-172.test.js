@@ -36,8 +36,8 @@ test('H172-3: one plan builder for the route and home; the home copy has its own
   assert.match(readText('src/js/app.js'), /home-summary/);
 });
 
-test('H172-4: the version rose to 1.7.2 in all three places (now 1.7.14, pinned by R177-5)', () => {
-  assert.equal(readJson('package.json').version, '1.7.14');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.14');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.14'/);
+test('H172-4: the version rose to 1.7.2 in all three places (now 1.7.15, pinned by R177-5)', () => {
+  assert.equal(readJson('package.json').version, '1.7.15');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.15');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.15'/);
 });
