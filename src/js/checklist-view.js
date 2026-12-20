@@ -43,7 +43,7 @@ const checkbox = (action, id, checked, label) => {
 };
 
 /** Screen-only filters (not saved): hide what is already ticked / done. */
-const view = { items: false, tasks: false, query: '' };
+const view = { items: false, tasks: false, query: '', closedGroups: new Set() };
 
 function listState(ctx) {
   const trip = ctx.trip();
@@ -167,8 +167,12 @@ export function renderLists(ctx) {
     const head = el('div', 'list-group-head');
     const title = el('h3', 'tool-title', t(`list.group.${g}`));
     title.tabIndex = -1;
-    head.append(title, el('span', 'bar-num', interpolate(t('lists.barNum'), { done: all.filter((x) => x.done).length, total: all.length })));
-    const ul = el('ul', 'items');
+    const closed = view.closedGroups.has(g) && !searching;
+    const toggle = el('button', 'btn btn-ghost btn-small list-group-toggle', t(closed ? 'list.group.open' : 'list.group.close'));
+    toggle.type = 'button'; toggle.dataset.action = 'group-toggle'; toggle.dataset.id = g;
+    toggle.setAttribute('aria-expanded', String(!closed));
+    head.append(title, el('span', 'bar-num', interpolate(t('lists.barNum'), { done: all.filter((x) => x.done).length, total: all.length })), toggle);
+    const ul = el('ul', 'items'); ul.hidden = closed;
     for (const x of list) {
       const li = el('li', `item${x.done ? ' is-done' : ''}`);
       li.dataset.id = x.id;
@@ -424,6 +428,7 @@ export function setupLists(ctx, { wireDialog, showFormErrors }) {
     if (!btn || btn.disabled) return;
     const { action, id } = btn.dataset;
     const s = listState(ctx);
+    if (action === 'group-toggle') { view.closedGroups.has(id) ? view.closedGroups.delete(id) : view.closedGroups.add(id); renderLists(ctx); }
     if (action === 'item-add') openItem(null, btn);
     if (action === 'item-edit') openItem(s.items.find((x) => x.id === id), btn);
     if (action === 'task-add') openTask(null, btn);

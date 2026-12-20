@@ -72,8 +72,8 @@ test('E170-5: during the trip the route opens on the stop you are at, like the c
   assert.match(readText('src/js/app.js'), /if \(route === 'itinerary'\) revealHere\(\)/);
 });
 
-test('E170-6: the version rose to 1.7.0 in all three places (now 1.7.13, pinned by R177-5)', () => {
-  assert.equal(readJson('package.json').version, '1.7.13');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.7.13');
-  assert.match(readText('sw.js'), /const VERSION = '1\.7\.13';/);
+test('E170-6: the version rose to 1.7.0 in all three places (now 1.7.14, pinned by R177-5)', () => {
+  assert.equal(readJson('package.json').version, '1.7.14');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.7.14');
+  assert.match(readText('sw.js'), /const VERSION = '1\.7\.14';/);
 });

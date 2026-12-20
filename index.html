@@ -782,6 +782,21 @@
           </div>
           <p class="filtered-summary" data-slot="lists-filtered" aria-live="polite" hidden></p>
           <p class="no-results" data-slot="lists-no-results" data-i18n="search.none" hidden>אין תוצאות</p>
+        <section class="lists-block" aria-labelledby="tasks-title">
+          <div class="money-card-head">
+            <h2 class="section-title" id="tasks-title" data-i18n="task.title">משימות</h2>
+            <button class="btn btn-primary btn-small" type="button" data-action="task-add">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>
+            </button>
+          </div>
+          <section class="card surface money-empty empty-state" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
+            <h3 class="tool-title" id="tasks-empty-title" data-i18n="task.empty.title">אין משימות</h3>
+            <p data-i18n="task.empty.text">טוענים משימות מוצעות לפני טיסה, או מוסיפים משלכם.</p>
+            <button class="btn btn-ghost" type="button" data-action="tasks-seed" data-i18n="task.seed.open">לטעון משימות מוצעות</button>
+          </section>
+          <ul class="task-list" data-slot="task-list"></ul>
+        </section>
         <section class="lists-block" aria-labelledby="list-title">
           <div class="money-card-head">
             <h2 class="section-title" id="list-title" data-i18n="list.title">צ'ק ליסט</h2>
@@ -809,21 +824,6 @@
           <div class="groups" data-slot="groups"></div>
         </section>
 
-        <section class="lists-block" aria-labelledby="tasks-title">
-          <div class="money-card-head">
-            <h2 class="section-title" id="tasks-title" data-i18n="task.title">משימות</h2>
-            <button class="btn btn-primary btn-small" type="button" data-action="task-add">
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-plus"/></svg><span data-i18n="task.new">משימה חדשה</span>
-            </button>
-          </div>
-          <section class="card surface money-empty empty-state" data-slot="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
-          <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons.svg#i-list"/></svg></span>
-            <h3 class="tool-title" id="tasks-empty-title" data-i18n="task.empty.title">אין משימות</h3>
-            <p data-i18n="task.empty.text">טוענים משימות מוצעות לפני טיסה, או מוסיפים משלכם.</p>
-            <button class="btn btn-ghost" type="button" data-action="tasks-seed" data-i18n="task.seed.open">לטעון משימות מוצעות</button>
-          </section>
-          <ul class="task-list" data-slot="task-list"></ul>
-        </section>
         </div>
       </section>
 

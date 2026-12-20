@@ -1799,5 +1799,7 @@
   "split.share.copied": "The summary was copied.",
   "split.share.noSheetCopied": "No share sheet here, so the summary was copied. Paste it in any chat.",
   "split.share.failed": "Could not copy. Try again.",
-  "split.share.cancelled": "Sharing was cancelled."
+  "split.share.cancelled": "Sharing was cancelled.",
+  "list.group.open": "Open",
+  "list.group.close": "Close"
 }
