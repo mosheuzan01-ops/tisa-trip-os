@@ -1799,5 +1799,7 @@
   "split.share.copied": "הסיכום הועתק.",
   "split.share.noSheetCopied": "אין כאן חלון שיתוף, אז הסיכום הועתק. אפשר להדביק בכל צ'אט.",
   "split.share.failed": "לא הצלחנו להעתיק. אפשר לנסות שוב.",
-  "split.share.cancelled": "השיתוף בוטל."
+  "split.share.cancelled": "השיתוף בוטל.",
+  "list.group.open": "פתיחה",
+  "list.group.close": "סגירה"
 }
