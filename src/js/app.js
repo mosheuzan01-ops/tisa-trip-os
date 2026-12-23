@@ -6,6 +6,7 @@ import { buildTitle, validateCountry } from './core/country.js';
 import {
   todayIn, tripStatus, validateDates, setupProgress, clearTripDates,
 } from './core/trip.js';
+import { zoneOffsetMinutes } from './core/timezones.js';
 import { createStorage, browserBackend, requestPersistence, isPersisted } from './core/storage.js';
 import { needsBackupReminder, addTrip, TRIP_NAME_MAX as TRIP_NAME_LIMIT } from './core/schema.js';
 import { readyTrip, fillRoute } from './core/template.js';
