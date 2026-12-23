@@ -9,7 +9,7 @@ test('home today card shows Israel time and the hour difference', () => {
   assert.match(html, /data-slot="israel-clock"/);
   assert.match(html, /data-slot="israel-clock-label"/);
   assert.match(app, /Asia\/Jerusalem/);
-  assert.match(app, /zoneOffsetMinutes/);
+  assert.match(app, /import \{ zoneOffsetMinutes \} from '.\/core\/timezones\.js';/);
   for (const k of ['today.israel','today.israelSame','today.israelBehind','today.israelAhead']) {
     assert.ok(he[k], k); assert.ok(en[k], k);
   }
