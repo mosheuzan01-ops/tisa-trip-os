@@ -288,7 +288,23 @@ function setupClock(country, locale, t) {
     timeZone: country.timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   });
   const clock = $('[data-slot="clock"]');
-  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  const israelFmt = new Intl.DateTimeFormat(country.dateFormatLocale?.[locale] ?? locale, {
+    timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const israelClock = $('[data-slot="israel-clock"]');
+  const israelLabel = $('[data-slot="israel-clock-label"]');
+  const tick = () => {
+    const now = new Date();
+    clock.textContent = fmt.format(now);
+    israelClock.textContent = israelFmt.format(now);
+    const dest = zoneOffsetMinutes(country.timeZone, now);
+    const home = zoneOffsetMinutes('Asia/Jerusalem', now);
+    if (dest === null || home === null) { israelLabel.textContent = t('today.israel'); return; }
+    const diff = (dest - home) / 60;
+    const n = Number.isInteger(diff) ? String(Math.abs(diff)) : String(Math.abs(diff));
+    israelLabel.textContent = diff === 0 ? t('today.israelSame')
+      : interpolate(t(diff > 0 ? 'today.israelBehind' : 'today.israelAhead'), { n });
+  };
   tick();
   setInterval(tick, 15_000);
 }
