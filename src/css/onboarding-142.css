@@ -167,3 +167,14 @@ body:has(.ob-return:not([hidden])) #main { padding-bottom: 96px; }
   .ob-fill, .ob-fly, .ob-fly svg, .ob-gem i { transition: none !important; }
   .ob-fly svg { animation: none !important; } /* 1.4.10: no arc, no hover */
 }
+
+/* Guided tour coach marks (2026-12-24): dim layer, spotlight tab, bubble with arrow. */
+.gt-overlay { position: fixed; inset: 0; z-index: 90; background: var(--backdrop); }
+.gt-spot { position: relative; z-index: 91; outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.gt-bubble { position: fixed; z-index: 92; background: var(--surface); color: var(--ink); border-radius: 16px; padding: 16px; box-shadow: var(--ob-panel-shadow); }
+.gt-bubble::after { content: ""; position: absolute; top: 100%; left: var(--gt-arrow-s, 50%); transform: translateX(-50%); border: 8px solid transparent; border-top-color: var(--surface); border-bottom: 0; }
+.gt-title { margin: 0 0 6px; font-size: 1.05rem; }
+.gt-text { margin: 0 0 8px; line-height: 1.5; }
+.gt-count { margin: 0 0 10px; opacity: .7; font-size: .85rem; }
+.gt-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .gt-bubble { transition: none; } }

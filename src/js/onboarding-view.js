@@ -11,6 +11,7 @@ import {
 import { interpolate } from './core/i18n.js';
 import { validateDates } from './core/trip.js';
 import { makeId } from './core/ids.js';
+import { startGuidedTour } from './tour-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 // The address as the page opened: the account code reads an e-mail return link and clears it before setup runs.
@@ -390,7 +391,7 @@ export function setupOnboarding(ctx) {
     if (action === 'resume') { const n = resumeStep(ctx.state); if (onboardingOf(ctx.state).step === 0) save((s) => goTo(s, 1)); open(n); }
     else if (action === 'edit') { save((s) => startEdit(s)); open(1); }
   });
-  $('[data-action="ob-tour-again"]')?.addEventListener('click', () => open('tour'));
+  $('[data-action="ob-tour-again"]')?.addEventListener('click', () => startGuidedTour(t));
 
   // First start: the welcome screen for a new user; otherwise make sure the app is shown (theme-boot guessed).
   if (shouldShow(ctx.state, ctx.status, BOOT_HASH)) open('welcome');
