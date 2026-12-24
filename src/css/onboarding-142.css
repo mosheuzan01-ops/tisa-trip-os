@@ -168,13 +168,23 @@ body:has(.ob-return:not([hidden])) #main { padding-bottom: 96px; }
   .ob-fly svg { animation: none !important; } /* 1.4.10: no arc, no hover */
 }
 
-/* Guided tour coach marks (2026-12-24): dim layer, spotlight tab, bubble with arrow. */
+/* Guided tour coach marks (2026-12-24): sunset glass card, variation 2. */
 .gt-overlay { position: fixed; inset: 0; z-index: 90; background: var(--backdrop); }
 .gt-spot { position: relative; z-index: 91; outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
-.gt-bubble { position: fixed; z-index: 92; background: var(--surface); color: var(--ink); border-radius: 16px; padding: 16px; box-shadow: var(--ob-panel-shadow); }
-.gt-bubble::after { content: ""; position: absolute; top: 100%; left: var(--gt-arrow-s, 50%); transform: translateX(-50%); border: 8px solid transparent; border-top-color: var(--surface); border-bottom: 0; }
+.gt-bubble { position: fixed; z-index: 92; background: var(--gt-sunset); color: var(--gt-ink); border: 1px solid var(--gt-edge); border-radius: 28px; padding: 18px; box-shadow: var(--ob-panel-shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.gt-bubble::before { content: ""; position: absolute; inset: 0; border-radius: 28px; background: var(--gt-glass); pointer-events: none; }
+.gt-bubble > * { position: relative; }
+.gt-bubble::after { content: ""; position: absolute; top: 100%; left: var(--gt-arrow-s, 50%); transform: translateX(-50%); border: 8px solid transparent; border-top-color: var(--gt-edge); border-bottom: 0; }
 .gt-title { margin: 0 0 6px; font-size: 1.05rem; }
-.gt-text { margin: 0 0 8px; line-height: 1.5; }
-.gt-count { margin: 0 0 10px; opacity: .7; font-size: .85rem; }
-.gt-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.gt-text { margin: 0 0 10px; line-height: 1.5; }
+.gt-count { margin: 0 0 6px; opacity: .75; font-size: .85rem; }
+.gt-dots { display: flex; gap: 6px; margin: 0 0 10px; }
+.gt-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--gt-dot); }
+.gt-dots i.on { background: var(--gt-coral); }
+.gt-row { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.gt-next, .gt-skip, .gt-back { min-height: 44px; font: inherit; cursor: pointer; }
+.gt-next { background: var(--gt-coral); color: var(--gt-on-coral); border: 0; border-radius: 999px; padding: 0 22px; font-weight: 700; }
+.gt-skip { background: var(--gt-glass); color: var(--gt-ink); border: 1px solid var(--gt-edge); border-radius: 999px; padding: 0 18px; }
+.gt-back { background: none; border: 0; color: var(--gt-ink); padding: 0 8px; }
+.gt-next:focus-visible, .gt-skip:focus-visible, .gt-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .gt-bubble { transition: none; } }

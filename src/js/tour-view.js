@@ -49,11 +49,14 @@ export function startGuidedTour(t) {
     const row = document.createElement('div');
     row.className = 'gt-row';
     const last = i === STEPS.length - 1;
-    if (i > 0) row.append(btn('btn btn-ghost btn-small', t('tour.back'), () => { i -= 1; draw(); }));
-    row.append(btn('btn btn-ghost btn-small', t('tour.skip'), close));
-    row.append(btn('btn btn-primary btn-small', t(last ? 'tour.done' : 'tour.next'),
+    if (i > 0) row.append(btn('gt-back', t('tour.back'), () => { i -= 1; draw(); }));
+    row.append(btn('gt-skip', t('tour.skip'), close));
+    row.append(btn('gt-next', t(last ? 'tour.done' : 'tour.next'),
       () => { if (last) close(); else { i += 1; draw(); } }));
-    bubble.replaceChildren(title, text, count, row);
+    const dots = document.createElement('div');
+    dots.className = 'gt-dots'; dots.setAttribute('aria-hidden', 'true');
+    STEPS.forEach((_, d) => { const dot = document.createElement('i'); if (d === i) dot.className = 'on'; dots.append(dot); });
+    bubble.replaceChildren(count, dots, title, text, row);
     const r = target.getBoundingClientRect();
     const bw = Math.min(320, window.innerWidth - 24);
     bubble.style.width = `${bw}px`;
@@ -61,7 +64,7 @@ export function startGuidedTour(t) {
     bubble.style.left = `${left}px`;
     bubble.style.bottom = `${window.innerHeight - r.top + 14}px`;
     bubble.style.setProperty('--gt-arrow-s', `${Math.max(16, Math.min(bw - 16, r.left + r.width / 2 - left))}px`);
-    bubble.querySelector('.btn-primary')?.focus();
+    bubble.querySelector('.gt-next')?.focus();
   }
   draw();
 }
