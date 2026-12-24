@@ -49,6 +49,13 @@
   --focus: #9A3412;
   --shadow: rgba(70, 48, 10, .10);
   --shadow-strong: rgba(70, 48, 10, .24);
+  --gt-sunset: linear-gradient(135deg, #FFE3C2, #FFC4C4 55%, #D9C7F2);
+  --gt-glass: rgba(255, 255, 255, .45);
+  --gt-edge: rgba(255, 255, 255, .65);
+  --gt-ink: #3A2415;
+  --gt-coral: linear-gradient(90deg, #FF7A59, #FFB347);
+  --gt-on-coral: #FFFFFF;
+  --gt-dot: rgba(58, 36, 21, .25);
 
   --deep: #0F2B34;
   --on-deep: #EEF5F4;
@@ -170,6 +177,13 @@
 /* ---------- Dark ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
+  --gt-sunset: linear-gradient(135deg, #8A5A3C, #7A4A56 55%, #55456E);
+  --gt-glass: rgba(255, 235, 220, .18);
+  --gt-edge: rgba(255, 235, 220, .35);
+  --gt-ink: #FFF1E2;
+  --gt-coral: linear-gradient(90deg, #FF7A59, #FFB347);
+  --gt-on-coral: #FFFFFF;
+  --gt-dot: rgba(255, 241, 226, .35);
   --bg: #070708;
   --glow-1: #2E2209; --glow-2: #0F2A30; /* dusk light behind the hero (peak colors) */
   --surface: #111214;
