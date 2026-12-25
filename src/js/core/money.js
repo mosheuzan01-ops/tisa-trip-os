@@ -444,3 +444,25 @@ export function ringShare(paidMinor, totalMinor) {
   if (!Number.isFinite(totalMinor) || totalMinor <= 0) return null;
   return Math.min(1, Math.max(0, paidMinor / totalMinor));
 }
+
+/** Split a period total (minor units) across categories.
+ * mode: 'plan' by planned weights, 'average' by past-spend weights, 'unallocated' keeps it whole.
+ * Remainder goes to the largest weight so the parts always sum to the total. */
+export function allocatePeriod(totalMinor, weights = {}, mode = 'plan') {
+  const total = Math.round(Number(totalMinor) || 0);
+  const ids = Object.keys(weights);
+  if (mode === 'unallocated' || !ids.length) return { unallocated: total };
+  const sum = ids.reduce((a, id) => a + Math.max(0, Number(weights[id]) || 0), 0);
+  if (!(sum > 0)) return { unallocated: total };
+  const out = {};
+  let given = 0;
+  for (const id of ids) { out[id] = Math.floor(total * Math.max(0, Number(weights[id]) || 0) / sum); given += out[id]; }
+  const biggest = ids.reduce((a, id) => ((weights[id] || 0) > (weights[a] || 0) ? id : a), ids[0]);
+  out[biggest] += total - given;
+  return out;
+}
+
+/** Gap between remembered parts and the period total: positive = missing, negative = over. */
+export function allocationGap(totalMinor, parts = {}) {
+  return Math.round(Number(totalMinor) || 0) - Object.values(parts).reduce((a, v) => a + (Number(v) || 0), 0);
+}
