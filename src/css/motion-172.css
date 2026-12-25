@@ -1,0 +1,23 @@
+/* LATISA motion system (owner, 2026-12-26): one motion language across the app.
+   Screen changes slide and settle (Revolut/Linear), cards rise with a soft spring,
+   presses shrink and bounce back (iOS), theme change fades instead of snapping.
+   Transform and opacity only; 200-350ms; reduced motion turns it all off. */
+@media (prefers-reduced-motion: no-preference) {
+  main > section[id^="panel-"]:not([hidden]) { animation: panel-in-172 300ms cubic-bezier(.22, 1.2, .36, 1) both; }
+  @keyframes panel-in-172 {
+    from { opacity: 0; transform: translateX(-18px) scale(.995); }
+    to { opacity: 1; transform: none; }
+  }
+  .card, .surface { transition: transform 180ms cubic-bezier(.34, 1.4, .64, 1), box-shadow 240ms ease; }
+  button, a, [role="button"] { transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms ease; }
+  button:active, a:active, [role="button"]:active { transform: scale(.97); }
+  body, .topbar, .tabbar { transition: background-color 320ms ease, color 320ms ease; }
+  .gt-bubble { animation: bubble-in-172 320ms cubic-bezier(.34, 1.4, .64, 1) both; }
+  @keyframes bubble-in-172 {
+    from { opacity: 0; transform: translateY(14px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section[id^="panel-"], .card, .surface, button, a, [role="button"], .gt-bubble { animation: none; transition: none; }
+}
