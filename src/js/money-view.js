@@ -9,7 +9,7 @@ import {
   dailyAllowance, filterExpenses, pieSlices, convertAll, atmCost, affordability, toCsv, stampRates,
   dailyBase, moveBetween, renameCategory, categoryLabel, visibleCategories, CATEGORY_NAME_MAX,
   parseWholeShekels, setTotal, suggestSplit, applySuggestion, withProfile, fxApprox,
-  ringShare, expenseDefaults, ltrAmount,
+  ringShare, expenseDefaults, ltrAmount, allocatePeriod,
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
@@ -873,14 +873,46 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       : mode === 'amount' ? interpolate(t('split.sum.amount'), { sum: formatMinor(sum, form.currency.value, fmtLocale), total: Number.isNaN(amount) ? '—' : formatMinor(amount, form.currency.value, fmtLocale) }) : '';
   }
 
-  form.addEventListener('input', () => { showConvert(); showSplit(); });
-  form.addEventListener('change', () => { showConvert(); showSplit(); });
+  const periodParts = () => {
+    const m = moneyState(ctx);
+    const minor = parseMoney(form.amount.value);
+    const rate = rateToBase(form.currency.value, m.rates);
+    const total = Number.isNaN(minor) || !Number.isFinite(rate) ? 0 : Math.round(minor * rate);
+    const cats = categoryIds(m.pack).filter((id) => id !== EMERGENCY);
+    const weights = {};
+    for (const id of cats) weights[id] = form.allocate.value === 'average'
+      ? m.expenses.filter((e) => e.category === id && e.status === 'paid').reduce((a, e) => a + (e.baseMinor || 0), 0)
+      : (m.trip.budget?.categoriesMinor?.[id] || 0);
+    return { m, total, parts: allocatePeriod(total, weights, form.allocate.value) };
+  };
+  const showPeriod = () => {
+    const on = form.plannedPeriod.checked && !editing;
+    $('[data-slot="exp-period-box"]').hidden = !on;
+    if (!on) return;
+    const { parts } = periodParts();
+    $('[data-slot="exp-period-preview"]').textContent = Object.entries(parts)
+      .filter(([, v]) => v > 0)
+      .map(([id, v]) => `${id === 'unallocated' ? t('exp.allocate.unallocated') : catName(ctx, id)}: ${formatMinor(v, BASE_CURRENCY, fmtLocale)}`)
+      .join(' · ');
+  };
+  form.addEventListener('input', () => { showConvert(); showSplit(); showPeriod(); });
+  form.addEventListener('change', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const m = moneyState(ctx);
     const input = Object.fromEntries(['amount', 'currency', 'category', 'date', 'status', 'method', 'description', 'note', 'destinationId'].map((k) => [k, form[k].value]));
     const errors = validateExpense(input, categoryIds(m.pack), currenciesFor(m.rates));
     if (errors.length) { showFormErrors(t, form, errors, 'expErr'); return; }
+    if (!editing && form.plannedPeriod.checked) {
+      const { parts } = periodParts();
+      const rows = Object.entries(parts).filter(([, v]) => v > 0).map(([id, v]) => makeExpense({
+        amount: String(v / 100), currency: BASE_CURRENCY, category: id === 'unallocated' ? input.category : id,
+        date: input.date, status: 'planned', method: input.method, description: input.description, note: input.note, destinationId: input.destinationId,
+      }, m.rates, () => makeId()));
+      commit((st) => { st.trips[st.activeTripId].expenses.push(...rows); }, 'exp.saved');
+      dlg.close();
+      return;
+    }
     const next = editing ? editExpense(editing, input, m.rates) : makeExpense(input, m.rates, () => makeId());
     delete next.paidBy; delete next.sharedBy; delete next.split;
     if (formPeopleCount >= 2 && form.paidBy.value) {
