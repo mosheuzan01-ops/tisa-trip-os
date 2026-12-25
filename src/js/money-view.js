@@ -9,7 +9,7 @@ import {
   dailyAllowance, filterExpenses, pieSlices, convertAll, atmCost, affordability, toCsv, stampRates,
   dailyBase, moveBetween, renameCategory, categoryLabel, visibleCategories, CATEGORY_NAME_MAX,
   parseWholeShekels, setTotal, suggestSplit, applySuggestion, withProfile, fxApprox,
-  ringShare, expenseDefaults, ltrAmount, allocatePeriod,
+  ringShare, expenseDefaults, ltrAmount, allocatePeriod, allocationGap,
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
@@ -902,6 +902,10 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     $('[data-slot="exp-period-box"]').hidden = !on;
     if (!on) return;
     const { parts } = periodParts();
+    const remembered = parseMoney(form.remembered.value);
+    const gap = Number.isNaN(remembered) ? 0 : allocationGap(periodParts().total, { remembered });
+    $('[data-slot="exp-gap-preview"]').textContent = gap !== 0 && form.gap.value === 'ask'
+      ? interpolate(t('exp.gap.text'), { gap: formatMinor(Math.abs(gap), BASE_CURRENCY, fmtLocale) }) : '';
     $('[data-slot="exp-period-preview"]').textContent = Object.entries(parts)
       .filter(([, v]) => v > 0)
       .map(([id, v]) => `${id === 'unallocated' ? t('exp.allocate.unallocated') : catName(ctx, id)}: ${formatMinor(v, BASE_CURRENCY, fmtLocale)}`)
@@ -916,7 +920,11 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const errors = validateExpense(input, categoryIds(m.pack), currenciesFor(m.rates));
     if (errors.length) { showFormErrors(t, form, errors, 'expErr'); return; }
     if (!editing && form.plannedPeriod.checked) {
-      const { parts } = periodParts();
+      const { total, parts } = periodParts();
+      const remembered = parseMoney(form.remembered.value);
+      const gap = Number.isNaN(remembered) ? 0 : allocationGap(total, { remembered });
+      if (gap !== 0 && form.gap.value === 'ask') { form.gap.focus(); return; }
+      if (gap !== 0 && form.gap.value === 'keep') { for (const k of Object.keys(parts)) delete parts[k]; parts[input.category] = remembered; }
       const rows = Object.entries(parts).filter(([, v]) => v > 0).map(([id, v]) => makeExpense({
         amount: String(v / 100), currency: BASE_CURRENCY, category: id === 'unallocated' ? input.category : id,
         date: input.date, status: 'planned', method: input.method, description: input.description, note: input.note, destinationId: input.destinationId,
