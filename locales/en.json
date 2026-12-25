@@ -1843,5 +1843,8 @@
   "exp.allocate.plan": "By plan ratio",
   "exp.allocate.average": "By spending average",
   "exp.allocate.unallocated": "Unallocated",
-  "exp.allocate.help": "Plan ratio: by each category budget. Average: by what you spent so far. Unallocated: stays as one amount in the chosen category."
+  "exp.allocate.help": "Plan ratio: by each category budget. Average: by what you spent so far. Unallocated: stays as one amount in the chosen category.",
+  "money.cash.title": "Cash in hand",
+  "money.cash.baht": "Baht in cash",
+  "money.cash.saved": "Saved"
 }

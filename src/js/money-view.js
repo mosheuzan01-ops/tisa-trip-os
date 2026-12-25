@@ -379,6 +379,11 @@ export function renderMoney(ctx) {
   }));
   if (focused) box.querySelector(`[data-action="${focused[0]}"][data-id="${CSS.escape(String(focused[1]))}"]`)?.focus();
 
+  const cashInput = $('[data-slot="cash-input"]');
+  if (document.activeElement !== cashInput) cashInput.value = Number.isInteger(m.trip.cashBahtMinor) ? String(m.trip.cashBahtMinor / 100) : '';
+  const cashRate = rateToBase(ctx.country.currency, m.rates);
+  $('[data-slot="cash-out"]').textContent = Number.isInteger(m.trip.cashBahtMinor) && Number.isFinite(cashRate)
+    ? formatMinor(Math.round(m.trip.cashBahtMinor * cashRate), BASE_CURRENCY, fmtLocale) : '';
   // Rates
   $('[data-slot="rates-badge"]').textContent = t(m.rates.planning ? 'money.rates.planning' : 'money.rates.custom');
   $('[data-slot="rates-list"]').replaceChildren(...Object.keys(m.pack.planningRates).map((k) => {
@@ -767,6 +772,13 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     }, 'suggest.applied');
   });
 
+  const cashForm = $('[data-form="cash"]');
+  cashForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = parseMoney(cashForm.cash.value);
+    if (Number.isNaN(v) || v < 0) { cashForm.cash.focus(); return; }
+    commit((st) => { st.trips[st.activeTripId].cashBahtMinor = v; }, 'money.cash.saved');
+  });
   setupSearch($('[data-search="money"]'), (v) => { query = v; renderMoney(ctx); });
   for (const node of panel.querySelectorAll('select[data-filter]')) {
     node.addEventListener('change', () => { filters[node.dataset.filter] = node.value; renderMoney(ctx); });
