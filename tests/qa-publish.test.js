@@ -52,7 +52,7 @@ test('Q7: og:image is an absolute URL on the project GitHub Pages origin', () =>
 
 test('Q8 index share metadata uses the app title without adding a canonical URL or external image', () => {
   const html = readText('index.html');
-  const title = 'LATISA — אפליקציית תכנון טיול: מסלול, תקציב, רשימות ומסמכים';
+  const title = 'LATISA — אפליקציית טיול לתכנון מסלול, תקציב, רשימות ומסמכים';
   assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], title);
   assert.equal(meta(html, 'property', 'og:title'), title);
   assert.equal(meta(html, 'name', 'twitter:title'), title);
