@@ -43,7 +43,7 @@ test('L-2: technical identifiers are unchanged (rule 19)', () => {
 test('L-3: the top bar shows the LATISA icon next to the word LATISA', () => {
   const html = readText('index.html');
   const brand = /<a class="brand"[\s\S]*?<\/a>/.exec(html)[0];
-  assert.match(brand, /<img class="brand-mark" src="\.\/assets\/brand\/latisa-mark\.png" alt="" width="\d+" height="\d+">/);
+  assert.match(brand, /<img class="brand-mark" src="\.\/assets\/brand\/latisa-mark\.png" alt="סמל LATISA לאפליקציית תכנון טיול" width="\d+" height="\d+">/);
   assert.match(brand, /<span class="brand-word ltr">LATISA<\/span>/);
   assert.match(brand, /aria-label="LATISA, מסך הבית"/);
   assert.ok(existsSync(join(ROOT, 'assets/brand/latisa-mark.png')));
