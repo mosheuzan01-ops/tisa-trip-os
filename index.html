@@ -708,6 +708,17 @@
           <p class="sheet-hint" data-i18n="tools.money.note">לפי השערים במסך הזה. שער תכנון הוא הערכה, לא שער חי.</p>
         </details>
 
+        <section class="card surface settings-card" aria-labelledby="money-cash-title">
+          <div class="money-card-head"><h2 id="money-cash-title" data-i18n="money.cash.title">מזומן ביד</h2></div>
+          <form class="tool" data-form="cash" novalidate>
+            <div class="field-row field-row-money">
+              <label class="field field-grow"><span data-i18n="money.cash.baht">כמה באט במזומן</span><input class="ltr" type="text" name="cash" inputmode="decimal" autocomplete="off" data-slot="cash-input"></label>
+              <button class="btn btn-ghost" type="submit" data-i18n="form.save">שמירה</button>
+            </div>
+            <p class="tool-result" data-slot="cash-out" aria-live="polite"></p>
+          </form>
+        </section>
+
         <section class="card surface settings-card" aria-labelledby="money-rates-title">
           <div class="money-card-head">
             <h2 id="money-rates-title" data-i18n="money.rates.title">שערים</h2>
