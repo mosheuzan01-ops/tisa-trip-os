@@ -1648,6 +1648,11 @@
             <label class="field"><span data-i18n="exp.allocate">איך לחלק</span><select name="allocate" data-slot="exp-allocate"><option value="plan" data-i18n="exp.allocate.plan">לפי יחס התכנון</option><option value="average" data-i18n="exp.allocate.average">לפי ממוצע הוצאות</option><option value="unallocated" data-i18n="exp.allocate.unallocated">לא מחולק</option></select></label>
           </div>
           <p class="sheet-hint" data-i18n="exp.allocate.help">יחס תכנון: לפי התקציב שתכננת לכל קטגוריה. ממוצע: לפי מה שהוצאת עד עכשיו. לא מחולק: נשאר כסכום אחד בקטגוריה שבחרת.</p>
+          <div class="field-row">
+            <label class="field field-grow"><span data-i18n="exp.remembered">זוכר חלק מהסכום (בשקל, לא חובה)</span><input class="ltr" type="text" name="remembered" inputmode="decimal" autocomplete="off"></label>
+            <label class="field"><span data-i18n="exp.gap">אם יש פער</span><select name="gap" data-slot="exp-gap"><option value="ask" data-i18n="exp.gap.ask">לשאול אותי</option><option value="balance" data-i18n="exp.gap.balance">לאזן יחסית</option><option value="keep" data-i18n="exp.gap.keep">לא לשנות כלום</option></select></label>
+          </div>
+          <p class="sheet-hint" data-slot="exp-gap-preview" aria-live="polite"></p>
           <p class="sheet-hint" data-slot="exp-period-preview" aria-live="polite"></p>
         </div>
         <label class="field"><span data-i18n="exp.description">תיאור</span><input type="text" name="description" maxlength="80" autocomplete="off" aria-describedby="expense-error"></label>

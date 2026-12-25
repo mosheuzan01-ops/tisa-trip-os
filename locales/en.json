@@ -1846,5 +1846,11 @@
   "exp.allocate.help": "Plan ratio: by each category budget. Average: by what you spent so far. Unallocated: stays as one amount in the chosen category.",
   "money.cash.title": "Cash in hand",
   "money.cash.baht": "Baht in cash",
-  "money.cash.saved": "Saved"
+  "money.cash.saved": "Saved",
+  "exp.remembered": "Remember part of it (shekels, optional)",
+  "exp.gap": "If there is a gap",
+  "exp.gap.ask": "Ask me",
+  "exp.gap.balance": "Balance proportionally",
+  "exp.gap.keep": "Change nothing",
+  "exp.gap.text": "Gap: {gap}. Choose how to handle it before saving."
 }
