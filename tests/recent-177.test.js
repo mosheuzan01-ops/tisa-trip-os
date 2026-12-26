@@ -1,4 +1,4 @@
-// 1.9.4: "recent changes" in the account card (owner decision 2026-12-16). The last 20 shared changes that came in
+// 1.9.5: "recent changes" in the account card (owner decision 2026-12-16). The last 20 shared changes that came in
 // from the cloud and changed the trip on this phone: what happened (added, changed, deleted), in which list, the item's
 // name and when. Kept on this phone only, in the sync state (latisa:sync:v1), never in the trip data or the backup.
 // No names of who changed it: the server does not return that today. Browser check: scripts/qa/recent-177-browser.cjs.
@@ -57,7 +57,7 @@ test('R177-3: two members: A sees what B added, changed and deleted; B sees noth
   const apiA = createCloudApi(cA); const apiB = createCloudApi(cB);
   const commit = (state, res) => { for (const [id, trip] of Object.entries(res.trips)) state.trips[id] = trip; return res.sync; };
 
-  const stA = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.9.4', makeId, countryCode: 'TH', tripName: 'ט' });
+  const stA = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.9.5', makeId, countryCode: 'TH', tripName: 'ט' });
   const id = stA.activeTripId;
   Object.assign(stA.trips[id], {
     destinations: [{ id: 'stop-1', name: 'Sample city', startDate: null, endDate: null, note: '' }],
@@ -69,7 +69,7 @@ test('R177-3: two members: A sees what B added, changed and deleted; B sees noth
   assert.deepEqual(syncA.recent ?? [], [], 'the owner\'s own upload is not a change from someone else');
   await apiA.share(id, 'user-b@example.com');
 
-  const stB = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.9.4', makeId, countryCode: 'TH', tripName: 'B' });
+  const stB = createDefaultState({ now: () => new Date(T(0)), appVersion: '1.9.5', makeId, countryCode: 'TH', tripName: 'B' });
   let syncB = commit(stB, await runSync({ api: apiB, sync: emptySyncState(), state: stB, nowIso: T(3) }));
   const dl = await downloadTrip({ api: apiB, sync: syncB, serverTrip: syncB.cloudTrips.find((x) => x.id === id), nowIso: T(4) });
   stB.trips[id] = dl.trip; syncB = dl.sync;
@@ -110,8 +110,8 @@ test('R177-4: the card: a "recent changes" fold in the account card, hidden unti
   assert.match(readText('src/js/cloud-view.js'), /recentFor\(/);
 });
 
-test('R177-5: version 1.9.4 in all three places', () => {
-  assert.equal(readJson('package.json').version, '1.9.4');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.9.4');
-  assert.match(readText('sw.js'), /VERSION = '1\.9\.4'/);
+test('R177-5: version 1.9.5 in all three places', () => {
+  assert.equal(readJson('package.json').version, '1.9.5');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.9.5');
+  assert.match(readText('sw.js'), /VERSION = '1\.9\.5'/);
 });

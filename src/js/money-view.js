@@ -895,7 +895,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     for (const id of cats) weights[id] = form.allocate.value === 'average'
       ? m.expenses.filter((e) => e.category === id && e.status === 'paid').reduce((a, e) => a + (e.baseMinor || 0), 0)
       : (m.trip.budget?.categoriesMinor?.[id] || 0);
-    return { m, total, parts: allocatePeriod(total, weights, form.allocate.value) };
+    return { m, total, parts: form.allocate.value === 'category' ? { [form.category.value]: total } : allocatePeriod(total, weights, form.allocate.value) };
   };
   const showPeriod = () => {
     const on = form.plannedPeriod.checked && !editing;
@@ -925,6 +925,22 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       const gap = Number.isNaN(remembered) ? 0 : allocationGap(total, { remembered });
       if (gap !== 0 && form.gap.value === 'ask') { form.gap.focus(); return; }
       if (gap !== 0 && form.gap.value === 'keep') { for (const k of Object.keys(parts)) delete parts[k]; parts[input.category] = remembered; }
+      if (form.allocate.value === 'category') {
+        const paid = makeExpense({ ...input, status: 'paid' }, m.rates, () => makeId());
+        commit((st) => {
+          const trip = st.trips[st.activeTripId];
+          trip.expenses.push(paid);
+          let left = paid.baseMinor || 0;
+          for (const e of trip.expenses.filter((x) => x.category === input.category && x.status === 'planned')) {
+            if (left <= 0) break;
+            const cut = Math.min(left, e.baseMinor || 0);
+            e.baseMinor -= cut; e.amountMinor = Math.max(0, (e.amountMinor || 0) - cut); left -= cut;
+          }
+          trip.expenses = trip.expenses.filter((x) => !(x.status === 'planned' && (x.baseMinor || 0) <= 0));
+        }, 'exp.saved');
+        dlg.close();
+        return;
+      }
       const rows = Object.entries(parts).filter(([, v]) => v > 0).map(([id, v]) => makeExpense({
         amount: String(v / 100), currency: BASE_CURRENCY, category: id === 'unallocated' ? input.category : id,
         date: input.date, status: 'planned', method: input.method, description: input.description, note: input.note, destinationId: input.destinationId,
