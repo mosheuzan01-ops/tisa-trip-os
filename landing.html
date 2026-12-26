@@ -20,6 +20,7 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3a2418;min-height:100vh;overflow-x:hidden;background:linear-gradient(160deg,#ffe3c2,#ffc4c4 45%,#d9c7f2);background-size:200% 200%;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
 @media(prefers-reduced-motion:reduce){body{animation:none}}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}.orbs span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 14s ease-in-out infinite alternate}.orbs span:nth-child(1){width:55vw;height:55vw;background:#ffb347;top:-15vw;inset-inline-start:-10vw}.orbs span:nth-child(2){width:45vw;height:45vw;background:#ff8fab;bottom:-12vw;inset-inline-end:-8vw;animation-delay:-5s}.orbs span:nth-child(3){width:38vw;height:38vw;background:#b79ced;top:38%;inset-inline-start:55%;animation-delay:-9s}@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(6vh) scale(1.12)}}@media(prefers-reduced-motion:reduce){.orbs span{animation:none}}
 .wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
 .glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 18px 50px rgba(160,80,40,.18);padding:28px;margin-bottom:20px}
 .hero{text-align:center;padding:44px 28px}
@@ -40,6 +41,7 @@ summary{font-weight:700;font-size:17px;cursor:pointer;min-height:44px}
 </style>
 </head>
 <body>
+<div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 <main class="wrap">
 <section class="glass hero">
 <img src="assets/brand/latisa-logo-light.png" alt="סמל LATISA לאפליקציית תכנון טיול">
