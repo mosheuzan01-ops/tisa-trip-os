@@ -385,6 +385,15 @@ export function renderMoney(ctx) {
   const cashRate = rateToBase(ctx.country.currency, m.rates);
   $('[data-slot="cash-out"]').textContent = Number.isInteger(m.trip.cashBahtMinor) && Number.isFinite(cashRate)
     ? formatMinor(Math.round(m.trip.cashBahtMinor * cashRate), BASE_CURRENCY, fmtLocale) : '';
+  // Sub-budgets
+  $('[data-slot="sub-list"]').replaceChildren(...(m.trip.subBudgets ?? []).map((b) => {
+    const li = el('li', '');
+    li.append(el('span', '', `${b.name} · ${formatMinor(b.amountMinor, BASE_CURRENCY, fmtLocale)} · ${t(b.kind === 'extra' ? 'money.sub.extra' : 'money.sub.inside')}${b.from ? ` · ${b.from}` : ''}${b.to ? `–${b.to}` : ''}`));
+    const del = el('button', 'btn btn-ghost btn-small', t('form.delete'));
+    del.type = 'button'; del.dataset.action = 'sub-delete'; del.dataset.id = b.id;
+    li.append(del);
+    return li;
+  }));
   // Rates
   $('[data-slot="rates-badge"]').textContent = t(m.rates.planning ? 'money.rates.planning' : 'money.rates.custom');
   $('[data-slot="rates-list"]').replaceChildren(...Object.keys(m.pack.planningRates).map((k) => {
@@ -926,6 +935,19 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       .join(' · ');
   };
   form.querySelector('[data-action="rates-open"]')?.addEventListener('click', (e) => openRates(e.currentTarget));
+  document.querySelector('[data-form="sub-budget"]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget;
+    const amountMinor = parseMoney(f.amount.value);
+    if (!f.name.value.trim() || Number.isNaN(amountMinor) || amountMinor <= 0) return;
+    commit((st) => { const trip = st.trips[st.activeTripId]; trip.subBudgets = [...(trip.subBudgets ?? []), { id: makeId(), name: f.name.value.trim(), amountMinor, kind: f.kind.value, from: f.from.value, to: f.to.value }]; }, 'exp.saved');
+    f.reset();
+  });
+  document.querySelector('[data-slot="sub-list"]')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action="sub-delete"]');
+    if (!btn) return;
+    commit((st) => { const trip = st.trips[st.activeTripId]; trip.subBudgets = (trip.subBudgets ?? []).filter((b) => b.id !== btn.dataset.id); }, 'exp.deleted');
+  });
   form.addEventListener('input', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('change', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('submit', (e) => {

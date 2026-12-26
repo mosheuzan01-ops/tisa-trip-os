@@ -1870,5 +1870,15 @@
   "money.cat.general": "General",
   "exp.help.open": "Explanation",
   "exp.allocCats": "Categories in the split",
-  "money.details.hint": "Planned, paid and left in each category."
+  "money.details.hint": "Planned, paid and left in each category.",
+  "money.sub.title": "Separate budget",
+  "money.sub.hint": "A small budget inside the total or on top of it, with name, amount and dates.",
+  "money.sub.name": "Name",
+  "money.sub.amount": "Amount in shekels",
+  "money.sub.kind": "Type",
+  "money.sub.inside": "Part of the existing budget",
+  "money.sub.extra": "On top of the existing budget",
+  "money.sub.from": "From",
+  "money.sub.to": "To",
+  "money.sub.add": "Add separate budget"
 }

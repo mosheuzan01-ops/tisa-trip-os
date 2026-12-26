@@ -708,6 +708,23 @@
           <p class="sheet-hint" data-i18n="tools.money.note">לפי השערים במסך הזה. שער תכנון הוא הערכה, לא שער חי.</p>
         </details>
 
+        <section class="card surface settings-card" aria-labelledby="money-sub-title">
+          <div class="money-card-head"><h2 id="money-sub-title" data-i18n="money.sub.title">תקציב נפרד</h2></div>
+          <p class="sheet-hint" data-i18n="money.sub.hint">תקציב קטן בתוך התקציב הכולל או בנוסף אליו, עם שם, סכום ותאריכים.</p>
+          <form class="tool" data-form="sub-budget" novalidate>
+            <div class="field-row">
+              <label class="field field-grow"><span data-i18n="money.sub.name">שם</span><input type="text" name="name" maxlength="40" autocomplete="off"></label>
+              <label class="field"><span data-i18n="money.sub.amount">סכום בשקל</span><input class="ltr" type="text" name="amount" inputmode="decimal" autocomplete="off"></label>
+            </div>
+            <div class="field-row">
+              <label class="field"><span data-i18n="money.sub.kind">סוג</span><select name="kind"><option value="inside" data-i18n="money.sub.inside">חלק מהתקציב הקיים</option><option value="extra" data-i18n="money.sub.extra">בנוסף לתקציב הקיים</option></select></label>
+              <label class="field"><span data-i18n="money.sub.from">מתאריך</span><input type="date" name="from"></label>
+              <label class="field"><span data-i18n="money.sub.to">עד תאריך</span><input type="date" name="to"></label>
+            </div>
+            <button class="btn btn-ghost" type="submit" data-i18n="money.sub.add">הוספת תקציב נפרד</button>
+          </form>
+          <ul class="settings-list" data-slot="sub-list"></ul>
+        </section>
         <section class="card surface settings-card" aria-labelledby="money-cash-title">
           <div class="money-card-head"><h2 id="money-cash-title" data-i18n="money.cash.title">מזומן ביד</h2></div>
           <form class="tool" data-form="cash" novalidate>
