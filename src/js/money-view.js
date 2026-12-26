@@ -893,7 +893,8 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const total = Number.isNaN(minor) || !Number.isFinite(rate) ? 0 : Math.round(minor * rate);
     const cats = categoryIds(m.pack).filter((id) => id !== EMERGENCY);
     const weights = {};
-    for (const id of cats) weights[id] = form.allocate.value === 'average'
+    const off = new Set([...form.querySelectorAll('input[name="allocCat"]:not(:checked)')].map((i) => i.value));
+    for (const id of cats) weights[id] = off.has(id) ? 0 : form.allocate.value === 'average'
       ? m.expenses.filter((e) => e.category === id && e.status === 'paid').reduce((a, e) => a + (e.baseMinor || 0), 0)
       : m.expenses.filter((e) => e.category === id && e.status === 'planned').reduce((a, e) => a + (e.baseMinor || 0), 0);
     return { m, total, parts: form.allocate.value === 'category' ? { [form.category.value]: total } : allocatePeriod(total, weights, form.allocate.value) };
@@ -902,6 +903,18 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const on = form.plannedPeriod.checked && !editing;
     $('[data-slot="exp-period-box"]').hidden = !on;
     if (!on) return;
+    const mm = moneyState(ctx);
+    const box = $('[data-slot="exp-alloc-cats"]');
+    const plannedCats = categoryIds(mm.pack).filter((id) => id !== EMERGENCY && mm.expenses.some((e) => e.category === id && e.status === 'planned'));
+    if (box.dataset.cats !== plannedCats.join(',')) {
+      box.dataset.cats = plannedCats.join(',');
+      box.replaceChildren(...plannedCats.map((id) => {
+        const label = el('label', 'split-row');
+        const input = Object.assign(document.createElement('input'), { type: 'checkbox', name: 'allocCat', value: id, checked: true });
+        label.append(el('span', '', catName(ctx, id)), input);
+        return label;
+      }));
+    }
     const { parts } = periodParts();
     const remembered = parseMoney(form.remembered.value);
     const gap = Number.isNaN(remembered) ? 0 : allocationGap(periodParts().total, { remembered });
@@ -912,6 +925,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       .map(([id, v]) => `${id === 'unallocated' ? t('exp.allocate.unallocated') : catName(ctx, id)}: ${formatMinor(v, BASE_CURRENCY, fmtLocale)}`)
       .join(' · ');
   };
+  form.querySelector('[data-action="rates-open"]')?.addEventListener('click', (e) => openRates(e.currentTarget));
   form.addEventListener('input', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('change', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('submit', (e) => {

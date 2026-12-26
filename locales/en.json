@@ -1868,5 +1868,6 @@
   "ob.tour.intro.title": "Welcome to LATISA",
   "ob.tour.intro.text": "A Hebrew travel app: itinerary, budget, lists, documents and emergency info in one place, even offline. This short tour introduces the main screens.",
   "money.cat.general": "General",
-  "exp.help.open": "Explanation"
+  "exp.help.open": "Explanation",
+  "exp.allocCats": "Categories in the split"
 }
