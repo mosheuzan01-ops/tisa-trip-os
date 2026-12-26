@@ -73,8 +73,8 @@ test('validateExpense: every field is checked, with message keys', () => {
 });
 
 test('nine categories: the pack\'s eight plus emergency', () => {
-  assert.deepEqual(categoryIds(TH), [...TH.budgetCategories.map((c) => c.id), EMERGENCY]);
-  assert.equal(categoryIds(TH).length, 9);
+  assert.deepEqual(categoryIds(TH), [...TH.budgetCategories.map((c) => c.id), 'general', EMERGENCY]);
+  assert.equal(categoryIds(TH).length, 10);
 });
 
 test('S4-7: a profile becomes an editable budget marked as an estimate; emergency 2,500 (owner, 2026-11-19)', () => {

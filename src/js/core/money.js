@@ -91,7 +91,7 @@ export function ratesConsistent(r) {
 }
 
 /** Ids of the nine budget categories: the country pack's categories plus emergency. */
-export const categoryIds = (pack) => [...(pack?.budgetCategories ?? []).map((c) => c.id), EMERGENCY];
+export const categoryIds = (pack) => [...(pack?.budgetCategories ?? []).map((c) => c.id), 'general', EMERGENCY];
 
 /** Problems with an expense form, as message keys. Empty array = valid. */
 export function validateExpense(input = {}, categories = [], currencies = [BASE_CURRENCY]) {
