@@ -21,6 +21,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3a2418;min
 @keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
 @media(prefers-reduced-motion:reduce){body{animation:none}}
 .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}.orbs span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 14s ease-in-out infinite alternate}.orbs span:nth-child(1){width:55vw;height:55vw;background:#ffb347;top:-15vw;inset-inline-start:-10vw}.orbs span:nth-child(2){width:45vw;height:45vw;background:#ff8fab;bottom:-12vw;inset-inline-end:-8vw;animation-delay:-5s}.orbs span:nth-child(3){width:38vw;height:38vw;background:#b79ced;top:38%;inset-inline-start:55%;animation-delay:-9s}@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(6vh) scale(1.12)}}@media(prefers-reduced-motion:reduce){.orbs span{animation:none}}
+#sparks{position:fixed;inset:0;z-index:-1;pointer-events:none}.route{position:fixed;bottom:4vh;left:0;width:100%;height:26vh;z-index:-1;opacity:.8;pointer-events:none}.card{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.card:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.02)}
 .wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
 .glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 18px 50px rgba(160,80,40,.18);padding:28px;margin-bottom:20px}
 .hero{text-align:center;padding:44px 28px}
@@ -42,6 +43,8 @@ summary{font-weight:700;font-size:17px;cursor:pointer;min-height:44px}
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<svg class="route" viewBox="0 0 800 220" aria-hidden="true"><path id="routepath" d="M40 180 C 220 60, 420 200, 560 90 S 720 60, 760 40" fill="none" stroke="#ff7a59" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="160" to="0" dur="6s" repeatCount="indefinite"/></path><circle cx="40" cy="180" r="7" fill="#ffb347"/><circle cx="760" cy="40" r="7" fill="#ff7a59"/><text font-size="30"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#routepath"/></animateMotion>✈</text></svg>
 <main class="wrap">
 <section class="glass hero">
 <img src="assets/brand/latisa-logo-light.png" alt="סמל LATISA לאפליקציית תכנון טיול">
@@ -78,5 +81,12 @@ summary{font-weight:700;font-size:17px;cursor:pointer;min-height:44px}
 
 <p class="meta">LATISA · נבנית על ידי משה אוזן בישראל · עודכן 26.12.2026 · גרסה ניסיונית, המידע לא מאומת</p>
 </main>
+<script>
+const c=document.getElementById('sparks'),x=c.getContext('2d');let W,H,ps=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+size();addEventListener('resize',size);
+for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.0004+Math.random()*.0012,o:.25+Math.random()*.6});
+(function tick(){x.clearRect(0,0,W,H);for(const p of ps){p.y-=p.s;if(p.y<0){p.y=1;p.x=Math.random()}x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fillStyle='rgba(255,190,90,'+p.o+')';x.fill()}requestAnimationFrame(tick)})();
+</script>
 </body>
 </html>
