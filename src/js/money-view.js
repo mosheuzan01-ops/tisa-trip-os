@@ -895,7 +895,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const weights = {};
     for (const id of cats) weights[id] = form.allocate.value === 'average'
       ? m.expenses.filter((e) => e.category === id && e.status === 'paid').reduce((a, e) => a + (e.baseMinor || 0), 0)
-      : (m.trip.budget?.categoriesMinor?.[id] || 0);
+      : m.expenses.filter((e) => e.category === id && e.status === 'planned').reduce((a, e) => a + (e.baseMinor || 0), 0);
     return { m, total, parts: form.allocate.value === 'category' ? { [form.category.value]: total } : allocatePeriod(total, weights, form.allocate.value) };
   };
   const showPeriod = () => {

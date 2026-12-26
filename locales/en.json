@@ -1843,7 +1843,7 @@
   "exp.allocate.plan": "By plan ratio",
   "exp.allocate.average": "By spending average",
   "exp.allocate.unallocated": "Unallocated",
-  "exp.allocate.help": "Tick this if the expense comes out of the plan for the category you chose: what you spent is deducted from what remains planned in that category, in any currency. Not sure which category? Choose a split: by plan ratio, by average spending, or unallocated.",
+  "exp.allocate.help": "Tick this if the expense comes out of the plan for the category you chose: what you spent is deducted from what remains planned in that category, in any currency. Not sure which category? Choose a split: by plan ratio, by average spending, or unallocated. Remembered part: enter what you remember and choose how to handle the gap. Default balances proportionally and never blocks saving.",
   "money.cash.title": "Cash in hand",
   "money.cash.baht": "Baht in cash",
   "money.cash.saved": "Saved",
