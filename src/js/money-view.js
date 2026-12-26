@@ -903,9 +903,10 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     const cats = categoryIds(m.pack).filter((id) => id !== EMERGENCY);
     const weights = {};
     const off = new Set([...form.querySelectorAll('input[name="allocCat"]:not(:checked)')].map((i) => i.value));
+    const plannedAvg = (() => { const v = cats.map((id) => m.expenses.filter((e) => e.category === id && e.status === 'planned').reduce((a, e) => a + (e.baseMinor || 0), 0)).filter((x) => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; })();
     for (const id of cats) weights[id] = off.has(id) ? 0 : form.allocate.value === 'average'
       ? m.expenses.filter((e) => e.category === id && e.status === 'paid').reduce((a, e) => a + (e.baseMinor || 0), 0)
-      : m.expenses.filter((e) => e.category === id && e.status === 'planned').reduce((a, e) => a + (e.baseMinor || 0), 0);
+      : (m.expenses.filter((e) => e.category === id && e.status === 'planned').reduce((a, e) => a + (e.baseMinor || 0), 0) || plannedAvg);
     return { m, total, parts: form.allocate.value === 'category' ? { [form.category.value]: total } : allocatePeriod(total, weights, form.allocate.value) };
   };
   const showPeriod = () => {
@@ -914,12 +915,12 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
     if (!on) return;
     const mm = moneyState(ctx);
     const box = $('[data-slot="exp-alloc-cats"]');
-    const plannedCats = categoryIds(mm.pack).filter((id) => id !== EMERGENCY && mm.expenses.some((e) => e.category === id && e.status === 'planned'));
+    const plannedCats = categoryIds(mm.pack).filter((id) => id !== EMERGENCY);
     if (box.dataset.cats !== plannedCats.join(',')) {
       box.dataset.cats = plannedCats.join(',');
       box.replaceChildren(...plannedCats.map((id) => {
         const label = el('label', 'split-row');
-        const input = Object.assign(document.createElement('input'), { type: 'checkbox', name: 'allocCat', value: id, checked: true });
+        const input = Object.assign(document.createElement('input'), { type: 'checkbox', name: 'allocCat', value: id, checked: mm.expenses.some((e) => e.category === id && e.status === 'planned') });
         label.append(el('span', '', catName(ctx, id)), input);
         return label;
       }));
