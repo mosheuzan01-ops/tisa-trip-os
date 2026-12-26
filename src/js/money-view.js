@@ -80,6 +80,7 @@ export function moneyState(ctx) {
 
 export function catName(ctx, id) {
   if (id === EMERGENCY) return ctx.t('money.cat.emergency');
+  if (id === 'general') return ctx.t('money.cat.general');
   const c = ctx.pack?.budgetCategories.find((x) => x.id === id);
   return categoryLabel(ctx.trip?.()?.budget, id, c ? (c.name[ctx.locale] ?? c.name.en) : id); // 9.0b: the trip's own name first
 }
@@ -292,7 +293,7 @@ export function renderMoney(ctx) {
   // Search: description, category, stop, payment method, note. Only the list narrows; the totals above never change.
   const searchFields = (e) => [e.description, catName(ctx, e.category), stopNameFor(m.trip, e.destinationId)?.name, t(`exp.method.${e.method}`), e.note];
   const shown = searchList(filterExpenses(m.expenses, filters), query, searchFields)
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    .sort((a, b) => ((a.status === 'planned' ? 0 : 1) - (b.status === 'planned' ? 0 : 1)) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const any = Object.values(filters).some(Boolean) || query.trim() !== '';
   // 1.7.0: no expenses at all -> the empty card (what this list gives you); the small line is only for "no results".
   $('[data-slot="exp-empty-card"]').hidden = m.expenses.length > 0;
@@ -925,27 +926,23 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       const gap = Number.isNaN(remembered) ? 0 : allocationGap(total, { remembered });
       if (gap !== 0 && form.gap.value === 'ask') { form.gap.focus(); return; }
       if (gap !== 0 && form.gap.value === 'keep') { for (const k of Object.keys(parts)) delete parts[k]; parts[input.category] = remembered; }
-      if (form.allocate.value === 'category') {
-        const paid = makeExpense({ ...input, status: 'paid' }, m.rates, () => makeId());
-        commit((st) => {
-          const trip = st.trips[st.activeTripId];
-          trip.expenses.push(paid);
-          let left = paid.baseMinor || 0;
-          for (const e of trip.expenses.filter((x) => x.category === input.category && x.status === 'planned')) {
+      const paid = makeExpense({ ...input, status: 'paid' }, m.rates, () => makeId());
+      const cuts = form.allocate.value === 'category' || form.allocate.value === 'unallocated'
+        ? { [input.category]: paid.baseMinor || 0 } : parts;
+      paid.plannedDeduct = Object.entries(cuts).filter(([, v]) => v > 0).map(([category, minor]) => ({ category, minor }));
+      commit((st) => {
+        const trip = st.trips[st.activeTripId];
+        trip.expenses.push(paid);
+        for (const { category, minor } of paid.plannedDeduct) {
+          let left = minor;
+          for (const e of trip.expenses.filter((x) => x.category === category && x.status === 'planned')) {
             if (left <= 0) break;
             const cut = Math.min(left, e.baseMinor || 0);
             e.baseMinor -= cut; e.amountMinor = Math.max(0, (e.amountMinor || 0) - cut); left -= cut;
           }
-          trip.expenses = trip.expenses.filter((x) => !(x.status === 'planned' && (x.baseMinor || 0) <= 0));
-        }, 'exp.saved');
-        dlg.close();
-        return;
-      }
-      const rows = Object.entries(parts).filter(([, v]) => v > 0).map(([id, v]) => makeExpense({
-        amount: String(v / 100), currency: BASE_CURRENCY, category: id === 'unallocated' ? input.category : id,
-        date: input.date, status: 'planned', method: input.method, description: input.description, note: input.note, destinationId: input.destinationId,
-      }, m.rates, () => makeId()));
-      commit((st) => { st.trips[st.activeTripId].expenses.push(...rows); }, 'exp.saved');
+        }
+        trip.expenses = trip.expenses.filter((x) => !(x.status === 'planned' && (x.baseMinor || 0) <= 0));
+      }, 'exp.saved');
       dlg.close();
       return;
     }
@@ -975,7 +972,16 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   $('[data-action="expense-delete-confirm"]').addEventListener('click', () => {
     const id = deleting;
     if (!id) return;
-    commit((st) => { const trip = st.trips[st.activeTripId]; trip.expenses = trip.expenses.filter((x) => x?.id !== id); }, 'exp.deleted');
+    commit((st) => {
+      const trip = st.trips[st.activeTripId];
+      const gone = trip.expenses.find((x) => x?.id === id);
+      trip.expenses = trip.expenses.filter((x) => x?.id !== id);
+      for (const d of gone?.plannedDeduct ?? []) {
+        const plan = trip.expenses.find((x) => x.category === d.category && x.status === 'planned');
+        if (plan) { plan.baseMinor += d.minor; plan.amountMinor = (plan.amountMinor || 0) + d.minor; }
+        else trip.expenses.push({ id: makeId(), amountMinor: d.minor, currency: BASE_CURRENCY, baseMinor: d.minor, category: d.category, date: gone.date, status: 'planned', method: gone.method, description: '', note: '', destinationId: gone.destinationId });
+      }
+    }, 'exp.deleted');
     opener = $('[data-slot="exp-list"] [data-action="expense-edit"]') ?? $('#panel-money [data-action="expense-add"]');
     dlgDelete.close();
   });
