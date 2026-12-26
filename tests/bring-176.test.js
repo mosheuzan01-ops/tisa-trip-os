@@ -134,8 +134,8 @@ test('B176-7: the screen: a shared section on the lists screen, its dialog, the 
   assert.doesNotMatch(view, /trip\.checklist[^\n]*bring|bring[^\n]*trip\.checklist/, 'the personal checklist is not touched by the new list');
 });
 
-test('B176-8: version rose to 1.7.6 in all three places (now 1.9.10, pinned by R177-5)', () => {
-  assert.equal(readJson('package.json').version, '1.9.10');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.9.10');
-  assert.match(readText('sw.js'), /VERSION = '1\.9\.10'/);
+test('B176-8: version rose to 1.7.6 in all three places (now 1.9.11, pinned by R177-5)', () => {
+  assert.equal(readJson('package.json').version, '1.9.11');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.9.11');
+  assert.match(readText('sw.js'), /VERSION = '1\.9\.11'/);
 });

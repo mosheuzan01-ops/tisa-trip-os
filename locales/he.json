@@ -1870,5 +1870,15 @@
   "money.cat.general": "כללי",
   "exp.help.open": "הסבר",
   "exp.allocCats": "קטגוריות בחלוקה",
-  "money.details.hint": "כמה תכננת, כמה שילמת וכמה נשאר בכל קטגוריה."
+  "money.details.hint": "כמה תכננת, כמה שילמת וכמה נשאר בכל קטגוריה.",
+  "money.sub.title": "תקציב נפרד",
+  "money.sub.hint": "תקציב קטן בתוך התקציב הכולל או בנוסף אליו, עם שם, סכום ותאריכים.",
+  "money.sub.name": "שם",
+  "money.sub.amount": "סכום בשקל",
+  "money.sub.kind": "סוג",
+  "money.sub.inside": "חלק מהתקציב הקיים",
+  "money.sub.extra": "בנוסף לתקציב הקיים",
+  "money.sub.from": "מתאריך",
+  "money.sub.to": "עד תאריך",
+  "money.sub.add": "הוספת תקציב נפרד"
 }
