@@ -1864,5 +1864,7 @@
   "faq.a4": "Export trip data as JSON and photos separately as ZIP, and keep them off the phone.",
   "faq.q5": "Is the information verified?",
   "faq.a5": "Each detail shows a source and check date, or a not-yet-verified mark. Check official sources before important decisions.",
-  "exp.allocate.category": "Only from the category I chose"
+  "exp.allocate.category": "Only from the category I chose",
+  "ob.tour.intro.title": "Welcome to LATISA",
+  "ob.tour.intro.text": "A Hebrew travel app: itinerary, budget, lists, documents and emergency info in one place, even offline. This short tour introduces the main screens."
 }
