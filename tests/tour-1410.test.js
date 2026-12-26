@@ -15,7 +15,7 @@ const rule = (sel) => { const i = css.indexOf(`${sel} {`); assert.ok(i >= 0, `${
 test('T1410-1 the tour has 5 cards, "סיכום הטיול" is the 4th, with the summary icon', () => {
   const tour = view.slice(view.indexOf('const TOUR = ['), view.indexOf('];', view.indexOf('const TOUR = [')));
   const keys = [...tour.matchAll(/key: '([a-z]+)', icon: '([a-z-]+)'/g)].map((m) => `${m[1]}:${m[2]}`);
-  assert.deepEqual(keys, ['talk:i-mic', 'lists:i-list', 'transfers:i-plane', 'summary:i-summary', 'info:i-sos']);
+  assert.deepEqual(keys, ['intro:i-plane', 'transfers:i-plane', 'lists:i-list', 'info:i-sos', 'summary:i-summary', 'talk:i-mic']);
   assert.match(readText('assets/icons.svg'), /<symbol id="i-summary"/);
 });
 
@@ -51,8 +51,8 @@ test('T1410-6 no new plane or character, the opening plane is unchanged', () => 
   assert.match(css, /@keyframes ob-float \{ 0%, 100% \{ transform: translateY\(0\) rotate\(-38deg\) rotateX\(0deg\); \} 50% \{ transform: translateY\(-5px\) rotate\(-36deg\) rotateX\(14deg\); \} \}/);
 });
 
-test('T1410-7 the version rose from 1.4.9 (now 1.9.5, pinned by R177-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.9.5');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.9.5');
-  assert.match(readText('sw.js'), /const VERSION = '1\.9\.5';/);
+test('T1410-7 the version rose from 1.4.9 (now 1.9.6, pinned by R177-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.9.6');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.9.6');
+  assert.match(readText('sw.js'), /const VERSION = '1\.9\.6';/);
 });

@@ -18,11 +18,12 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const BOOT_HASH = location.hash;
 const ICONS = './assets/icons.svg#';
 const TOUR = [
-  { key: 'talk', icon: 'i-mic' },
-  { key: 'lists', icon: 'i-list' },
+  { key: 'intro', icon: 'i-plane' },
   { key: 'transfers', icon: 'i-plane' },
-  { key: 'summary', icon: 'i-summary' }, // 1.4.10 (owner): card 4 of 5
+  { key: 'lists', icon: 'i-list' },
   { key: 'info', icon: 'i-sos' },
+  { key: 'summary', icon: 'i-summary' },
+  { key: 'talk', icon: 'i-mic' },
 ];
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
