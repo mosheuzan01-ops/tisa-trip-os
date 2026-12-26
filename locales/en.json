@@ -1852,5 +1852,16 @@
   "exp.gap.ask": "Ask me",
   "exp.gap.balance": "Balance proportionally",
   "exp.gap.keep": "Change nothing",
-  "exp.gap.text": "Gap: {gap}. Choose how to handle it before saving."
+  "exp.gap.text": "Gap: {gap}. Choose how to handle it before saving.",
+  "faq.title": "Frequently asked questions",
+  "faq.q1": "What can I do in LATISA?",
+  "faq.a1": "LATISA brings itinerary, budget and expenses, flights and transfers, lists, saved places, info and emergency, and Travel Talk together.",
+  "faq.q2": "Does LATISA work offline?",
+  "faq.a2": "Yes, after install the app works offline. Calling emergency numbers needs cellular reception.",
+  "faq.q3": "Where is my data stored?",
+  "faq.a3": "Without an account, trip data stays on the device. Photos stay on the device separately and are not in the regular backup.",
+  "faq.q4": "How do I back up my trip data?",
+  "faq.a4": "Export trip data as JSON and photos separately as ZIP, and keep them off the phone.",
+  "faq.q5": "Is the information verified?",
+  "faq.a5": "Each detail shows a source and check date, or a not-yet-verified mark. Check official sources before important decisions."
 }
