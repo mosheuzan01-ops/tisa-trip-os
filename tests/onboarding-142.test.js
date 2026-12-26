@@ -208,8 +208,8 @@ test('O-13: the shape is checked, and the wiring: new install and "delete all da
   assert.doesNotMatch(readText('src/js/core/onboarding.js'), /localStorage/);
 });
 
-test('O-14: the version rose from 1.4.2 (now 1.9.7, pinned by R177-5) in all three places (rule 18)', () => {
-  assert.equal(JSON.parse(readText('package.json')).version, '1.9.7');
-  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.9.7');
-  assert.match(readText('sw.js'), /const VERSION = '1\.9\.7';/);
+test('O-14: the version rose from 1.4.2 (now 1.9.8, pinned by R177-5) in all three places (rule 18)', () => {
+  assert.equal(JSON.parse(readText('package.json')).version, '1.9.8');
+  assert.equal(JSON.parse(readText('config/app.config.json')).appVersion, '1.9.8');
+  assert.match(readText('sw.js'), /const VERSION = '1\.9\.8';/);
 });
