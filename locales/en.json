@@ -1869,5 +1869,6 @@
   "ob.tour.intro.text": "A Hebrew travel app: itinerary, budget, lists, documents and emergency info in one place, even offline. This short tour introduces the main screens.",
   "money.cat.general": "General",
   "exp.help.open": "Explanation",
-  "exp.allocCats": "Categories in the split"
+  "exp.allocCats": "Categories in the split",
+  "money.details.hint": "Planned, paid and left in each category."
 }
