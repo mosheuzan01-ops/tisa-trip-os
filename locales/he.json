@@ -453,7 +453,7 @@
   "today.setBudget": "להגדרת תקציב",
   "money.cat.emergency": "חירום",
   "money.cat.emergencyNote": "נפרד מהתקציב השוטף. לא נכנס ל\"פנוי\" ולא ל\"נשאר היום\".",
-  "money.cat.line": "{used} מתוך {plan}",
+  "money.cat.line": "שולם {used} מתוך תכנון {plan}",
   "money.cat.left": "נשאר {amount}",
   "money.cat.over": "חריגה של {amount}",
   "money.cat.overBadge": "חריגה",

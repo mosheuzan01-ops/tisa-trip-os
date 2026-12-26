@@ -453,7 +453,7 @@
   "today.setBudget": "Set a budget",
   "money.cat.emergency": "Emergency",
   "money.cat.emergencyNote": "Kept apart from the running budget. Not part of \"free\" or \"left for today\".",
-  "money.cat.line": "{used} of {plan}",
+  "money.cat.line": "Paid {used} of plan {plan}",
   "money.cat.left": "{amount} left",
   "money.cat.over": "Over by {amount}",
   "money.cat.overBadge": "Over",
