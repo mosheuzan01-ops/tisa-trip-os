@@ -9,7 +9,7 @@ import {
   dailyAllowance, filterExpenses, pieSlices, convertAll, atmCost, affordability, toCsv, stampRates,
   dailyBase, moveBetween, renameCategory, categoryLabel, visibleCategories, CATEGORY_NAME_MAX,
   parseWholeShekels, setTotal, suggestSplit, applySuggestion, withProfile, fxApprox,
-  ringShare, expenseDefaults, ltrAmount, allocatePeriod, allocationGap,
+  ringShare, expenseDefaults, ltrAmount, allocatePeriod, allocationGap, cutPlans, restorePlans, recutPlans,
 } from './core/money.js';
 import { needsTemplateOffer, declineTemplate, applyTemplate, templatePreview, stopNameFor, TEMPLATE_ID } from './core/template.js';
 import { tripCounts } from './core/route-plan.js';
@@ -866,8 +866,10 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       const here = stops.find((x) => x.startDate <= today && today <= x.endDate);
       form.destinationId.value = here?.id ?? '';
     }
+    delete $('[data-slot="exp-alloc-cats"]').dataset.cats; // the reset above unticks the categories: build them again
     showConvert();
     showSplit();
+    showPeriod();
     dlg.showModal();
     form.amount.focus();
   }
@@ -951,6 +953,18 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
   });
   form.addEventListener('input', () => { showConvert(); showSplit(); showPeriod(); });
   form.addEventListener('change', () => { showConvert(); showSplit(); showPeriod(); });
+  /** Puts "who paid" and "who shares" from the form on the expense. False, with the reason shown, when they do not add up. */
+  const addSplit = (exp) => {
+    delete exp.paidBy; delete exp.sharedBy; delete exp.split;
+    if (formPeopleCount < 2 || !form.paidBy.value) return true;
+    const mode = form.splitMode.value;
+    const values = splitValues();
+    const bad = Object.values(values).some((v) => Number.isNaN(v)) ? ['value.invalid'] : validateSplit(mode, values, exp.amountMinor);
+    if (bad.length) { form.querySelector('.form-error').textContent = t(`splitErr.${bad[0]}`); form.querySelector('.split-value:not([hidden]):not([disabled])')?.focus(); return false; }
+    exp.paidBy = form.paidBy.value;
+    if (mode === 'equal') exp.sharedBy = Object.keys(values); else exp.split = { mode, shares: values };
+    return true;
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const m = moneyState(ctx);
@@ -964,39 +978,25 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       if (gap !== 0 && form.gap.value === 'ask') { form.gap.focus(); return; }
       if (gap !== 0 && form.gap.value === 'keep') { for (const k of Object.keys(parts)) delete parts[k]; parts[input.category] = remembered; }
       const paid = makeExpense({ ...input, status: 'paid' }, m.rates, () => makeId());
-      const cuts = form.allocate.value === 'category' || form.allocate.value === 'unallocated'
-        ? { [input.category]: paid.baseMinor || 0 } : parts;
-      paid.plannedDeduct = Object.entries(cuts).filter(([, v]) => v > 0).map(([category, minor]) => ({ category, minor }));
+      const whole = form.allocate.value === 'category' || form.allocate.value === 'unallocated';
+      const cuts = whole ? { [input.category]: paid.baseMinor || 0 } : parts;
+      const mode = whole ? 'category' : gap !== 0 && form.gap.value === 'keep' ? 'fixed' : 'parts';
+      if (!addSplit(paid)) return;
       commit((st) => {
         const trip = st.trips[st.activeTripId];
         trip.expenses.push(paid);
-        for (const { category, minor } of paid.plannedDeduct) {
-          let left = minor;
-          for (const e of trip.expenses.filter((x) => x.category === category && x.status === 'planned')) {
-            if (left <= 0) break;
-            const cut = Math.min(left, e.baseMinor || 0);
-            e.baseMinor -= cut; e.amountMinor = Math.max(0, (e.amountMinor || 0) - cut); left -= cut;
-          }
-        }
-        trip.expenses = trip.expenses.filter((x) => !(x.status === 'planned' && (x.baseMinor || 0) <= 0));
+        Object.assign(trip, cutPlans(trip, paid.id, cuts, mode));
       }, 'exp.saved');
       dlg.close();
       return;
     }
     const next = editing ? editExpense(editing, input, m.rates) : makeExpense(input, m.rates, () => makeId());
-    delete next.paidBy; delete next.sharedBy; delete next.split;
-    if (formPeopleCount >= 2 && form.paidBy.value) {
-      const mode = form.splitMode.value;
-      const values = splitValues();
-      const bad = Object.values(values).some((v) => Number.isNaN(v)) ? ['value.invalid'] : validateSplit(mode, values, next.amountMinor);
-      if (bad.length) { form.querySelector('.form-error').textContent = t(`splitErr.${bad[0]}`); form.querySelector('.split-value:not([hidden]):not([disabled])')?.focus(); return; }
-      next.paidBy = form.paidBy.value;
-      if (mode === 'equal') next.sharedBy = Object.keys(values); else next.split = { mode, shares: values };
-    }
+    if (!addSplit(next)) return;
     commit((st) => {
       const trip = st.trips[st.activeTripId];
       const i = trip.expenses.findIndex((x) => x?.id === next.id);
       if (i >= 0) trip.expenses[i] = next; else trip.expenses.push(next);
+      if (editing && trip.planDeducts?.[next.id]) Object.assign(trip, recutPlans(trip, editing, next, makeId));
     }, 'exp.saved');
     opener = $(`[data-slot="exp-list"] [data-id="${CSS.escape(String(next.id))}"] [data-action="expense-edit"]`) ?? opener;
     dlg.close();
@@ -1013,11 +1013,7 @@ export function setupMoney(ctx, { wireDialog, showFormErrors }) {
       const trip = st.trips[st.activeTripId];
       const gone = trip.expenses.find((x) => x?.id === id);
       trip.expenses = trip.expenses.filter((x) => x?.id !== id);
-      for (const d of gone?.plannedDeduct ?? []) {
-        const plan = trip.expenses.find((x) => x.category === d.category && x.status === 'planned');
-        if (plan) { plan.baseMinor += d.minor; plan.amountMinor = (plan.amountMinor || 0) + d.minor; }
-        else trip.expenses.push({ id: makeId(), amountMinor: d.minor, currency: BASE_CURRENCY, baseMinor: d.minor, category: d.category, date: gone.date, status: 'planned', method: gone.method, description: '', note: '', destinationId: gone.destinationId });
-      }
+      if (gone && (trip.planDeducts?.[id] || gone.plannedDeduct)) Object.assign(trip, restorePlans(trip, gone, makeId));
     }, 'exp.deleted');
     opener = $('[data-slot="exp-list"] [data-action="expense-edit"]') ?? $('#panel-money [data-action="expense-add"]');
     dlgDelete.close();

@@ -1,0 +1,55 @@
+{
+  "PL6 sub-budget button and PL7 layout at 1440": {
+    "result": "FAIL",
+    "text": "form.delete",
+    "scrollDuringEntrance": 0,
+    "scroll": 0
+  },
+  "PL6 sub-budget button and PL7 layout at 390": {
+    "result": "FAIL",
+    "text": "form.delete",
+    "scrollDuringEntrance": 5,
+    "scroll": 0
+  },
+  "PL1 baht plan minus 20 ILS": {
+    "result": "FAIL",
+    "bahtBefore": 1000,
+    "bahtNow": 980,
+    "bahtExpected": 800
+  },
+  "PL3 who paid and who shares are kept": {
+    "result": "FAIL",
+    "paidBy": null,
+    "sharedBy": 0
+  },
+  "PL2 overpaid 300 on a plan of 100, then deleted": {
+    "result": "FAIL",
+    "planned": 300
+  },
+  "PL4 by plan, three times in a row": {
+    "result": "FAIL",
+    "ticks": [
+      2,
+      0,
+      0
+    ],
+    "left": [
+      270,
+      270,
+      270
+    ]
+  },
+  "PL5 edit 30 to 80, reload, back to 10, delete": {
+    "result": "FAIL",
+    "left": [
+      70,
+      70,
+      70,
+      100
+    ]
+  },
+  "PL7 no page errors": {
+    "result": "PASS",
+    "errors": []
+  }
+}

@@ -1,0 +1,12 @@
+1.9.13, 2026-12-29. Sample data only.
+
+npm test, one run: 956 tests, 956 pass, 0 fail.
+planned-1913-browser: 3 runs in a row, all PASS (results-1..3.json). The same script on 1.9.12: 7 of 8 FAIL (before-1.9.12.json).
+
+Related browser scripts, one run (not the full suite; the full suite ran once on 1.9.12 the same day):
+exit 0: stage7-close (C5 included), stage4, stage4-polish, stage4-tools, budget-total, split-160, split-161, split-162,
+repay-164, transfers, flight-dup-163, stage9-flights, together-175, clear-dates-143, ready-trip, qa-144, release-055,
+review-136, review-fixes, assistant, stage6-data, stage13-upgrade, tips, design-141, places-share, img-size-1310.
+stage14: a click timed out ("retry" button not stable) while 3 scripts ran together; run again alone: exit 0.
+exit 1, and exit 1 on 1.9.12 too (known before this change): search, stage9, qa-publish-110, empty-170.
+The new script first measured the page width during the entrance animation (5px for a moment, the same on 1.9.12). It now waits for the animation to end; the 3 runs above are after that change.
