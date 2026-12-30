@@ -55,6 +55,7 @@ async function capture(page) {
   // 1.3.3: the link to the budget screen (design-133.css) lies over the back's title with its own small arrow. It is
   // not part of the pass, so it is set aside for the pass's own pixels; scripts/qa/design-133-browser.cjs checks it.
   await page.evaluate(() => { const a = document.querySelector('.budget-title-link'); if (a) a.style.visibility = 'hidden'; });
+  await settle(page); // 1.9.14: without it a loaded machine could still catch the arrow of that link
   const card = await page.screenshot({ clip });
   const styles = await page.evaluate(async (props) => {
     const out = [];
@@ -80,7 +81,9 @@ async function capture(page) {
   });
   // the card alone on a flat page: hidden ancestors paint nothing, so only the card and its own shadow remain
   // 1.4.8: the light home window frame lives on html::after; it is page, not card, so it goes too
-  await page.addStyleTag({ content: 'html{background:#808080 !important}html::before,html::after{content:none !important}body{visibility:hidden !important}.pass{visibility:visible !important}', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa-isolate', '')));
+  // 1.9.14: the glass cards of the dark home are layers of their own, and one could still show for a frame after
+  // visibility: hidden (gold tile text at the edge of the picture); opacity: 0 takes the whole layer out at once
+  await page.addStyleTag({ content: 'html{background:#808080 !important}html::before,html::after{content:none !important}body{visibility:hidden !important}.pass{visibility:visible !important}#panel-home :is(.home-sos,.card,.tile){opacity:0 !important}', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa-isolate', '')));
   await settle(page);
   const vp = page.viewportSize();
   const sx = Math.max(0, clip.x - PAD); const sy = Math.max(0, clip.y - PAD);

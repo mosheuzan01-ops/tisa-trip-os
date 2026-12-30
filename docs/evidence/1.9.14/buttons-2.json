@@ -1,0 +1,62 @@
+[
+ {
+  "name": "כרטיס הטיול. הקישו כדי לראות את התקציב",
+  "now": "{\"hash\":\"#/home\",\"panel\":[\"panel-home\"],\"dialog\":[],\"pressed\":\"true\",\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "חירוםמספרים מאומתים, חיוג בלחיצה",
+  "now": "{\"hash\":\"#/info\",\"panel\":[\"panel-info\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "בנגקוק",
+  "now": "{\"hash\":\"#/itinerary\",\"panel\":[\"panel-itinerary\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "עוזר: מה לעשות היום",
+  "now": "{\"hash\":\"#/assistant\",\"panel\":[\"panel-assistant\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "משימות והכנות אין משימות פתוחות. הכנות 0",
+  "now": "{\"hash\":\"#/checklist\",\"panel\":[\"panel-checklist\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "משימה חדשה",
+  "now": "{\"hash\":\"#/home\",\"panel\":[\"panel-home\"],\"dialog\":[\"dlg-task\"],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "Travel Talk הסבר מוכן לביקורת הגבולות, ב",
+  "now": "{\"hash\":\"#/talk\",\"panel\":[\"panel-talk\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "מסלול יום אחרי יום",
+  "now": "{\"hash\":\"#/itinerary\",\"panel\":[\"panel-itinerary\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "העברת Travel Talk למסך הכלים",
+  "now": "{\"hash\":\"#/home\",\"panel\":[\"panel-home\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "תקציב כמה יצא ונשאר",
+  "now": "{\"hash\":\"#/money\",\"panel\":[\"panel-money\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "מידע וחירום חירום, שגרירות ובתי חולים",
+  "now": "{\"hash\":\"#/info\",\"panel\":[\"panel-info\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ },
+ {
+  "name": "רשימות אריזה ומשימות",
+  "now": "{\"hash\":\"#/checklist\",\"panel\":[\"panel-checklist\"],\"dialog\":[],\"pressed\":null,\"expanded\":null}",
+  "ok": true
+ }
+]

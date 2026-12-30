@@ -302,6 +302,13 @@
   --talk-coin-1: #F6D98B; --talk-coin-2: #D4A548; --talk-coin-ink: #2A1250; --talk-coin-hi: rgba(255, 248, 225, .8);
   --talk-pin-bg: #2E1656; --talk-pin-ink: #EBC56A; --talk-pin-line: #B8923F;
   --talk-shadow: rgba(0, 0, 0, .6);
+  /* 1.9.14 (owner, 2026-12-30): the glass cards of the dark home over the moving sea (home-dark-1914.css). --home-head-shade
+     is the list of stops only: the gradient runs from the start of the line, right in Hebrew, left in English */
+  --home-glass: rgba(10, 13, 18, .76); --home-glass-line: rgba(226, 190, 110, .34);
+  --home-glass-warm: linear-gradient(165deg, rgba(224, 185, 92, .14), rgba(224, 185, 92, 0) 46%);
+  --home-head-shade: rgba(8, 8, 10, .8), rgba(8, 8, 10, .74) 32%, rgba(8, 8, 10, 0) 74%;
+  --home-head-halo: 0 1px 3px rgb(0, 0, 0), 0 0 14px rgba(0, 0, 0, .9);
+  --home-floor: linear-gradient(180deg, rgba(7, 7, 8, 0) 50%, rgba(7, 7, 8, .62) 100%);
 }
 
 /* ---------- 1.2.0 final design: colours of single components (design.css) ----------
