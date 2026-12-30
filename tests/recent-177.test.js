@@ -110,8 +110,8 @@ test('R177-4: the card: a "recent changes" fold in the account card, hidden unti
   assert.match(readText('src/js/cloud-view.js'), /recentFor\(/);
 });
 
-test('R177-5: version 1.9.14 in all three places', () => {
-  assert.equal(readJson('package.json').version, '1.9.14');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.9.14');
-  assert.match(readText('sw.js'), /VERSION = '1\.9\.14'/);
+test('R177-5: version 1.9.15 in all three places', () => {
+  assert.equal(readJson('package.json').version, '1.9.15');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.9.15');
+  assert.match(readText('sw.js'), /VERSION = '1\.9\.15'/);
 });

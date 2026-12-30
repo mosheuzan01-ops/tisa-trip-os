@@ -83,7 +83,9 @@ async function checkDialog(page, id) {
   }
   const escaped = steps.filter((s) => s.startsWith('out'));
   await page.keyboard.press('Escape');
-  const closed = await page.waitForFunction((d) => !document.getElementById(d).open, id, { timeout: 2000 }).then(() => true, () => false);
+  const closed = await page.waitForFunction((d) => !document.getElementById(d)?.open, id, { timeout: 2000 }).then(() => true, () => false);
+  // 1.9.15: the guided tour goes back to its screen first, then gives the focus back
+  if (id === 'dlg-tour') await page.waitForFunction(() => document.activeElement === window.__opener, null, { timeout: 2000 }).catch(() => {});
   const back = await page.evaluate(() => {
     const a = document.activeElement;
     if (a === window.__opener) return 'opener';

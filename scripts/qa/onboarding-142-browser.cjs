@@ -98,6 +98,19 @@ async function planeOnGem(page, step) {
   return gap();
 }
 
+// 1.9.15: the tour runs on the real screens (tour-view.js). Presses Next to the end; returns how many steps there were.
+async function tourToEnd(page) {
+  let n = 0;
+  for (; n < 12; n += 1) {
+    await page.waitForSelector('dialog.gt[data-ready]');
+    const last = (await page.textContent('.gt-next')).trim() === 'סיום';
+    await page.click('.gt-next');
+    if (last) { n += 1; break; }
+  }
+  await page.waitForFunction(() => !document.querySelector('dialog.gt') && location.hash === '#/home');
+  return n;
+}
+
 (async () => {
   const { server, base } = await startServer(PORT);
   const browser = await chromium.launch();
@@ -119,9 +132,7 @@ async function planeOnGem(page, step) {
       await ob(page, 'create'); await waitTitle(page, 'כמה תקציב מתכננים להביא?'); plane.push(await planeOnGem(page, 4));
       await page.fill('#onboarding input[name="amount"]', '25000');
       await ob(page, 'budget-save');
-      await page.waitForSelector('#onboarding [data-ob="tour-next"], #onboarding [data-ob="tour-end"]');
-      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
-      await ob(page, 'tour-end'); await waitClosed(page);
+      await waitClosed(page); await tourToEnd(page);
       const st = await state(page);
       pass('FLOW', st.ob?.status === 'done' && st.ob.tourSeen === true && st.trips === 1 && st.start === '2030-02-01' && st.end === '2030-02-22' && st.stops === 7 && st.budget === 2500000 && chips === 7 && !(await flowOpen(page)), { ...st, chips });
       pass('PLANE', plane.length === 4 && plane.every((d) => d <= 3), { offsets: plane });
@@ -154,10 +165,7 @@ async function planeOnGem(page, step) {
       await page.screenshot({ path: path.join(OUT, `route-bar-dark-390-run${RUN}.png`) });
       await page.click('[data-action="ob-to-budget"]'); await waitTitle(page, 'כמה תקציב מתכננים להביא?');
       await ob(page, 'budget-later');
-      await page.waitForSelector('#onboarding [data-ob="tour-end"], #onboarding [data-ob="tour-next"]');
-      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
-      await ob(page, 'tour-end');
-      await waitClosed(page);
+      await waitClosed(page); await tourToEnd(page);
       const end = await state(page);
       pass('EDITBAR', created.trips === 1 && created.stops === 7 && bar.inView && bar.h <= 90 && end.trips === 1 && end.stops === 7 && end.ob?.status === 'done', { created, bar, end: end.ob });
       await ctx.close();
@@ -178,14 +186,11 @@ async function planeOnGem(page, step) {
     {
       const { ctx, page } = await open(browser, base);
       await ob(page, 'tour-first');
-      await page.waitForSelector('#onboarding .ob-tourcard');
-      const talkTile = await page.evaluate(() => Boolean(document.querySelector('#onboarding .ob-tourshot .talk-tile')));
-      for (let i = 0; i < 4; i += 1) await ob(page, 'tour-next'); // 1.4.10: 5 cards
-      await ob(page, 'tour-end'); await waitClosed(page);
+      await waitClosed(page); const steps = await tourToEnd(page);
       const st = await state(page);
       await go(page, 'settings');
       const card = await settingsCard(page);
-      pass('TOUR', talkTile && st.ob?.status === 'draft' && st.ob.tourSeen === true && card.shown && card.title === 'המשך הכנת טיול', { talkTile, ob: st.ob, card });
+      pass('TOUR', steps === 6 && st.ob?.status === 'draft' && st.ob.tourSeen === true && card.shown && card.title === 'המשך הכנת טיול', { steps, ob: st.ob, card });
       await ctx.close();
     }
 
@@ -270,7 +275,7 @@ async function planeOnGem(page, step) {
           await fillDates(page, '2030-02-01', '2030-02-22'); await waitTitle(page, 'המסלול שלכם'); seen.push(['route', await hScroll(page)]);
           await ob(page, 'create'); await waitTitle(page, 'כמה תקציב מתכננים להביא?'); seen.push(['budget', await hScroll(page)]);
           if (w !== 390 || scheme === 'dark') await page.screenshot({ path: path.join(OUT, `budget-${scheme}-${w}-run${RUN}.png`) });
-          await ob(page, 'budget-later'); await page.waitForSelector('#onboarding .ob-tourcard'); seen.push(['tour', await hScroll(page)]);
+          await ob(page, 'budget-later'); await waitClosed(page); await page.waitForSelector('dialog.gt[data-ready]'); seen.push(['tour', await hScroll(page)]);
           widths[`${scheme}-${w}`] = seen.filter(([, x]) => x > 0);
           await ctx.close();
         }

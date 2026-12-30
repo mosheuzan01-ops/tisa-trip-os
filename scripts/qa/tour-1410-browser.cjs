@@ -1,10 +1,9 @@
 // 1.4.10 browser checks (owner, 2026-12-09, final plan sections 3-4). Fresh install, sample data only. Waits for UI state (rule 6).
-// TOUR5    "קודם להכיר את האפליקציה": 5 cards in order; card 4 is "סיכום הטיול" with the summary icon; texts as in he.json
+// 1.9.15: the card tour (TOUR5, WIDTH) was replaced by the tour on the real screens: guided-tour-1915-browser.cjs
 // ARC      with motion on, a step change runs one 560 ms "ob-arc" on the progress plane; its midpoint lifts the plane 4px
 // HOVER    at rest the plane runs "ob-hover": 6 s, endless; its midpoint lifts it 2px; the move between gems still ends on the gem
 // OPENING  the welcome plane still runs its own animations (ob-enter, ob-float), nothing new
 // REDUCED  reduced motion: no animation on the progress plane at all
-// WIDTH    the tour card 4 at 390 and 1440, light and dark: no sideways scroll; shots when SHOTS is not 0
 // RUN      no page errors, no request outside the local server
 // QA_OUT (default docs/evidence/1.4.10/browser), PORT (8410), RUN. Run 3 times.
 const { chromium } = require('playwright');
@@ -16,8 +15,6 @@ const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.4.10/brows
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8410);
 const RUN = process.env.RUN ?? '1';
-const SHOTS = process.env.SHOTS !== '0';
-const he = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales/he.json'), 'utf8'));
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
 
@@ -49,26 +46,6 @@ const liftAt = (page, name, at) => page.evaluate(([n, t]) => {
   const { server, base } = await startServer(PORT);
   const browser = await chromium.launch();
   try {
-    // TOUR5
-    {
-      const { ctx, page } = await open(browser, base, { reduce: true });
-      await ob(page, 'tour-first');
-      const cards = [];
-      for (let i = 0; i < 5; i += 1) {
-        await page.waitForSelector('#onboarding .ob-tourcard');
-        cards.push(await page.evaluate(() => ({
-          title: document.querySelector('#ob-title').textContent.trim(), text: document.querySelector('.ob-tourcard .ob-sub').textContent.trim(),
-          icon: document.querySelector('.ob-tourshot .talk-tile') ? 'live-tile' : document.querySelector('.ob-tourshot .ob-tour-icon use')?.getAttribute('href') ?? '',
-          count: document.querySelector('.ob-tourcard .sr-only').textContent.trim(), dots: document.querySelectorAll('.ob-dots i').length,
-        })));
-        if (i === 3 && SHOTS) await page.screenshot({ path: `${OUT}/tour-card4-390-light-run${RUN}.png` });
-        if (i < 4) await ob(page, 'tour-next');
-      }
-      const want = ['talk', 'lists', 'transfers', 'summary', 'info'];
-      pass('TOUR5', cards.length === 5 && cards.every((c, i) => c.title === he[`ob.tour.${want[i]}.title`] && c.text === he[`ob.tour.${want[i]}.text`] && c.dots === 5)
-        && cards[3].title === 'סיכום הטיול' && /#i-summary$/.test(cards[3].icon) && cards[3].count === '4 מתוך 5' && cards[0].icon === 'live-tile', { cards });
-      await ctx.close();
-    }
     // ARC + HOVER + OPENING
     {
       const { ctx, page } = await open(browser, base);
@@ -98,22 +75,6 @@ const liftAt = (page, name, at) => page.evaluate(([n, t]) => {
       const anims = await page.evaluate(() => document.querySelector('.ob-fly').getAnimations({ subtree: true }).map((a) => a.animationName ?? a.transitionProperty));
       pass('REDUCED', anims.length === 0, { anims });
       await ctx.close();
-    }
-    // WIDTH
-    {
-      const seen = {};
-      for (const [w, h] of [[390, 844], [1440, 900]]) {
-        for (const scheme of ['light', 'dark']) {
-          const { ctx, page } = await open(browser, base, { w, h, scheme, reduce: true });
-          await ob(page, 'tour-first');
-          for (let i = 0; i < 3; i += 1) await ob(page, 'tour-next');
-          await waitTitle(page, 'סיכום הטיול');
-          seen[`${w}-${scheme}`] = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-          if (SHOTS && RUN === '1') await page.screenshot({ path: `${OUT}/tour-card4-${w}-${scheme}.png` });
-          await ctx.close();
-        }
-      }
-      pass('WIDTH', Object.values(seen).every((x) => x <= 1), seen);
     }
   } catch (e) {
     pass('RUN-ERROR', false, { error: String(e.stack ?? e) });
