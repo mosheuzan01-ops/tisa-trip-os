@@ -1,0 +1,102 @@
+[
+ {
+  "id": "V1-dark-1440",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-320",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-390",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-768",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-1440",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-320",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-390",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-768",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V2",
+  "ok": true,
+  "detail": "still light, light clip plays, stored 0, dark again after a reload, errors 0"
+ },
+ {
+  "id": "V3-less-motion",
+  "ok": true,
+  "detail": "clips asked 0, still light, errors 0"
+ },
+ {
+  "id": "V3-refused",
+  "ok": true,
+  "detail": "video opacity 0: the still shows, errors 0"
+ },
+ {
+  "id": "V3-save-data",
+  "ok": true,
+  "detail": "clips asked 0, still light, errors 0"
+ },
+ {
+  "id": "V4-dark-1440",
+  "ok": true,
+  "detail": "832 readings at 8 moments, lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V4-dark-390",
+  "ok": true,
+  "detail": "1040 readings at 8 moments, lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V4-light-1440",
+  "ok": true,
+  "detail": "832 readings at 8 moments, lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V4-light-390",
+  "ok": true,
+  "detail": "1040 readings at 8 moments, lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V5-dark",
+  "ok": true,
+  "detail": "no clip asked, page shown (picture saved)"
+ },
+ {
+  "id": "V5-light",
+  "ok": true,
+  "detail": "no clip asked, page shown (picture saved)"
+ },
+ {
+  "id": "V6-dark",
+  "ok": true,
+  "detail": "mean difference still / first frame 1.08 of 255"
+ },
+ {
+  "id": "V6-light",
+  "ok": true,
+  "detail": "mean difference still / first frame 0.99 of 255"
+ }
+]
