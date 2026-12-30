@@ -65,6 +65,7 @@ export function startGuidedTour({ t, route, returnTo = 'home', onEnd = () => {} 
   const scrim = makeScrim();
   const [dark, frame, frameTab] = scrim.children;
   const dialog = el('dialog', 'gt', scrim, bubble, bar);
+  dialog.id = 'dlg-tour';
   dialog.setAttribute('aria-labelledby', 'gt-title');
   document.body.append(dialog);
 
