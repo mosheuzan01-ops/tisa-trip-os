@@ -1,0 +1,5 @@
+Landing page, 2026-12-30. Sample data only.
+rankify-seo-before.json: Rankify SEO run by the owner before the fix, score 92.
+tests/landing.test.js: 8 of 8 fail on the old page, 8 of 8 pass after. npm test, one run: 964 pass, 0 fail.
+Browser at 320, 390, 768, 1440: no sideways scroll, no errors, no outside requests, tap targets 44px or more.
+Both buttons open the app at 390 and 1440. Not checked: a real iPhone, PageSpeed, Rankify after the fix.
