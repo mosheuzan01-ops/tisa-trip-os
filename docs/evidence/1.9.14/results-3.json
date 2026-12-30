@@ -1,0 +1,207 @@
+[
+ {
+  "id": "HD1-after-1440",
+  "ok": true,
+  "detail": "16 texts, lowest 5.5 \"חירום, שגרירות ובתי חולי\""
+ },
+ {
+  "id": "HD1-after-320",
+  "ok": true,
+  "detail": "60 texts, lowest 4.81 \"גרסה ניסיונית\""
+ },
+ {
+  "id": "HD1-after-390",
+  "ok": true,
+  "detail": "48 texts, lowest 5.06 \"גרסה ניסיונית\""
+ },
+ {
+  "id": "HD1-before-1440",
+  "ok": true,
+  "detail": "14 texts, lowest 6.46 \"אריזה ומשימות\""
+ },
+ {
+  "id": "HD1-before-320",
+  "ok": true,
+  "detail": "52 texts, lowest 5.5 \"יום אחרי יום\""
+ },
+ {
+  "id": "HD1-before-390",
+  "ok": true,
+  "detail": "57 texts, lowest 5.06 \"גרסה ניסיונית\""
+ },
+ {
+  "id": "HD1-during-1440",
+  "ok": true,
+  "detail": "15 texts, lowest 5.48 \"חירום, שגרירות ובתי חולי\""
+ },
+ {
+  "id": "HD1-during-320",
+  "ok": true,
+  "detail": "49 texts, lowest 5.55 \"גרסה ניסיונית\""
+ },
+ {
+  "id": "HD1-during-390",
+  "ok": true,
+  "detail": "52 texts, lowest 5.06 \"גרסה ניסיונית\""
+ },
+ {
+  "id": "HD2-after-390",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-before-1440",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-before-320",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-before-390",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-during-1440",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-during-320",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD2-during-390",
+  "ok": true,
+  "detail": "7 glass boxes; border rgb(255, 155, 136); pass and talk: 79 elements, 0 differ"
+ },
+ {
+  "id": "HD3-dark-after-390",
+  "ok": true,
+  "detail": "boxes: 181 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-before-1440",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-before-320",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-before-390",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-during-1440",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-during-320",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-dark-during-390",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-after-390",
+  "ok": true,
+  "detail": "boxes: 181 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-before-1440",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-before-320",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-before-390",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-during-1440",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-during-320",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD3-light-during-390",
+  "ok": true,
+  "detail": "boxes: 184 elements, 0 differ; sideways 0px"
+ },
+ {
+  "id": "HD4-after-390",
+  "ok": true,
+  "detail": "look: 180 elements, 0 differ"
+ },
+ {
+  "id": "HD4-before-1440",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD4-before-320",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD4-before-390",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD4-during-1440",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD4-during-320",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD4-during-390",
+  "ok": true,
+  "detail": "look: 183 elements, 0 differ"
+ },
+ {
+  "id": "HD5",
+  "ok": true,
+  "detail": "12 buttons pressed in 1.9.14 and 1.9.13, same result"
+ },
+ {
+  "id": "HD6-less-transparency",
+  "ok": true,
+  "detail": "rgb(17, 18, 20) none"
+ },
+ {
+  "id": "HD6-other-screens",
+  "ok": true,
+  "detail": "the layer over the photo, 5 other dark screens: 5 elements, 0 differ"
+ },
+ {
+  "id": "HD7",
+  "ok": true,
+  "detail": "no console errors"
+ }
+]

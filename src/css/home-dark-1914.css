@@ -1,0 +1,22 @@
+/* =====================================================================
+   LATISA 1.9.14: the dark home, option 1 "gentle" (owner, 2026-12-30). The moving sea (sea-151.css) shows through:
+   the cards, the shortcut tiles and the emergency button are dark glass, the "tools" title loses its plate for a soft
+   shade that fades out, and the bottom of the photo is darker so the lower cards stay calm.
+   Only looks, only the dark home: the pass, the purple Travel Talk tile, the order of the screen and light are untouched.
+   The glass is dark enough to keep the text readable even where the blur is missing.
+   ===================================================================== */
+html[data-theme="dark"][data-theme][data-theme][data-theme]:not([data-onboarding]) #panel-home :is(.home-sos, .home-admin, .card, .tile:not(.talk-open)) {
+  background: var(--sheen), var(--home-glass); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:not([data-onboarding]) #panel-home :is(.card, .tile:not(.talk-open)) { border-color: var(--home-glass-line); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:not([data-onboarding]) #panel-home .today.card:not(.is-over) { background: var(--home-glass-warm), var(--home-glass); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:not([data-onboarding]) #panel-home .tools-head {
+  background: linear-gradient(to left, var(--home-head-shade)); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: var(--home-head-halo); }
+html[data-theme="dark"][data-theme][data-theme][data-theme][dir="ltr"]:not([data-onboarding]) #panel-home .tools-head { background: linear-gradient(to right, var(--home-head-shade)); }
+html[data-theme="dark"][data-theme][data-theme][data-theme]:not([data-onboarding]):has(#panel-home:not([hidden]):not([data-boot]))::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--home-floor); }
+
+/* the phone asks for less transparency: solid cards, as before 1.9.14 */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="dark"][data-theme][data-theme][data-theme][data-theme]:not([data-onboarding]) #panel-home :is(.home-sos, .home-admin, .card, .tile:not(.talk-open)) {
+    background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

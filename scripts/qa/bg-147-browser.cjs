@@ -104,7 +104,8 @@ async function serve(dir, port) {
         const L = await layers(page); others[p] = { bgAnim: L.bgAnim, mist: L.mist };
       }
       pass('MOVE', a.bgAnim === 'bg-move-145, bg-drift-147' && a.mistAnim === 'bg-mist-147' && b.mistTranslate !== t0
-        && Object.values(others).every((o) => o.bgAnim === 'bg-move-145' && o.mist === null), { start: a, later: b, others });
+        && Object.values(others).every((o) => o.bgAnim === 'bg-move-145' && !/budget-dark-mist/.test(o.mist ?? '')) // 1.9.14: the dark home has its own still shade there
+        && Object.entries(others).every(([p, o]) => p === 'home' || o.mist === null), { start: a, later: b, others });
       await ctx.close();
       const r = await open(browser, base, { theme: 'dark', panel: 'money', reduce: true });
       const R = await layers(r.page);
