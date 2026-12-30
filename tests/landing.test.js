@@ -88,7 +88,7 @@ const lightVars = () => vars(css.match(/\nhtml\[data-theme="light"\]\{([^}]*)\}/
 test('LP-10 every colour of the page has a dark and a light value, also without JavaScript', () => {
   const dark = darkVars();
   const light = lightVars();
-  assert.ok(Object.keys(dark).length >= 15, `${Object.keys(dark).length} colours`);
+  assert.ok(Object.keys(dark).length >= 12, `${Object.keys(dark).length} colours`);
   assert.deepEqual(Object.keys(light).sort(), Object.keys(dark).sort());
   assert.deepEqual(vars(css.match(/html:not\(\[data-theme\]\)\{([^}]*)\}/)?.[1]), light, 'the device setting alone gives the same light page');
 });
@@ -132,4 +132,27 @@ test('LP-15 the still of the theme shows first; the clip waits for the page, and
   assert.match(lightVars()['--l-still'] ?? '', /assets\/landing\/bg-light\.webp/);
   for (const word of ["'load'", 'prefers-reduced-motion: reduce', 'prefers-reduced-data: reduce', 'saveData']) assert.ok(html.includes(word), word);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\.bg video\{display:none\}/);
+});
+
+// Text straight on the moving background (owner, 2026-12-30): no cards, one button, a big heading.
+const rules = [...css.replace(/@media[^{]*\{/g, '\n').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
+const BOX = /(?:^|;)(?:background(?:-color|-image)?|border(?:-top|-bottom)?|border-radius|box-shadow|(?:-webkit-)?backdrop-filter):(?!0|none)/;
+
+test('LP-16 no card, frame or round corner behind any text; only the main button is a shape', () => {
+  assert.ok(!/backdrop-filter/.test(css), 'no glass');
+  assert.ok(!/class="[^"]*\b(glass|card)\b/.test(main), 'no card classes');
+  const boxed = rules.filter(([sel, body]) => BOX.test(body) && !/focus-visible/.test(sel)).map(([sel]) => sel);
+  assert.deepEqual(boxed.sort(), ['.bg', '.block::before,.say::before', '.cta', 'body', 'details+details'].sort());
+});
+
+test('LP-17 the help behind the text is one soft, very transparent veil that fades out at its edges', () => {
+  for (const v of [darkVars(), lightVars()]) assert.ok(Number(v['--l-veil']?.match(/,\s*([.\d]+)\)$/)?.[1]) <= 0.45, v['--l-veil']);
+  const veil = rules.find(([sel]) => sel === '.block::before,.say::before')?.[1] ?? '';
+  assert.match(veil, /mask-image:var\(--fade-y\)/);
+  assert.ok(!/\.bg::after/.test(css), 'nothing over the whole picture');
+});
+
+test('LP-18 one strong button; the second way in is a quiet link; the warning is large', () => {
+  assert.match(rules.find(([sel]) => sel === '.closing .cta')?.[1] ?? '', /background:none/);
+  assert.ok(Number(rules.find(([sel]) => sel === '.beta')?.[1].match(/font-size:(\d+)px/)?.[1]) >= 19);
 });
