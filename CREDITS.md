@@ -40,6 +40,10 @@
 |------|---------------|-------|---------|
 | ערפל פלטינה (בית, בהיר) | `assets/bg/home-light-mist.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `83c89dce11dd7ac806bf8097c761e0c4810b6aaa2f569bdad90531bc350bcbbc` |
 | מרקם זהב (בית, כהה) | `assets/bg/home-dark-gold.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `5af42e84f31d52d53b662f31bbef00a3202cb54d1ccad25add0ad9012d061d72` |
+| ים בלילה, סרטון (דף הנחיתה, כהה) | `assets/landing/bg-dark.mp4` | סרטון שבעל המוצר סיפק | `fb90f30451281237d89e1003b649bb4d680add6c0a84fcf883b9ef93bb4555d8` |
+| עננים, סרטון (דף הנחיתה, בהיר) | `assets/landing/bg-light.mp4` | סרטון שבעל המוצר סיפק | `ee15f8ac9ad024820e3af29b6910792576da821a12b7cc4bc9020e46c6f281ff` |
+| ים בלילה, תמונה (דף הנחיתה, כהה) | `assets/landing/bg-dark.webp` | הפריים הראשון של bg-dark.mp4 | `d546c2d285a4b8bc8d91011fa1860b70984de35b0010247b8eb6b5ff1623359e` |
+| עננים, תמונה (דף הנחיתה, בהיר) | `assets/landing/bg-light.webp` | הפריים הראשון של bg-light.mp4 | `59b9bf67d106e8e605671b7025db78be09899a5d7bd2202526aa606c6f4f4c57` |
 | חוף וים (מסלול, בהיר) | `assets/bg/route-light-sea.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `0349b8c88c5111d675a59fca3730532475c1aaeae36416e3b4fe59a3e87109f2` |
 | שקיעה וסערה (מסלול, כהה) | `assets/bg/route-dark-storm.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `1c28757153bfddde610cfe38ac97d3df1d79d99ed0598f150ef1275ff27d82a4` |
 | חוף בערפל (בית, בהיר, מ-1.3.2) | `assets/bg/home-light-beach.webp` | נוצר על ידי בעל המוצר ב-Meta AI | `d0b0fc1cc72919632004d35534d943249d5d695a7cce75a7d68b4594c0aa7603` |

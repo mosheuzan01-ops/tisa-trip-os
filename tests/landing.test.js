@@ -103,3 +103,33 @@ test('LP-12 a light logo for the light page, and nothing is stored (rule 3)', ()
   assert.match(main, /<source id="logo-light" media="\(prefers-color-scheme: light\)" srcset="assets\/brand\/latisa-logo-light\.png">/);
   assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(html));
 });
+
+// The moving background (owner, 2026-12-30): his own two clips. A still first, then the clip of the theme on screen.
+const SCENE = ['bg-dark.mp4', 'bg-light.mp4', 'bg-dark.webp', 'bg-light.webp'].map((f) => `assets/landing/${f}`);
+
+test('LP-13 two clips and two stills: local, small, credited, and not in the app (sw.js)', () => {
+  const credits = readText('CREDITS.md');
+  for (const f of SCENE) {
+    assert.ok(existsSync(join(ROOT, f)), f);
+    assert.ok(readFileSync(join(ROOT, f)).length <= (f.endsWith('.mp4') ? 300 : 40) * 1024, `${f} is small`);
+    assert.ok(credits.includes(f), `${f} is in CREDITS.md`);
+    assert.ok(!readText('sw.js').includes(f), `${f} is not kept by the app`);
+  }
+});
+
+test('LP-14 one silent, inline, looping clip behind the page, with no address of its own in the HTML', () => {
+  const videos = [...html.matchAll(/<video\b([^>]*)>/g)].map((m) => m[1]);
+  assert.equal(videos.length, 1);
+  for (const word of ['autoplay', 'muted', 'loop', 'playsinline', 'preload="none"']) assert.ok(videos[0].includes(word), word);
+  assert.ok(!/\bsrc=|<source[^>]*mp4/.test(html.match(/<video[\s\S]*?<\/video>/)[0]), 'the script gives the address of one clip only');
+  assert.match(html, /<div class="bg" aria-hidden="true">/);
+  assert.match(css, /\.bg\{[^}]*position:fixed/);
+  assert.match(css, /\.bg video\{[^}]*object-fit:cover/);
+});
+
+test('LP-15 the still of the theme shows first; the clip waits for the page, and for a phone that wants motion and data', () => {
+  assert.match(darkVars()['--l-still'] ?? '', /assets\/landing\/bg-dark\.webp/);
+  assert.match(lightVars()['--l-still'] ?? '', /assets\/landing\/bg-light\.webp/);
+  for (const word of ["'load'", 'prefers-reduced-motion: reduce', 'prefers-reduced-data: reduce', 'saveData']) assert.ok(html.includes(word), word);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\.bg video\{display:none\}/);
+});
