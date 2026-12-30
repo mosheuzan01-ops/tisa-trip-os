@@ -17,14 +17,6 @@ const $ = (sel, root = document) => root.querySelector(sel);
 // The address as the page opened: the account code reads an e-mail return link and clears it before setup runs.
 const BOOT_HASH = location.hash;
 const ICONS = './assets/icons.svg#';
-const TOUR = [
-  { key: 'intro', icon: 'i-plane' },
-  { key: 'transfers', icon: 'i-plane' },
-  { key: 'lists', icon: 'i-list' },
-  { key: 'info', icon: 'i-sos' },
-  { key: 'summary', icon: 'i-summary' },
-  { key: 'talk', icon: 'i-mic' },
-];
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** A small element builder: text always through textContent, never HTML. */
@@ -55,8 +47,7 @@ export function setupOnboarding(ctx) {
   const wrap = $('[data-slot="ob-wrap"]');
   const back = $('[data-slot="ob-return"]');
   if (!root || !wrap) return;
-  let screen = null; // 'welcome' | 1..4 | 'tour'
-  let tourIndex = 0;
+  let screen = null; // 'welcome' | 1..4
   let infoOpen = false;
   let prog = null; // the progress bar stays between steps, so the plane can fly
   // 1.6.5: index.html ships the welcome screen (first paint); keep its mascot once, the rest is rebuilt the same way.
@@ -235,43 +226,12 @@ export function setupOnboarding(ctx) {
     return stepShell(4, form, foot);
   }
 
-  function tour() {
-    setBg('home');
-    const card = TOUR[tourIndex];
-    const shot = el('div', { class: 'ob-tourshot', 'aria-hidden': 'true' });
-    const live = card.key === 'talk' ? document.querySelector('[data-slot="talk-tile"]') : null;
-    if (live) { // the real tile, copied as it is now (not a picture), without ids or focus
-      const copy = live.cloneNode(true);
-      for (const n of [copy, ...copy.querySelectorAll('[id]')]) n.removeAttribute('id');
-      for (const n of copy.querySelectorAll('button, a, input')) { n.tabIndex = -1; n.removeAttribute('data-go'); }
-      copy.removeAttribute('data-slot');
-      copy.inert = true;
-      shot.append(copy);
-    } else shot.append(el('span', { class: 'ob-tour-icon' }, icon(card.icon)));
-    const last = tourIndex === TOUR.length - 1;
-    const dots = el('div', { class: 'ob-dots', 'aria-hidden': 'true' }, TOUR.map((_, i) => el('i', { class: i === tourIndex ? 'on' : null })));
-    const tb = el('div', { class: 'ob-top' },
-      el('span', { class: 'ob-brand', text: t('ob.tour.title') }),
-      el('span', { class: 'ob-top-end' }, btn('ob-text-btn', t('ob.tour.skip'), 'tour-end')));
-    return [
-      tb,
-      el('div', { class: 'ob-glass ob-tourcard' }, shot,
-        el('div', { class: 'ob-tourtext' },
-          el('h2', { class: 'ob-h', id: 'ob-title', text: t(`ob.tour.${card.key}.title`) }),
-          el('p', { class: 'ob-sub', text: t(`ob.tour.${card.key}.text`) }),
-          el('p', { class: 'sr-only', text: interpolate(t('ob.tour.count'), { current: tourIndex + 1, total: TOUR.length }) }),
-          dots)),
-      el('div', { class: 'ob-spacer' }),
-      el('div', { class: 'ob-foot' }, btn('btn btn-primary', t(last ? 'ob.tour.done' : 'ob.tour.next'), last ? 'tour-end' : 'tour-next')),
-    ];
-  }
-
   function draw({ focus = true } = {}) {
     const from = prog?.at ?? null;
     wrap.replaceChildren();
     const step = typeof screen === 'number' ? screen : null;
     if (step && !prog) prog = makeProg();
-    const parts = screen === 'welcome' ? welcome() : screen === 'tour' ? tour()
+    const parts = screen === 'welcome' ? welcome()
       : [null, stepDestination, stepDates, stepRoute, stepBudget][screen]();
     if (staticMascot && screen === 'welcome') parts[1] = staticMascot; // 1.6.5: its entrance already started at the first paint
     staticMascot = null;
@@ -286,7 +246,6 @@ export function setupOnboarding(ctx) {
 
   function open(to) {
     screen = to;
-    if (to === 'tour') tourIndex = 0;
     infoOpen = false;
     back.hidden = true;
     setOpen(true);
@@ -313,7 +272,15 @@ export function setupOnboarding(ctx) {
   function afterBudget() {
     const wasEdit = editing();
     save((s) => finish(s));
-    if (wasEdit || ob().tourSeen) close(); else { screen = 'tour'; tourIndex = 0; draw(); }
+    const offer = !wasEdit && !ob().tourSeen;
+    close();
+    if (offer) tour();
+  }
+
+  /** The guided tour over the real screens (tour-view.js), after the first setup or from the welcome screen. Its first step
+   *  is the offer: one tap on "דלג" leaves it. Ends at home. */
+  function tour() {
+    startGuidedTour({ t, route: ctx.route, onEnd: () => save((s) => markTourSeen(s)) });
   }
 
   root.addEventListener('submit', (e) => e.preventDefault());
@@ -329,7 +296,7 @@ export function setupOnboarding(ctx) {
         break;
       }
       case 'start': toStep(1); break;
-      case 'tour-first': save((s) => startTourFirst(s)); screen = 'tour'; tourIndex = 0; draw(); break;
+      case 'tour-first': save((s) => startTourFirst(s)); close(); tour(); break;
       case 'skip-all': save((s) => skipAll(s)); close(); break;
       case 'exit': save((s) => exitFlow(s)); close(); break;
       case 'back': if (screen === 1) { screen = 'welcome'; draw(); } else toStep(screen - 1); break;
@@ -377,8 +344,6 @@ export function setupOnboarding(ctx) {
         break;
       }
       case 'budget-later': afterBudget(); break;
-      case 'tour-next': tourIndex += 1; draw(); break;
-      case 'tour-end': save((s) => markTourSeen(s)); close(); break;
       default: break;
     }
   });
@@ -392,7 +357,16 @@ export function setupOnboarding(ctx) {
     if (action === 'resume') { const n = resumeStep(ctx.state); if (onboardingOf(ctx.state).step === 0) save((s) => goTo(s, 1)); open(n); }
     else if (action === 'edit') { save((s) => startEdit(s)); open(1); }
   });
-  $('[data-action="ob-tour-again"]')?.addEventListener('click', () => startGuidedTour(t));
+  $('[data-action="ob-tour-again"]')?.addEventListener('click', (e) => {
+    const from = e.currentTarget;
+    const at = window.scrollY;
+    // back to the same place in Settings at the end
+    startGuidedTour({ t, route: 'settings', returnTo: 'settings', onEnd: () => {
+      if (ctx.route !== 'settings') return;
+      window.scrollTo({ top: at, behavior: 'instant' });
+      from.focus({ preventScroll: true });
+    } });
+  });
 
   // First start: the welcome screen for a new user; otherwise make sure the app is shown (theme-boot guessed).
   if (shouldShow(ctx.state, ctx.status, BOOT_HASH)) open('welcome');
@@ -416,5 +390,4 @@ export function renderOnboarding(ctx) {
   $('[data-slot="ob-settings-go"]', card).textContent = action === 'resume'
     ? interpolate(t('ob.settings.resume.go'), { current: n })
     : t('ob.settings.edit.go');
-  $('[data-action="ob-tour-again"]', card).hidden = action !== 'edit';
 }

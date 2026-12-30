@@ -49,13 +49,18 @@
   --focus: #9A3412;
   --shadow: rgba(70, 48, 10, .10);
   --shadow-strong: rgba(70, 48, 10, .24);
-  --gt-sunset: linear-gradient(135deg, #FFE3C2, #FFC4C4 55%, #D9C7F2);
-  --gt-glass: rgba(255, 255, 255, .45);
-  --gt-edge: rgba(255, 255, 255, .65);
+  /* The guided tour (owner, 2026-12-30, option 3): sunset glass in light, dark sea in dark */
+  --gt-scrim: rgba(24, 16, 12, .76);
+  --gt-card: linear-gradient(135deg, #FFE8CE, #FFD0C8 58%, #E2D2F5);
+  --gt-tip: #FFD6C9;
+  --gt-edge: rgba(255, 255, 255, .85);
+  --gt-soft: rgba(255, 255, 255, .55);
   --gt-ink: #3A2415;
-  --gt-coral: linear-gradient(90deg, #FF7A59, #FFB347);
-  --gt-on-coral: #FFFFFF;
-  --gt-dot: rgba(58, 36, 21, .25);
+  --gt-ring: #FFC48F;
+  --gt-go: linear-gradient(90deg, #FF8A66, #FFB65A);
+  --gt-on-go: #2B1405;
+  --gt-dot: rgba(58, 36, 21, .28); --gt-dot-on: #C2491D;
+  --gt-shadow: rgba(0, 0, 0, .35);
 
   --deep: #0F2B34;
   --on-deep: #EEF5F4;
@@ -177,13 +182,17 @@
 /* ---------- Dark ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --gt-sunset: linear-gradient(135deg, #8A5A3C, #7A4A56 55%, #55456E);
-  --gt-glass: rgba(255, 235, 220, .18);
-  --gt-edge: rgba(255, 235, 220, .35);
-  --gt-ink: #FFF1E2;
-  --gt-coral: linear-gradient(90deg, #FF7A59, #FFB347);
-  --gt-on-coral: #FFFFFF;
-  --gt-dot: rgba(255, 241, 226, .35);
+  --gt-scrim: rgba(2, 8, 12, .8);
+  --gt-card: linear-gradient(150deg, #144A58, #0B2C38 60%, #081E2A);
+  --gt-tip: #0E3643;
+  --gt-edge: rgba(126, 214, 220, .5);
+  --gt-soft: rgba(255, 255, 255, .1);
+  --gt-ink: #EAF6F6;
+  --gt-ring: #F2CF77;
+  --gt-go: linear-gradient(90deg, #F2CF77, #E8A24C);
+  --gt-on-go: #1B1005;
+  --gt-dot: rgba(234, 246, 246, .32); --gt-dot-on: #F2CF77;
+  --gt-shadow: rgba(0, 0, 0, .6);
   --bg: #070708;
   --glow-1: #2E2209; --glow-2: #0F2A30; /* dusk light behind the hero (peak colors) */
   --surface: #111214;
