@@ -73,3 +73,8 @@ test('LP-7 structured data: same questions as the page, a page address and date,
 test('LP-8 the dark page uses the logo made for a dark background', () => {
   assert.match(main, /<img src="assets\/brand\/latisa-logo-dark\.png"/);
 });
+
+test('LP-9 the search phrase is also in a section heading', () => {
+  const h2 = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.ok(h2.some((x) => x.includes('אפליקציית טיול')), h2.join(' | '));
+});
