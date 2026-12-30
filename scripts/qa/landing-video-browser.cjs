@@ -5,6 +5,8 @@
 // V2 the button changes still and clip for this visit; nothing is stored; a reload goes back to the device setting
 // V3 less motion, less data, or a phone that refuses to play: the still only
 // V4 all the text of the page reads at 4.5:1 along the whole loop (8 moments), phone and computer, both themes
+// V7 the first screen holds the warning, the heading and the one button without scrolling, on small and large screens
+// V8 no text sits in a box: no background, border, round corner, shadow or blur on any element around text but the button
 // V5 without JavaScript: the still of the device setting
 // V6 the first frame of the clip is the still (no jump when it fades in)
 // Usage: QA_OUT=<dir> RUN=<n> node scripts/qa/landing-video-browser.cjs   (SHOTS=1 saves pictures)
@@ -67,19 +69,25 @@ async function calm(browser) {
   const o = await page.evaluate(() => getComputedStyle(document.querySelector('.bg video')).opacity);
   check('V3-refused', o === '0' && !log.errors.length, `video opacity ${o}: the still shows, errors ${log.errors.length}`); await ctx.close();
 }
+// The local server gives no byte ranges, so a clip from it cannot be moved to another moment (currentTime stays 0).
+// The same file from memory can. at() fails loudly when the picture is not of the moment that was asked for.
+const seekable = (page) => page.evaluate(async () => { const v = document.querySelector('.bg video'); const blob = await (await fetch(v.currentSrc)).blob(); v.loop = false; v.src = URL.createObjectURL(blob); await new Promise((r) => v.addEventListener('loadeddata', r, { once: true })); v.pause(); v.classList.add('on'); });
+const at = (page, s) => page.evaluate(async (s) => { const v = document.querySelector('.bg video'); await new Promise((r) => { v.addEventListener('seeked', r, { once: true }); v.currentTime = s; }); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); if (Math.abs(v.currentTime - s) > 0.05) throw new Error(`clip is at ${v.currentTime}, not ${s}`); }, s);
 async function readable(browser, width, theme) {
   const { ctx, page } = await open(browser, { width, theme }); await plays(page, theme);
-  await page.evaluate(() => { document.querySelector('.bg video').pause(); for (const d of document.querySelectorAll('details')) d.open = true; });
-  await page.addStyleTag({ content: '.bg video.on{transition:none!important}.card{transition:none!important}' });
-  let low = { c: 99 }; let n = 0; const H = SIZES[width]; const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  await seekable(page);
+  await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
+  await page.addStyleTag({ content: '.bg video.on{transition:none!important}' });
+  let low = { c: 99 }; let n = 0; const moments = new Set(); let step = 0; const H = SIZES[width]; const total = await page.evaluate(() => document.documentElement.scrollHeight);
   const helper = await ctx.newPage();
-  for (let y = 0; ; y += H - 60) {
+  // each run starts the scroll at another height, so the same words meet other parts of the picture
+  for (let y = Math.round(((Number(RUN) - 1) % 3) * (H / 3)); ; y += H - 60) {
     await page.evaluate((v) => scrollTo(0, v), y);
     const items = await page.evaluate(() => { const o = []; const w = document.createTreeWalker(document.querySelector('main'), 4); let t; while ((t = w.nextNode())) { const e = t.parentElement; if (!t.data.trim() || e.closest('.sr-only')) continue; const g = document.createRange(); g.selectNodeContents(t); const col = getComputedStyle(e).color.match(/[\d.]+/g).map(Number); for (const q of g.getClientRects()) if (q.top >= 0 && q.bottom <= innerHeight && q.width > 3) o.push({ x: q.left, y: q.top, w: q.width, h: q.height, col, t: t.data.trim().slice(0, 24) }); } return o; });
     const hide = await page.addStyleTag({ content: 'main *{color:transparent!important}' });
     for (let k = 0; k < 8; k += 1) {
-      await page.evaluate((s) => new Promise((r) => { const v = document.querySelector('.bg video'); v.addEventListener('seeked', () => requestAnimationFrame(() => requestAnimationFrame(r)), { once: true }); v.currentTime = s; }), k + 0.02);
-      const png = (await page.screenshot()).toString('base64');
+      await at(page, k + 0.02);
+      const png = (await page.screenshot()).toString('base64'); if (!step) moments.add(png);
       const r = await helper.evaluate(async ({ png, items }) => {
         const i = new Image(); i.src = `data:image/png;base64,${png}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0);
         const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; const L = (a) => 0.2126 * f(a[0]) + 0.7152 * f(a[1]) + 0.0722 * f(a[2]);
@@ -87,11 +95,25 @@ async function readable(browser, width, theme) {
       }, { png, items });
       n += items.length; if (r.c < low.c) low = { ...r, at: k };
     }
-    await hide.evaluate((e) => e.remove());
+    await hide.evaluate((e) => e.remove()); step += 1;
     if (y + H >= total) break;
   }
-  check(`V4-${theme}-${width}`, n > 100 && low.c >= 4.5, `${n} readings at 8 moments, lowest ${low.c.toFixed(2)} "${low.t}" at ${low.at}s`);
+  check(`V4-${theme}-${width}`, n > 100 && moments.size === 8 && low.c >= 4.5, `${n} readings at 8 moments (${moments.size} different pictures), lowest ${low.c.toFixed(2)} "${low.t}" at ${low.at}s`);
   await ctx.close();
+}
+async function firstScreen(browser) {
+  for (const [w, h] of [[320, 568], [375, 553], [390, 664], [390, 844], [768, 1024], [1366, 650], [1440, 900]]) {
+    const { ctx, page } = await open(browser, { motion: 'reduce' }); await page.setViewportSize({ width: w, height: h });
+    const r = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); const c = b('.cta'); const g = b('h1'); const l = b('.beta'); return { ok: [l, g, c].every((x) => x.top >= 0 && x.bottom <= innerHeight), bottom: Math.round(c.bottom), h1: getComputedStyle(document.querySelector('h1')).fontSize, side: document.documentElement.scrollWidth - innerWidth }; });
+    check(`V7-${w}x${h}`, r.ok && r.side <= 0, `button ends at ${r.bottom} of ${h}, heading ${r.h1}`); await ctx.close();
+  }
+}
+async function noBoxes(browser) {
+  for (const theme of ['dark', 'light']) {
+    const { ctx, page } = await open(browser, { theme, motion: 'reduce' });
+    const r = await page.evaluate(() => { const bad = []; let n = 0; for (const e of document.querySelectorAll('main, main *')) { if (e.closest('svg') || e.matches('.say .cta') || !e.textContent.trim()) continue; n += 1; const c = getComputedStyle(e); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || c.borderRadius !== '0px' || (c.backdropFilter ?? 'none') !== 'none' || ['Left', 'Right', 'Bottom'].some((s) => parseFloat(c[`border${s}Width`]) > 0)) bad.push(e.className || e.tagName); } return { n, bad }; });
+    check(`V8-${theme}`, r.n > 40 && !r.bad.length, `${r.n} elements, boxes: ${r.bad.join() || 'none'}`); await ctx.close();
+  }
 }
 async function noScript(browser) {
   for (const theme of ['dark', 'light']) { const { ctx, page, log } = await open(browser, { theme, js: false }); const png = await page.screenshot(); fs.writeFileSync(path.join(OUT, `nojs-${theme}.png`), png);
@@ -112,8 +134,8 @@ async function shots(browser) {
 (async () => {
   const { server, base } = await startServer(8740 + Number(RUN)); BASE = base; const browser = await chromium.launch();
   const jobs = [];
-  for (const theme of ['dark', 'light']) { for (const w of [320, 390, 768, 1440]) jobs.push(() => basics(browser, w, theme)); for (const w of [390, 1440]) jobs.push(() => readable(browser, w, theme)); jobs.push(() => seam(browser, theme)); }
-  jobs.push(() => button(browser), () => calm(browser), () => noScript(browser)); if (process.env.SHOTS === '1') jobs.push(() => shots(browser));
+  for (const theme of ['dark', 'light']) { for (const w of [320, 390, 768, 1440]) jobs.push(() => basics(browser, w, theme)); for (const w of [320, 390, 768, 1440]) jobs.push(() => readable(browser, w, theme)); jobs.push(() => seam(browser, theme)); }
+  jobs.push(() => button(browser), () => calm(browser), () => noScript(browser), () => firstScreen(browser), () => noBoxes(browser)); if (process.env.SHOTS === '1') jobs.push(() => shots(browser));
   try { await Promise.all([1, 2, 3].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j(); })); } finally { await browser.close(); server.kill(); }
   fs.writeFileSync(path.join(OUT, `results-${RUN}.json`), JSON.stringify(results.sort((a, b) => a.id.localeCompare(b.id)), null, 1));
   process.exit(results.every((r) => r.ok) ? 0 : 1);

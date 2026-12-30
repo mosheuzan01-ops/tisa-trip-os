@@ -1,0 +1,167 @@
+[
+ {
+  "id": "V1-dark-1440",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-320",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-390",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-dark-768",
+  "ok": true,
+  "detail": "still dark, clips bg-dark.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-1440",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-320",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-390",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V1-light-768",
+  "ok": true,
+  "detail": "still light, clips bg-light.mp4, before load 0, looped, shift 0.0000, sideways 0, fixed true, errors 0, outside 0"
+ },
+ {
+  "id": "V2",
+  "ok": true,
+  "detail": "still light, light clip plays, stored 0, dark again after a reload, errors 0"
+ },
+ {
+  "id": "V3-less-motion",
+  "ok": true,
+  "detail": "clips asked 0, still light, errors 0"
+ },
+ {
+  "id": "V3-refused",
+  "ok": true,
+  "detail": "video opacity 0: the still shows, errors 0"
+ },
+ {
+  "id": "V3-save-data",
+  "ok": true,
+  "detail": "clips asked 0, still light, errors 0"
+ },
+ {
+  "id": "V4-dark-1440",
+  "ok": true,
+  "detail": "760 readings at 8 moments (8 different pictures), lowest 5.69 \"LATISA היא אפליקציית טיו\" at 7s"
+ },
+ {
+  "id": "V4-dark-320",
+  "ok": true,
+  "detail": "1008 readings at 8 moments (8 different pictures), lowest 6.09 \"לא. LATISA היא גרסה ניסי\" at 3s"
+ },
+ {
+  "id": "V4-dark-390",
+  "ok": true,
+  "detail": "896 readings at 8 moments (8 different pictures), lowest 5.82 \"LATISA היא אפליקציית טיו\" at 5s"
+ },
+ {
+  "id": "V4-dark-768",
+  "ok": true,
+  "detail": "624 readings at 8 moments (8 different pictures), lowest 6.21 \"בלי כניסה לחשבון, נתוני \" at 3s"
+ },
+ {
+  "id": "V4-light-1440",
+  "ok": true,
+  "detail": "760 readings at 8 moments (8 different pictures), lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V4-light-320",
+  "ok": true,
+  "detail": "1008 readings at 8 moments (8 different pictures), lowest 6.75 \"פתחו את LATISA והתחילו ל\" at 3s"
+ },
+ {
+  "id": "V4-light-390",
+  "ok": true,
+  "detail": "896 readings at 8 moments (8 different pictures), lowest 5.46 \"עובד בלי אינטרנט\" at 4s"
+ },
+ {
+  "id": "V4-light-768",
+  "ok": true,
+  "detail": "624 readings at 8 moments (8 different pictures), lowest 7.11 \"פתחו את האפליקציה\" at 0s"
+ },
+ {
+  "id": "V5-dark",
+  "ok": true,
+  "detail": "no clip asked, page shown (picture saved)"
+ },
+ {
+  "id": "V5-light",
+  "ok": true,
+  "detail": "no clip asked, page shown (picture saved)"
+ },
+ {
+  "id": "V6-dark",
+  "ok": true,
+  "detail": "mean difference still / first frame 1.59 of 255"
+ },
+ {
+  "id": "V6-light",
+  "ok": true,
+  "detail": "mean difference still / first frame 1.52 of 255"
+ },
+ {
+  "id": "V7-1366x650",
+  "ok": true,
+  "detail": "button ends at 581 of 650, heading 60px"
+ },
+ {
+  "id": "V7-1440x900",
+  "ok": true,
+  "detail": "button ends at 706 of 900, heading 60px"
+ },
+ {
+  "id": "V7-320x568",
+  "ok": true,
+  "detail": "button ends at 376 of 568, heading 30px"
+ },
+ {
+  "id": "V7-375x553",
+  "ok": true,
+  "detail": "button ends at 379 of 553, heading 33.375px"
+ },
+ {
+  "id": "V7-390x664",
+  "ok": true,
+  "detail": "button ends at 490 of 664, heading 34.71px"
+ },
+ {
+  "id": "V7-390x844",
+  "ok": true,
+  "detail": "button ends at 670 of 844, heading 34.71px"
+ },
+ {
+  "id": "V7-768x1024",
+  "ok": true,
+  "detail": "button ends at 900 of 1024, heading 38px"
+ },
+ {
+  "id": "V8-dark",
+  "ok": true,
+  "detail": "58 elements, boxes: none"
+ },
+ {
+  "id": "V8-light",
+  "ok": true,
+  "detail": "58 elements, boxes: none"
+ }
+]
