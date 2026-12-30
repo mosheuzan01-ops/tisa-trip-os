@@ -1,0 +1,37 @@
+not ok 1 - GT-1 the order: the app intro first, then home, route, budget, lists, tools; no Travel Talk
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 2 - GT-2 every step has short texts in both languages, and its tab and features exist in the page
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 3 - GT-3 a missing feature: the next target of the step is used, else the step is passed over in both directions
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 4 - GT-4 the bubble: under the feature when it fits, above when not, never over it and never outside
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 5 - GT-5 the arrow points at the middle of the feature and the bubble stays on the screen, also at the edges
+  failureType: 'testCodeFailure'
+  error: 'a layout'
+  code: 'ERR_ASSERTION'
+not ok 6 - GT-6 the view: a modal dialog (focus stays in, Escape closes), one bar with Skip, Back and Next
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 7 - GT-7 sunset glass in light, dark sea in dark; colors only in tokens.css
+  failureType: 'testCodeFailure'
+  error: 'dark: the deep sea'
+  code: 'ERR_ASSERTION'
+      --field-bg: rgba(255, 248, 236, .07); --field-line: rgba(255, 248, 236, .4); --on-dmetal-error: #FFC2B4;
+not ok 8 - GT-8 Settings always offers the tour, and the first setup ends with it; the old card tour is gone
+  failureType: 'testCodeFailure'
+  error: |-
+  code: 'ERR_ASSERTION'
+not ok 9 - GT-9 the tour works offline: its files are in the service worker list
+  failureType: 'testCodeFailure'
+  error: 'src/js/core/tour.js'
+  code: 'ERR_ASSERTION'

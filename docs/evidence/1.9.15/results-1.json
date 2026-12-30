@@ -1,0 +1,242 @@
+{
+  "GT-SIZES-844x390": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-768x1024": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-430x932": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-1440x900": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-320x568": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-375x667": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-SIZES-390x844-text130": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-STEPS-light": {
+    "result": "PASS",
+    "bad": [],
+    "end": {
+      "hash": "#/settings",
+      "open": true,
+      "focus": "ob-tour-again",
+      "seen": true
+    }
+  },
+  "GT-DATA-light": {
+    "result": "PASS"
+  },
+  "GT-HISTORY-length-light": {
+    "result": "PASS"
+  },
+  "GT-STEPS-dark": {
+    "result": "PASS",
+    "bad": [],
+    "end": {
+      "hash": "#/settings",
+      "open": true,
+      "focus": "ob-tour-again",
+      "seen": true
+    }
+  },
+  "GT-DATA-dark": {
+    "result": "PASS"
+  },
+  "GT-HISTORY-length-dark": {
+    "result": "PASS"
+  },
+  "GT-BACK": {
+    "result": "PASS",
+    "seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "none": true
+  },
+  "GT-MISS": {
+    "result": "PASS",
+    "one": {
+      "ok": true,
+      "seen": [
+        "צעד 1 מתוך 5",
+        "צעד 2 מתוך 5",
+        "צעד 3 מתוך 5",
+        "צעד 4 מתוך 5",
+        "צעד 5 מתוך 5"
+      ],
+      "e": {
+        "hash": "#/settings",
+        "open": true,
+        "focus": "ob-tour-again",
+        "seen": true
+      }
+    },
+    "first": {
+      "ok": true,
+      "seen": [
+        "צעד 1 מתוך 4",
+        "צעד 2 מתוך 4",
+        "צעד 3 מתוך 4",
+        "צעד 4 מתוך 4"
+      ],
+      "e": {
+        "hash": "#/settings",
+        "open": true,
+        "focus": "ob-tour-again",
+        "seen": true
+      }
+    },
+    "last": {
+      "ok": true,
+      "seen": [
+        "צעד 1 מתוך 5",
+        "צעד 2 מתוך 5",
+        "צעד 3 מתוך 5",
+        "צעד 4 מתוך 5",
+        "צעד 5 מתוך 5"
+      ],
+      "e": {
+        "hash": "#/settings",
+        "open": true,
+        "focus": "ob-tour-again",
+        "seen": true
+      }
+    }
+  },
+  "GT-MISS-all": {
+    "result": "PASS"
+  },
+  "GT-SKIP": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-MISS-midway": {
+    "result": "PASS",
+    "count": "צעד 3 מתוך 5",
+    "dots": "00100"
+  },
+  "GT-GUARD": {
+    "result": "PASS",
+    "still": {
+      "hash": "#/home",
+      "ready": "home",
+      "y": 303
+    },
+    "y": 303,
+    "tabbed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "count": 1
+  },
+  "GT-FAST": {
+    "result": "PASS",
+    "s": "צעד 5 מתוך 6"
+  },
+  "GT-FAST-end": {
+    "result": "PASS"
+  },
+  "GT-HISTORY": {
+    "result": "PASS",
+    "h": [
+      "#/money",
+      false
+    ]
+  },
+  "GT-RESIZE": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-FIRST": {
+    "result": "PASS",
+    "o": {
+      "status": "done",
+      "step": 4,
+      "draft": {
+        "start": null,
+        "end": null
+      },
+      "tripCreatedAt": "2030-12-20T03:00:00.000Z",
+      "tourSeen": true
+    },
+    "h": "#/home",
+    "count": "צעד 1 מתוך 6"
+  },
+  "GT-ESC": {
+    "result": "PASS",
+    "bad": []
+  },
+  "GT-EMPTY": {
+    "result": "PASS",
+    "text": "כאן ייבנה המסלול שלכם, תחנה אחרי תחנה."
+  },
+  "GT-FIRST-once": {
+    "result": "PASS",
+    "dlg": "BUTTON"
+  },
+  "GT-TEXT-light": {
+    "result": "PASS",
+    "rows": [
+      ".gt-title 10.24",
+      ".gt-text 10.24",
+      ".gt-count 10.24",
+      ".gt-skip 10.24",
+      ".gt-back 12.48",
+      ".gt-next 7.53"
+    ]
+  },
+  "GT-TEXT-dark": {
+    "result": "PASS",
+    "rows": [
+      ".gt-title 8.84",
+      ".gt-text 8.84",
+      ".gt-count 8.84",
+      ".gt-skip 8.84",
+      ".gt-back 6.69",
+      ".gt-next 8.64"
+    ]
+  },
+  "GT-WELCOME": {
+    "result": "PASS",
+    "d": {
+      "status": "draft",
+      "step": 0,
+      "draft": {
+        "start": null,
+        "end": null
+      },
+      "tripCreatedAt": null,
+      "tourSeen": true
+    },
+    "home": true
+  },
+  "GT-OFFLINE": {
+    "result": "PASS"
+  },
+  "GT-RUN": {
+    "result": "PASS",
+    "errors": []
+  }
+}
