@@ -78,3 +78,28 @@ test('LP-9 the search phrase is also in a section heading', () => {
   const h2 = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.ok(h2.some((x) => x.includes('אפליקציית טיול')), h2.join(' | '));
 });
+
+// Light and dark (owner, 2026-12-30): the device setting, and a button for this visit.
+const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+const vars = (block) => Object.fromEntries([...(block ?? '').matchAll(/(--l-[a-z-]+):([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
+const darkVars = () => vars(css.match(/\n:root\{([^}]*)\}/)?.[1]);
+const lightVars = () => vars(css.match(/\nhtml\[data-theme="light"\]\{([^}]*)\}/)?.[1]);
+
+test('LP-10 every colour of the page has a dark and a light value, also without JavaScript', () => {
+  const dark = darkVars();
+  const light = lightVars();
+  assert.ok(Object.keys(dark).length >= 15, `${Object.keys(dark).length} colours`);
+  assert.deepEqual(Object.keys(light).sort(), Object.keys(dark).sort());
+  assert.deepEqual(vars(css.match(/html:not\(\[data-theme\]\)\{([^}]*)\}/)?.[1]), light, 'the device setting alone gives the same light page');
+});
+
+test('LP-11 the theme is chosen before the first paint, and a labelled button changes it', () => {
+  const boot = html.indexOf("setAttribute('data-theme'");
+  assert.ok(boot > 0 && boot < html.indexOf('<style>'), 'before the styles');
+  assert.match(main, /<button class="theme" type="button" hidden aria-label="מצב כהה" aria-pressed="false">/);
+});
+
+test('LP-12 a light logo for the light page, and nothing is stored (rule 3)', () => {
+  assert.match(main, /<source id="logo-light" media="\(prefers-color-scheme: light\)" srcset="assets\/brand\/latisa-logo-light\.png">/);
+  assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(html));
+});
