@@ -466,3 +466,83 @@ export function allocatePeriod(totalMinor, weights = {}, mode = 'plan') {
 export function allocationGap(totalMinor, parts = {}) {
   return Math.round(Number(totalMinor) || 0) - Object.values(parts).reduce((a, v) => a + (Number(v) || 0), 0);
 }
+
+// ---------- 1.9.13: a payment that takes money from a plan ("הוצאה מתוכננת לתקופה") ----------
+// trip.planDeducts[expenseId] = { mode, cuts, taken } remembers what each payment really took, so an edit or a delete
+// can give back exactly that. It sits on the trip and not on the expense: a split expense is shared with the other
+// members, and the plans are personal (sync-map.js).
+// mode: 'category' = all of the payment, from its own category; 'parts' = shares by category; 'fixed' = a typed amount.
+
+/** The amount of a plan in its own currency, from its value in shekels. Agorot are never taken from baht. */
+const planAmount = (plan, baseMinor) => {
+  if (baseMinor <= 0) return 0;
+  const rate = plan.currency === BASE_CURRENCY ? 1 : plan.rate;
+  return rate > 0 ? Math.max(1, Math.round(baseMinor / rate)) : (plan.amountMinor || 0);
+};
+/** Keeps the typed amount while it matches the shekel value; a plan that is out of step (before 1.9.13) is put right. */
+const amountNow = (plan) => {
+  const rate = plan.currency === BASE_CURRENCY ? 1 : plan.rate;
+  return Math.round((plan.amountMinor || 0) * rate) === plan.baseMinor ? plan.amountMinor : planAmount(plan, plan.baseMinor || 0);
+};
+const isPlan = (x) => x?.status === 'planned';
+
+/** Takes `cuts` ({ category: minor }) from the planned expenses and remembers what was taken for payment `id`. */
+export function cutPlans(trip, id, cuts, mode) {
+  const left = { ...cuts };
+  const taken = [];
+  const expenses = [];
+  for (const x of trip.expenses ?? []) {
+    const minor = isPlan(x) && x.id !== id ? Math.min(left[x.category] || 0, x.baseMinor || 0) : 0;
+    if (!(minor > 0)) { expenses.push(x); continue; }
+    left[x.category] -= minor;
+    const amountMinor = amountNow(x);
+    const rest = { ...x, baseMinor: x.baseMinor - minor, amountMinor: planAmount(x, x.baseMinor - minor) };
+    taken.push({ plan: x, minor, amountMinor: amountMinor - rest.amountMinor });
+    if (rest.baseMinor > 0) expenses.push(rest);
+  }
+  const planDeducts = { ...(trip.planDeducts ?? {}) };
+  if (taken.length) planDeducts[id] = { mode, cuts, taken }; else delete planDeducts[id];
+  return { expenses, planDeducts };
+}
+
+/** Gives back what payment `exp` took. A plan that was used up returns as it was; one that is no longer a plan stays. */
+export function restorePlans(trip, exp, makeId) {
+  const planDeducts = { ...(trip.planDeducts ?? {}) };
+  const expenses = [...(trip.expenses ?? [])];
+  const add = (i, minor, amountMinor) => {
+    expenses[i] = { ...expenses[i], baseMinor: expenses[i].baseMinor + minor, amountMinor: (expenses[i].amountMinor || 0) + amountMinor };
+  };
+  for (const { plan, minor, amountMinor } of planDeducts[exp.id]?.taken ?? []) {
+    const i = expenses.findIndex((x) => x?.id === plan.id);
+    if (i >= 0 && isPlan(expenses[i])) {
+      const same = expenses[i].currency === plan.currency && expenses[i].rate === plan.rate;
+      add(i, minor, same ? amountMinor : planAmount(expenses[i], minor));
+    } else expenses.push({ ...plan, id: i >= 0 ? makeId() : plan.id, baseMinor: minor, amountMinor });
+  }
+  if (!planDeducts[exp.id]) {
+    // Saved before 1.9.13: only the amount asked for is known, not what was really taken.
+    for (const { category, minor } of exp.plannedDeduct ?? []) {
+      if (category === 'unallocated') continue;
+      const i = expenses.findIndex((x) => isPlan(x) && x.category === category && x.id !== exp.id);
+      if (i >= 0) add(i, minor, planAmount(expenses[i], minor));
+      else {
+        expenses.push({
+          id: makeId(), amountMinor: minor, currency: BASE_CURRENCY, rate: 1, baseMinor: minor, category, date: exp.date,
+          status: 'planned', method: exp.method, description: '', note: '', destinationId: exp.destinationId ?? null,
+        });
+      }
+    }
+  }
+  delete planDeducts[exp.id];
+  return { expenses, planDeducts };
+}
+
+/** After an edit of a payment (already in trip.expenses): give back the old cut and take the new one. */
+export function recutPlans(trip, old, next, makeId) {
+  const record = trip.planDeducts?.[old.id];
+  const same = old.baseMinor === next.baseMinor && old.category === next.category;
+  if (!record || same) return { expenses: trip.expenses, planDeducts: trip.planDeducts ?? {} };
+  const cuts = record.mode === 'category' ? { [next.category]: next.baseMinor }
+    : record.mode === 'parts' ? allocatePeriod(next.baseMinor, record.cuts, 'plan') : record.cuts;
+  return cutPlans({ ...trip, ...restorePlans(trip, old, makeId) }, next.id, cuts, record.mode);
+}

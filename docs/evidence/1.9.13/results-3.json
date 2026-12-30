@@ -1,0 +1,55 @@
+{
+  "PL6 sub-budget button and PL7 layout at 390": {
+    "result": "PASS",
+    "text": "מחיקה",
+    "scrollDuringEntrance": 5,
+    "scroll": 0
+  },
+  "PL6 sub-budget button and PL7 layout at 1440": {
+    "result": "PASS",
+    "text": "מחיקה",
+    "scrollDuringEntrance": 0,
+    "scroll": 0
+  },
+  "PL3 who paid and who shares are kept": {
+    "result": "PASS",
+    "paidBy": "rich-p1",
+    "sharedBy": 2
+  },
+  "PL1 baht plan minus 20 ILS": {
+    "result": "PASS",
+    "bahtBefore": 1000,
+    "bahtNow": 800,
+    "bahtExpected": 800
+  },
+  "PL2 overpaid 300 on a plan of 100, then deleted": {
+    "result": "PASS",
+    "planned": 100
+  },
+  "PL4 by plan, three times in a row": {
+    "result": "PASS",
+    "ticks": [
+      2,
+      2,
+      2
+    ],
+    "left": [
+      270,
+      240,
+      210
+    ]
+  },
+  "PL5 edit 30 to 80, reload, back to 10, delete": {
+    "result": "PASS",
+    "left": [
+      70,
+      20,
+      90,
+      100
+    ]
+  },
+  "PL7 no page errors": {
+    "result": "PASS",
+    "errors": []
+  }
+}

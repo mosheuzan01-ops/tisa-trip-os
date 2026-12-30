@@ -101,6 +101,7 @@
   "today.before.caption": "ימים לטיול",
   "today.during.caption": "מתוך {length} ימים",
   "form.currencyOption": "{name} ({code})",
+  "form.delete": "מחיקה",
   "pass.flipLabelBack": "תקציב הטיול. הקישו כדי לחזור למיקום",
   "screen.money": "תקציב",
   "screen.checklist": "צ'ק ליסט",
