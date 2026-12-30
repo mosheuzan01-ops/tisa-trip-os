@@ -1,0 +1,140 @@
+{
+  "score": 92,
+  "subscores": {
+    "technical": 90,
+    "content": 83,
+    "keyword": 100,
+    "readability": 100
+  },
+  "title": "LATISA — אפליקציית טיול לתכנון מסלול, תקציב, רשימות ומסמכים",
+  "metaDescription": "LATISA היא אפליקציית טיול בעברית לתכנון מסלול, תקציב והוצאות בכל מטבע, רשימות, מסמכים ומידע חירום. עובדת גם בלי אינטרנט, הנתונים נשמרים במכשיר. גרסה ניסיונית, המידע לא מאומת.",
+  "wordCount": 269,
+  "readability": "Very Easy",
+  "readabilityScore": 100,
+  "issues": [
+    {
+      "type": "success",
+      "message": "Title length: 59 characters (recommended: 50-60)",
+      "checkId": "title"
+    },
+    {
+      "type": "warning",
+      "message": "Meta description is 174 characters; aim for ≤160.",
+      "checkId": "metaDescription"
+    },
+    {
+      "type": "success",
+      "message": "Found 1 H1 tags (recommended: exactly 1)",
+      "checkId": "h1Count"
+    },
+    {
+      "type": "success",
+      "message": "100.0% of images have alt text (0 missing)",
+      "checkId": "imageAlt"
+    },
+    {
+      "type": "success",
+      "message": "Canonical URL: https://mosheuzan01-ops.github.io/tisa-trip-os/landing.html",
+      "checkId": "canonical"
+    },
+    {
+      "type": "success",
+      "message": "Page is indexable (no noindex directive)",
+      "checkId": "noIndex"
+    },
+    {
+      "type": "warning",
+      "message": "Word count: 269 (recommended: ≥300)",
+      "checkId": "wordCount"
+    },
+    {
+      "type": "success",
+      "message": "Found 1 internal links",
+      "checkId": "internalLinks"
+    },
+    {
+      "type": "success",
+      "message": "Keyword \"אפליקציית טיול\" found in 4/5 key locations",
+      "checkId": "keywordPlacement"
+    },
+    {
+      "type": "success",
+      "message": "HTML lang attribute: he",
+      "checkId": "htmlLang"
+    },
+    {
+      "type": "success",
+      "message": "Charset: utf-8",
+      "checkId": "metaCharset"
+    },
+    {
+      "type": "success",
+      "message": "Viewport: width=device-width, initial-scale=1",
+      "checkId": "metaViewport"
+    },
+    {
+      "type": "success",
+      "message": "Heading hierarchy is proper",
+      "checkId": "headingHierarchy"
+    },
+    {
+      "type": "success",
+      "message": "OpenGraph tags: ✓ title, ✓ description",
+      "checkId": "openGraph"
+    },
+    {
+      "type": "warning",
+      "message": "No Twitter card meta found",
+      "checkId": "twitterCard"
+    },
+    {
+      "type": "warning",
+      "message": "Found 0 potentially large images",
+      "checkId": "largeImages"
+    },
+    {
+      "type": "success",
+      "message": "100.0% of external links use nofollow (0/0)",
+      "checkId": "externalLinksNofollow"
+    },
+    {
+      "type": "warning",
+      "message": "Found 0 lists with items (0 UL, 0 OL)",
+      "checkId": "listsPresent"
+    },
+    {
+      "type": "success",
+      "message": "Heading hierarchy is logical",
+      "checkId": "headingHierarchySanity"
+    },
+    {
+      "type": "warning",
+      "message": "No clear call-to-action verbs found in the last 25% of content",
+      "checkId": "ctaNearEnd"
+    },
+    {
+      "type": "success",
+      "message": "Flesch-Kincaid score: 100.0 (Very Easy)",
+      "checkId": "readability"
+    }
+  ],
+  "recommendations": [
+    "Fix warning: Meta description is 174 characters; aim for ≤160.",
+    "Fix warning: Word count: 269 (recommended: ≥300)",
+    "Fix warning: No Twitter card meta found",
+    "Fix warning: Found 0 potentially large images",
+    "Fix warning: Found 0 lists with items (0 UL, 0 OL)",
+    "Fix warning: No clear call-to-action verbs found in the last 25% of content"
+  ],
+  "keywordDensity": 4,
+  "targetKeyword": "אפליקציית טיול",
+  "headings": {
+    "h1": 1,
+    "h2": 0,
+    "h3": 0
+  },
+  "savedId": "49c2cbb2-fbf7-4401-84b3-aa14f44b672a",
+  "version": "seo-analyzer-v3-semantic-ai",
+  "analysisMode": "url",
+  "analyzedUrl": "https://mosheuzan01-ops.github.io/tisa-trip-os/landing.html"
+}
