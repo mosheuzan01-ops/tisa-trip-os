@@ -90,12 +90,12 @@ test('R163-3: unchanged: a personal expense still follows its flight, and a flig
   assert.equal(sharedTransferExpense(lone, lone.transfers[0]), null);
 });
 
-test('R163-4: the version rose to 1.6.3 in all three places (rule 18) (now 1.9.15, pinned by R177-5)', async () => {
+test('R163-4: the version rose to 1.6.3 in all three places (rule 18) (now 1.9.16, pinned by R177-5)', async () => {
   const fs = await import('node:fs');
   const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  assert.equal(JSON.parse(read('package.json')).version, '1.9.15');
-  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.9.15');
-  assert.match(read('sw.js'), /const VERSION = '1\.9\.15';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.9.16');
+  assert.equal(JSON.parse(read('config/app.config.json')).appVersion, '1.9.16');
+  assert.match(read('sw.js'), /const VERSION = '1\.9\.16';/);
 });
 
 test('R163-5: the message exists in Hebrew and English', async () => {

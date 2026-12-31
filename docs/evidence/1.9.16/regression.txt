@@ -1,0 +1,95 @@
+1.9.16: שתי הבעיות שהבדיקות תפסו ב-1.9.15. נתוני דוגמה בלבד.
+npm test: 988 מתוך 988. שתי בדיקות חדשות (readable-1916), נכשלו לפני התיקון: red.txt.
+bg-147 (היה אדום): 3 הרצות, exit 0. גם רשימת הסכומים, שהייתה חריגה ידועה, עוברת עכשיו בלי חריגה (knownMoving ריק).
+הרצה נוספת של bg-147 נעצרה (exit 2), כי שתי הרצות רצו יחד על אותה יציאה. הורצה מחדש לבד ועברה.
+stage13-layout (היה אדום): 3 הרצות, exit 0.
+home-dark-1914 הושווה ל-1.9.13, tools-150 הושווה ל-1.9.15. השוואת הפיקסלים של fonts-135 לא רצה.
+
+== 85 הסקריפטים האחרים, הרצה אחת
+a11y-names exit 0 7s
+assistant exit 0 17s
+audio-139 exit 0 39s
+bring-176 exit 0 20s
+budget-total exit 0 8s
+clear-dates-143 exit 0 4s
+contrast exit 0 3s
+day-171 exit 0 11s
+design-120 exit 0 16s
+design-130 exit 0 64s
+design-133 exit 0 22s
+design-141 exit 0 9s
+docs-139 exit 0 8s
+empty-170 exit 0 28s
+first-paint-165 exit 0 22s
+flight-dup-163 exit 0 2s
+fonts-135 exit 0 40s
+guided-tour-1915 exit 0 66s
+home-172 exit 0 6s
+home-checkin-166 exit 0 5s
+home-dark-1914 exit 0 52s
+img-size-1310 exit 0 2s
+info exit 0 11s
+info-134 exit 0 15s
+landing-video exit 0 71s
+legs-174 exit 0 7s
+motion-145 exit 0 75s
+onboarding-142 exit 0 39s
+paste-173 exit 0 7s
+places exit 0 17s
+places-share exit 0 12s
+planned-1913 exit 0 8s
+purple-146 exit 0 11s
+qa-144 exit 0 8s
+qa-fix-131 exit 0 23s
+qa-publish-110 exit 0 5s
+ready-checklist exit 0 12s
+ready-trip exit 0 10s
+recent-177 exit 0 10s
+release-055 exit 0 4s
+repay-164 exit 0 10s
+review-136 exit 0 9s
+review-fixes exit 0 6s
+sea-151 exit 0 186s
+search exit 0 28s
+share-137 exit 0 10s
+smart-bag exit 0 9s
+split-160 exit 0 19s
+split-161 exit 0 6s
+split-162 exit 0 7s
+stage13-keyboard exit 0 992s
+stage13-release exit 0 30s
+stage13-upgrade exit 0 8s
+stage14 exit 0 41s
+stage14-account-layout exit 0 6s
+stage14-delete exit 0 10s
+stage14-move-two-trips exit 0 6s
+stage2 exit 0 28s
+stage3 exit 0 16s
+stage3-polish exit 0 9s
+stage4 exit 0 24s
+stage4-polish exit 0 21s
+stage4-tools exit 0 8s
+stage5 exit 0 35s
+stage6-calendar exit 0 9s
+stage6-checkin exit 0 12s
+stage6-data exit 0 14s
+stage6-journal exit 0 18s
+stage6-luggage exit 0 14s
+stage7 exit 0 10s
+stage7-close exit 0 36s
+stage7-offline exit 0 3s
+stage9 exit 0 5s
+stage9-brand exit 0 12s
+stage9-flights exit 0 36s
+talk-139 exit 0 10s
+talk-screen-139 exit 0 10s
+tips exit 0 9s
+together-175 exit 0 9s
+tools-150 exit 0 68s
+tools-admin-114 exit 0 17s
+tour-1410 exit 0 2s
+transfers exit 0 26s
+upgrade-100 exit 0 8s
+window-148 exit 0 31s
+
+לא נבדק: אייפון או ספארי אמיתי, אנדרואיד, קורא מסך.

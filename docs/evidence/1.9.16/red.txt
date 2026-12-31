@@ -1,0 +1,6 @@
+not ok 1 - RD1916-1 the FAQ rows of the settings screen have room for a finger
+  error: |-
+  name: 'AssertionError'
+not ok 2 - RD1916-2 the explanation, the rows and the estimate of the dark budget sit on the soft plate the owner approved in 1.4.7
+  error: '.money-explain'
+  name: 'AssertionError'

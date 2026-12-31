@@ -94,10 +94,10 @@ test('B-7: images only where allowed; every selector skips onboarding', () => {
   for (const r of rules()) if (/^html/.test(r.sel)) assert.match(r.sel, /:not\(\[data-onboarding\]\)/, r.sel);
 });
 
-test('B-8: the version rose from 1.4.6 (now 1.9.15, pinned by R177-5) in all three places (rule 18)', () => {
-  assert.equal(readJson('package.json').version, '1.9.15');
-  assert.equal(readJson('config/app.config.json').appVersion, '1.9.15');
-  assert.match(readText('sw.js'), /const VERSION = '1\.9\.15';/);
+test('B-8: the version rose from 1.4.6 (now 1.9.16, pinned by R177-5) in all three places (rule 18)', () => {
+  assert.equal(readJson('package.json').version, '1.9.16');
+  assert.equal(readJson('config/app.config.json').appVersion, '1.9.16');
+  assert.match(readText('sw.js'), /const VERSION = '1\.9\.16';/);
 });
 
 test('B-9: a soft plate behind the lines the new backgrounds made hard to read (owner, 2026-12-08, option A)', () => {
@@ -105,6 +105,6 @@ test('B-9: a soft plate behind the lines the new backgrounds made hard to read (
   assert.equal(t.light['--plate-soft'], 'rgba(247, 242, 233, .86)');
   assert.equal(t.dark['--plate-soft'], 'rgba(7, 7, 8, .62)');
   const c = css();
-  assert.match(c, /\[data-theme="dark"\][^{]*#panel-money:not\(\[hidden\]\)\) #panel-money :is\(\.money-base, \.money-counts\)\s*\{[^}]*background:\s*var\(--plate-soft\);/);
+  assert.match(c, /\[data-theme="dark"\][^{]*#panel-money:not\(\[hidden\]\)\) #panel-money :is\([^)]*\.money-base, \.money-counts\)\s*\{[^}]*background:\s*var\(--plate-soft\);/);
   assert.match(c, /#panel-talk:not\(\[hidden\]\)\) #panel-talk > \.itin-head > p\s*\{[^}]*background:\s*var\(--plate-soft\);/);
 });
