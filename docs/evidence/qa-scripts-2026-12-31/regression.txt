@@ -1,0 +1,103 @@
+רגרסיית דפדפן, 2026-12-31, על 1.9.15 (00c9567) עם הבדיקות המתוקנות. נתוני דוגמה בלבד.
+npm test: 986 מתוך 986 (פעם אחת, אחרי העריכה האחרונה).
+
+== 18 סקריפטים ששונו, 3 הרצות (קוד יציאה 0 = עבר) + stage13-layout שלא שונה, הרצה אחת
+script run1 run2 run3
+day-171 0 0 0
+empty-170 0 0 0
+legs-174 0 0 0
+motion-145 0 0 0
+window-148 0 0 0
+sea-151 0 0 0
+design-130 0 0 0
+info 0 0 0
+info-134 0 0 0
+onboarding-142 0 0 0
+qa-publish-110 0 0 0
+ready-checklist 0 0 0
+search 0 0 0
+stage5 0 0 0
+stage9 0 0 0
+talk-139 0 0 0
+tools-admin-114 0 0 0
+bg-147 1 1 1
+stage13-layout 1
+
+bg-147 נכשל בכל הרצה באותן שתי בדיקות: CON-IMG, CON-MOVE. stage13-layout: W 390 בהיר וכהה. אלה הבעיות האמיתיות, ראו REPORT.md.
+design-130: ההרצה הראשונה אחרי התיקון נפלה ב-PASS-STY (הגרסה הישנה קיבלה טיול דוגמה חדש). תוקן, ואלה 3 הרצות אחרי התיקון.
+sea-151: בסבב קודם PERF נפל פעם אחת (1.25 במקום עד 1). הסיבה: הסעיף מדד גם את אנימציות הפתיחה. תוקן, ואלה 3 הרצות אחרי התיקון.
+
+== 68 הסקריפטים האחרים, הרצה אחת
+a11y-names exit 0 7s
+assistant exit 0 17s
+audio-139 exit 0 38s
+bring-176 exit 0 23s
+budget-total exit 0 11s
+clear-dates-143 exit 0 6s
+contrast exit 0 4s
+design-120 exit 0 20s
+design-133 exit 0 29s
+design-141 exit 0 14s
+docs-139 exit 0 16s
+first-paint-165 exit 0 29s
+flight-dup-163 exit 0 4s
+fonts-135 exit 0 66s
+guided-tour-1915 exit 1 92s
+home-172 exit 0 13s
+home-checkin-166 exit 0 10s
+home-dark-1914 exit 1 0s
+img-size-1310 exit 0 4s
+landing-video exit 0 120s
+paste-173 exit 0 11s
+places exit 0 29s
+places-share exit 0 19s
+planned-1913 exit 0 14s
+purple-146 exit 0 17s
+qa-144 exit 0 12s
+qa-fix-131 exit 0 29s
+ready-trip exit 0 13s
+recent-177 exit 0 11s
+release-055 exit 0 5s
+repay-164 exit 0 12s
+review-136 exit 0 16s
+review-fixes exit 0 7s
+share-137 exit 0 13s
+smart-bag exit 0 16s
+split-160 exit 0 30s
+split-161 exit 0 10s
+split-162 exit 0 11s
+stage13-keyboard exit 0 1147s
+stage13-release exit 0 43s
+stage13-upgrade exit 0 12s
+stage14 exit 0 52s
+stage14-account-layout exit 0 8s
+stage14-delete exit 0 13s
+stage14-move-two-trips exit 0 11s
+stage2 exit 0 34s
+stage3 exit 0 21s
+stage3-polish exit 0 10s
+stage4 exit 0 33s
+stage4-polish exit 0 26s
+stage4-tools exit 0 11s
+stage6-calendar exit 0 12s
+stage6-checkin exit 0 20s
+stage6-data exit 0 22s
+stage6-journal exit 0 25s
+stage6-luggage exit 0 21s
+stage7 exit 0 13s
+stage7-close exit 0 39s
+stage7-offline exit 0 4s
+stage9-brand exit 0 15s
+stage9-flights exit 0 41s
+talk-screen-139 exit 0 13s
+tips exit 0 12s
+together-175 exit 0 12s
+tools-150 exit 1 54s
+tour-1410 exit 0 3s
+transfers exit 0 32s
+upgrade-100 exit 0 10s
+
+home-dark-1914 דורש BEFORE_DIR. עם 1.9.13 מ-Git: exit 0.
+tools-150: הסעיף SAME דורש BEFORE_DIR. עם 1.9.14 מ-Git: exit 0.
+guided-tour-1915: GT-STEPS-light נפל פעם אחת כשהמחשב היה עמוס (עומס 13 על 4 ליבות). אחר כך 3 מתוך 3 במחשב פנוי. לא שונה.
+fonts-135: רץ בלי BEFORE_BASE, ולכן השוואת הפיקסלים שלו לא רצה.

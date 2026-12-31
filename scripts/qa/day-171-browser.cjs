@@ -13,6 +13,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const { richState } = require('./lib/rich-trip.cjs');
 const { startServer } = require('./lib/cloud-owner.cjs');
+const { entered } = require('./lib/settle.cjs');
 
 const OUT = process.env.QA_OUT || '/tmp/day-171';
 const RUN = process.env.RUN || '1';
@@ -45,6 +46,7 @@ async function open(browser, { width, height, scheme, seed, now, route, errors }
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate((r) => { location.hash = `#/${r}`; }, route);
   await page.waitForFunction((r) => { const p = document.querySelector(`#panel-${r}`); return p && !p.hidden; }, route);
+  await entered(page); // 1.7.2 screens slide in; measure after it
   return { ctx, page };
 }
 let BASE = '';

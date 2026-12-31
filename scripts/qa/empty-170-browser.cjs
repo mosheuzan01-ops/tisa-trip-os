@@ -15,6 +15,7 @@ const { blankTrip } = require('./lib/blank-trip.cjs');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { richState } = require('./lib/rich-trip.cjs');
 const { startServer } = require('./lib/cloud-owner.cjs');
+const { entered } = require('./lib/settle.cjs');
 
 const OUT = process.env.QA_OUT || '/tmp/empty-170';
 const RUN = process.env.RUN || '1';
@@ -35,6 +36,7 @@ const check = (id, ok, detail) => { results.push({ id, ok: !!ok }); console.log(
 async function go(page, route) {
   await page.evaluate((r) => { location.hash = `#/${r}`; }, route);
   await page.waitForFunction((r) => { const p = document.querySelector(`#panel-${r}`); return p && !p.hidden; }, route);
+  await entered(page); // 1.7.2 screens slide in; measure after it
 }
 
 const measure = (page, slot) => page.evaluate((s) => {

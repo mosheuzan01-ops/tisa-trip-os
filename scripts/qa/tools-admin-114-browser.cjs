@@ -128,7 +128,7 @@ async function run() {
 
       await go(page, base, 'tools');
       const tools = await page.evaluate(() => ({
-        title: document.querySelector('#panel-tools h1')?.textContent.trim(),
+        title: document.querySelector('#tools-tab-title')?.textContent.trim(),
         lead: document.querySelector('#panel-tools [data-i18n="toolsTab.lead"]')?.textContent.trim(),
         links: [...document.querySelectorAll('#panel-tools [data-go]')].map((b) => b.dataset.go),
         itin: [...document.querySelectorAll('#panel-itinerary [data-go]')].map((b) => b.dataset.go),

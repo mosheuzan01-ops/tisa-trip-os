@@ -2,7 +2,8 @@
 // PASS-PX   the platinum pass, 16 states (light/dark x 390/1440 x front/back): 0 changed pixels inside the card
 //           (round corners masked) and 0 changed pixels of the card + its shadow alone on a flat page
 // PASS-STY  computed styles of every part of the card (digest of every property + a readable list) and its tokens
-//           (--m-*, --metal-*, --pass-*, --gold-*) equal the base capture (docs/evidence/1.3.0/pass-baseline)
+//           (--m-*, --metal-*, --pass-*, --gold-*) equal the base commit 199b694: its styles are read again in the same browser, its tokens
+//           come from the base capture (docs/evidence/1.3.0/pass-baseline)
 // BG        home shows the mist (light) / gold (dark) image, the route the sea (light) / storm (dark); the image loads
 // CON-IMG   text that sits straight on a background image, measured on the real pixels behind it (text hidden):
 //           4.5:1 (3:1 for large text) at its worst pixel; home and route, light and dark, 390 and 1440
@@ -25,14 +26,17 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
+const { oldTree } = require('./lib/old-tree.cjs');
 const { STATES, openHome, flipTo, capture, diffPng } = require('./lib/pass-guard.cjs');
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.3.0/browser');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8250);
 const RUN = process.env.RUN ?? '1';
+const PASS_COMMIT = '199b694'; // the pass before 1.3.0, the commit the recorded baseline came from
 const BASE_DIR = path.join(ROOT, 'docs/evidence/1.3.0/pass-baseline');
 const TABS = ['home', 'itinerary', 'money', 'checklist', 'tools'];
 const TIME = '2030-12-26T05:00:00Z';
@@ -89,6 +93,9 @@ async function textOnImage(page, panel) {
       const rg = document.createRange(); let gx1 = Infinity; let gy1 = Infinity; let gx2 = -Infinity; let gy2 = -Infinity;
       for (const c of el.childNodes) if (c.nodeType === 3 && c.textContent.trim()) { rg.selectNodeContents(c); for (const q of rg.getClientRects()) { gx1 = Math.min(gx1, q.left); gy1 = Math.min(gy1, q.top); gx2 = Math.max(gx2, q.right); gy2 = Math.max(gy2, q.bottom); } }
       if (gx2 > gx1) { const x1 = Math.max(cb.x, gx1); const y1 = Math.max(cb.y, gy1); cb.w = Math.min(cb.x + cb.w, gx2) - x1; cb.h = Math.min(cb.y + cb.h, gy2) - y1; cb.x = x1; cb.y = y1; }
+      // 1.7.0 (as in lib/con-img.cjs): text partly under the fixed bottom tab bar was measured against the bar itself
+      const bar = document.querySelector('.tabbar'); const barTop = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : innerHeight;
+      if (cb.y + cb.h > Math.min(innerHeight, barTop)) continue;
       const hit = document.elementFromPoint(cb.x + cb.w / 2, cb.y + cb.h / 2);
       if (!hit || !(el.contains(hit) || hit.contains(el))) continue;
       let p = el; let onImage = true; while (p && p !== document.body) { if (painted(p) && !(p === el && cs.backgroundClip === 'text')) { onImage = false; break; } p = p.parentElement; }
@@ -131,14 +138,25 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
   const browser = await chromium.launch();
   try {
     // ---------- PASS-PX / PASS-STY ----------
-    const baseStyles = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'styles.json'), 'utf8'));
     const baseTokens = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'tokens.json'), 'utf8'));
+    // Computed styles are written differently by each Chromium version (159 turned "rgb(..) none 3px" into "3px none
+    // rgb(..)"), so a stored recording fails with no change in the app. The same old commit is read in this browser.
+    const baseStyles = {}; const motion = {};
+    const old = oldTree(PASS_COMMIT);
+    const oldServer = spawn(process.execPath, [path.join(old.dir, 'scripts/serve.js')], { cwd: old.dir, env: { ...process.env, PORT: String(PORT + 1000) }, stdio: 'ignore' });
+    try {
+      const oldBase = `http://127.0.0.1:${PORT + 1000}/`;
+      for (let i = 0; i < 50; i += 1) { try { await fetch(oldBase); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+      const { sampleState: oldSample } = require(path.join(old.dir, 'scripts/qa/lib/sample-trip.cjs'));
+      for (const s of STATES) { const { ctx, page } = await openHome(browser, oldBase, s, oldSample); await flipTo(page, s.side); baseStyles[s.id] = (await capture(page)).styles; await ctx.close(); }
+    } finally { oldServer.kill(); old.remove(); }
     const px = {}; const sty = {}; const tok = {};
     for (const s of STATES) {
       const { ctx, page } = await openHome(browser, base, s);
       page.on('pageerror', (e) => errors.push(String(e)));
       await flipTo(page, s.side);
       const c = await capture(page);
+      motion[s.id] = await page.evaluate(() => getComputedStyle(document.querySelector('.pass')).transitionProperty);
       fs.writeFileSync(path.join(OUT, `pass-${s.id}-card.png`), c.card); fs.writeFileSync(path.join(OUT, `pass-${s.id}-shadow.png`), c.shadow);
       const radius = Math.ceil(c.box.radius) + 2;
       const card = await diffPng(page, fs.readFileSync(path.join(BASE_DIR, `${s.id}-card.png`)), c.card, { corner: radius, edge: 2 });
@@ -154,7 +172,8 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
       await ctx.close();
     }
     pass('PASS-PX', Object.values(px).every((v) => v.card.sameSize && v.card.diff === 0 && v.shadow.sameSize && v.shadow.diff === 0), { states: px });
-    pass('PASS-STY', Object.values(sty).every((v) => v.length === 0) && Object.values(tok).every((v) => v.length === 0), { styles: sty, tokens: tok });
+    pass('PASS-STY', Object.values(sty).every((v) => v.length === 0) && Object.values(tok).every((v) => v.length === 0)
+      && Object.values(motion).every((v) => v === 'none'), { styles: sty, tokens: tok, reducedMotionTransition: motion });
 
     // ---------- BG / CON-IMG ----------
     const bg = {}; const con = {};
@@ -199,7 +218,7 @@ const kind = (rgb, a = 1) => { if (a < 0.35) return null; const { h, s, l } = hu
           fill[`${theme}-${w}`] = await page.evaluate(() => { const el = document.querySelector('#panel-itinerary .stop-badge-today'); if (!el) return null; const cs = getComputedStyle(el); return { bg: cs.backgroundColor, color: cs.color }; });
         }
         if (tab === 'money' && theme === 'light' && w === 390) {
-          name = await page.evaluate(() => ({ h1: document.querySelector('#panel-money h1')?.textContent.trim(), tab: document.querySelector('.tabbar [aria-controls="panel-money"]')?.textContent.trim(), hash: location.hash, panel: !!document.querySelector('#panel-money') }));
+          name = await page.evaluate(() => ({ h1: document.querySelector('#panel-money .display') /* 1.8.3: h2 */?.textContent.trim(), tab: document.querySelector('.tabbar [aria-controls="panel-money"]')?.textContent.trim(), hash: location.hash, panel: !!document.querySelector('#panel-money') }));
         }
         if (theme === 'dark' && w === 390) {
           await page.evaluate(() => window.scrollTo(0, 0));

@@ -99,14 +99,14 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
     await a.page.evaluate(() => { location.hash = '#/info'; });
     await infoReady(a.page);
 
-    // ---------- K4: emergency: same five tel: links, each with a "when to use" line; no 1155 near fire; no 1672 hours ----------
+    // ---------- K4: emergency: the tel: links (1.7.8: five local ones, then the two PassportCard ones), each with a "when to use" line; no 1155 near fire; no 1672 hours ----------
     const sos = await a.page.locator('#panel-info [data-slot="info-sos"] .info-row').evaluateAll((els) => els.map((li) => ({
       key: li.dataset.infoKey, href: li.querySelector('a.info-call')?.getAttribute('href'), use: li.querySelector('.info-use')?.textContent ?? '', text: li.textContent,
     })));
     const fire = sos.find((r) => r.href === 'tel:199')?.text ?? '';
     const info1672 = sos.find((r) => r.href === 'tel:1672')?.text ?? '';
-    pass('K4 emergency: the five tel: links are unchanged and in order, each with a "when to use" line; the fire row never shows 1155; 1672 shows no hours',
-      JSON.stringify(sos.map((r) => r.href)) === JSON.stringify(['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672']) && sos.every((r) => r.use.trim())
+    pass('K4 emergency: the seven tel: links are in order (1.7.8 added PassportCard), each with a "when to use" line; the fire row never shows 1155; 1672 shows no hours',
+      JSON.stringify(sos.map((r) => r.href)) === JSON.stringify(['tel:1669', 'tel:191', 'tel:199', 'tel:1155', 'tel:1672', 'tel:+97298920930', 'tel:+972506708544']) && sos.every((r) => r.use.trim())
       && !/1155/.test(fire) && !/\d{1,2}:\d{2}|24\/7|24 שעות/.test(info1672), { sos });
 
     // ---------- K5: source links: <a href=https> target=_blank rel=noopener noreferrer; nothing loaded from them before a tap ----------
@@ -182,8 +182,8 @@ async function open(browser, { route = 'info', viewport = MOBILE, extra = {}, sw
         offline: navigator.onLine === false,
       }));
       if (SHOTS) await p2.screenshot({ path: `${OUT}/after-info-airplane-reopen-mobile.png`, fullPage: true });
-      pass('K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the five numbers with "when to use" are all there',
-        Object.values(cached).every(Boolean) && again.phrases === DATA.phrases.items.length && again.sosPhrase === 1 && again.rules === DATA.conduct.items.length && again.sos === 5 && again.uses === 5 && again.offline,
+      pass('K8 airplane mode: the files are cached; closed and opened again offline, phrases, particles, conduct and the seven numbers with "when to use" are all there',
+        Object.values(cached).every(Boolean) && again.phrases === DATA.phrases.items.length && again.sosPhrase === 1 && again.rules === DATA.conduct.items.length && again.sos === 7 && again.uses === 7 && again.offline,
         { cached, version: VERSION, again });
       await o.ctx.close();
     }

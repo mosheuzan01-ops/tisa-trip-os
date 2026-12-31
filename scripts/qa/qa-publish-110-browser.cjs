@@ -2,7 +2,7 @@
 // QP-1: a booking link that arrives from a backup or a shared trip (not typed in the form) is shown as a link only when
 //       it is http(s). A javascript: / data: / intent: link is shown as nothing, and the row itself stays.
 // QP-K: the static scanner's KNOWN items (rule 7) checked in the real page, so KNOWN is not taken on trust:
-//       K1 one visible h1 on every screen; K2 #/home and #/settings are routes that open their screen;
+//       K1 one visible title on every screen (1.8.3: h1 on home, h2 elsewhere); K2 #/home and #/settings are routes that open their screen;
 //       K3 every visible field on every screen has an accessible name (the scanner cannot see wrapping <label>);
 //       K4 with reduced motion the sheet opens without an animation.
 // QP-M: no sideways scroll on every screen at 360/390/768/1280.
@@ -94,16 +94,19 @@ async function seedWithLinks() {
           const fields = [...document.querySelectorAll('main input:not([type=hidden]), main select, main textarea')].filter((e) => vis(e) && !hiddenFromAt(e));
           return {
             h1: [...document.querySelectorAll('h1')].filter(vis).length,
+            titles: [...document.querySelectorAll('main .display')].filter((e) => vis(e) && e.textContent.trim()).map((e) => e.tagName),
             unnamed: fields.filter((e) => !name(e)).map((e) => e.name || e.id || e.outerHTML.slice(0, 60)),
             hscroll: document.documentElement.scrollWidth > innerWidth,
           };
         });
-        if (info.h1 !== 1) h1[`${r} ${w}`] = info.h1;
+        // 1.8.3 (tests/design-130.test.js, D13-17): the only h1 is on home; every other screen has one h2 title
+        const want = r === 'home' ? 'H1' : 'H2';
+        if (info.h1 !== (r === 'home' ? 1 : 0) || info.titles.join() !== want) h1[`${r} ${w}`] = { h1: info.h1, titles: info.titles };
         if (info.unnamed.length) unnamed[`${r} ${w}`] = info.unnamed;
         if (info.hscroll) hscroll[`${r} ${w}`] = true;
       }
     }
-    pass('QP-K1 exactly one visible h1 on every screen at every width', Object.keys(h1).length === 0, { screens: ROUTES.length * WIDTHS.length, bad: h1 });
+    pass('QP-K1 exactly one visible title on every screen at every width: h1 on home, h2 on the others', Object.keys(h1).length === 0, { screens: ROUTES.length * WIDTHS.length, bad: h1 });
     pass('QP-K3 every visible field on every screen has an accessible name', Object.keys(unnamed).length === 0, { bad: unnamed });
     pass('QP-M no sideways scroll on any screen at 360/390/768/1280', Object.keys(hscroll).length === 0, { bad: hscroll });
 

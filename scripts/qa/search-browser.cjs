@@ -153,19 +153,20 @@ async function setup(browser, w, h) {
 
     // ---------- lists ----------
     await page.click('[data-tab="lists"]');
+    // 1.7.10: the kosher block above the lists has four plain rows (.item too, no tick); only the user's own list is counted
     const bars0 = (await page.locator('[data-slot="prep-num"]').textContent()).trim();
     await typeSearch(page, 'lists', 'בנגקוק');
-    const li = { items: await texts(page, '#panel-checklist .item .item-name'), tasks: await texts(page, '#panel-checklist .task .item-name'), summary: (await page.locator('[data-slot="lists-filtered"]').textContent()).trim() };
+    const li = { items: await texts(page, '#panel-checklist .lists-body .item .item-name'), tasks: await texts(page, '#panel-checklist .task .item-name'), summary: (await page.locator('[data-slot="lists-filtered"]').textContent()).trim() };
     await typeSearch(page, 'lists', 'מלון');
-    const lh = { items: await page.locator('#panel-checklist .item').count(), tasks: await texts(page, '#panel-checklist .task .item-name') };
+    const lh = { items: await page.locator('#panel-checklist .lists-body .item').count(), tasks: await texts(page, '#panel-checklist .task .item-name') };
     await typeSearch(page, 'lists', 'ESIM');
-    const esim = await texts(page, '#panel-checklist .item .item-name');
+    const esim = await texts(page, '#panel-checklist .lists-body .item .item-name');
     await typeSearch(page, 'lists', 'MLN-none');
     const lEmpty = { text: (await page.locator('[data-slot="lists-no-results"]').textContent()).trim(), visible: await page.locator('[data-slot="lists-no-results"]').isVisible() };
     const bars1 = (await page.locator('[data-slot="prep-num"]').textContent()).trim();
     await page.click('[data-search="lists"] [data-action="search-clear"]');
     await page.waitForFunction(() => document.querySelector('[data-search="lists"]').dataset.query === '');
-    const lCleared = { items: await page.locator('#panel-checklist .item').count(), tasks: await page.locator('#panel-checklist .task').count(), noResultsHidden: await page.locator('[data-slot="lists-no-results"]').isHidden() };
+    const lCleared = { items: await page.locator('#panel-checklist .lists-body .item').count(), tasks: await page.locator('#panel-checklist .task').count(), noResultsHidden: await page.locator('[data-slot="lists-no-results"]').isHidden() };
     // Pre-stage-10 PR A: the built-in list (61 items) has two more names with "בנגקוק" and two with "eSIM".
     const bkkItems = ['כתובת הלינה הראשונה בבנגקוק באנגלית', 'מפות אופליין לבנגקוק וליעדים במסלול', 'כבל טעינה ומטען נייד'];
     pass(`S51-4 lists (${tag})`, JSON.stringify(li.items) === JSON.stringify(bkkItems) && li.tasks.length === 1 && li.tasks[0] === 'לאשר מלון בבנגקוק' && /3 פריטים.*משימה אחת/.test(li.summary)
@@ -176,7 +177,8 @@ async function setup(browser, w, h) {
     // sticky on lists: search + both hide toggles stay at the top while scrolling to the tasks
     await typeSearch(page, 'lists', 'ה');
     await page.check('[data-filter="hide-done-items"]');
-    await page.locator('#panel-checklist .task').last().scrollIntoViewIfNeeded();
+    // 1.7.10: the kosher block sits above, so on a wide screen the last task is in view before the bar gets to the top
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const listsSticky = await page.evaluate(() => {
       const bar = document.querySelector('[data-slot="lists-bar"]').getBoundingClientRect();
       const prog = document.querySelector('.lists-progress').getBoundingClientRect();

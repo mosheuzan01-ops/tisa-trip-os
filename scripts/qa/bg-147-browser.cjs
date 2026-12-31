@@ -23,6 +23,7 @@ const { spawn } = require('node:child_process');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
 const { measure } = require('./lib/con-img.cjs');
+const { entered, loopsAt } = require('./lib/settle.cjs');
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.4.7/browser');
 fs.mkdirSync(OUT, { recursive: true });
@@ -53,6 +54,7 @@ async function open(browser, base, { theme, w = 390, h = 844, panel = 'money', r
   await page.waitForFunction(() => document.querySelector('[data-slot="version-app"]')?.textContent.trim());
   if (seed) await page.waitForFunction((p) => { const el = document.querySelector(`#panel-${p}`); return el && !el.hidden; }, panel);
   await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]));
+  await entered(page);
   await frames(page);
   return { ctx, page };
 }
@@ -168,7 +170,7 @@ async function serve(dir, port) {
         for (const y of [0, 300, 450, 600]) {
           await scrollTo(page, y);
           for (let i = 0; i < 12; i += 1) {
-            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await loopsAt(page, i, 12); // the entrance is over; only the endless loops move
             await frames(page);
             const tops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel-money *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect().bottom])));
             for (const r of await measure(page, 'money')) {

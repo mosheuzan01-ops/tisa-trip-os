@@ -20,7 +20,9 @@
 //         time and the frame rate on a 4x slower CPU are reported
 // SCROLL  no sideways scroll on dark home, 390 and 1440
 // RUN     no page errors, no request outside the local server
-// QA_OUT (default docs/evidence/1.5.1/browser), PORT (default 8151), RUN, BEFORE_DIR (optional, a copy of main).
+// QA_OUT (default docs/evidence/1.5.1/browser), PORT (default 8151), RUN, BEFORE_DIR (optional).
+// "main" above is the build before the sea, 1.4.8 (112a9d9). Without BEFORE_DIR it is taken from git, so the comparison
+// always runs. A copy of a newer main already has the sea and cannot be the reference.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,12 +30,14 @@ const { spawn } = require('node:child_process');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
 const { measure } = require('./lib/con-img.cjs');
+const { loopsAt, opened } = require('./lib/settle.cjs');
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.5.1/browser');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PORT ?? 8151);
 const RUN = process.env.RUN ?? '1';
-const BEFORE_DIR = process.env.BEFORE_DIR;
+const { oldTree } = require('./lib/old-tree.cjs');
+const BEFORE_COMMIT = '112a9d9';
 const TIME = '2030-12-26T05:00:00Z';
 const results = {}; const errors = []; const outside = [];
 const pass = (id, ok, detail = {}) => { results[id] = { result: ok ? 'PASS' : 'FAIL', ...detail }; };
@@ -120,7 +124,8 @@ async function heroMedian(page) {
 
 (async () => {
   const { server, base } = await startServer(PORT);
-  const before = BEFORE_DIR ? await serve(BEFORE_DIR, PORT + 1000) : null;
+  const old = process.env.BEFORE_DIR ? null : oldTree(BEFORE_COMMIT);
+  const before = await serve(process.env.BEFORE_DIR ?? old.dir, PORT + 1000);
   const browser = await chromium.launch();
   try {
     // ---------- ON ----------
@@ -267,7 +272,7 @@ async function heroMedian(page) {
         for (const y of [0, 300, 450, 600]) {
           await scrollTo(page, y);
           for (let i = 0; i < 12; i += 1) {
-            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await loopsAt(page, i, 12); // the entrance is over; only the endless loops move
             await frames(page);
             const tops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel-home *, .topbar *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect().bottom])));
             for (const r of await measure(page, 'home')) {
@@ -293,7 +298,7 @@ async function heroMedian(page) {
           const { ctx, page } = await open(browser, b, { w, h, reduce: false, watch: b === base }); if (b === base) await seaReady(page);
           const rows = [];
           for (let i = 0; i < 12; i += 1) {
-            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await loopsAt(page, i, 12); // the entrance is over; only the endless loops move
             await frames(page); rows.push((await heroMedian(page)).median);
           }
           await ctx.close(); return { lowest: Math.min(...rows), highest: Math.max(...rows), moments: rows };
@@ -313,6 +318,7 @@ async function heroMedian(page) {
         const cdp = await ctx.newCDPSession(page); await cdp.send('Performance.enable');
         const get = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
         await page.clock.resume?.();
+        await opened(page); // the opening animations alone make 60 layouts in the first 2.5 s, sea or no sea
         const m1 = await get(); await page.waitForTimeout(4000); const m2 = await get();
         const per = (k) => r2((m2[k] - m1[k]) / ((m2.Timestamp - m1.Timestamp) || 4));
         const out = { layoutsPerSecond: per('LayoutCount'), styleRecalcsPerSecond: per('RecalcStyleCount'), taskMsPerSecond: r2(per('TaskDuration') * 1000), scriptMsPerSecond: r2(per('ScriptDuration') * 1000) };
@@ -338,7 +344,7 @@ async function heroMedian(page) {
 
     pass('RUN', errors.length === 0 && outside.length === 0, { errors, outside });
   } finally {
-    await browser.close(); server.kill(); if (before) before.server.kill();
+    await browser.close(); server.kill(); before.server.kill(); old?.remove();
   }
   fs.writeFileSync(path.join(OUT, `results-run${RUN}.json`), JSON.stringify(results, null, 1));
   const failed = Object.entries(results).filter(([, v]) => v.result !== 'PASS').map(([k]) => k);

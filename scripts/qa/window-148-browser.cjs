@@ -26,6 +26,7 @@ const { spawn } = require('node:child_process');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
 const { measure } = require('./lib/con-img.cjs');
+const { loopsAt } = require('./lib/settle.cjs');
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.4.8/browser');
 fs.mkdirSync(OUT, { recursive: true });
@@ -91,7 +92,8 @@ async function serve(dir, port) {
       await d.ctx.close();
       pass('WIN', L.far.bg.includes('home-light-clouds-far.webp') && L.near.bg.includes('home-light-clouds-near.webp') && L.frame.border === '9px rgb(246, 241, 234)'
         && L.eyebrow === 'rgb(74, 59, 46)' && Object.values(loaded).every(Boolean)
-        && D.far.bg.includes('home-dark-sunset.webp') && !D.near.bg.includes('clouds') && D.frame.content === 'none' && D.eyebrow !== 'rgb(74, 59, 46)',
+        && D.far.bg.includes('home-dark-sunset.webp') && !D.near.bg.includes('clouds')
+        && !D.frame.border && D.frame.radius === '0px' /* 1.9.14: the dark home has a plain shade there, not the window frame */ && D.eyebrow !== 'rgb(74, 59, 46)',
       { light: L, dark: D, loaded });
     }
 
@@ -201,7 +203,7 @@ async function serve(dir, port) {
         for (const y of [0, 300, 450]) {
           await scrollTo(page, y);
           for (let i = 0; i < 12; i += 1) {
-            await page.evaluate((i) => { for (const a of document.getAnimations()) if (a.timeline === document.timeline) { a.pause(); a.currentTime = (a.effect.getTiming().duration * i) / 12; } }, i);
+            await loopsAt(page, i, 12); // the entrance is over; only the endless loops move
             await frames(page);
             const tops = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel-home *')].filter((e) => e.children.length === 0 && e.textContent.trim()).map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect().bottom])));
             for (const r of await measure(page, 'home')) {

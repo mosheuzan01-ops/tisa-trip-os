@@ -92,7 +92,7 @@ const fit = (page) => page.evaluate(() => {
       const { ctx, page } = await open(browser, base, { seed });
       await page.click('.talk-open');
       await page.waitForSelector('#panel-talk:not([hidden])');
-      const openOk = await page.evaluate(() => ({ hash: location.hash, title: document.querySelector('#panel-talk h1').textContent.trim(),
+      const openOk = await page.evaluate(() => ({ hash: location.hash, title: document.querySelector('#talk-title').textContent.trim(),
         tab: document.querySelector('.tabbar-list [role="tab"][aria-selected="true"]')?.dataset.tab, soonHidden: document.querySelector('#panel-soon').hidden }));
       pass('OPEN', openOk.hash === '#/talk' && openOk.title === 'Travel Talk' && openOk.tab === 'home' && openOk.soonHidden, openOk);
 

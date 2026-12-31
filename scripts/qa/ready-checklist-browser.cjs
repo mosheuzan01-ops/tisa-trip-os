@@ -38,7 +38,8 @@ const trip = (page) => page.evaluate(() => { const s = JSON.parse(localStorage.g
 const closed = (page, id) => page.waitForSelector(`${id}:not([open])`, { state: 'attached' });
 const hScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 const visible = (page, sel) => page.locator(sel).isVisible().catch(() => false);
-const items = (page) => page.locator('#panel-checklist .item').count();
+// 1.7.10: the kosher block above the lists has four plain rows (.item too, no tick); only the user's own list is counted
+const items = (page) => page.locator('#panel-checklist .lists-body .item').count();
 
 async function open(browser, seed, route, viewport = MOBILE) {
   const ctx = await browser.newContext({ viewport, locale: 'he-IL', reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Asia/Jerusalem' });

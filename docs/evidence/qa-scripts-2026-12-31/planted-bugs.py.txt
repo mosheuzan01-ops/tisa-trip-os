@@ -1,0 +1,21 @@
+# a scratch copy of the app with bugs planted on purpose; each repaired check must fail on its own bug
+R='/tmp/mut/'
+def ed(f,a,b):
+    s=open(R+f).read(); assert s.count(a)>=1,(f,a); open(R+f,'w').write(s.replace(a,b,1))
+open(R+'src/css/home-dark-1914.css','a').write('''
+/* planted 1: a lasting sideways scroll on the app screens */
+main > section[id^="panel-"]:not(#panel-home) { inline-size: calc(100vw + 40px) !important; max-inline-size: none !important; }
+/* planted 2: weak text on the home tiles */
+#panel-home .tile .tile-name, #panel-home .tile .tile-desc { color: rgb(120 120 120) !important; }
+/* planted 3: the card changed */
+.pass { outline: 2px solid red !important; }
+/* planted 4: the light window frame is back on the dark home */
+html::after { border: 6px solid gold !important; }
+''')
+ed('data/info/th.json','"key": "passportcard-whatsapp",\n   "kind": "phone",\n   "value": "+972-50-670-8544",\n   "status": "verified-official"','"key": "passportcard-whatsapp",\n   "kind": "phone",\n   "value": "+972-50-670-8544",\n   "status": "hidden"')   # planted 5
+ed('index.html','<h2 class="display" data-i18n="money.title">תקציב</h2>','<h1 class="display" data-i18n="money.title">תקציב</h1>')   # planted 6
+ed('index.html','id="tools-tab-title" data-i18n="toolsTab.title">כלים','id="tools-tab-title">אחר')   # planted 7
+ed('index.html','<h2 class="display" id="talk-title"><span lang="en" dir="ltr">Travel Talk</span>','<h2 class="display" id="talk-title"><span lang="en" dir="ltr">Other</span>')   # planted 8
+ed('index.html','        <section class="card surface settings-card ob-settings"','        <section class="card surface settings-card">x</section>\n        <section class="card surface settings-card ob-settings"')   # planted 9
+ed('src/js/core/money.js',"'general', EMERGENCY]","EMERGENCY]")   # planted 10
+ed('src/js/checklist-view.js',"for (const x of list) {\n      const li = el('li', `item","for (const x of list.slice(1)) {\n      const li = el('li', `item")   # planted 11

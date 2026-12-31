@@ -12,6 +12,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const { richState } = require('./lib/rich-trip.cjs');
 const { startServer } = require('./lib/cloud-owner.cjs');
+const { entered } = require('./lib/settle.cjs');
 
 const OUT = process.env.QA_OUT || '/tmp/legs-174';
 const RUN = process.env.RUN || '1';
@@ -39,6 +40,7 @@ async function open(browser, { width, height, scheme, seed, now, errors, outside
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => { location.hash = '#/itinerary'; });
   await page.waitForFunction(() => { const p = document.querySelector('#panel-itinerary'); return p && !p.hidden && document.querySelector('[data-slot="route-line-box"]:not([hidden])'); });
+  await entered(page); // 1.7.2 screens slide in at 99.5% size; measure after it
   return { ctx, page };
 }
 
