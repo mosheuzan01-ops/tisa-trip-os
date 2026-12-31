@@ -7,6 +7,8 @@
 //           of every property), so a change that happens to give the same pixels is still caught. Custom properties
 //           are left out of the digest: a new token elsewhere is inherited but paints nothing; every value the card
 //           paints with is already in the resolved properties, and its own tokens are compared one by one below
+//           The transition of the button itself is left out too: the motion system (motion-172.css) turns it off under
+//           reduced motion on purpose, and design-130-browser checks that value by itself
 //   tokens  the card's tokens as the card resolves them (--m-*, --metal-*, --pass-*, --gold-*)
 const crypto = require('node:crypto');
 const { sampleState } = require('./sample-trip.cjs');
@@ -21,8 +23,8 @@ const PROPS = ['display', 'position', 'visibility', 'opacity', 'width', 'height'
   'outline', 'color', '-webkit-text-fill-color', 'text-shadow', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing',
   'text-transform', 'text-align', 'direction', 'clip-path', 'mask-image', '-webkit-mask-image', 'content', 'fill', 'stroke'];
 
-async function openHome(browser, base, { theme, w, h }) {
-  const seed = await sampleState();
+async function openHome(browser, base, { theme, w, h }, sample = sampleState) { // an older build needs its own sample trip (older schema)
+  const seed = await sample();
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, serviceWorkers: 'block', reducedMotion: 'reduce', deviceScaleFactor: 1, bypassCSP: true });
   await ctx.addInitScript((x) => { if (!localStorage.getItem('tisa:v1')) localStorage.setItem('tisa:v1', x); }, JSON.stringify({ ...seed, settings: { ...seed.settings, theme } }));
   const page = await ctx.newPage();
@@ -64,7 +66,7 @@ async function capture(page) {
       for (const pseudo of [null, '::before', '::after']) {
         const cs = getComputedStyle(el, pseudo);
         if (pseudo && (cs.content === 'none' || cs.content === 'normal')) continue;
-        const all = []; for (let k = 0; k < cs.length; k += 1) if (!cs[k].startsWith('--')) all.push(`${cs[k]}:${cs.getPropertyValue(cs[k])}`);
+        const all = []; for (let k = 0; k < cs.length; k += 1) if (!cs[k].startsWith('--') && !(i === 0 && !pseudo && cs[k].startsWith('transition'))) all.push(`${cs[k]}:${cs.getPropertyValue(cs[k])}`);
         const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(all.sort().join(';'))))).map((b) => b.toString(16).padStart(2, '0')).join('');
         const picked = {}; for (const p of props) picked[p] = cs.getPropertyValue(p);
         out.push({ key: `${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')}${pseudo ?? ''}`, digest, picked });

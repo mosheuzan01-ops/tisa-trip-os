@@ -320,18 +320,19 @@ async function addTask(page, { title, due, status }) {
     await seed(page, 'tasks-seed');
     await page.locator('[data-action="item-toggle"]').nth(0).check();
     await page.locator('[data-action="task-toggle"]').nth(0).check();
-    const before = { items: await page.locator('.item').count(), tasks: await page.locator('.task').count() };
+    // 1.7.10: the kosher block above the lists has four plain rows (.item too, no tick); only the user's own list is counted
+    const before = { items: await page.locator('.lists-body .item').count(), tasks: await page.locator('.task').count() };
     await page.check('[data-filter="hide-done-items"]');
     await page.check('[data-filter="hide-done-tasks"]');
-    const hidden = { items: await page.locator('.item').count(), tasks: await page.locator('.task').count(), bar: (await page.locator('[data-slot="prep-num"]').textContent()).trim() };
+    const hidden = { items: await page.locator('.lists-body .item').count(), tasks: await page.locator('.task').count(), bar: (await page.locator('[data-slot="prep-num"]').textContent()).trim() };
     await page.uncheck('[data-filter="hide-done-items"]');
-    const back = await page.locator('.item').count();
+    const back = await page.locator('.lists-body .item').count();
     pass('S5-13', before.items === 21 && hidden.items === 20 && before.tasks === 7 && hidden.tasks === 6 && back === 21 && /1 מתוך 10/.test(hidden.bar), { before, hidden, back });
 
     // S5-15 regressions: (1) bar numbers are not forced left-to-right, (2) row buttons sit on the item's own row,
     // (3) on a phone the home card sits right after "today"; since 1.3.9 the shortcuts sit above both, below the pass.
     const ltrNums = await page.locator('.bar-num.ltr').count();
-    const rowsOk = await page.evaluate(() => [...document.querySelectorAll('.item, .task')].every((li) => li.querySelector(':scope > .item-top > .row-actions') && !li.querySelector(':scope > .stop-actions')));
+    const rowsOk = await page.evaluate(() => [...document.querySelectorAll('.lists-body .item, .task')].every((li) => li.querySelector(':scope > .item-top > .row-actions') && !li.querySelector(':scope > .stop-actions')));
     await page.click('[data-tab="home"]');
     await page.waitForSelector('#panel-home .home-lists', { state: 'visible' }); // measure only once home is on screen
     const order = await page.evaluate(() => {

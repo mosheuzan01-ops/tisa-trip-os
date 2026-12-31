@@ -80,7 +80,8 @@ async function setDates(page, start, end) {
     pass('S9-1 template: 20,000 base, emergency 2,500 shown apart and not counted in it',
       /20,000/.test(total) && /2,500/.test(em) && /22,500/.test(em) && t1.budget.categoriesMinor.emergency === 250000 && t1.budget.profileId === 'plan20k', { total, em });
     pass('S9-2 daily base 468.75 for 32 dates; dates, nights and lodging nights shown', /468\.75/.test(base) && /32/.test(base) && /32/.test(counts) && /31/.test(counts), { base, counts });
-    pass('S9-1 template names; "green" hidden while empty', foodName.includes('אוכל ושתייה') && !cats.includes('green') && cats.length === 7, { cats, foodName });
+    pass('S9-1 template names; "green" hidden while empty', foodName.includes('אוכל ושתייה') && !cats.includes('green')
+      && cats.join() === 'flight,insurance-sim-gear,lodging,food,transport,attractions,misc,general' /* 1.9.7 added "general" */, { cats, foodName });
 
     // route from the dates
     await n.page.goto(`${BASE}#/itinerary`);

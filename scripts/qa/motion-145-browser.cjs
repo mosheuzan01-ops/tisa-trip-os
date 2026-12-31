@@ -18,6 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { sampleState } = require('./lib/sample-trip.cjs');
 const { ROOT, startServer } = require('./lib/cloud-owner.cjs');
+const { entered } = require('./lib/settle.cjs');
 
 const OUT = path.resolve(ROOT, process.env.QA_OUT ?? 'docs/evidence/1.4.5/browser');
 fs.mkdirSync(OUT, { recursive: true });
@@ -206,6 +207,7 @@ async function measure(page, panel) {
       for (const panel of PANELS) {
         await page.evaluate((p) => { location.hash = `#/${p}`; }, panel);
         await page.waitForFunction((p) => !document.querySelector(`#panel-${p}`).hidden, panel);
+        await entered(page); // 1.7.2 screens slide in; measure after it
         for (const y of [0, 900]) { await scrollTo(page, y); side[`${panel}-${theme}-${w}-${y}`] = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); }
         await scrollTo(page, 0);
       }

@@ -114,9 +114,15 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
       { opened, embassyMap, kohTaoMap });
 
     // ---------- J8 (M6): notes saved in the trip (so in the backup) and kept after reload ----------
-    await a.page.fill('[data-note-for="insurance"]', 'פוליסה לדוגמה 123');
-    await a.page.click('[data-action="info-note-save"][data-note-key="insurance"]');
-    await a.page.waitForFunction(() => document.querySelector('[data-slot="toast"]').textContent === 'ההערה נשמרה.');
+    // 1.7.13 (owner): the insurance note left this screen. A note saved by an older version must stay in the data.
+    const insuranceBox = await a.page.locator('[data-note-for="insurance"]').count();
+    await a.page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('tisa:v1')); const t = s.trips[s.activeTripId];
+      t.info = { ...t.info, notes: { ...t.info?.notes, insurance: 'פוליסה לדוגמה 123' } };
+      localStorage.setItem('tisa:v1', JSON.stringify(s));
+    });
+    await a.page.reload();
+    await ready(a.page);
     await a.page.locator('[data-info-card="hospital-samui"] .info-note').evaluate((d) => { d.open = true; });
     await a.page.fill('[data-note-for="hospital-samui"]', 'הסדר: לבדוק בפוליסה (דוגמה)');
     await a.page.click('[data-action="info-note-save"][data-note-key="hospital-samui"]');
@@ -124,9 +130,9 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
     await a.page.reload();
     await ready(a.page);
     const t8 = await trip(a.page);
-    const shown8 = await a.page.inputValue('[data-note-for="insurance"]');
-    pass('J8 notes: insurance and hospital notes saved in trip.info.notes (part of the backup) and shown again after reload',
-      t8.info.notes.insurance === 'פוליסה לדוגמה 123' && t8.info.notes['hospital-samui'] === 'הסדר: לבדוק בפוליסה (דוגמה)' && shown8 === 'פוליסה לדוגמה 123', { notes: t8.info.notes });
+    const shown8 = await a.page.inputValue('[data-note-for="hospital-samui"]');
+    pass('J8 notes: a hospital note is saved in trip.info.notes (part of the backup) and shown again after reload; an insurance note from an older version stays in the data',
+      t8.info.notes.insurance === 'פוליסה לדוגמה 123' && t8.info.notes['hospital-samui'] === 'הסדר: לבדוק בפוליסה (דוגמה)' && shown8 === 'הסדר: לבדוק בפוליסה (דוגמה)' && insuranceBox === 0, { notes: t8.info.notes, insuranceBox });
     await a.ctx.close();
 
     // ---------- J9 (M8): 390px light and dark, desktop; no sideways scroll; every field has a name ----------
@@ -178,7 +184,7 @@ async function open(browser, { route = 'home', viewport = MOBILE, extra = {}, sw
       }));
       if (SHOTS) await p2.screenshot({ path: `${OUT}/after-info-airplane-reopen-mobile.png`, fullPage: true });
       pass('J10 airplane mode: the info files are cached; the screen opens offline; closed and opened again offline, numbers, addresses and medical details are all there',
-        Object.values(cached).every(Boolean) && n1 === 5 && again.sos === 5 && /Phra Athit/.test(again.chabad) && /24/.test(again.samuiEr) && again.offline,
+        Object.values(cached).every(Boolean) && n1 === 7 && again.sos === 7 && /Phra Athit/.test(again.chabad) && /24/.test(again.samuiEr) && again.offline,
         { cached, version, n1, again });
       await o.ctx.close();
     }
